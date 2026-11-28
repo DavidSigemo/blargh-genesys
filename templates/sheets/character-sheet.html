@@ -1,0 +1,105 @@
+<form class="genesys-character-sheet" autocomplete="off">
+  <div class="sheet-header">
+    <div class="header-row">
+      <div class="form-group">
+        <label for="name">Character Name</label>
+        <input type="text" id="name" name="name" value="{{actor.name}}" />
+      </div>
+      <div class="form-group">
+        <label for="species">Species/Archetype</label>
+        <input type="text" id="species" name="system.species" value="{{system.species}}" />
+      </div>
+      <div class="form-group">
+        <label for="career">Career</label>
+        <input type="text" id="career" name="system.career" value="{{system.career}}" />
+      </div>
+      <div class="form-group">
+        <label for="player">Player</label>
+        <input type="text" id="player" name="system.player" value="{{system.player}}" />
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-body">
+    <!-- Defense & Health Stats -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <h3>Soak Value</h3>
+        <input type="number" name="system.soakValue" value="{{system.soakValue}}" min="0" />
+      </div>
+
+      <div class="stat-box">
+        <h3>Wounds</h3>
+        <div class="stat-pair">
+          <div class="stat-input">
+            <label for="wounds-threshold">Threshold</label>
+            <input type="number" id="wounds-threshold" name="system.wounds.threshold" value="{{system.wounds.threshold}}" min="0" />
+          </div>
+          <div class="stat-input">
+            <label for="wounds-current">Current</label>
+            <input type="number" id="wounds-current" name="system.wounds.current" value="{{system.wounds.current}}" min="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <h3>Strain</h3>
+        <div class="stat-pair">
+          <div class="stat-input">
+            <label for="strain-threshold">Threshold</label>
+            <input type="number" id="strain-threshold" name="system.strain.threshold" value="{{system.strain.threshold}}" min="0" />
+          </div>
+          <div class="stat-input">
+            <label for="strain-current">Current</label>
+            <input type="number" id="strain-current" name="system.strain.current" value="{{system.strain.current}}" min="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <h3>Defense</h3>
+        <div class="stat-pair">
+          <div class="stat-input">
+            <label for="defense-ranged">Ranged</label>
+            <input type="number" id="defense-ranged" name="system.defense.ranged" value="{{system.defense.ranged}}" min="0" />
+          </div>
+          <div class="stat-input">
+            <label for="defense-melee">Melee</label>
+            <input type="number" id="defense-melee" name="system.defense.melee" value="{{system.defense.melee}}" min="0" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Characteristics -->
+    <div class="characteristics-section">
+      <h2>Characteristics</h2>
+      <div class="characteristics-grid">
+        <div class="characteristic">
+          <label for="brawn">Brawn</label>
+          <input type="number" id="brawn" name="system.characteristics.brawn" value="{{system.characteristics.brawn}}" min="1" max="6" />
+        </div>
+        <div class="characteristic">
+          <label for="agility">Agility</label>
+          <input type="number" id="agility" name="system.characteristics.agility" value="{{system.characteristics.agility}}" min="1" max="6" />
+        </div>
+        <div class="characteristic">
+          <label for="intellect">Intellect</label>
+          <input type="number" id="intellect" name="system.characteristics.intellect" value="{{system.characteristics.intellect}}" min="1" max="6" />
+        </div>
+        <div class="characteristic">
+          <label for="cunning">Cunning</label>
+          <input type="number" id="cunning" name="system.characteristics.cunning" value="{{system.characteristics.cunning}}" min="1" max="6" />
+        </div>
+        <div class="characteristic">
+          <label for="willpower">Willpower</label>
+          <input type="number" id="willpower" name="system.characteristics.willpower" value="{{system.characteristics.willpower}}" min="1" max="6" />
+        </div>
+        <div class="characteristic">
+          <label for="presence">Presence</label>
+          <input type="number" id="presence" name="system.characteristics.presence" value="{{system.characteristics.presence}}" min="1" max="6" />
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

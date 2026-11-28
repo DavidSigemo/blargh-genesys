@@ -1,0 +1,224 @@
+/* Genesys Character Sheet Styles */
+
+.genesys-character-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 15px;
+  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+  color: #e0e0e0;
+}
+
+/* Header Section */
+.sheet-header {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #404040;
+}
+
+.header-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.form-group input[type="text"] {
+  padding: 8px 10px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group input[type="text"]:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}
+
+/* Body Section */
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Stats Row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-box {
+  background: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 5px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.stat-box h3 {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #d4af37;
+  letter-spacing: 1px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.stat-box input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 16px;
+  text-align: center;
+  font-weight: bold;
+  transition: border-color 0.2s;
+}
+
+.stat-box input[type="number"]:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}
+
+.stat-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-input label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.stat-input input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 14px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.stat-input input[type="number"]:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}
+
+/* Characteristics Section */
+.characteristics-section {
+  margin-top: 20px;
+  background: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 5px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.characteristics-section h2 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  text-transform: uppercase;
+  color: #d4af37;
+  letter-spacing: 1px;
+  font-weight: bold;
+  border-bottom: 1px solid #404040;
+  padding-bottom: 10px;
+}
+
+.characteristics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.characteristic {
+  display: flex;
+  flex-direction: column;
+}
+
+.characteristic label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.characteristic input[type="number"] {
+  padding: 10px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 16px;
+  text-align: center;
+  font-weight: bold;
+  transition: border-color 0.2s;
+}
+
+.characteristic input[type="number"]:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .characteristics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .characteristics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
