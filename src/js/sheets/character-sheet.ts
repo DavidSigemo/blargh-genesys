@@ -41,9 +41,9 @@ export class GenesysCharacterSheet extends ActorSheet {
 
     // Store the form reference and mount Vue
     const container = (html[0] || html) as HTMLElement;
-    let form = container.querySelector("form");
+    let form = container.querySelector("form") as HTMLFormElement;
     if (!form && container.tagName === "FORM") {
-      form = container;
+      form = container as HTMLFormElement;
     }
 
     if (!form) {
@@ -56,19 +56,22 @@ export class GenesysCharacterSheet extends ActorSheet {
     const actor = this.actor;
     const handleUpdateField = this.handleUpdateField.bind(this);
     const handleOpenRoller = this.handleOpenRoller.bind(this);
+    const handleAddSkill = this.handleAddSkill.bind(this);
+    const handleRemoveSkill = this.handleRemoveSkill.bind(this);
 
     // Create a wrapper div to mount Vue into
     const wrapper = document.createElement("div");
     wrapper.id = "vue-app-container";
     form.appendChild(wrapper);
 
-    console.log("Creating Vue app");
     this.vueApp = createApp({
       render: () =>
         h(CharacterSheet, {
           actor: actor,
           onUpdateField: handleUpdateField,
           onOpenRoller: handleOpenRoller,
+          onAddSkill: handleAddSkill,
+          onRemoveSkill: handleRemoveSkill,
         }),
       data() {
         return { actor };
@@ -79,9 +82,7 @@ export class GenesysCharacterSheet extends ActorSheet {
       console.error("Vue error:", err);
     };
 
-    console.log("Mounting Vue app to wrapper");
     this.vueApp.mount(wrapper);
-    console.log("Character Sheet | Vue app mounted successfully");
   }
 
   private handleUpdateField(payload: {
@@ -114,6 +115,24 @@ export class GenesysCharacterSheet extends ActorSheet {
       skillData.abilityDice,
       skillData.proficiencyDice
     ).render(true);
+  }
+
+  private handleAddSkill(payload: { category: string; skillKey: string; skillData: any }): void {
+    const { category, skillKey, skillData } = payload;
+    const fieldPath = `system.skills.${category}.${skillKey}`;
+    (this.actor as any).update({ [fieldPath]: skillData });
+  }
+
+  private handleRemoveSkill(payload: { fieldPath: string }): void {
+    const { fieldPath } = payload;
+
+    // For deletion within SchemaField, set to null
+    const updateData: any = {};
+    updateData[fieldPath] = null;
+
+    (this.actor as any).update(updateData).catch((err: any) => {
+      console.error("Character Sheet | skill removal update failed:", err);
+    });
   }
 }
 

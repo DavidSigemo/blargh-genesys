@@ -1,6 +1,12 @@
 <template>
   <div class="skills-table">
-    <h3>{{ title }}</h3>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <h3>{{ title }}</h3>
+      <div v-if="isCustom || isCustomKnowledge" style="display: flex; gap: 5px;">
+        <button type="button" class="skill-btn-add" @click.prevent="addSkill" title="Add skill">+</button>
+        <button type="button" class="skill-btn-remove" @click.prevent="removeSkill" title="Remove last skill" :disabled="(isCustom || isCustomKnowledge) ? Object.keys(customSkills).length === 0 : Object.keys(skills).length === 0">−</button>
+      </div>
+    </div>
     <table class="skill-table">
       <thead>
         <tr>
@@ -16,21 +22,11 @@
         <tr v-for="(skill, skillKey) in skills" :key="skillKey" class="skill-row">
           <td class="skill-name">
             <span
-              v-if="!isCustom && !isCustomKnowledge"
               class="skill-name-clickable"
               @click="openDiceRoller(skill, skillKey)"
             >
               {{ skill.name }}
             </span>
-            <input
-              v-else
-              type="text"
-              class="skill-name-input"
-              :value="skill.name"
-              :data-skill-path="`system.skills.${category}.${skillKey}.name`"
-              @change="emitUpdateField(`system.skills.${category}.${skillKey}.name`, $event)"
-              placeholder="Enter skill name..."
-            />
           </td>
           <td class="skill-char">
             <select
@@ -95,33 +91,17 @@
         <!-- Custom Skills (for Knowledge section) -->
         <tr v-for="(skill, skillKey) in customSkills" :key="`custom-${skillKey}`" class="skill-row">
           <td class="skill-name">
-            <input
-              type="text"
-              class="skill-name-input"
-              :value="skill.name"
-              @change="emitUpdateField(`system.skills.${customCategory}.${skillKey}.name`, $event)"
-              placeholder="Enter skill name..."
-            />
+            <span
+              class="skill-name-clickable"
+              @click="openDiceRollerCustom(skill, skillKey)"
+            >
+              {{ skill.name }}
+            </span>
           </td>
           <td class="skill-char">
-            <select
-              class="skill-characteristic-select"
-              @change="
-                emitUpdateField(
-                  `system.skills.${customCategory}.${skillKey}.characteristic`,
-                  $event
-                )
-              "
-            >
-              <option
-                v-for="char in characteristics"
-                :key="char"
-                :value="char"
-                :selected="skill.characteristic === char"
-              >
-                {{ substring(char, 0, 3) }}
-              </option>
-            </select>
+            <span :title="skill.characteristic">{{
+              substring(skill.characteristic, 0, 3)
+            }}</span>
           </td>
           <td class="skill-dice">
             <div class="dice-pool">
@@ -205,11 +185,21 @@ export default {
       required: true,
     },
   },
+  mounted() {
+  },
   methods: {
     openDiceRoller(skill, skillKey) {
       this.$emit("open-roller", {
         skillName: skill.name,
         skillPath: `${this.category}.${skillKey}`,
+        proficiencyDice: skill.proficiencyDice,
+        abilityDice: skill.abilityDice,
+      });
+    },
+    openDiceRollerCustom(skill, skillKey) {
+      this.$emit("open-roller", {
+        skillName: skill.name,
+        skillPath: `${this.customCategory}.${skillKey}`,
         proficiencyDice: skill.proficiencyDice,
         abilityDice: skill.abilityDice,
       });
@@ -231,10 +221,113 @@ export default {
     substring(str, start, end) {
       return str.substring(start, end);
     },
+    addSkill() {
+      const targetCategory = this.customCategory || this.category;
+      const newSkillKey = `custom_${Date.now()}`;
+      this.$emit("add-skill", {
+        category: targetCategory,
+        skillKey: newSkillKey,
+        skillData: {
+          name: "New Skill",
+          characteristic: this.characteristics[0],
+          rank: 0,
+          career: false,
+        },
+      });
+    },
+    removeSkill() {
+      // Only allow removal of custom skills
+      if (!this.isCustom && !this.isCustomKnowledge) {
+        return;
+      }
+
+      const targetCategory = this.customCategory || this.category;
+      const skillsToUse = this.isCustomKnowledge ? this.customSkills : this.skills;
+      const skillEntries = Object.entries(skillsToUse).filter(([_, skill]) => skill);
+
+      if (skillEntries.length === 0) {
+        return;
+      }
+
+      if (skillEntries.length === 1) {
+        // Only one skill, ask for confirmation
+        const [skillKey, skill] = skillEntries[0];
+        if (confirm(`Remove skill "${skill.name || "Unnamed"}"?`)) {
+          this.$emit("remove-skill", { category: targetCategory, skillKey });
+        }
+        return;
+      }
+
+      // Multiple skills, show selection dialog
+      const skillOptions = skillEntries.map(([key, skill]) =>
+        `<option value="${key}">${skill.name || "Unnamed"}</option>`
+      ).join("");
+
+      const dialog = new Dialog(
+        {
+          title: "Remove Skill",
+          content: `
+            <div>
+              <label style="font-weight: bold;">Select skill to remove:</label>
+              <select id="skill-to-remove" style="width: 100%; padding: 5px; margin-top: 5px;">
+                ${skillOptions}
+              </select>
+            </div>
+          `,
+          buttons: {
+            remove: {
+              icon: '<i class="fas fa-trash"></i>',
+              label: "Remove",
+              callback: (html) => {
+                const form = html instanceof jQuery ? html[0] : html;
+                const skillKey = form.querySelector("#skill-to-remove")?.value;
+                if (skillKey) {
+                  this.$emit("remove-skill", { category: targetCategory, skillKey });
+                }
+              },
+            },
+            cancel: {
+              icon: '<i class="fas fa-times"></i>',
+              label: "Cancel",
+            },
+          },
+          default: "remove",
+        },
+        { width: 400 }
+      );
+
+      dialog.render(true);
+    },
   },
 };
 </script>
 
 <style scoped>
-/* Component-specific styles here */
+.skill-btn-add,
+.skill-btn-remove {
+  padding: 4px 8px;
+  background: #d4af37;
+  color: #1a1a1a;
+  border: 1px solid #8b7a3e;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.skill-btn-add:hover {
+  background: #e6c547;
+  border-color: #a0963c;
+}
+
+.skill-btn-remove:hover:not(:disabled) {
+  background: #e6c547;
+  border-color: #a0963c;
+}
+
+.skill-btn-remove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 </style>

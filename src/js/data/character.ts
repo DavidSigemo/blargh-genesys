@@ -43,20 +43,13 @@ const SKILLS = {
     { name: "Leadership", characteristic: "presence" },
     { name: "Negotiation", characteristic: "presence" },
   ],
-  knowledge: [{ name: "Knowledge", characteristic: "intellect" }],
+  knowledge: [],
 };
 
-const CUSTOM_SKILLS = [
-  { name: "", characteristic: "brawn" },
-  { name: "", characteristic: "agility" },
-  { name: "", characteristic: "intellect" },
-  { name: "", characteristic: "cunning" },
-];
+const CUSTOM_SKILLS: Array<{ name: string; characteristic: string }> = [];
 
-const CUSTOM_KNOWLEDGE_SKILLS = [
-  { name: "", characteristic: "intellect" },
-  { name: "", characteristic: "intellect" },
-  { name: "", characteristic: "intellect" },
+const CUSTOM_KNOWLEDGE_SKILLS: Array<{ name: string; characteristic: string }> = [
+  { name: "Knowledge", characteristic: "intellect" },
 ];
 
 function createSkillField(skillList: Array<{ name: string; characteristic: string }>) {
@@ -73,34 +66,28 @@ function createSkillField(skillList: Array<{ name: string; characteristic: strin
   return new fields.SchemaField(schema);
 }
 
-function createCustomSkillField(skillList: Array<{ name: string; characteristic: string }>) {
+function createCustomSkillField() {
   const fields = (foundry as any).data.fields;
-  const schema: Record<string, any> = {};
-  skillList.forEach((skill, index) => {
-    const key = `custom-${index + 1}`;
-    schema[key] = new fields.SchemaField({
-      name: new fields.StringField({ initial: skill.name }),
-      characteristic: new fields.StringField({ initial: skill.characteristic }),
-      rank: new fields.NumberField({ initial: 0, min: 0, max: 5 }),
-      career: new fields.BooleanField({ initial: false }),
-    });
+  return new fields.ObjectField({
+    initial: {},
   });
-  return new fields.SchemaField(schema);
 }
 
-function createCustomKnowledgeField(skillList: Array<{ name: string; characteristic: string }>) {
+function createCustomKnowledgeField(initialSkills: Array<{ name: string; characteristic: string }>) {
   const fields = (foundry as any).data.fields;
-  const schema: Record<string, any> = {};
-  skillList.forEach((skill, index) => {
+  const initial: any = {};
+  initialSkills.forEach((skill, index) => {
     const key = `custom-knowledge-${index + 1}`;
-    schema[key] = new fields.SchemaField({
-      name: new fields.StringField({ initial: skill.name }),
-      characteristic: new fields.StringField({ initial: skill.characteristic }),
-      rank: new fields.NumberField({ initial: 0, min: 0, max: 5 }),
-      career: new fields.BooleanField({ initial: false }),
-    });
+    initial[key] = {
+      name: skill.name,
+      characteristic: skill.characteristic,
+      rank: 0,
+      career: false,
+    };
   });
-  return new fields.SchemaField(schema);
+  return new fields.ObjectField({
+    initial,
+  });
 }
 
 export class GenesysCharacterData extends (foundry as any).abstract.TypeDataModel {
@@ -142,9 +129,8 @@ export class GenesysCharacterData extends (foundry as any).abstract.TypeDataMode
         magic: createSkillField(SKILLS.magic),
         combat: createSkillField(SKILLS.combat),
         social: createSkillField(SKILLS.social),
-        knowledge: createSkillField(SKILLS.knowledge),
         customKnowledge: createCustomKnowledgeField(CUSTOM_KNOWLEDGE_SKILLS),
-        custom: createCustomSkillField(CUSTOM_SKILLS),
+        custom: createCustomSkillField(),
       }),
     };
   }

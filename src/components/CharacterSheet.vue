@@ -212,7 +212,7 @@
 
             <SkillTable
               title="Knowledge Skills"
-              :skills="skillsWithDice.knowledge"
+              :skills="{}"
               :custom-skills="skillsWithDice.customKnowledge"
               category="knowledge"
               custom-category="customKnowledge"
@@ -220,6 +220,8 @@
               :characteristics="characteristics"
               @open-roller="openDiceRoller"
               @update-field="updateField"
+              @add-skill="addSkill"
+              @remove-skill="removeSkill"
             />
 
             <SkillTable
@@ -230,6 +232,8 @@
               :characteristics="characteristics"
               @open-roller="openDiceRoller"
               @update-field="updateField"
+              @add-skill="addSkill"
+              @remove-skill="removeSkill"
             />
           </div>
         </div>
@@ -258,11 +262,6 @@ export default {
     };
   },
   mounted() {
-    console.log("CharacterSheet | Component mounted", {
-      actor: this.actor,
-      actorName: this.actor?.name,
-      system: this.system
-    });
   },
   watch: {
     "actor.system.skills": {
@@ -308,6 +307,9 @@ export default {
       Object.entries(system.skills || {}).forEach(([category, skills]) => {
         result[category] = {};
         Object.entries(skills).forEach(([skillKey, skill]) => {
+          // Skip null/deleted skills
+          if (!skill) return;
+
           const charValue = system.characteristics[skill.characteristic] || 0;
           const skillRank = skill.rank || 0;
 
@@ -329,6 +331,69 @@ export default {
     },
     openDiceRoller(skillData) {
       this.$emit("open-roller", skillData);
+    },
+    addSkill(payload) {
+      const { category, skillKey, skillData } = payload;
+      const characteristics = ["brawn", "agility", "intellect", "cunning", "willpower", "presence"];
+
+      const content = `
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+          <div>
+            <label style="font-weight: bold;">Skill Name:</label>
+            <input type="text" id="skill-name" placeholder="Enter skill name" style="width: 100%; padding: 5px; margin-top: 5px; box-sizing: border-box;" />
+          </div>
+          <div>
+            <label style="font-weight: bold;">Characteristic:</label>
+            <select id="skill-char" style="width: 100%; padding: 5px; margin-top: 5px; box-sizing: border-box;">
+              ${characteristics.map(c => `<option value="${c}">${c}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `;
+
+      const dialog = new Dialog(
+        {
+          title: "Add Custom Skill",
+          content,
+          buttons: {
+            add: {
+              icon: '<i class="fas fa-check"></i>',
+              label: "Add",
+              callback: (html) => {
+                const form = html instanceof jQuery ? html[0] : html;
+                const skillName = form.querySelector("#skill-name")?.value || "";
+                const skillChar = form.querySelector("#skill-char")?.value || "intellect";
+
+                if (skillName.trim()) {
+                  this.$emit("add-skill", {
+                    category,
+                    skillKey,
+                    skillData: {
+                      name: skillName,
+                      characteristic: skillChar,
+                      rank: 0,
+                      career: false,
+                    }
+                  });
+                }
+              },
+            },
+            cancel: {
+              icon: '<i class="fas fa-times"></i>',
+              label: "Cancel",
+            },
+          },
+          default: "add",
+        },
+        { width: 400 }
+      );
+
+      dialog.render(true);
+    },
+    removeSkill(payload) {
+      const { category, skillKey } = payload;
+      const fieldPath = `system.skills.${category}.${skillKey}`;
+      this.$emit("remove-skill", { fieldPath });
     },
   },
 };
