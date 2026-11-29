@@ -1,5 +1,12 @@
 /* Genesys Character Sheet Styles */
 
+@font-face {
+  font-family: "Genesys";
+  src: url("../fonts/genesys.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
 .genesys-character-sheet {
   display: flex;
   flex-direction: column;
@@ -491,5 +498,325 @@
   .die {
     font-size: 12px;
   }
+}
+
+/* Dice Roller Dialog */
+.dice-roller-dialog {
+  padding: 20px;
+  color: #e0e0e0;
+}
+
+.dice-roller-dialog h2 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  color: #d4af37;
+  text-align: center;
+  border-bottom: 2px solid #404040;
+  padding-bottom: 10px;
+}
+
+.dice-roller-dialog h3 {
+  margin: 15px 0 10px 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  letter-spacing: 1px;
+}
+
+.dice-roller-dialog h4 {
+  margin: 10px 0 5px 0;
+  font-size: 12px;
+  color: #808080;
+  text-transform: uppercase;
+}
+
+.dice-configuration {
+  margin-bottom: 20px;
+}
+
+.base-dice {
+  background: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 5px;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.additional-dice {
+  background: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 5px;
+  padding: 12px;
+}
+
+.dice-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dice-row:last-child {
+  margin-bottom: 0;
+}
+
+.dice-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  border-radius: 3px;
+}
+
+.dice-group label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-bottom: 6px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.dice-display {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 25px;
+  margin-bottom: 6px;
+}
+
+.die-icon {
+  display: inline-block;
+  font-family: "Genesys", sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: bold;
+}
+
+.dice-count {
+  font-size: 11px;
+  color: #808080;
+  font-weight: bold;
+}
+
+.dice-modifier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  border-radius: 3px;
+}
+
+.dice-modifier label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-bottom: 6px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.dice-input-group {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+  align-items: center;
+}
+
+.dice-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: #505050;
+  border: 1px solid #606060;
+  color: #e0e0e0;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dice-btn:hover {
+  background: #606060;
+  border-color: #707070;
+}
+
+.dice-input {
+  width: 40px;
+  padding: 4px;
+  background: #2a2a2a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 2px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.dice-info {
+  font-size: 10px;
+  color: #808080;
+  text-transform: uppercase;
+}
+
+.dice-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.btn {
+  padding: 10px 20px;
+  background: #d4af37;
+  color: #1a1a1a;
+  border: 1px solid #8b7a3e;
+  border-radius: 3px;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  background: #e6c547;
+  border-color: #a0963c;
+}
+
+.btn-primary {
+  background: #d4af37;
+  color: #1a1a1a;
+}
+
+.dice-results {
+  margin-top: 20px;
+  padding: 15px;
+  background: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 5px;
+}
+
+.dice-rolls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dice-type-group h4 {
+  margin: 0 0 8px 0;
+}
+
+.dice-group-display {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  gap: 6px;
+}
+
+.die-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  border-radius: 3px;
+}
+
+.die-shape {
+  font-family: "Genesys", sans-serif;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.die-symbols {
+  font-family: "Genesys", sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  justify-content: center;
+  color: #e0e0e0;
+  min-height: 14px;
+}
+
+.roll-summary {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding: 12px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  border-radius: 3px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  background: #2a2a2a;
+  border-radius: 2px;
+}
+
+.summary-item .symbol {
+  font-family: "Genesys", sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.summary-item .count {
+  font-size: 16px;
+  font-weight: bold;
+  color: #e0e0e0;
+}
+
+.summary-item.success .symbol {
+  color: #22c55e;
+}
+
+.summary-item.failure .symbol {
+  color: #ef4444;
+}
+
+.summary-item.advantage .symbol {
+  color: #3b82f6;
+}
+
+.summary-item.threat .symbol {
+  color: #f97316;
+}
+
+.summary-item.triumph .symbol {
+  color: #d4af37;
+}
+
+.summary-item.despair .symbol {
+  color: #991b1b;
+}
+
+/* Skill name clickability */
+.skill-name-clickable {
+  cursor: pointer;
+  color: #c0c0c0;
+  transition: color 0.2s;
+}
+
+.skill-name-clickable:hover {
+  color: #d4af37;
+  text-decoration: underline;
 }
 

@@ -124,7 +124,9 @@
               <tbody>
                 {{#each skillsWithDice.general}}
                 <tr class="skill-row">
-                  <td class="skill-name">{{this.name}}</td>
+                  <td class="skill-name">
+                    <span class="skill-name-clickable" data-skill-path="general.{{@key}}">{{this.name}}</span>
+                  </td>
                   <td class="skill-char" title="{{this.characteristic}}">{{substring this.characteristic 0 3}}</td>
                   <td class="skill-dice">
                     <div class="dice-pool">
@@ -166,7 +168,9 @@
               <tbody>
                 {{#each skillsWithDice.magic}}
                 <tr class="skill-row">
-                  <td class="skill-name">{{this.name}}</td>
+                  <td class="skill-name">
+                    <span class="skill-name-clickable" data-skill-path="magic.{{@key}}">{{this.name}}</span>
+                  </td>
                   <td class="skill-char" title="{{this.characteristic}}">{{substring this.characteristic 0 3}}</td>
                   <td class="skill-dice">
                     <div class="dice-pool">
@@ -211,7 +215,9 @@
               <tbody>
                 {{#each skillsWithDice.combat}}
                 <tr class="skill-row">
-                  <td class="skill-name">{{this.name}}</td>
+                  <td class="skill-name">
+                    <span class="skill-name-clickable" data-skill-path="combat.{{@key}}">{{this.name}}</span>
+                  </td>
                   <td class="skill-char" title="{{this.characteristic}}">{{substring this.characteristic 0 3}}</td>
                   <td class="skill-dice">
                     <div class="dice-pool">
@@ -253,7 +259,9 @@
               <tbody>
                 {{#each skillsWithDice.social}}
                 <tr class="skill-row">
-                  <td class="skill-name">{{this.name}}</td>
+                  <td class="skill-name">
+                    <span class="skill-name-clickable" data-skill-path="social.{{@key}}">{{this.name}}</span>
+                  </td>
                   <td class="skill-char" title="{{this.characteristic}}">{{substring this.characteristic 0 3}}</td>
                   <td class="skill-dice">
                     <div class="dice-pool">
@@ -295,7 +303,9 @@
               <tbody>
                 {{#each skillsWithDice.knowledge}}
                 <tr class="skill-row">
-                  <td class="skill-name">{{this.name}}</td>
+                  <td class="skill-name">
+                    <span class="skill-name-clickable" data-skill-path="knowledge.{{@key}}">{{this.name}}</span>
+                  </td>
                   <td class="skill-char" title="{{this.characteristic}}">{{substring this.characteristic 0 3}}</td>
                   <td class="skill-dice">
                     <div class="dice-pool">
