@@ -1,5 +1,6 @@
-import { GenesysCharacterData } from "./js/data/character.mjs";
-import { GenesysCharacterSheet } from "./js/sheets/character-sheet.mjs";
+import { GenesysCharacterData } from "./js/data/character";
+import { GenesysCharacterSheet } from "./js/sheets/character-sheet";
+import "./styles/index.css";
 
 console.log("Genesys | Loading system");
 
@@ -11,22 +12,22 @@ Hooks.once("init", () => {
 
   CONFIG.Actor.typeLabels = {
     player: "Character",
-    vehicle: "Vehicle"
+    vehicle: "Vehicle",
   };
 
   // Register character sheet
   Actors.unregisterSheet("core", ActorSheet);
   Actors.registerSheet("blargh-genesys", GenesysCharacterSheet, {
     types: ["player"],
-    makeDefault: true
+    makeDefault: true,
   });
 
   // Register Handlebars helpers
-  Handlebars.registerHelper("substring", function(str, start, end) {
+  Handlebars.registerHelper("substring", function (str: string, start: number, end: number) {
     return str.substring(start, end);
   });
 
-  Handlebars.registerHelper("times", function(n, options) {
+  Handlebars.registerHelper("times", function (n: number, options: any) {
     let result = "";
     for (let i = 0; i < n; i++) {
       result += options.fn(i);
@@ -34,15 +35,15 @@ Hooks.once("init", () => {
     return result;
   });
 
-  Handlebars.registerHelper("range", function(n) {
+  Handlebars.registerHelper("range", function (n: number) {
     return Array.from({ length: n }, (_, i) => i);
   });
 
-  Handlebars.registerHelper("add", function(a, b) {
+  Handlebars.registerHelper("add", function (a: number, b: number) {
     return a + b;
   });
 
-  Handlebars.registerHelper("lte", function(a, b) {
+  Handlebars.registerHelper("lte", function (a: number, b: number) {
     return a <= b;
   });
 });

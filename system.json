@@ -13,8 +13,8 @@
       "discord": ".blargh"
     }
   ],
-  "esmodules": ["blargh-genesys.mjs"],
-  "styles": ["styles/system-styles.css"],
+  "esmodules": ["blargh-genesys.js"],
+  "styles": ["style.css"],
   "documentTypes": {
     "Actor": {
       "player": {},

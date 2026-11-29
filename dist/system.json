@@ -1,0 +1,34 @@
+{
+  "id": "blargh-genesys",
+  "title": "Genesys FoundryVTT",
+  "description": "A FoundryVTT system for Genesys",
+  "version": "0.0.1",
+  "compatibility": {
+    "minimum": 14,
+    "verified": 14
+  },
+  "authors": [
+    {
+      "name": "Blargh",
+      "discord": ".blargh"
+    }
+  ],
+  "esmodules": ["blargh-genesys.js"],
+  "styles": ["style.css"],
+  "documentTypes": {
+    "Actor": {
+      "player": {},
+      "vehicle": {}
+    },
+    "Item": {
+      "item": {}
+    }
+  },
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}

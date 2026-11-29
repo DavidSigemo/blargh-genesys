@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Genesys";
-  src: url("../fonts/genesys.woff2") format("woff2");
+  src: url("/fonts/genesys.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
 }
@@ -10,7 +10,6 @@
 .genesys-character-sheet {
   display: flex;
   flex-direction: column;
-  height: 100%;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   padding: 15px;
   background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
@@ -387,12 +386,16 @@
 
 .proficiency-die {
   color: #ffd700;
-  text-shadow: 0 0 3px rgba(255, 215, 0, 0.6), 0 0 6px rgba(0, 0, 0, 0.5);
+  text-shadow:
+    0 0 3px rgba(255, 215, 0, 0.6),
+    0 0 6px rgba(0, 0, 0, 0.5);
 }
 
 .ability-die {
   color: #4ade80;
-  text-shadow: 0 0 3px rgba(74, 222, 128, 0.6), 0 0 6px rgba(0, 0, 0, 0.5);
+  text-shadow:
+    0 0 3px rgba(74, 222, 128, 0.6),
+    0 0 6px rgba(0, 0, 0, 0.5);
 }
 
 /* Skill Rank Boxes */
@@ -419,7 +422,7 @@
 }
 
 /* Career Checkbox */
-.skill-career-checkbox {
+.skill-careerCheckbox {
   width: 16px;
   height: 16px;
   cursor: pointer;
@@ -427,7 +430,7 @@
 }
 
 /* Skill Name Input */
-.skill-name-input {
+.skill-nameInput {
   width: 100%;
   padding: 4px 6px;
   background: #3a3a3a;
@@ -439,18 +442,18 @@
   transition: border-color 0.2s;
 }
 
-.skill-name-input:focus {
+.skill-nameInput:focus {
   outline: none;
   border-color: #8b7a3e;
   background: #454545;
 }
 
-.skill-name-input::placeholder {
+.skill-nameInput::placeholder {
   color: #808080;
 }
 
 /* Skill Characteristic Select */
-.skill-characteristic-select {
+.skill-characteristicSelect {
   width: 100%;
   min-width: 55px;
   padding: 4px 6px;
@@ -464,16 +467,17 @@
   cursor: pointer;
 }
 
-.skill-characteristic-select:focus {
+.skill-characteristicSelect:focus {
   outline: none;
   border-color: #8b7a3e;
   background: #454545;
 }
 
-.skill-characteristic-select option {
+.skill-characteristicSelect option {
   background: #2a2a2a;
   color: #e0e0e0;
 }
+
 @media (max-width: 1400px) {
   .skills-columns {
     grid-template-columns: 1fr;
@@ -715,7 +719,7 @@
   margin: 0 0 8px 0;
 }
 
-.dice-group-display {
+.dice-groupDisplay {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
   gap: 6px;
@@ -785,7 +789,7 @@
 }
 
 .summary-item.success .symbol {
-  color: #22c55e;
+  color: #41ad48;
 }
 
 .summary-item.failure .symbol {
@@ -809,14 +813,13 @@
 }
 
 /* Skill name clickability */
-.skill-name-clickable {
+.skill-nameClickable {
   cursor: pointer;
   color: #c0c0c0;
   transition: color 0.2s;
 }
 
-.skill-name-clickable:hover {
+.skill-nameClickable:hover {
   color: #d4af37;
   text-decoration: underline;
 }
-

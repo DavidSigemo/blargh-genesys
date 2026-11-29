@@ -1,0 +1,7 @@
+/* Main stylesheet for Genesys system */
+
+/* Import CSS variables */
+@import url("./variables.css");
+
+/* Import main system styles */
+@import url("./system.module.css");

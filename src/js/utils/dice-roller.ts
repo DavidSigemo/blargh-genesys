@@ -4,17 +4,28 @@ export const DICE_TYPES = {
   ABILITY: "ability",
   DIFFICULTY: "difficulty",
   PROFICIENCY: "proficiency",
-  CHALLENGE: "challenge"
+  CHALLENGE: "challenge",
 };
 
-const DICE_FACES = {
+interface DiceFace {
+  blank?: boolean;
+  success?: number;
+  advantage?: number;
+  threat?: number;
+  failure?: number;
+  triumph?: number;
+  despair?: number;
+  faceIndex?: number;
+}
+
+const DICE_FACES: Record<string, DiceFace[]> = {
   boost: [
     { blank: true },
     { blank: true },
     { success: 1 },
     { success: 1, advantage: 1 },
     { advantage: 2 },
-    { advantage: 1 }
+    { advantage: 1 },
   ],
   setback: [
     { blank: true },
@@ -22,7 +33,7 @@ const DICE_FACES = {
     { failure: 1 },
     { failure: 1 },
     { threat: 1 },
-    { threat: 1 }
+    { threat: 1 },
   ],
   ability: [
     { blank: true },
@@ -32,7 +43,7 @@ const DICE_FACES = {
     { advantage: 1 },
     { advantage: 1 },
     { success: 1, advantage: 1 },
-    { advantage: 2 }
+    { advantage: 2 },
   ],
   difficulty: [
     { blank: true },
@@ -42,7 +53,7 @@ const DICE_FACES = {
     { threat: 1 },
     { threat: 1 },
     { threat: 2 },
-    { failure: 1, threat: 1 }
+    { failure: 1, threat: 1 },
   ],
   proficiency: [
     { blank: true },
@@ -56,7 +67,7 @@ const DICE_FACES = {
     { success: 1, advantage: 1 },
     { advantage: 2 },
     { advantage: 2 },
-    { triumph: 1 }
+    { triumph: 1 },
   ],
   challenge: [
     { blank: true },
@@ -70,40 +81,56 @@ const DICE_FACES = {
     { failure: 1, threat: 1 },
     { threat: 2 },
     { threat: 2 },
-    { despair: 1 }
-  ]
+    { despair: 1 },
+  ],
 };
 
+export interface DiceRollerResult {
+  rolls: Record<string, DiceFace[]>;
+  summary: {
+    success: number;
+    failure: number;
+    advantage: number;
+    threat: number;
+    triumph: number;
+    despair: number;
+  };
+}
+
 export class DiceRoller {
-  constructor(skillName, abilityDice, proficiencyDice) {
+  skillName: string;
+  baseDice: { ability: number; proficiency: number };
+  additionalDice: { boost: number; setback: number; difficulty: number; challenge: number };
+
+  constructor(skillName: string, abilityDice: number, proficiencyDice: number) {
     this.skillName = skillName;
     this.baseDice = {
       ability: abilityDice,
-      proficiency: proficiencyDice
+      proficiency: proficiencyDice,
     };
     this.additionalDice = {
       boost: 0,
       setback: 0,
       difficulty: 0,
-      challenge: 0
+      challenge: 0,
     };
   }
 
-  rollDice() {
+  rollDice(): DiceRollerResult {
     const rolls = {
       boost: this._rollDiceType(DICE_TYPES.BOOST, this.additionalDice.boost),
       setback: this._rollDiceType(DICE_TYPES.SETBACK, this.additionalDice.setback),
       ability: this._rollDiceType(DICE_TYPES.ABILITY, this.baseDice.ability),
       difficulty: this._rollDiceType(DICE_TYPES.DIFFICULTY, this.additionalDice.difficulty),
       proficiency: this._rollDiceType(DICE_TYPES.PROFICIENCY, this.baseDice.proficiency),
-      challenge: this._rollDiceType(DICE_TYPES.CHALLENGE, this.additionalDice.challenge)
+      challenge: this._rollDiceType(DICE_TYPES.CHALLENGE, this.additionalDice.challenge),
     };
 
     return this._processResults(rolls);
   }
 
-  _rollDiceType(type, count) {
-    const results = [];
+  private _rollDiceType(type: string, count: number): DiceFace[] {
+    const results: DiceFace[] = [];
     const faces = DICE_FACES[type];
 
     for (let i = 0; i < count; i++) {
@@ -114,7 +141,7 @@ export class DiceRoller {
     return results;
   }
 
-  _processResults(rolls) {
+  private _processResults(rolls: Record<string, DiceFace[]>): DiceRollerResult {
     let success = 0,
       failure = 0,
       advantage = 0,
@@ -171,30 +198,30 @@ export class DiceRoller {
         advantage: netAdvantage,
         threat: netThreat,
         triumph,
-        despair
-      }
+        despair,
+      },
     };
   }
 
-  static getDiceVisuals() {
+  static getDiceVisuals(): Record<string, { symbol: string; color: string; label: string }> {
     return {
-      boost: { symbol: "j", color: "#2563eb", label: "Boost" },
+      boost: { symbol: "j", color: "#72cedd", label: "Boost" },
       setback: { symbol: "j", color: "#000000", label: "Setback" },
-      ability: { symbol: "k", color: "#22c55e", label: "Ability" },
-      difficulty: { symbol: "k", color: "#a855f7", label: "Difficulty" },
-      proficiency: { symbol: "l", color: "#fbbf24", label: "Proficiency" },
-      challenge: { symbol: "l", color: "#991b1b", label: "Challenge" }
+      ability: { symbol: "k", color: "#41ad48", label: "Ability" },
+      difficulty: { symbol: "k", color: "#522381", label: "Difficulty" },
+      proficiency: { symbol: "l", color: "#ffff00", label: "Proficiency" },
+      challenge: { symbol: "l", color: "#761214", label: "Challenge" },
     };
   }
 
-  static getSymbolMap() {
+  static getSymbolMap(): Record<string, string> {
     return {
       success: "s",
       failure: "f",
       advantage: "a",
       threat: "h",
       triumph: "t",
-      despair: "d"
+      despair: "d",
     };
   }
 }
