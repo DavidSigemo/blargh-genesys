@@ -4918,8 +4918,8 @@ const Rc = {
 }, Tc = { class: "skills-table" }, Fc = { style: { display: "flex", "justify-content": "space-between", "align-items": "center", "margin-bottom": "10px" } }, Oc = {
   key: 0,
   style: { display: "flex", gap: "5px" }
-}, Ec = ["disabled"], Mc = { class: "skill-table" }, Pc = { class: "skill-name" }, Ic = { class: "skill-name" }, Nc = ["onClick"], $c = { class: "skill-char" }, jc = ["onChange"], Lc = ["value", "selected"], Hc = ["title"], Uc = { class: "skill-dice" }, Vc = { class: "dice-pool" }, Kc = { class: "skill-career" }, Bc = ["checked", "onChange"], Wc = { class: "skill-rank" }, zc = ["onClick"], Gc = { class: "skill-name" }, qc = ["onClick"], Yc = { class: "skill-char" }, Jc = ["title"], Xc = { class: "skill-dice" }, Qc = { class: "dice-pool" }, Zc = { class: "skill-career" }, ea = ["checked", "onChange"], ta = { class: "skill-rank" }, sa = ["onClick"];
-function ia(e, t, s, i, n, l) {
+}, Ec = ["disabled"], Mc = { class: "skill-table-header" }, Pc = { class: "skill-name" }, Ic = { class: "skill-table-body" }, Nc = { class: "skill-name" }, $c = ["onClick"], jc = { class: "skill-char" }, Lc = ["onChange"], Hc = ["value", "selected"], Uc = ["title"], Vc = { class: "skill-dice" }, Kc = { class: "dice-pool" }, Bc = { class: "skill-career" }, Wc = ["checked", "onChange"], zc = { class: "skill-rank" }, Gc = ["onClick"], qc = { class: "skill-name" }, Yc = ["onClick"], Jc = { class: "skill-char" }, Xc = ["title"], Qc = { class: "skill-dice" }, Zc = { class: "dice-pool" }, ea = { class: "skill-career" }, ta = ["checked", "onChange"], sa = { class: "skill-rank" }, ia = ["onClick"];
+function na(e, t, s, i, n, l) {
   return N(), U("div", Tc, [
     h("div", Fc, [
       h("h3", null, me(s.title), 1),
@@ -4939,126 +4939,122 @@ function ia(e, t, s, i, n, l) {
         }, "−", 8, Ec)
       ])) : ho("", !0)
     ]),
-    h("table", Mc, [
-      h("thead", null, [
-        h("tr", null, [
-          h("th", Pc, me(s.isCustomKnowledge ? "Skill Name" : "Skill"), 1),
-          t[2] || (t[2] = h("th", { class: "skill-char" }, "Char", -1)),
-          t[3] || (t[3] = h("th", { class: "skill-dice" }, "Dice Pool", -1)),
-          t[4] || (t[4] = h("th", { class: "skill-career" }, "Career?", -1)),
-          t[5] || (t[5] = h("th", { class: "skill-rank" }, "Rank", -1))
+    h("div", Mc, [
+      h("div", Pc, me(s.isCustomKnowledge ? "Skill Name" : "Skill"), 1),
+      t[2] || (t[2] = h("div", { class: "skill-char" }, "Char", -1)),
+      t[3] || (t[3] = h("div", { class: "skill-dice" }, "Dice Pool", -1)),
+      t[4] || (t[4] = h("div", { class: "skill-career" }, "Career?", -1)),
+      t[5] || (t[5] = h("div", { class: "skill-rank" }, "Rank", -1))
+    ]),
+    h("div", Ic, [
+      (N(!0), U(Y, null, ge(s.skills, (r, o) => (N(), U("div", {
+        key: o,
+        class: "skill-row"
+      }, [
+        h("div", Nc, [
+          h("span", {
+            class: "skill-name-clickable",
+            onClick: (c) => l.openDiceRoller(r, o)
+          }, me(r.name), 9, $c)
+        ]),
+        h("div", jc, [
+          s.isCustom || s.isCustomKnowledge ? (N(), U("select", {
+            key: 0,
+            class: "skill-characteristic-select",
+            onChange: (c) => l.emitUpdateField(`system.skills.${s.category}.${o}.characteristic`, c)
+          }, [
+            (N(!0), U(Y, null, ge(s.characteristics, (c) => (N(), U("option", {
+              key: c,
+              value: c,
+              selected: r.characteristic === c
+            }, me(l.substring(c, 0, 3)), 9, Hc))), 128))
+          ], 40, Lc)) : (N(), U("span", {
+            key: 1,
+            title: r.characteristic
+          }, me(l.substring(r.characteristic, 0, 3)), 9, Uc))
+        ]),
+        h("div", Vc, [
+          h("div", Kc, [
+            (N(!0), U(Y, null, ge(r.proficiencyDice, (c) => (N(), U("div", {
+              key: `prof-${c}`,
+              class: "die proficiency-die",
+              title: "Proficiency"
+            }, " ⬢ "))), 128)),
+            (N(!0), U(Y, null, ge(r.abilityDice, (c) => (N(), U("div", {
+              key: `abil-${c}`,
+              class: "die ability-die",
+              title: "Ability"
+            }, " ◆ "))), 128))
+          ])
+        ]),
+        h("div", Bc, [
+          h("input", {
+            type: "checkbox",
+            class: "skill-career-checkbox",
+            checked: r.career,
+            onChange: (c) => l.emitUpdateField(`system.skills.${s.category}.${o}.career`, c)
+          }, null, 40, Wc)
+        ]),
+        h("div", zc, [
+          (N(), U(Y, null, ge(5, (c) => h("div", {
+            key: c,
+            class: Ot(["skill-rank-box", { marked: c <= r.rank }]),
+            onClick: (d) => l.toggleRank(o, c - 1)
+          }, null, 10, Gc)), 64))
         ])
-      ]),
-      h("tbody", null, [
-        (N(!0), U(Y, null, ge(s.skills, (r, o) => (N(), U("tr", {
-          key: o,
-          class: "skill-row"
-        }, [
-          h("td", Ic, [
-            h("span", {
-              class: "skill-name-clickable",
-              onClick: (c) => l.openDiceRoller(r, o)
-            }, me(r.name), 9, Nc)
-          ]),
-          h("td", $c, [
-            s.isCustom || s.isCustomKnowledge ? (N(), U("select", {
-              key: 0,
-              class: "skill-characteristic-select",
-              onChange: (c) => l.emitUpdateField(`system.skills.${s.category}.${o}.characteristic`, c)
-            }, [
-              (N(!0), U(Y, null, ge(s.characteristics, (c) => (N(), U("option", {
-                key: c,
-                value: c,
-                selected: r.characteristic === c
-              }, me(l.substring(c, 0, 3)), 9, Lc))), 128))
-            ], 40, jc)) : (N(), U("span", {
-              key: 1,
-              title: r.characteristic
-            }, me(l.substring(r.characteristic, 0, 3)), 9, Hc))
-          ]),
-          h("td", Uc, [
-            h("div", Vc, [
-              (N(!0), U(Y, null, ge(r.proficiencyDice, (c) => (N(), U("div", {
-                key: `prof-${c}`,
-                class: "die proficiency-die",
-                title: "Proficiency"
-              }, " ⬢ "))), 128)),
-              (N(!0), U(Y, null, ge(r.abilityDice, (c) => (N(), U("div", {
-                key: `abil-${c}`,
-                class: "die ability-die",
-                title: "Ability"
-              }, " ◆ "))), 128))
-            ])
-          ]),
-          h("td", Kc, [
-            h("input", {
-              type: "checkbox",
-              class: "skill-career-checkbox",
-              checked: r.career,
-              onChange: (c) => l.emitUpdateField(`system.skills.${s.category}.${o}.career`, c)
-            }, null, 40, Bc)
-          ]),
-          h("td", Wc, [
-            (N(), U(Y, null, ge(5, (c) => h("div", {
-              key: c,
-              class: Ot(["skill-rank-box", { marked: c <= r.rank }]),
-              onClick: (d) => l.toggleRank(o, c - 1)
-            }, null, 10, zc)), 64))
+      ]))), 128)),
+      (N(!0), U(Y, null, ge(s.customSkills, (r, o) => (N(), U("div", {
+        key: `custom-${o}`,
+        class: "skill-row"
+      }, [
+        h("div", qc, [
+          h("span", {
+            class: "skill-name-clickable",
+            onClick: (c) => l.openDiceRollerCustom(r, o)
+          }, me(r.name), 9, Yc)
+        ]),
+        h("div", Jc, [
+          h("span", {
+            title: r.characteristic
+          }, me(l.substring(r.characteristic, 0, 3)), 9, Xc)
+        ]),
+        h("div", Qc, [
+          h("div", Zc, [
+            (N(!0), U(Y, null, ge(r.proficiencyDice, (c) => (N(), U("div", {
+              key: `prof-${c}`,
+              class: "die proficiency-die",
+              title: "Proficiency"
+            }, " ⬢ "))), 128)),
+            (N(!0), U(Y, null, ge(r.abilityDice, (c) => (N(), U("div", {
+              key: `abil-${c}`,
+              class: "die ability-die",
+              title: "Ability"
+            }, " ◆ "))), 128))
           ])
-        ]))), 128)),
-        (N(!0), U(Y, null, ge(s.customSkills, (r, o) => (N(), U("tr", {
-          key: `custom-${o}`,
-          class: "skill-row"
-        }, [
-          h("td", Gc, [
-            h("span", {
-              class: "skill-name-clickable",
-              onClick: (c) => l.openDiceRollerCustom(r, o)
-            }, me(r.name), 9, qc)
-          ]),
-          h("td", Yc, [
-            h("span", {
-              title: r.characteristic
-            }, me(l.substring(r.characteristic, 0, 3)), 9, Jc)
-          ]),
-          h("td", Xc, [
-            h("div", Qc, [
-              (N(!0), U(Y, null, ge(r.proficiencyDice, (c) => (N(), U("div", {
-                key: `prof-${c}`,
-                class: "die proficiency-die",
-                title: "Proficiency"
-              }, " ⬢ "))), 128)),
-              (N(!0), U(Y, null, ge(r.abilityDice, (c) => (N(), U("div", {
-                key: `abil-${c}`,
-                class: "die ability-die",
-                title: "Ability"
-              }, " ◆ "))), 128))
-            ])
-          ]),
-          h("td", Zc, [
-            h("input", {
-              type: "checkbox",
-              class: "skill-career-checkbox",
-              checked: r.career,
-              onChange: (c) => l.emitUpdateField(`system.skills.${s.customCategory}.${o}.career`, c)
-            }, null, 40, ea)
-          ]),
-          h("td", ta, [
-            (N(), U(Y, null, ge(5, (c) => h("div", {
-              key: c,
-              class: Ot(["skill-rank-box", { marked: c <= r.rank }]),
-              onClick: (d) => l.toggleRank(o, c - 1, s.customCategory)
-            }, null, 10, sa)), 64))
-          ])
-        ]))), 128))
-      ])
+        ]),
+        h("div", ea, [
+          h("input", {
+            type: "checkbox",
+            class: "skill-career-checkbox",
+            checked: r.career,
+            onChange: (c) => l.emitUpdateField(`system.skills.${s.customCategory}.${o}.career`, c)
+          }, null, 40, ta)
+        ]),
+        h("div", sa, [
+          (N(), U(Y, null, ge(5, (c) => h("div", {
+            key: c,
+            class: Ot(["skill-rank-box", { marked: c <= r.rank }]),
+            onClick: (d) => l.toggleRank(o, c - 1, s.customCategory)
+          }, null, 10, ia)), 64))
+        ])
+      ]))), 128))
     ])
   ]);
 }
-const na = /* @__PURE__ */ gi(Rc, [["render", ia], ["__scopeId", "data-v-bc8f9b5b"]]), la = {
+const la = /* @__PURE__ */ gi(Rc, [["render", na], ["__scopeId", "data-v-ea31a869"]]), ra = {
   name: "CharacterSheet",
   components: {
-    SkillTable: na
+    SkillTable: la
   },
   props: {
     actor: {
@@ -5169,16 +5165,16 @@ const na = /* @__PURE__ */ gi(Rc, [["render", ia], ["__scopeId", "data-v-bc8f9b5
       this.$emit("remove-skill", { fieldPath: i });
     }
   }
-}, ra = {
+}, oa = {
   class: "genesys-character-sheet",
   autocomplete: "off"
-}, oa = { class: "sheet-header" }, ca = { class: "header-row" }, aa = { class: "form-group" }, ua = ["value"], fa = { class: "form-group" }, da = ["value"], ha = { class: "form-group" }, pa = ["value"], ga = { class: "form-group" }, ma = ["value"], ya = { class: "sheet-body" }, ba = { class: "stats-row" }, va = { class: "stat-box" }, _a = ["value"], xa = { class: "stat-box" }, Sa = { class: "stat-pair" }, wa = { class: "stat-input" }, Ca = ["value"], ka = { class: "stat-input" }, Da = ["value"], Aa = { class: "stat-box" }, Ra = { class: "stat-pair" }, Ta = { class: "stat-input" }, Fa = ["value"], Oa = { class: "stat-input" }, Ea = ["value"], Ma = { class: "stat-box" }, Pa = { class: "stat-pair" }, Ia = { class: "stat-input" }, Na = ["value"], $a = { class: "stat-input" }, ja = ["value"], La = { class: "characteristics-section" }, Ha = { class: "characteristics-grid" }, Ua = ["for"], Va = ["id", "name", "value", "onChange"], Ka = { class: "skills-section" }, Ba = { class: "skills-columns" }, Wa = { class: "skills-column" }, za = { class: "skills-column" };
-function Ga(e, t, s, i, n, l) {
+}, ca = { class: "sheet-header" }, aa = { class: "header-row" }, ua = { class: "form-group" }, fa = ["value"], da = { class: "form-group" }, ha = ["value"], pa = { class: "form-group" }, ga = ["value"], ma = { class: "form-group" }, ya = ["value"], ba = { class: "sheet-body" }, va = { class: "stats-row" }, _a = { class: "stat-box" }, xa = ["value"], Sa = { class: "stat-box" }, wa = { class: "stat-pair" }, Ca = { class: "stat-input" }, ka = ["value"], Da = { class: "stat-input" }, Aa = ["value"], Ra = { class: "stat-box" }, Ta = { class: "stat-pair" }, Fa = { class: "stat-input" }, Oa = ["value"], Ea = { class: "stat-input" }, Ma = ["value"], Pa = { class: "stat-box" }, Ia = { class: "stat-pair" }, Na = { class: "stat-input" }, $a = ["value"], ja = { class: "stat-input" }, La = ["value"], Ha = { class: "characteristics-section" }, Ua = { class: "characteristics-grid" }, Va = ["for"], Ka = ["id", "name", "value", "onChange"], Ba = { class: "skills-section" }, Wa = { class: "skills-columns" }, za = { class: "skills-column" }, Ga = { class: "skills-column" };
+function qa(e, t, s, i, n, l) {
   const r = Er("SkillTable");
-  return N(), U("form", ra, [
-    h("div", oa, [
-      h("div", ca, [
-        h("div", aa, [
+  return N(), U("form", oa, [
+    h("div", ca, [
+      h("div", aa, [
+        h("div", ua, [
           t[11] || (t[11] = h("label", { for: "name" }, "Character Name", -1)),
           h("input", {
             type: "text",
@@ -5186,9 +5182,9 @@ function Ga(e, t, s, i, n, l) {
             name: "name",
             value: s.actor.name,
             onChange: t[0] || (t[0] = (o) => l.updateField("name", o))
-          }, null, 40, ua)
+          }, null, 40, fa)
         ]),
-        h("div", fa, [
+        h("div", da, [
           t[12] || (t[12] = h("label", { for: "species" }, "Species/Archetype", -1)),
           h("input", {
             type: "text",
@@ -5196,9 +5192,9 @@ function Ga(e, t, s, i, n, l) {
             name: "system.species",
             value: l.system.species,
             onChange: t[1] || (t[1] = (o) => l.updateField("system.species", o))
-          }, null, 40, da)
+          }, null, 40, ha)
         ]),
-        h("div", ha, [
+        h("div", pa, [
           t[13] || (t[13] = h("label", { for: "career" }, "Career", -1)),
           h("input", {
             type: "text",
@@ -5206,9 +5202,9 @@ function Ga(e, t, s, i, n, l) {
             name: "system.career",
             value: l.system.career,
             onChange: t[2] || (t[2] = (o) => l.updateField("system.career", o))
-          }, null, 40, pa)
+          }, null, 40, ga)
         ]),
-        h("div", ga, [
+        h("div", ma, [
           t[14] || (t[14] = h("label", { for: "player" }, "Player", -1)),
           h("input", {
             type: "text",
@@ -5216,13 +5212,13 @@ function Ga(e, t, s, i, n, l) {
             name: "system.player",
             value: l.system.player,
             onChange: t[3] || (t[3] = (o) => l.updateField("system.player", o))
-          }, null, 40, ma)
+          }, null, 40, ya)
         ])
       ])
     ]),
-    h("div", ya, [
-      h("div", ba, [
-        h("div", va, [
+    h("div", ba, [
+      h("div", va, [
+        h("div", _a, [
           t[15] || (t[15] = h("h3", null, "Soak Value", -1)),
           h("input", {
             type: "number",
@@ -5230,12 +5226,12 @@ function Ga(e, t, s, i, n, l) {
             value: l.system.soakValue,
             onChange: t[4] || (t[4] = (o) => l.updateField("system.soakValue", o)),
             min: "0"
-          }, null, 40, _a)
+          }, null, 40, xa)
         ]),
-        h("div", xa, [
+        h("div", Sa, [
           t[18] || (t[18] = h("h3", null, "Wounds", -1)),
-          h("div", Sa, [
-            h("div", wa, [
+          h("div", wa, [
+            h("div", Ca, [
               t[16] || (t[16] = h("label", { for: "wounds-threshold" }, "Threshold", -1)),
               h("input", {
                 type: "number",
@@ -5244,9 +5240,9 @@ function Ga(e, t, s, i, n, l) {
                 value: l.system.wounds.threshold,
                 onChange: t[5] || (t[5] = (o) => l.updateField("system.wounds.threshold", o)),
                 min: "0"
-              }, null, 40, Ca)
+              }, null, 40, ka)
             ]),
-            h("div", ka, [
+            h("div", Da, [
               t[17] || (t[17] = h("label", { for: "wounds-current" }, "Current", -1)),
               h("input", {
                 type: "number",
@@ -5255,14 +5251,14 @@ function Ga(e, t, s, i, n, l) {
                 value: l.system.wounds.current,
                 onChange: t[6] || (t[6] = (o) => l.updateField("system.wounds.current", o)),
                 min: "0"
-              }, null, 40, Da)
+              }, null, 40, Aa)
             ])
           ])
         ]),
-        h("div", Aa, [
+        h("div", Ra, [
           t[21] || (t[21] = h("h3", null, "Strain", -1)),
-          h("div", Ra, [
-            h("div", Ta, [
+          h("div", Ta, [
+            h("div", Fa, [
               t[19] || (t[19] = h("label", { for: "strain-threshold" }, "Threshold", -1)),
               h("input", {
                 type: "number",
@@ -5271,9 +5267,9 @@ function Ga(e, t, s, i, n, l) {
                 value: l.system.strain.threshold,
                 onChange: t[7] || (t[7] = (o) => l.updateField("system.strain.threshold", o)),
                 min: "0"
-              }, null, 40, Fa)
+              }, null, 40, Oa)
             ]),
-            h("div", Oa, [
+            h("div", Ea, [
               t[20] || (t[20] = h("label", { for: "strain-current" }, "Current", -1)),
               h("input", {
                 type: "number",
@@ -5282,14 +5278,14 @@ function Ga(e, t, s, i, n, l) {
                 value: l.system.strain.current,
                 onChange: t[8] || (t[8] = (o) => l.updateField("system.strain.current", o)),
                 min: "0"
-              }, null, 40, Ea)
+              }, null, 40, Ma)
             ])
           ])
         ]),
-        h("div", Ma, [
+        h("div", Pa, [
           t[24] || (t[24] = h("h3", null, "Defense", -1)),
-          h("div", Pa, [
-            h("div", Ia, [
+          h("div", Ia, [
+            h("div", Na, [
               t[22] || (t[22] = h("label", { for: "defense-ranged" }, "Ranged", -1)),
               h("input", {
                 type: "number",
@@ -5298,9 +5294,9 @@ function Ga(e, t, s, i, n, l) {
                 value: l.system.defense.ranged,
                 onChange: t[9] || (t[9] = (o) => l.updateField("system.defense.ranged", o)),
                 min: "0"
-              }, null, 40, Na)
+              }, null, 40, $a)
             ]),
-            h("div", $a, [
+            h("div", ja, [
               t[23] || (t[23] = h("label", { for: "defense-melee" }, "Melee", -1)),
               h("input", {
                 type: "number",
@@ -5309,19 +5305,19 @@ function Ga(e, t, s, i, n, l) {
                 value: l.system.defense.melee,
                 onChange: t[10] || (t[10] = (o) => l.updateField("system.defense.melee", o)),
                 min: "0"
-              }, null, 40, ja)
+              }, null, 40, La)
             ])
           ])
         ])
       ]),
-      h("div", La, [
+      h("div", Ha, [
         t[25] || (t[25] = h("h2", null, "Characteristics", -1)),
-        h("div", Ha, [
+        h("div", Ua, [
           (N(!0), U(Y, null, ge(n.characteristics, (o) => (N(), U("div", {
             key: o,
             class: "characteristic"
           }, [
-            h("label", { for: o }, me(l.capitalizeFirst(o)), 9, Ua),
+            h("label", { for: o }, me(l.capitalizeFirst(o)), 9, Va),
             h("input", {
               type: "number",
               id: o,
@@ -5330,14 +5326,14 @@ function Ga(e, t, s, i, n, l) {
               onChange: (c) => l.updateField(`system.characteristics.${o}`, c),
               min: "1",
               max: "5"
-            }, null, 40, Va)
+            }, null, 40, Ka)
           ]))), 128))
         ])
       ]),
-      h("div", Ka, [
+      h("div", Ba, [
         t[26] || (t[26] = h("h2", null, "Skills", -1)),
-        h("div", Ba, [
-          h("div", Wa, [
+        h("div", Wa, [
+          h("div", za, [
             ee(r, {
               title: "General Skills",
               skills: l.skillsWithDice.general,
@@ -5355,7 +5351,7 @@ function Ga(e, t, s, i, n, l) {
               onUpdateField: l.updateField
             }, null, 8, ["skills", "characteristics", "onOpenRoller", "onUpdateField"])
           ]),
-          h("div", za, [
+          h("div", Ga, [
             ee(r, {
               title: "Combat Skills",
               skills: l.skillsWithDice.combat,
@@ -5402,8 +5398,8 @@ function Ga(e, t, s, i, n, l) {
     ])
   ]);
 }
-const qa = /* @__PURE__ */ gi(la, [["render", Ga], ["__scopeId", "data-v-79a34618"]]);
-class Ya extends ActorSheet {
+const Ya = /* @__PURE__ */ gi(ra, [["render", qa], ["__scopeId", "data-v-79a34618"]]);
+class Ja extends ActorSheet {
   constructor() {
     super(...arguments);
     tt(this, "vueApp", null);
@@ -5438,7 +5434,7 @@ class Ya extends ActorSheet {
     console.log("Character Sheet | Mounting Vue app");
     const l = this.actor, r = this.handleUpdateField.bind(this), o = this.handleOpenRoller.bind(this), c = this.handleAddSkill.bind(this), d = this.handleRemoveSkill.bind(this), f = document.createElement("div");
     f.id = "vue-app-container", n.appendChild(f), this.vueApp = hl({
-      render: () => fl(qa, {
+      render: () => fl(Ya, {
         actor: l,
         onUpdateField: r,
         onOpenRoller: o,
@@ -5489,7 +5485,7 @@ Hooks.once("init", () => {
   console.log("Genesys | Initializing"), CONFIG.Actor.dataModels.player = _l, CONFIG.Actor.typeLabels = {
     player: "Character",
     vehicle: "Vehicle"
-  }, Actors.unregisterSheet("core", ActorSheet), Actors.registerSheet("blargh-genesys", Ya, {
+  }, Actors.unregisterSheet("core", ActorSheet), Actors.registerSheet("blargh-genesys", Ja, {
     types: ["player"],
     makeDefault: !0
   }), Handlebars.registerHelper("substring", function(e, t, s) {

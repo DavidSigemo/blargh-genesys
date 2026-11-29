@@ -52,6 +52,7 @@
   border-radius: 3px;
   font-size: 14px;
   transition: border-color 0.2s;
+  text-align: center;
 }
 
 .form-group input[type="text"]:focus {
@@ -80,6 +81,10 @@
   border-radius: 5px;
   padding: 15px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .stat-box h3 {
@@ -128,6 +133,7 @@
   color: #a0a0a0;
   margin-bottom: 4px;
   letter-spacing: 0.5px;
+  text-align: center;
 }
 
 .stat-input input[type="number"] {
@@ -275,93 +281,117 @@
   font-weight: bold;
   border-bottom: 1px solid #404040;
   padding-bottom: 8px;
+  width: 100%;
 }
 
 .skill-table {
-  width: 100%;
-  border-collapse: collapse;
+  display: flex;
+  flex-direction: column;
   font-size: 12px;
+  gap: 0;
 }
 
-.skill-table thead {
+.skill-table-header {
+  display: flex;
   background: #1f1f1f;
-}
-
-.skill-table th {
-  padding: 8px 6px;
-  text-align: left;
-  color: #808080;
   font-weight: bold;
   text-transform: uppercase;
   font-size: 10px;
   letter-spacing: 0.5px;
   border-bottom: 1px solid #404040;
+  padding: 8px 6px;
+  gap: 0;
 }
 
-.skill-table th.skill-name {
-  width: 35%;
+.skill-table-header > div {
+  padding: 0;
+  color: #808080;
+  display: flex;
+  align-items: center;
 }
 
-.skill-table th.skill-char {
-  width: 10%;
-  text-align: center;
-}
-
-.skill-table th.skill-dice {
-  width: 25%;
-  text-align: center;
-}
-
-.skill-table th.skill-career {
-  width: 10%;
-  text-align: center;
-}
-
-.skill-table th.skill-rank {
-  width: 20%;
-  text-align: center;
+.skill-table-body {
+  display: flex;
+  flex-direction: column;
 }
 
 .skill-row {
+  display: flex;
   border-bottom: 1px solid #3a3a3a;
   transition: background-color 0.1s;
+  align-items: center;
+  min-height: auto;
+  padding: 0;
 }
 
 .skill-row:hover {
   background-color: #353535;
 }
 
-.skill-row td {
+.skill-row > div {
   padding: 8px 6px;
-  vertical-align: middle;
   color: #c0c0c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .skill-row .skill-name {
+  width: 35%;
+  justify-content: flex-start;
   font-weight: 500;
 }
 
 .skill-row .skill-char {
-  text-align: center;
+  width: 10%;
+  justify-content: center;
   font-size: 11px;
   color: #989898;
   font-weight: bold;
 }
 
 .skill-row .skill-dice {
-  text-align: center;
+  width: 25%;
+  justify-content: center;
 }
 
 .skill-row .skill-career {
-  text-align: center;
+  width: 10%;
+  justify-content: center;
 }
 
 .skill-row .skill-rank {
-  text-align: center;
-  display: flex;
+  width: 20%;
   justify-content: center;
-  align-items: center;
   gap: 3px;
+}
+
+.skill-table-header .skill-name {
+  width: 35%;
+}
+
+.skill-table-header .skill-char {
+  width: 10%;
+  text-align: center;
+  justify-content: center;
+}
+
+.skill-table-header .skill-dice {
+  width: 25%;
+  text-align: center;
+  justify-content: center;
+}
+
+.skill-table-header .skill-career {
+  width: 10%;
+  text-align: center;
+  justify-content: center;
+}
+
+.skill-table-header .skill-rank {
+  width: 20%;
+  text-align: center;
+  justify-content: center;
 }
 
 /* Dice Pool */
@@ -401,8 +431,8 @@
 /* Skill Rank Boxes */
 .skill-rank-box {
   display: inline-block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border: 1px solid #606060;
   background: #3a3a3a;
   border-radius: 2px;

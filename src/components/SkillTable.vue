@@ -7,144 +7,144 @@
         <button type="button" class="skill-btn-remove" @click.prevent="removeSkill" title="Remove last skill" :disabled="(isCustom || isCustomKnowledge) ? Object.keys(customSkills).length === 0 : Object.keys(skills).length === 0">−</button>
       </div>
     </div>
-    <table class="skill-table">
-      <thead>
-        <tr>
-          <th class="skill-name">{{ isCustomKnowledge ? "Skill Name" : "Skill" }}</th>
-          <th class="skill-char">Char</th>
-          <th class="skill-dice">Dice Pool</th>
-          <th class="skill-career">Career?</th>
-          <th class="skill-rank">Rank</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Regular Skills -->
-        <tr v-for="(skill, skillKey) in skills" :key="skillKey" class="skill-row">
-          <td class="skill-name">
-            <span
-              class="skill-name-clickable"
-              @click="openDiceRoller(skill, skillKey)"
-            >
-              {{ skill.name }}
-            </span>
-          </td>
-          <td class="skill-char">
-            <select
-              v-if="isCustom || isCustomKnowledge"
-              class="skill-characteristic-select"
-              @change="
-                emitUpdateField(`system.skills.${category}.${skillKey}.characteristic`, $event)
-              "
-            >
-              <option
-                v-for="char in characteristics"
-                :key="char"
-                :value="char"
-                :selected="skill.characteristic === char"
-              >
-                {{ substring(char, 0, 3) }}
-              </option>
-            </select>
-            <span v-else :title="skill.characteristic">{{
-              substring(skill.characteristic, 0, 3)
-            }}</span>
-          </td>
-          <td class="skill-dice">
-            <div class="dice-pool">
-              <div
-                v-for="i in skill.proficiencyDice"
-                :key="`prof-${i}`"
-                class="die proficiency-die"
-                title="Proficiency"
-              >
-                ⬢
-              </div>
-              <div
-                v-for="i in skill.abilityDice"
-                :key="`abil-${i}`"
-                class="die ability-die"
-                title="Ability"
-              >
-                ◆
-              </div>
-            </div>
-          </td>
-          <td class="skill-career">
-            <input
-              type="checkbox"
-              class="skill-career-checkbox"
-              :checked="skill.career"
-              @change="emitUpdateField(`system.skills.${category}.${skillKey}.career`, $event)"
-            />
-          </td>
-          <td class="skill-rank">
-            <div
-              v-for="i in 5"
-              :key="i"
-              class="skill-rank-box"
-              :class="{ marked: i <= skill.rank }"
-              @click="toggleRank(skillKey, i - 1)"
-            />
-          </td>
-        </tr>
 
-        <!-- Custom Skills (for Knowledge section) -->
-        <tr v-for="(skill, skillKey) in customSkills" :key="`custom-${skillKey}`" class="skill-row">
-          <td class="skill-name">
-            <span
-              class="skill-name-clickable"
-              @click="openDiceRollerCustom(skill, skillKey)"
+    <!-- Header Row -->
+    <div class="skill-table-header">
+      <div class="skill-name">{{ isCustomKnowledge ? "Skill Name" : "Skill" }}</div>
+      <div class="skill-char">Char</div>
+      <div class="skill-dice">Dice Pool</div>
+      <div class="skill-career">Career?</div>
+      <div class="skill-rank">Rank</div>
+    </div>
+
+    <!-- Skills Rows -->
+    <div class="skill-table-body">
+      <!-- Regular Skills -->
+      <div v-for="(skill, skillKey) in skills" :key="skillKey" class="skill-row">
+        <div class="skill-name">
+          <span
+            class="skill-name-clickable"
+            @click="openDiceRoller(skill, skillKey)"
+          >
+            {{ skill.name }}
+          </span>
+        </div>
+        <div class="skill-char">
+          <select
+            v-if="isCustom || isCustomKnowledge"
+            class="skill-characteristic-select"
+            @change="
+              emitUpdateField(`system.skills.${category}.${skillKey}.characteristic`, $event)
+            "
+          >
+            <option
+              v-for="char in characteristics"
+              :key="char"
+              :value="char"
+              :selected="skill.characteristic === char"
             >
-              {{ skill.name }}
-            </span>
-          </td>
-          <td class="skill-char">
-            <span :title="skill.characteristic">{{
-              substring(skill.characteristic, 0, 3)
-            }}</span>
-          </td>
-          <td class="skill-dice">
-            <div class="dice-pool">
-              <div
-                v-for="i in skill.proficiencyDice"
-                :key="`prof-${i}`"
-                class="die proficiency-die"
-                title="Proficiency"
-              >
-                ⬢
-              </div>
-              <div
-                v-for="i in skill.abilityDice"
-                :key="`abil-${i}`"
-                class="die ability-die"
-                title="Ability"
-              >
-                ◆
-              </div>
-            </div>
-          </td>
-          <td class="skill-career">
-            <input
-              type="checkbox"
-              class="skill-career-checkbox"
-              :checked="skill.career"
-              @change="
-                emitUpdateField(`system.skills.${customCategory}.${skillKey}.career`, $event)
-              "
-            />
-          </td>
-          <td class="skill-rank">
+              {{ substring(char, 0, 3) }}
+            </option>
+          </select>
+          <span v-else :title="skill.characteristic">{{
+            substring(skill.characteristic, 0, 3)
+          }}</span>
+        </div>
+        <div class="skill-dice">
+          <div class="dice-pool">
             <div
-              v-for="i in 5"
-              :key="i"
-              class="skill-rank-box"
-              :class="{ marked: i <= skill.rank }"
-              @click="toggleRank(skillKey, i - 1, customCategory)"
-            />
-          </td>
-        </tr>
-      </tbody>
-    </table>
+              v-for="i in skill.proficiencyDice"
+              :key="`prof-${i}`"
+              class="die proficiency-die"
+              title="Proficiency"
+            >
+              ⬢
+            </div>
+            <div
+              v-for="i in skill.abilityDice"
+              :key="`abil-${i}`"
+              class="die ability-die"
+              title="Ability"
+            >
+              ◆
+            </div>
+          </div>
+        </div>
+        <div class="skill-career">
+          <input
+            type="checkbox"
+            class="skill-career-checkbox"
+            :checked="skill.career"
+            @change="emitUpdateField(`system.skills.${category}.${skillKey}.career`, $event)"
+          />
+        </div>
+        <div class="skill-rank">
+          <div
+            v-for="i in 5"
+            :key="i"
+            class="skill-rank-box"
+            :class="{ marked: i <= skill.rank }"
+            @click="toggleRank(skillKey, i - 1)"
+          />
+        </div>
+      </div>
+
+      <!-- Custom Skills (for Knowledge section) -->
+      <div v-for="(skill, skillKey) in customSkills" :key="`custom-${skillKey}`" class="skill-row">
+        <div class="skill-name">
+          <span
+            class="skill-name-clickable"
+            @click="openDiceRollerCustom(skill, skillKey)"
+          >
+            {{ skill.name }}
+          </span>
+        </div>
+        <div class="skill-char">
+          <span :title="skill.characteristic">{{
+            substring(skill.characteristic, 0, 3)
+          }}</span>
+        </div>
+        <div class="skill-dice">
+          <div class="dice-pool">
+            <div
+              v-for="i in skill.proficiencyDice"
+              :key="`prof-${i}`"
+              class="die proficiency-die"
+              title="Proficiency"
+            >
+              ⬢
+            </div>
+            <div
+              v-for="i in skill.abilityDice"
+              :key="`abil-${i}`"
+              class="die ability-die"
+              title="Ability"
+            >
+              ◆
+            </div>
+          </div>
+        </div>
+        <div class="skill-career">
+          <input
+            type="checkbox"
+            class="skill-career-checkbox"
+            :checked="skill.career"
+            @change="
+              emitUpdateField(`system.skills.${customCategory}.${skillKey}.career`, $event)
+            "
+          />
+        </div>
+        <div class="skill-rank">
+          <div
+            v-for="i in 5"
+            :key="i"
+            class="skill-rank-box"
+            :class="{ marked: i <= skill.rank }"
+            @click="toggleRank(skillKey, i - 1, customCategory)"
+          />
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
