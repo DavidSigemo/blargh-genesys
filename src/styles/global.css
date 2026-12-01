@@ -23,18 +23,6 @@
 }
 
 /* Responsive Design */
-@media (max-width: 1200px) {
-  .characteristics-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 1400px) {
-  .skills-columns {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 768px) {
   .header-row {
     grid-template-columns: 1fr 1fr;
@@ -66,3 +54,19 @@
     font-size: 12px;
   }
 }
+
+/* Dice Roller Dialog - Fix height constraint */
+.dice-roller-dialog.window-app {
+  height: auto !important;
+  max-height: 90vh !important;
+  min-height: 500px !important;
+}
+
+body.game .app.window-app .window-content {
+  overflow-y: auto !important;
+  max-height: calc(90vh - 100px) !important;
+  background: #2d2d2d !important;
+  background-image: none !important;
+}
+
+

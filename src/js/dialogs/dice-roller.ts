@@ -56,6 +56,15 @@ export class DiceRollerDialog extends Dialog {
         onRoll: handleRoll,
       })
     );
+
+    // Recalculate dialog height after React renders
+    setTimeout(() => {
+      const dialogContent = container.querySelector(".window-content");
+      if (dialogContent) {
+        const contentHeight = dialogContent.scrollHeight;
+        (this as any).setPosition({ height: Math.max(500, contentHeight + 50) });
+      }
+    }, 100);
   }
 
   close(options = {}): Promise<void> {

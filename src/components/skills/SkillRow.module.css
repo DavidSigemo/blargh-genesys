@@ -1,6 +1,8 @@
 /* Skill Row */
 .skillRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
   border-bottom: 1px solid #3a3a3a;
   transition: background-color 0.1s;
   align-items: center;
@@ -21,13 +23,11 @@
 }
 
 .skillName {
-  width: 35%;
   justify-content: flex-start;
   font-weight: 500;
 }
 
 .skillChar {
-  width: 10%;
   justify-content: center;
   font-size: 11px;
   color: #989898;
@@ -35,48 +35,16 @@
 }
 
 .skillDice {
-  width: 25%;
   justify-content: center;
 }
 
 .skillCareer {
-  width: 10%;
   justify-content: center;
 }
 
 .skillRank {
-  width: 20%;
   justify-content: center;
   gap: 3px;
-}
-
-/* Skill Table Header Specific */
-.skillTableHeader .skillName {
-  width: 35%;
-}
-
-.skillTableHeader .skillChar {
-  width: 10%;
-  text-align: center;
-  justify-content: center;
-}
-
-.skillTableHeader .skillDice {
-  width: 25%;
-  text-align: center;
-  justify-content: center;
-}
-
-.skillTableHeader .skillCareer {
-  width: 10%;
-  text-align: center;
-  justify-content: center;
-}
-
-.skillTableHeader .skillRank {
-  width: 20%;
-  text-align: center;
-  justify-content: center;
 }
 
 /* Skill Name Input */

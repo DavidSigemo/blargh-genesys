@@ -1,6 +1,7 @@
 import { SkillTableHeader } from './SkillTableHeader';
 import { SkillTableBody } from './SkillTableBody';
 import styles from './SkillsTable.module.css';
+import classNames from 'classnames';
 
 interface SkillData {
   name: string;
@@ -20,6 +21,7 @@ interface SkillsTableProps {
   characteristics: string[];
   isCustom?: boolean;
   isCustomKnowledge?: boolean;
+  isCustomCategory?: boolean;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
   onRankToggle: (skillKey: string, boxIndex: number, category: string) => void;
   onOpenRoller: (skillData: any, skillKey: string, category: string, customCategory?: string | null) => void;
@@ -31,6 +33,7 @@ export function SkillsTable({
   title,
   skills,
   customSkills = {},
+  isCustomCategory = false,
   category,
   customCategory = null,
   characteristics,
@@ -114,7 +117,7 @@ export function SkillsTable({
 
   return (
     <div className={styles['skillsTable']}>
-      <div className={styles['skillsTableHeader']}>
+      <div className={classNames(styles['skillsTableHeader'], { [styles['customCategory']]: isCustomCategory })}>
         <h3>{title}</h3>
         {canRemove && (
           <div className={styles['skillsTableActions']}>
@@ -134,20 +137,22 @@ export function SkillsTable({
         )}
       </div>
 
-      <SkillTableHeader isCustomKnowledge={isCustomKnowledge} />
+      <div className={styles['skillTable']}>
+        <SkillTableHeader isCustomKnowledge={isCustomKnowledge} />
 
-      <SkillTableBody
-        skills={skills}
-        customSkills={customSkills}
-        category={category}
-        customCategory={customCategory}
-        characteristics={characteristics}
-        isCustom={isCustom}
-        isCustomKnowledge={isCustomKnowledge}
-        onUpdateField={onUpdateField}
-        onRankToggle={onRankToggle}
-        onOpenRoller={onOpenRoller}
-      />
+        <SkillTableBody
+          skills={skills}
+          customSkills={customSkills}
+          category={category}
+          customCategory={customCategory}
+          characteristics={characteristics}
+          isCustom={isCustom}
+          isCustomKnowledge={isCustomKnowledge}
+          onUpdateField={onUpdateField}
+          onRankToggle={onRankToggle}
+          onOpenRoller={onOpenRoller}
+        />
+      </div>
     </div>
   );
 }
