@@ -1,4 +1,5 @@
 import { SkillRow } from './SkillRow';
+import styles from './SkillsTable.module.css';
 
 interface SkillData {
   name: string;
@@ -35,7 +36,7 @@ export function SkillTableBody({
   onOpenRoller,
 }: SkillTableBodyProps) {
   return (
-    <div className="skill-table-body">
+    <div className={styles['skillTableBody']}>
       {Object.entries(skills).map(([skillKey, skill]) => (
         <SkillRow
           key={skillKey}

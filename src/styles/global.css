@@ -1,0 +1,68 @@
+/* Global Genesys Character Sheet Styles */
+
+@font-face {
+  font-family: "Genesys";
+  src: url("/fonts/genesys.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.genesys-character-sheet {
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 15px;
+  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+  color: #e0e0e0;
+}
+
+/* Body Section */
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .characteristics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1400px) {
+  .skills-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .characteristics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-table {
+    font-size: 11px;
+  }
+
+  .skill-table th,
+  .skill-row td {
+    padding: 6px 4px;
+  }
+
+  .skill-rank-box {
+    width: 12px;
+    height: 12px;
+  }
+
+  .die {
+    font-size: 12px;
+  }
+}

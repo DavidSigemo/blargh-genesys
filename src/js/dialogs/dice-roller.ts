@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
 import React from "react";
 import { DiceRoller, DiceRollerResult } from "../utils/dice-roller";
-import { DiceRollerDialog as DiceRollerDialogComponent } from "../../components/DiceRollerDialog";
+import { DiceRollerDialog as DiceRollerDialogComponent } from "../../components/dice/DiceRollerDialog";
 
 export class DiceRollerDialog extends Dialog {
   diceRoller: DiceRoller;

@@ -14,7 +14,7 @@
     }
   ],
   "esmodules": ["dist/blargh-genesys.js"],
-  "styles": ["dist/style.css"],
+  "styles": ["dist/blargh-genesys.css"],
   "documentTypes": {
     "Actor": {
       "player": {},

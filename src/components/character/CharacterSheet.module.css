@@ -1,0 +1,68 @@
+@import '../shared/shared.module.css';
+
+.genesysCharacterSheet {
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 15px;
+  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+  color: #e0e0e0;
+}
+
+/* Header Section */
+.sheetHeader {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #404040;
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.formGroup input[type="text"] {
+  padding: 8px 10px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  text-align: center;
+}
+
+.formGroup input[type="text"]:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}
+
+/* Body Section */
+.sheetBody {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .headerRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}

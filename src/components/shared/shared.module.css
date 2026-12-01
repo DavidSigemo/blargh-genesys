@@ -1,0 +1,8 @@
+/* Shared Fonts and Utilities */
+
+@font-face {
+  font-family: "Genesys";
+  src: url("/fonts/genesys.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}

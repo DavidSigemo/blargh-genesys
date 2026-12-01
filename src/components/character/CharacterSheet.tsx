@@ -1,8 +1,9 @@
 import { CharacterHeader } from './CharacterHeader';
 import { CharacterStats } from './CharacterStats';
 import { CharacterCharacteristics } from './CharacterCharacteristics';
-import { SkillsContainer } from './SkillsContainer';
-import { calculateDicePools } from '../utils/diceCalculator';
+import { SkillsContainer } from '../skills/SkillsContainer';
+import { calculateDicePools } from '../../utils/diceCalculator';
+import styles from './CharacterSheet.module.css';
 
 interface Actor {
   name: string;
@@ -77,14 +78,14 @@ export function CharacterSheet({
   };
 
   return (
-    <form className="genesys-character-sheet" autoComplete="off">
+    <form className={styles['genesysCharacterSheet']} autoComplete="off">
       <CharacterHeader
         actor={actor}
         system={system}
         onUpdateField={handleUpdateField}
       />
 
-      <div className="sheet-body">
+      <div className={styles['sheetBody']}>
         <CharacterStats
           soakValue={system.soakValue || 0}
           wounds={system.wounds || { threshold: 0, current: 0 }}

@@ -1,4 +1,5 @@
-import { capitalizeFirst } from '../utils/stringUtils';
+import { capitalizeFirst } from '../../utils/stringUtils';
+import styles from './CharacterCharacteristics.module.css';
 
 interface CharacteristicData {
   [key: string]: number;
@@ -21,11 +22,11 @@ export function CharacterCharacteristics({
   };
 
   return (
-    <div className="characteristics-section">
+    <div className={styles['characteristicsSection']}>
       <h2>Characteristics</h2>
-      <div className="characteristics-grid">
+      <div className={styles['characteristicsGrid']}>
         {characteristicNames.map((char) => (
-          <div key={char} className="characteristic">
+          <div key={char} className={styles['characteristic']}>
             <label htmlFor={char}>{capitalizeFirst(char)}</label>
             <input
               type="number"

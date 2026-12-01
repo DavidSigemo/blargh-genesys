@@ -1,5 +1,6 @@
 import { SkillTableHeader } from './SkillTableHeader';
 import { SkillTableBody } from './SkillTableBody';
+import styles from './SkillsTable.module.css';
 
 interface SkillData {
   name: string;
@@ -76,8 +77,8 @@ export function SkillsTable({
         title: 'Remove Skill',
         content: `
           <div>
-            <label style="font-weight: bold;">Select skill to remove:</label>
-            <select id="skill-to-remove" style="width: 100%; padding: 5px; margin-top: 5px;">
+            <label class="${styles['skillRemoveDialogLabel']}">Select skill to remove:</label>
+            <select id="skill-to-remove" class="${styles['skillRemoveDialogSelect']}">
               ${skillOptions}
             </select>
           </div>
@@ -112,17 +113,17 @@ export function SkillsTable({
   const hasSkills = Object.keys(skillsToCheck).length > 0;
 
   return (
-    <div className="skills-table">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+    <div className={styles['skillsTable']}>
+      <div className={styles['skillsTableHeader']}>
         <h3>{title}</h3>
         {canRemove && (
-          <div style={{ display: 'flex', gap: '5px' }}>
-            <button type="button" className="skill-btn-add" onClick={handleAddSkill} title="Add skill">
+          <div className={styles['skillsTableActions']}>
+            <button type="button" className={styles['skillBtnAdd']} onClick={handleAddSkill} title="Add skill">
               +
             </button>
             <button
               type="button"
-              className="skill-btn-remove"
+              className={styles['skillBtnRemove']}
               onClick={handleRemoveSkill}
               title="Remove last skill"
               disabled={!hasSkills}

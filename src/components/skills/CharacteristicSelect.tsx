@@ -1,3 +1,5 @@
+import styles from './SkillRow.module.css';
+
 interface CharacteristicSelectProps {
   characteristic: string;
   characteristics: string[];
@@ -16,7 +18,7 @@ export function CharacteristicSelect({
   if (isEditable && onChange && fieldPath) {
     return (
       <select
-        className="skill-characteristic-select"
+        className={styles['skillCharacteristicSelect']}
         value={characteristic}
         onChange={(e) => onChange(fieldPath, e.target.value)}
       >

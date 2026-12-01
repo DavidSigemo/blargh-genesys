@@ -1,3 +1,5 @@
+import styles from './CharacterSheet.module.css';
+
 interface Actor {
   name: string;
 }
@@ -21,13 +23,13 @@ export function CharacterHeader({ actor, system, onUpdateField }: CharacterHeade
   };
 
   return (
-    <div className="sheet-header">
-      <div className="header-row">
-        <div className="form-group">
+    <div className={styles['sheetHeader']}>
+      <div className={styles['headerRow']}>
+        <div className={styles['formGroup']}>
           <label htmlFor="name">Character Name</label>
           <input type="text" id="name" name="name" value={actor.name} onChange={(e) => handleChange('name', e)} />
         </div>
-        <div className="form-group">
+        <div className={styles['formGroup']}>
           <label htmlFor="species">Species/Archetype</label>
           <input
             type="text"
@@ -37,7 +39,7 @@ export function CharacterHeader({ actor, system, onUpdateField }: CharacterHeade
             onChange={(e) => handleChange('system.species', e)}
           />
         </div>
-        <div className="form-group">
+        <div className={styles['formGroup']}>
           <label htmlFor="career">Career</label>
           <input
             type="text"
@@ -47,7 +49,7 @@ export function CharacterHeader({ actor, system, onUpdateField }: CharacterHeade
             onChange={(e) => handleChange('system.career', e)}
           />
         </div>
-        <div className="form-group">
+        <div className={styles['formGroup']}>
           <label htmlFor="player">Player</label>
           <input
             type="text"

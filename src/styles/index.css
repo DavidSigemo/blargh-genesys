@@ -3,5 +3,6 @@
 /* Import CSS variables */
 @import url("./variables.css");
 
-/* Import main system styles */
-@import url("./system.module.css");
+/* Import global styles */
+@import url("./global.css");
+

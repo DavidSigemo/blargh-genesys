@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
 import React from "react";
 import { DiceRollerDialog } from "../dialogs/dice-roller";
-import { CharacterSheet } from "../../components/CharacterSheet";
+import { CharacterSheet } from "../../components/character/CharacterSheet";
 
 export class GenesysCharacterSheet extends ActorSheet {
   private reactRoot: any = null;

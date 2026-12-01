@@ -1,0 +1,168 @@
+/* Skill Row */
+.skillRow {
+  display: flex;
+  border-bottom: 1px solid #3a3a3a;
+  transition: background-color 0.1s;
+  align-items: center;
+  min-height: auto;
+  padding: 0;
+}
+
+.skillRow:hover {
+  background-color: #353535;
+}
+
+.skillRow > div {
+  padding: 8px 6px;
+  color: #c0c0c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skillName {
+  width: 35%;
+  justify-content: flex-start;
+  font-weight: 500;
+}
+
+.skillChar {
+  width: 10%;
+  justify-content: center;
+  font-size: 11px;
+  color: #989898;
+  font-weight: bold;
+}
+
+.skillDice {
+  width: 25%;
+  justify-content: center;
+}
+
+.skillCareer {
+  width: 10%;
+  justify-content: center;
+}
+
+.skillRank {
+  width: 20%;
+  justify-content: center;
+  gap: 3px;
+}
+
+/* Skill Table Header Specific */
+.skillTableHeader .skillName {
+  width: 35%;
+}
+
+.skillTableHeader .skillChar {
+  width: 10%;
+  text-align: center;
+  justify-content: center;
+}
+
+.skillTableHeader .skillDice {
+  width: 25%;
+  text-align: center;
+  justify-content: center;
+}
+
+.skillTableHeader .skillCareer {
+  width: 10%;
+  text-align: center;
+  justify-content: center;
+}
+
+.skillTableHeader .skillRank {
+  width: 20%;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Skill Name Input */
+.skillNameInput {
+  width: 100%;
+  padding: 4px 6px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.skillNameInput:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}
+
+.skillNameInput::placeholder {
+  color: #808080;
+}
+
+/* Skill Characteristic Select */
+.skillCharacteristicSelect {
+  width: 100%;
+  min-width: 55px;
+  padding: 4px 6px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+.skillCharacteristicSelect:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}
+
+.skillCharacteristicSelect option {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+
+/* Career Checkbox */
+.skillCareerCheckbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #d4af37;
+}
+
+/* Skill Rank Boxes */
+.skillRankBox {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #606060;
+  background: #3a3a3a;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.skillRankBox:hover {
+  background: #454545;
+  border-color: #808080;
+}
+
+.skillRankBox.marked {
+  background: #d4af37;
+  border-color: #8b7a3e;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .skillRankBox {
+    width: 12px;
+    height: 12px;
+  }
+}

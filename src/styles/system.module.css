@@ -1,855 +1,287 @@
-/* Genesys Character Sheet Styles */
+/* Genesys Character Sheet Styles - Index */
+/* This file imports all component-specific CSS modules for backwards compatibility */
 
-@font-face {
-  font-family: "Genesys";
-  src: url("/fonts/genesys.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-}
+@import '../components/shared/shared.module.css';
+@import '../components/character/CharacterSheet.module.css';
+@import '../components/character/CharacterStats.module.css';
+@import '../components/character/CharacterCharacteristics.module.css';
+@import '../components/skills/SkillsContainer.module.css';
+@import '../components/skills/SkillsTable.module.css';
+@import '../components/skills/SkillRow.module.css';
+@import '../components/dice/DicePool.module.css';
+@import '../components/dice/BaseDicePool.module.css';
+@import '../components/dice/AdditionalDiceModifier.module.css';
+@import '../components/dice/DiceRollerDialog.module.css';
 
+/* Re-export commonly used legacy class names for backwards compatibility */
 .genesys-character-sheet {
-  display: flex;
-  flex-direction: column;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  padding: 15px;
-  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
-  color: #e0e0e0;
+  composes: genesysCharacterSheet from '../components/character/CharacterSheet.module.css';
 }
 
-/* Header Section */
 .sheet-header {
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 2px solid #404040;
+  composes: sheetHeader from '../components/character/CharacterSheet.module.css';
 }
 
 .header-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 15px;
-  margin-bottom: 10px;
+  composes: headerRow from '../components/character/CharacterSheet.module.css';
 }
 
 .form-group {
-  display: flex;
-  flex-direction: column;
+  composes: formGroup from '../components/character/CharacterSheet.module.css';
 }
 
-.form-group label {
-  font-weight: bold;
-  font-size: 12px;
-  text-transform: uppercase;
-  color: #a0a0a0;
-  margin-bottom: 5px;
-  letter-spacing: 1px;
-}
-
-.form-group input[type="text"] {
-  padding: 8px 10px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
-  border-radius: 3px;
-  font-size: 14px;
-  transition: border-color 0.2s;
-  text-align: center;
-}
-
-.form-group input[type="text"]:focus {
-  outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
-}
-
-/* Body Section */
 .sheet-body {
-  flex: 1;
-  overflow-y: auto;
+  composes: sheetBody from '../components/character/CharacterSheet.module.css';
 }
 
-/* Stats Row */
 .stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 25px;
+  composes: statsRow from '../components/character/CharacterStats.module.css';
 }
 
 .stat-box {
-  background: #2d2d2d;
-  border: 1px solid #404040;
-  border-radius: 5px;
-  padding: 15px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.stat-box h3 {
-  margin: 0 0 12px 0;
-  font-size: 13px;
-  text-transform: uppercase;
-  color: #d4af37;
-  letter-spacing: 1px;
-  text-align: center;
-  font-weight: bold;
-}
-
-.stat-box input[type="number"] {
-  width: 100%;
-  padding: 10px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
-  border-radius: 3px;
-  font-size: 16px;
-  text-align: center;
-  font-weight: bold;
-  transition: border-color 0.2s;
-}
-
-.stat-box input[type="number"]:focus {
-  outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
+  composes: statBox from '../components/character/CharacterStats.module.css';
 }
 
 .stat-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  composes: statPair from '../components/character/CharacterStats.module.css';
 }
 
 .stat-input {
-  display: flex;
-  flex-direction: column;
+  composes: statInput from '../components/character/CharacterStats.module.css';
 }
 
-.stat-input label {
-  font-size: 11px;
-  text-transform: uppercase;
-  color: #a0a0a0;
-  margin-bottom: 4px;
-  letter-spacing: 0.5px;
-  text-align: center;
-}
-
-.stat-input input[type="number"] {
-  width: 100%;
-  padding: 8px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
-  border-radius: 3px;
-  font-size: 14px;
-  text-align: center;
-  transition: border-color 0.2s;
-}
-
-.stat-input input[type="number"]:focus {
-  outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
-}
-
-/* Characteristics Section */
 .characteristics-section {
-  margin-top: 20px;
-  background: #2d2d2d;
-  border: 1px solid #404040;
-  border-radius: 5px;
-  padding: 15px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.characteristics-section h2 {
-  margin: 0 0 15px 0;
-  font-size: 16px;
-  text-transform: uppercase;
-  color: #d4af37;
-  letter-spacing: 1px;
-  font-weight: bold;
-  border-bottom: 1px solid #404040;
-  padding-bottom: 10px;
+  composes: characteristicsSection from '../components/character/CharacterCharacteristics.module.css';
 }
 
 .characteristics-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 12px;
+  composes: characteristicsGrid from '../components/character/CharacterCharacteristics.module.css';
 }
 
 .characteristic {
-  display: flex;
-  flex-direction: column;
+  composes: characteristic from '../components/character/CharacterCharacteristics.module.css';
 }
 
-.characteristic label {
-  font-size: 12px;
-  text-transform: uppercase;
-  color: #a0a0a0;
-  margin-bottom: 6px;
-  letter-spacing: 0.5px;
-  text-align: center;
-  font-weight: bold;
-}
-
-.characteristic input[type="number"] {
-  padding: 10px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
-  border-radius: 3px;
-  font-size: 16px;
-  text-align: center;
-  font-weight: bold;
-  transition: border-color 0.2s;
-}
-
-.characteristic input[type="number"]:focus {
-  outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
-}
-
-/* Responsive Design */
-@media (max-width: 1200px) {
-  .characteristics-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .header-row {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .stats-row {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .characteristics-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Skills Section */
 .skills-section {
-  margin-top: 25px;
-  margin-bottom: 20px;
-}
-
-.skills-section h2 {
-  font-size: 18px;
-  text-transform: uppercase;
-  color: #d4af37;
-  letter-spacing: 1px;
-  font-weight: bold;
-  margin: 0 0 15px 0;
-  padding-bottom: 10px;
-  border-bottom: 2px solid #d4af37;
+  composes: skillsSection from '../components/skills/SkillsContainer.module.css';
 }
 
 .skills-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  composes: skillsColumns from '../components/skills/SkillsContainer.module.css';
 }
 
 .skills-column {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+  composes: skillsColumn from '../components/skills/SkillsContainer.module.css';
 }
 
 .skills-table {
-  background: #2d2d2d;
-  border: 1px solid #404040;
-  border-radius: 5px;
-  padding: 12px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.skills-table h3 {
-  margin: 0 0 10px 0;
-  font-size: 13px;
-  text-transform: uppercase;
-  color: #a0a0a0;
-  letter-spacing: 1px;
-  font-weight: bold;
-  border-bottom: 1px solid #404040;
-  padding-bottom: 8px;
-  width: 100%;
+  composes: skillsTable from '../components/skills/SkillsTable.module.css';
 }
 
 .skill-table {
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
-  gap: 0;
+  composes: skillTable from '../components/skills/SkillsTable.module.css';
 }
 
 .skill-table-header {
-  display: flex;
-  background: #1f1f1f;
-  font-weight: bold;
-  text-transform: uppercase;
-  font-size: 10px;
-  letter-spacing: 0.5px;
-  border-bottom: 1px solid #404040;
-  padding: 8px 6px;
-  gap: 0;
-}
-
-.skill-table-header > div {
-  padding: 0;
-  color: #808080;
-  display: flex;
-  align-items: center;
+  composes: skillTableHeader from '../components/skills/SkillsTable.module.css';
 }
 
 .skill-table-body {
-  display: flex;
-  flex-direction: column;
+  composes: skillTableBody from '../components/skills/SkillsTable.module.css';
 }
 
 .skill-row {
-  display: flex;
-  border-bottom: 1px solid #3a3a3a;
-  transition: background-color 0.1s;
-  align-items: center;
-  min-height: auto;
-  padding: 0;
+  composes: skillRow from '../components/skills/SkillRow.module.css';
 }
 
-.skill-row:hover {
-  background-color: #353535;
+.skill-name {
+  composes: skillName from '../components/skills/SkillRow.module.css';
 }
 
-.skill-row > div {
-  padding: 8px 6px;
-  color: #c0c0c0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.skill-char {
+  composes: skillChar from '../components/skills/SkillRow.module.css';
 }
 
-.skill-row .skill-name {
-  width: 35%;
-  justify-content: flex-start;
-  font-weight: 500;
+.skill-dice {
+  composes: skillDice from '../components/skills/SkillRow.module.css';
 }
 
-.skill-row .skill-char {
-  width: 10%;
-  justify-content: center;
-  font-size: 11px;
-  color: #989898;
-  font-weight: bold;
+.skill-career {
+  composes: skillCareer from '../components/skills/SkillRow.module.css';
 }
 
-.skill-row .skill-dice {
-  width: 25%;
-  justify-content: center;
+.skill-rank {
+  composes: skillRank from '../components/skills/SkillRow.module.css';
 }
 
-.skill-row .skill-career {
-  width: 10%;
-  justify-content: center;
+.skill-name-clickable {
+  composes: skillNameClickable from '../components/skills/SkillsTable.module.css';
 }
 
-.skill-row .skill-rank {
-  width: 20%;
-  justify-content: center;
-  gap: 3px;
+.skill-nameInput {
+  composes: skillNameInput from '../components/skills/SkillRow.module.css';
 }
 
-.skill-table-header .skill-name {
-  width: 35%;
+.skill-characteristic-select {
+  composes: skillCharacteristicSelect from '../components/skills/SkillRow.module.css';
 }
 
-.skill-table-header .skill-char {
-  width: 10%;
-  text-align: center;
-  justify-content: center;
+.skill-careerCheckbox {
+  composes: skillCareerCheckbox from '../components/skills/SkillRow.module.css';
 }
 
-.skill-table-header .skill-dice {
-  width: 25%;
-  text-align: center;
-  justify-content: center;
+.skill-rank-box {
+  composes: skillRankBox from '../components/skills/SkillRow.module.css';
 }
 
-.skill-table-header .skill-career {
-  width: 10%;
-  text-align: center;
-  justify-content: center;
+.skills-table-header {
+  composes: skillsTableHeader from '../components/skills/SkillsTable.module.css';
 }
 
-.skill-table-header .skill-rank {
-  width: 20%;
-  text-align: center;
-  justify-content: center;
+.skills-table-actions {
+  composes: skillsTableActions from '../components/skills/SkillsTable.module.css';
 }
 
-/* Dice Pool */
+.skill-btn-add {
+  composes: skillBtnAdd from '../components/skills/SkillsTable.module.css';
+}
+
+.skill-btn-remove {
+  composes: skillBtnRemove from '../components/skills/SkillsTable.module.css';
+}
+
+.skill-remove-dialog-label {
+  composes: skillRemoveDialogLabel from '../components/skills/SkillsTable.module.css';
+}
+
+.skill-remove-dialog-select {
+  composes: skillRemoveDialogSelect from '../components/skills/SkillsTable.module.css';
+}
+
 .dice-pool {
-  display: flex;
-  gap: 4px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  min-height: 20px;
+  composes: dicePool from '../components/dice/DicePool.module.css';
 }
 
 .die {
-  display: inline-block;
-  font-size: 14px;
-  line-height: 1;
-  cursor: default;
-  user-select: none;
-  font-weight: bold;
-  transform: rotate(90deg);
+  composes: die from '../components/dice/DicePool.module.css';
 }
 
 .proficiency-die {
-  color: #ffd700;
-  text-shadow:
-    0 0 3px rgba(255, 215, 0, 0.6),
-    0 0 6px rgba(0, 0, 0, 0.5);
+  composes: proficiencyDie from '../components/dice/DicePool.module.css';
 }
 
 .ability-die {
-  color: #4ade80;
-  text-shadow:
-    0 0 3px rgba(74, 222, 128, 0.6),
-    0 0 6px rgba(0, 0, 0, 0.5);
-}
-
-/* Skill Rank Boxes */
-.skill-rank-box {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 1px solid #606060;
-  background: #3a3a3a;
-  border-radius: 2px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.skill-rank-box:hover {
-  background: #454545;
-  border-color: #808080;
-}
-
-.skill-rank-box.marked {
-  background: #d4af37;
-  border-color: #8b7a3e;
-  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
-}
-
-/* Career Checkbox */
-.skill-careerCheckbox {
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-  accent-color: #d4af37;
-}
-
-/* Skill Name Input */
-.skill-nameInput {
-  width: 100%;
-  padding: 4px 6px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
-  border-radius: 3px;
-  font-size: 12px;
-  font-family: inherit;
-  transition: border-color 0.2s;
-}
-
-.skill-nameInput:focus {
-  outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
-}
-
-.skill-nameInput::placeholder {
-  color: #808080;
-}
-
-/* Skill Characteristic Select */
-.skill-characteristicSelect {
-  width: 100%;
-  min-width: 55px;
-  padding: 4px 6px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
-  border-radius: 3px;
-  font-size: 11px;
-  font-family: inherit;
-  transition: border-color 0.2s;
-  cursor: pointer;
-}
-
-.skill-characteristicSelect:focus {
-  outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
-}
-
-.skill-characteristicSelect option {
-  background: #2a2a2a;
-  color: #e0e0e0;
-}
-
-@media (max-width: 1400px) {
-  .skills-columns {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .skill-table {
-    font-size: 11px;
-  }
-
-  .skill-table th,
-  .skill-row td {
-    padding: 6px 4px;
-  }
-
-  .skill-rank-box {
-    width: 12px;
-    height: 12px;
-  }
-
-  .die {
-    font-size: 12px;
-  }
-}
-
-/* Dice Roller Dialog */
-.dice-roller-dialog {
-  padding: 20px;
-  color: #e0e0e0;
-}
-
-.dice-roller-dialog h2 {
-  margin: 0 0 20px 0;
-  font-size: 20px;
-  color: #d4af37;
-  text-align: center;
-  border-bottom: 2px solid #404040;
-  padding-bottom: 10px;
-}
-
-.dice-roller-dialog h3 {
-  margin: 15px 0 10px 0;
-  font-size: 14px;
-  text-transform: uppercase;
-  color: #a0a0a0;
-  letter-spacing: 1px;
-}
-
-.dice-roller-dialog h4 {
-  margin: 10px 0 5px 0;
-  font-size: 12px;
-  color: #808080;
-  text-transform: uppercase;
-}
-
-.dice-configuration {
-  margin-bottom: 20px;
+  composes: abilityDie from '../components/dice/DicePool.module.css';
 }
 
 .base-dice {
-  background: #2d2d2d;
-  border: 1px solid #404040;
-  border-radius: 5px;
-  padding: 12px;
-  margin-bottom: 15px;
-}
-
-.additional-dice {
-  background: #2d2d2d;
-  border: 1px solid #404040;
-  border-radius: 5px;
-  padding: 12px;
+  composes: baseDice from '../components/dice/BaseDicePool.module.css';
 }
 
 .dice-row {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.dice-row:last-child {
-  margin-bottom: 0;
+  composes: diceRow from '../components/dice/BaseDicePool.module.css';
 }
 
 .dice-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 10px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  border-radius: 3px;
-}
-
-.dice-group label {
-  font-size: 11px;
-  text-transform: uppercase;
-  color: #a0a0a0;
-  margin-bottom: 6px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
+  composes: diceGroup from '../components/dice/BaseDicePool.module.css';
 }
 
 .dice-display {
-  display: flex;
-  gap: 4px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  min-height: 25px;
-  margin-bottom: 6px;
+  composes: diceDisplay from '../components/dice/BaseDicePool.module.css';
 }
 
 .die-icon {
-  display: inline-block;
-  font-family: "Genesys", sans-serif;
-  font-size: 20px;
-  line-height: 1;
-  font-weight: bold;
+  composes: dieIcon from '../components/dice/BaseDicePool.module.css';
+}
+
+.die-proficiency {
+  composes: dieProficiency from '../components/dice/BaseDicePool.module.css';
+}
+
+.die-ability {
+  composes: dieAbility from '../components/dice/BaseDicePool.module.css';
 }
 
 .dice-count {
-  font-size: 11px;
-  color: #808080;
-  font-weight: bold;
+  composes: diceCount from '../components/dice/BaseDicePool.module.css';
+}
+
+.additional-dice {
+  composes: additionalDice from '../components/dice/AdditionalDiceModifier.module.css';
 }
 
 .dice-modifier {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 10px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  border-radius: 3px;
-}
-
-.dice-modifier label {
-  font-size: 11px;
-  text-transform: uppercase;
-  color: #a0a0a0;
-  margin-bottom: 6px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
+  composes: diceModifier from '../components/dice/AdditionalDiceModifier.module.css';
 }
 
 .dice-input-group {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 6px;
-  align-items: center;
+  composes: diceInputGroup from '../components/dice/AdditionalDiceModifier.module.css';
 }
 
 .dice-btn {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  background: #505050;
-  border: 1px solid #606060;
-  color: #e0e0e0;
-  border-radius: 2px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.dice-btn:hover {
-  background: #606060;
-  border-color: #707070;
+  composes: diceBtn from '../components/dice/AdditionalDiceModifier.module.css';
 }
 
 .dice-input {
-  width: 40px;
-  padding: 4px;
-  background: #2a2a2a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
-  border-radius: 2px;
-  text-align: center;
-  font-weight: bold;
+  composes: diceInput from '../components/dice/AdditionalDiceModifier.module.css';
 }
 
 .dice-info {
-  font-size: 10px;
-  color: #808080;
-  text-transform: uppercase;
+  composes: diceInfo from '../components/dice/AdditionalDiceModifier.module.css';
+}
+
+.dice-roller-dialog {
+  composes: diceRollerDialog from '../components/dice/DiceRollerDialog.module.css';
+}
+
+.dice-configuration {
+  composes: diceConfiguration from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .dice-actions {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 15px 0;
+  composes: diceActions from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .btn {
-  padding: 10px 20px;
-  background: #d4af37;
-  color: #1a1a1a;
-  border: 1px solid #8b7a3e;
-  border-radius: 3px;
-  font-weight: bold;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.btn:hover {
-  background: #e6c547;
-  border-color: #a0963c;
+  composes: btn from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .btn-primary {
-  background: #d4af37;
-  color: #1a1a1a;
+  composes: btnPrimary from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .dice-results {
-  margin-top: 20px;
-  padding: 15px;
-  background: #2d2d2d;
-  border: 1px solid #404040;
-  border-radius: 5px;
+  composes: diceResults from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .dice-rolls {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
+  composes: diceRolls from '../components/dice/DiceRollerDialog.module.css';
 }
 
-.dice-type-group h4 {
-  margin: 0 0 8px 0;
+.dice-type-group {
+  composes: diceTypeGroup from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .dice-groupDisplay {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
-  gap: 6px;
+  composes: diceGroupDisplay from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .die-result {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  border-radius: 3px;
+  composes: dieResult from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .die-shape {
-  font-family: "Genesys", sans-serif;
-  font-size: 24px;
-  line-height: 1;
-  font-weight: bold;
-  margin-bottom: 4px;
+  composes: dieShape from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .die-symbols {
-  font-family: "Genesys", sans-serif;
-  font-size: 12px;
-  line-height: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  justify-content: center;
-  color: #e0e0e0;
-  min-height: 14px;
+  composes: dieSymbols from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .roll-summary {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-  padding: 12px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  border-radius: 3px;
+  composes: rollSummary from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .summary-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 8px;
-  background: #2a2a2a;
-  border-radius: 2px;
-}
-
-.summary-item .symbol {
-  font-family: "Genesys", sans-serif;
-  font-size: 20px;
-  font-weight: bold;
-  margin-bottom: 4px;
-  line-height: 1;
-}
-
-.summary-item .count {
-  font-size: 16px;
-  font-weight: bold;
-  color: #e0e0e0;
-}
-
-.summary-item.success .symbol {
-  color: #41ad48;
-}
-
-.summary-item.failure .symbol {
-  color: #ef4444;
-}
-
-.summary-item.advantage .symbol {
-  color: #3b82f6;
-}
-
-.summary-item.threat .symbol {
-  color: #f97316;
-}
-
-.summary-item.triumph .symbol {
-  color: #d4af37;
-}
-
-.summary-item.despair .symbol {
-  color: #991b1b;
-}
-
-/* Skill name clickability */
-.skill-nameClickable {
-  cursor: pointer;
-  color: #c0c0c0;
-  transition: color 0.2s;
-}
-
-.skill-nameClickable:hover {
-  color: #d4af37;
-  text-decoration: underline;
+  composes: summaryItem from '../components/dice/DiceRollerDialog.module.css';
 }

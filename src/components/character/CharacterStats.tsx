@@ -1,3 +1,5 @@
+import styles from './CharacterStats.module.css';
+
 interface CharacterStatsProps {
   soakValue: number;
   wounds: { threshold: number; current: number };
@@ -19,8 +21,8 @@ export function CharacterStats({
   };
 
   return (
-    <div className="stats-row">
-      <div className="stat-box">
+    <div className={styles['statsRow']}>
+      <div className={styles['statBox']}>
         <h3>Soak Value</h3>
         <input
           type="number"
@@ -30,10 +32,10 @@ export function CharacterStats({
         />
       </div>
 
-      <div className="stat-box">
+      <div className={styles['statBox']}>
         <h3>Wounds</h3>
-        <div className="stat-pair">
-          <div className="stat-input">
+        <div className={styles['statPair']}>
+          <div className={styles['statInput']}>
             <label htmlFor="wounds-threshold">Threshold</label>
             <input
               type="number"
@@ -43,7 +45,7 @@ export function CharacterStats({
               min="0"
             />
           </div>
-          <div className="stat-input">
+          <div className={styles['statInput']}>
             <label htmlFor="wounds-current">Current</label>
             <input
               type="number"
@@ -56,10 +58,10 @@ export function CharacterStats({
         </div>
       </div>
 
-      <div className="stat-box">
+      <div className={styles['statBox']}>
         <h3>Strain</h3>
-        <div className="stat-pair">
-          <div className="stat-input">
+        <div className={styles['statPair']}>
+          <div className={styles['statInput']}>
             <label htmlFor="strain-threshold">Threshold</label>
             <input
               type="number"
@@ -69,7 +71,7 @@ export function CharacterStats({
               min="0"
             />
           </div>
-          <div className="stat-input">
+          <div className={styles['statInput']}>
             <label htmlFor="strain-current">Current</label>
             <input
               type="number"
@@ -82,10 +84,10 @@ export function CharacterStats({
         </div>
       </div>
 
-      <div className="stat-box">
+      <div className={styles['statBox']}>
         <h3>Defense</h3>
-        <div className="stat-pair">
-          <div className="stat-input">
+        <div className={styles['statPair']}>
+          <div className={styles['statInput']}>
             <label htmlFor="defense-ranged">Ranged</label>
             <input
               type="number"
@@ -95,7 +97,7 @@ export function CharacterStats({
               min="0"
             />
           </div>
-          <div className="stat-input">
+          <div className={styles['statInput']}>
             <label htmlFor="defense-melee">Melee</label>
             <input
               type="number"

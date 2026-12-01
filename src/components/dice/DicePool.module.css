@@ -1,0 +1,40 @@
+/* Dice Pool */
+.dicePool {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 20px;
+}
+
+.die {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+  cursor: default;
+  user-select: none;
+  font-weight: bold;
+  transform: rotate(90deg);
+}
+
+.proficiencyDie {
+  color: #ffd700;
+  text-shadow:
+    0 0 3px rgba(255, 215, 0, 0.6),
+    0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.abilityDie {
+  color: #4ade80;
+  text-shadow:
+    0 0 3px rgba(74, 222, 128, 0.6),
+    0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .die {
+    font-size: 12px;
+  }
+}

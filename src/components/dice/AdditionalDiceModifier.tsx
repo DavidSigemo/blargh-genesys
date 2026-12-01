@@ -1,3 +1,5 @@
+import styles from './AdditionalDiceModifier.module.css';
+
 interface AdditionalDiceModifierProps {
   label: string;
   diceType: string;
@@ -16,26 +18,26 @@ export function AdditionalDiceModifier({
   diceInfo,
 }: AdditionalDiceModifierProps) {
   return (
-    <div className="dice-modifier">
+    <div className={styles['diceModifier']}>
       <label>{label}</label>
-      <div className="dice-input-group">
+      <div className={styles['diceInputGroup']}>
         <button
-          className="dice-btn minus"
+          className={styles['diceBtn']}
           onClick={() => onDecrement(diceType)}
           type="button"
         >
           −
         </button>
-        <input type="number" className="dice-input" value={value} min="0" readOnly />
+        <input type="number" className={styles['diceInput']} value={value} min="0" readOnly />
         <button
-          className="dice-btn plus"
+          className={styles['diceBtn']}
           onClick={() => onIncrement(diceType)}
           type="button"
         >
           +
         </button>
       </div>
-      <span className="dice-info">{diceInfo}</span>
+      <span className={styles['diceInfo']}>{diceInfo}</span>
     </div>
   );
 }

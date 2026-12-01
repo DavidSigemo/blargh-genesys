@@ -1,3 +1,5 @@
+import styles from './SkillRow.module.css';
+
 interface RankSelectorProps {
   rank: number;
   skillKey: string;
@@ -7,11 +9,11 @@ interface RankSelectorProps {
 
 export function RankSelector({ rank, skillKey, category, onRankToggle }: RankSelectorProps) {
   return (
-    <div className="skill-rank">
+    <div className={styles['skillRank']}>
       {Array.from({ length: 5 }).map((_, i) => (
         <div
           key={i}
-          className={`skill-rank-box ${i < rank ? 'marked' : ''}`}
+          className={`${styles['skillRankBox']} ${i < rank ? styles['marked'] : ''}`}
           onClick={() => onRankToggle(skillKey, i, category)}
         />
       ))}

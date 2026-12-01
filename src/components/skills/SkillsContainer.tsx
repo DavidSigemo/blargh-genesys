@@ -1,4 +1,5 @@
 import { SkillsTable } from './SkillsTable';
+import styles from './SkillsContainer.module.css';
 
 interface SkillData {
   name: string;
@@ -38,10 +39,10 @@ export function SkillsContainer({
   onRemoveSkill,
 }: SkillsContainerProps) {
   return (
-    <div className="skills-section">
+    <div className={styles['skillsSection']}>
       <h2>Skills</h2>
-      <div className="skills-columns">
-        <div className="skills-column">
+      <div className={styles['skillsColumns']}>
+        <div className={styles['skillsColumn']}>
           <SkillsTable
             title="General Skills"
             skills={skillsWithDice.general}
@@ -63,7 +64,7 @@ export function SkillsContainer({
           />
         </div>
 
-        <div className="skills-column">
+        <div className={styles['skillsColumn']}>
           <SkillsTable
             title="Combat Skills"
             skills={skillsWithDice.combat}

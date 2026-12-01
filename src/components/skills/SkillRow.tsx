@@ -1,6 +1,7 @@
-import { DicePool } from './DicePool';
+import { DicePool } from '../dice/DicePool';
 import { RankSelector } from './RankSelector';
 import { CharacteristicSelect } from './CharacteristicSelect';
+import styles from './SkillRow.module.css';
 
 interface SkillData {
   name: string;
@@ -41,16 +42,16 @@ export function SkillRow({
   const abilityDice = skill.abilityDice || 0;
 
   return (
-    <div className="skill-row">
-      <div className="skill-name">
+    <div className={styles['skillRow']}>
+      <div className={styles['skillName']}>
         <span
-          className="skill-name-clickable"
+          className={styles['skillNameClickable']}
           onClick={() => onOpenRoller(skill, skillKey, category, customCategory)}
         >
           {skill.name}
         </span>
       </div>
-      <div className="skill-char">
+      <div className={styles['skillChar']}>
         <CharacteristicSelect
           characteristic={skill.characteristic}
           characteristics={characteristics}
@@ -59,13 +60,13 @@ export function SkillRow({
           fieldPath={`system.skills.${targetCategory}.${skillKey}.characteristic`}
         />
       </div>
-      <div className="skill-dice">
+      <div className={styles['skillDice']}>
         <DicePool proficiencyDice={proficiencyDice} abilityDice={abilityDice} />
       </div>
-      <div className="skill-career">
+      <div className={styles['skillCareer']}>
         <input
           type="checkbox"
-          className="skill-career-checkbox"
+          className={styles['skillCareerCheckbox']}
           checked={skill.career || false}
           onChange={(e) =>
             onUpdateField({
@@ -75,7 +76,7 @@ export function SkillRow({
           }
         />
       </div>
-      {/* <div className="skill-rank"> */}
+      {/* <div className={styles['skillRank']}> */}
         <RankSelector
           rank={skill.rank || 0}
           skillKey={skillKey}
