@@ -63,7 +63,20 @@
 }
 
 .diceInfo {
-  font-size: 10px;
-  color: #808080;
-  text-transform: uppercase;
+  font-size: 32px;
+  font-family: "Genesys";
+  text-shadow: -1px -1px 0 #494949, 1px -1px 0 #494949, -1px 1px 0 #494949, 1px 1px 0 #494949;
+}
+
+.boost {
+  color: var(--color-boost);
+}
+.setback {
+  color: var(--color-setback);
+}
+.difficulty {
+  color: var(--color-difficulty);
+}
+.challenge {
+  color: var(--color-challenge);
 }

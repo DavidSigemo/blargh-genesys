@@ -28,6 +28,17 @@
   text-transform: uppercase;
 }
 
+.diceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+}
+
 .diceConfiguration {
   margin-bottom: 20px;
 }
@@ -156,7 +167,7 @@
 
 .summaryItem .symbol {
   font-family: "Genesys", sans-serif;
-  font-size: 20px;
+  font-size: 32px;
   font-weight: bold;
   margin-bottom: 4px;
   line-height: 1;

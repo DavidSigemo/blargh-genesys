@@ -20,7 +20,6 @@ export function BaseDicePool({ proficiencyDice, abilityDice }: BaseDicePoolProps
               </div>
             ))}
           </div>
-          <span className={styles['diceCount']}>{proficiencyDice}d12</span>
         </div>
         <div className={styles['diceGroup']}>
           <label>Ability Dice</label>
@@ -31,7 +30,6 @@ export function BaseDicePool({ proficiencyDice, abilityDice }: BaseDicePoolProps
               </div>
             ))}
           </div>
-          <span className={styles['diceCount']}>{abilityDice}d8</span>
         </div>
       </div>
     </div>

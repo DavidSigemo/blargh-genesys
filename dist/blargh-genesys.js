@@ -9487,16 +9487,15 @@ var m = class extends foundry.abstract.TypeDataModel {
 		}) : window.classNames = r;
 	})();
 })))(), 1), C = {
-	baseDice: "_baseDice_bwibh_2",
-	diceRow: "_diceRow_bwibh_10",
-	diceGroup: "_diceGroup_bwibh_21",
-	diceDisplay: "_diceDisplay_bwibh_40",
-	proficiencyDisplay: "_proficiencyDisplay_bwibh_50",
-	abilityDisplay: "_abilityDisplay_bwibh_53",
-	dieIcon: "_dieIcon_bwibh_56",
-	dieProficiency: "_dieProficiency_bwibh_64",
-	dieAbility: "_dieAbility_bwibh_68",
-	diceCount: "_diceCount_bwibh_72"
+	baseDice: "_baseDice_1qjev_2",
+	diceRow: "_diceRow_1qjev_10",
+	diceGroup: "_diceGroup_1qjev_21",
+	diceDisplay: "_diceDisplay_1qjev_40",
+	proficiencyDisplay: "_proficiencyDisplay_1qjev_50",
+	abilityDisplay: "_abilityDisplay_1qjev_53",
+	dieIcon: "_dieIcon_1qjev_56",
+	dieProficiency: "_dieProficiency_1qjev_65",
+	dieAbility: "_dieAbility_1qjev_69"
 }, oe = /* @__PURE__ */ o(((e) => {
 	var t = Symbol.for("react.transitional.element");
 	function n(e, n, r) {
@@ -9522,50 +9521,40 @@ function se({ proficiencyDice: e, abilityDice: t }) {
 			className: C.diceRow,
 			children: [/* @__PURE__ */ (0, w.jsxs)("div", {
 				className: C.diceGroup,
-				children: [
-					/* @__PURE__ */ (0, w.jsx)("label", { children: "Proficiency Dice" }),
-					/* @__PURE__ */ (0, w.jsx)("div", {
-						className: (0, ae.default)(C.diceDisplay, C.proficiencyDisplay),
-						children: Array.from({ length: e }).map((e, t) => /* @__PURE__ */ (0, w.jsx)("div", {
-							className: (0, ae.default)(C.dieIcon, C.dieProficiency),
-							children: "l"
-						}, `prof-${t}`))
-					}),
-					/* @__PURE__ */ (0, w.jsxs)("span", {
-						className: C.diceCount,
-						children: [e, "d12"]
-					})
-				]
+				children: [/* @__PURE__ */ (0, w.jsx)("label", { children: "Proficiency Dice" }), /* @__PURE__ */ (0, w.jsx)("div", {
+					className: (0, ae.default)(C.diceDisplay, C.proficiencyDisplay),
+					children: Array.from({ length: e }).map((e, t) => /* @__PURE__ */ (0, w.jsx)("div", {
+						className: (0, ae.default)(C.dieIcon, C.dieProficiency),
+						children: "l"
+					}, `prof-${t}`))
+				})]
 			}), /* @__PURE__ */ (0, w.jsxs)("div", {
 				className: C.diceGroup,
-				children: [
-					/* @__PURE__ */ (0, w.jsx)("label", { children: "Ability Dice" }),
-					/* @__PURE__ */ (0, w.jsx)("div", {
-						className: (0, ae.default)(C.diceDisplay, C.abilityDisplay),
-						children: Array.from({ length: t }).map((e, t) => /* @__PURE__ */ (0, w.jsx)("div", {
-							className: (0, ae.default)(C.dieIcon, C.dieAbility),
-							children: "k"
-						}, `abil-${t}`))
-					}),
-					/* @__PURE__ */ (0, w.jsxs)("span", {
-						className: C.diceCount,
-						children: [t, "d8"]
-					})
-				]
+				children: [/* @__PURE__ */ (0, w.jsx)("label", { children: "Ability Dice" }), /* @__PURE__ */ (0, w.jsx)("div", {
+					className: (0, ae.default)(C.diceDisplay, C.abilityDisplay),
+					children: Array.from({ length: t }).map((e, t) => /* @__PURE__ */ (0, w.jsx)("div", {
+						className: (0, ae.default)(C.dieIcon, C.dieAbility),
+						children: "k"
+					}, `abil-${t}`))
+				})]
 			})]
 		})]
 	});
 }
 var ce = {
-	additionalDice: "_additionalDice_l5f26_2",
-	diceModifier: "_diceModifier_l5f26_9",
-	diceInputGroup: "_diceInputGroup_l5f26_28",
-	diceBtn: "_diceBtn_l5f26_35",
-	diceInput: "_diceInput_l5f26_28",
-	diceInfo: "_diceInfo_l5f26_65"
+	additionalDice: "_additionalDice_u5seh_2",
+	diceModifier: "_diceModifier_u5seh_9",
+	diceInputGroup: "_diceInputGroup_u5seh_28",
+	diceBtn: "_diceBtn_u5seh_35",
+	diceInput: "_diceInput_u5seh_28",
+	diceInfo: "_diceInfo_u5seh_65",
+	boost: "_boost_u5seh_71",
+	setback: "_setback_u5seh_74",
+	difficulty: "_difficulty_u5seh_77",
+	challenge: "_challenge_u5seh_80"
 };
 // src/components/dice/AdditionalDiceModifier.tsx
-function le({ label: e, diceType: t, value: n, onIncrement: r, onDecrement: i, diceInfo: a }) {
+function le({ label: e, diceType: t, value: n, displayValue: r, onIncrement: i, onDecrement: a }) {
 	return /* @__PURE__ */ (0, w.jsxs)("div", {
 		className: ce.diceModifier,
 		children: [
@@ -9575,7 +9564,7 @@ function le({ label: e, diceType: t, value: n, onIncrement: r, onDecrement: i, d
 				children: [
 					/* @__PURE__ */ (0, w.jsx)("button", {
 						className: ce.diceBtn,
-						onClick: () => i(t),
+						onClick: () => a(t),
 						type: "button",
 						children: "−"
 					}),
@@ -9588,42 +9577,43 @@ function le({ label: e, diceType: t, value: n, onIncrement: r, onDecrement: i, d
 					}),
 					/* @__PURE__ */ (0, w.jsx)("button", {
 						className: ce.diceBtn,
-						onClick: () => r(t),
+						onClick: () => i(t),
 						type: "button",
 						children: "+"
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, w.jsx)("span", {
-				className: ce.diceInfo,
-				children: a
+				className: (0, ae.default)(ce.diceInfo, ce[t]),
+				children: r
 			})
 		]
 	});
 }
 var T = {
-	diceRollerDialog: "_diceRollerDialog_aitx0_2",
-	diceConfiguration: "_diceConfiguration_aitx0_31",
-	diceActions: "_diceActions_aitx0_35",
-	btn: "_btn_aitx0_42",
-	btnPrimary: "_btnPrimary_aitx0_61",
-	diceResults: "_diceResults_aitx0_80",
-	diceRolls: "_diceRolls_aitx0_88",
-	diceTypeGroup: "_diceTypeGroup_aitx0_95",
-	diceGroupDisplay: "_diceGroupDisplay_aitx0_102",
-	dieResult: "_dieResult_aitx0_108",
-	dieShape: "_dieShape_aitx0_118",
-	dieSymbols: "_dieSymbols_aitx0_126",
-	rollSummary: "_rollSummary_aitx0_138",
-	summaryItem: "_summaryItem_aitx0_148",
-	symbol: "_symbol_aitx0_157",
-	count: "_count_aitx0_165",
-	success: "_success_aitx0_171",
-	failure: "_failure_aitx0_175",
-	advantage: "_advantage_aitx0_179",
-	threat: "_threat_aitx0_183",
-	triumph: "_triumph_aitx0_187",
-	despair: "_despair_aitx0_191"
+	diceRollerDialog: "_diceRollerDialog_12isv_2",
+	diceRow: "_diceRow_12isv_31",
+	diceConfiguration: "_diceConfiguration_12isv_42",
+	diceActions: "_diceActions_12isv_46",
+	btn: "_btn_12isv_53",
+	btnPrimary: "_btnPrimary_12isv_72",
+	diceResults: "_diceResults_12isv_91",
+	diceRolls: "_diceRolls_12isv_99",
+	diceTypeGroup: "_diceTypeGroup_12isv_106",
+	diceGroupDisplay: "_diceGroupDisplay_12isv_113",
+	dieResult: "_dieResult_12isv_119",
+	dieShape: "_dieShape_12isv_129",
+	dieSymbols: "_dieSymbols_12isv_137",
+	rollSummary: "_rollSummary_12isv_149",
+	summaryItem: "_summaryItem_12isv_159",
+	symbol: "_symbol_12isv_168",
+	count: "_count_12isv_176",
+	success: "_success_12isv_182",
+	failure: "_failure_12isv_186",
+	advantage: "_advantage_12isv_190",
+	threat: "_threat_12isv_194",
+	triumph: "_triumph_12isv_198",
+	despair: "_despair_12isv_202"
 };
 // src/components/dice/DiceRollerDialog.tsx
 function ue({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
@@ -9642,7 +9632,9 @@ function ue({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
 			...t,
 			[e]: Math.max(0, t[e] - 1)
 		}));
-	};
+	}, c = () => {
+		r && r({ additionalDice: i });
+	}, l = (0, ne.useMemo)(() => " j ".repeat(i.boost), [i.boost]), u = (0, ne.useMemo)(() => " j ".repeat(i.setback), [i.setback]), d = (0, ne.useMemo)(() => " k ".repeat(i.challenge), [i.challenge]), f = (0, ne.useMemo)(() => " l ".repeat(i.difficulty), [i.difficulty]);
 	return /* @__PURE__ */ (0, w.jsxs)("div", {
 		className: T.diceRollerDialog,
 		children: [
@@ -9662,16 +9654,16 @@ function ue({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
 								label: "Boost Dice",
 								diceType: "boost",
 								value: i.boost,
+								displayValue: l,
 								onIncrement: o,
-								onDecrement: s,
-								diceInfo: "d6 (Blue)"
+								onDecrement: s
 							}), /* @__PURE__ */ (0, w.jsx)(le, {
 								label: "Setback Dice",
 								diceType: "setback",
 								value: i.setback,
+								displayValue: u,
 								onIncrement: o,
-								onDecrement: s,
-								diceInfo: "d6 (Black)"
+								onDecrement: s
 							})]
 						}),
 						/* @__PURE__ */ (0, w.jsxs)("div", {
@@ -9680,16 +9672,16 @@ function ue({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
 								label: "Difficulty Dice",
 								diceType: "difficulty",
 								value: i.difficulty,
+								displayValue: f,
 								onIncrement: o,
-								onDecrement: s,
-								diceInfo: "d8 (Purple)"
+								onDecrement: s
 							}), /* @__PURE__ */ (0, w.jsx)(le, {
 								label: "Challenge Dice",
 								diceType: "challenge",
 								value: i.challenge,
+								displayValue: d,
 								onIncrement: o,
-								onDecrement: s,
-								diceInfo: "d12 (Dark Red)"
+								onDecrement: s
 							})]
 						})
 					]
@@ -9699,9 +9691,7 @@ function ue({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
 				className: T.diceActions,
 				children: /* @__PURE__ */ (0, w.jsx)("button", {
 					className: T.btnPrimary,
-					onClick: () => {
-						r && r({ additionalDice: i });
-					},
+					onClick: c,
 					type: "button",
 					children: "Roll Dice"
 				})
@@ -10058,20 +10048,20 @@ function _e({ characteristics: e, characteristicNames: t, onUpdateField: n }) {
 	});
 }
 var ve = {
-	skillsTable: "_skillsTable_tn9hl_2",
-	skillTable: "_skillTable_tn9hl_22",
-	skillTableHeader: "_skillTableHeader_tn9hl_29",
-	skillName: "_skillName_tn9hl_51",
-	skillTableBody: "_skillTableBody_tn9hl_55",
-	skillNameClickable: "_skillNameClickable_tn9hl_60",
-	skillsTableHeader: "_skillsTableHeader_tn9hl_72",
-	customCategory: "_customCategory_tn9hl_80",
-	skillsTableActions: "_skillsTableActions_tn9hl_85",
-	skillBtnAdd: "_skillBtnAdd_tn9hl_90",
-	skillBtnRemove: "_skillBtnRemove_tn9hl_91",
-	skillRemoveDialogLabel: "_skillRemoveDialogLabel_tn9hl_116",
-	skillRemoveDialogSelect: "_skillRemoveDialogSelect_tn9hl_120",
-	skillRow: "_skillRow_tn9hl_138"
+	skillsTable: "_skillsTable_15bq5_2",
+	skillTable: "_skillTable_15bq5_22",
+	skillTableHeader: "_skillTableHeader_15bq5_29",
+	skillName: "_skillName_15bq5_51",
+	skillTableBody: "_skillTableBody_15bq5_55",
+	skillNameClickable: "_skillNameClickable_15bq5_60",
+	skillsTableHeader: "_skillsTableHeader_15bq5_72",
+	customCategory: "_customCategory_15bq5_80",
+	skillsTableActions: "_skillsTableActions_15bq5_90",
+	skillBtnAdd: "_skillBtnAdd_15bq5_95",
+	skillBtnRemove: "_skillBtnRemove_15bq5_96",
+	skillRemoveDialogLabel: "_skillRemoveDialogLabel_15bq5_126",
+	skillRemoveDialogSelect: "_skillRemoveDialogSelect_15bq5_130",
+	skillRow: "_skillRow_15bq5_148"
 };
 // src/components/skills/SkillTableHeader.tsx
 function ye({ isCustomKnowledge: e = !1 }) {
@@ -10123,17 +10113,17 @@ function xe({ proficiencyDice: e, abilityDice: t }) {
 	});
 }
 var Se = {
-	skillRow: "_skillRow_y2t44_2",
-	skillName: "_skillName_y2t44_25",
-	skillChar: "_skillChar_y2t44_30",
-	skillDice: "_skillDice_y2t44_37",
-	skillCareer: "_skillCareer_y2t44_41",
-	skillRank: "_skillRank_y2t44_45",
-	skillNameInput: "_skillNameInput_y2t44_51",
-	skillCharacteristicSelect: "_skillCharacteristicSelect_y2t44_74",
-	skillCareerCheckbox: "_skillCareerCheckbox_y2t44_100",
-	skillRankBox: "_skillRankBox_y2t44_108",
-	marked: "_marked_y2t44_124"
+	skillRow: "_skillRow_1vnee_2",
+	skillName: "_skillName_1vnee_25",
+	skillChar: "_skillChar_1vnee_30",
+	skillDice: "_skillDice_1vnee_37",
+	skillCareer: "_skillCareer_1vnee_41",
+	skillRank: "_skillRank_1vnee_45",
+	skillNameInput: "_skillNameInput_1vnee_51",
+	skillCharacteristicSelect: "_skillCharacteristicSelect_1vnee_74",
+	skillCareerCheckbox: "_skillCareerCheckbox_1vnee_100",
+	skillRankBox: "_skillRankBox_1vnee_108",
+	marked: "_marked_1vnee_124"
 };
 // src/components/skills/RankSelector.tsx
 function Ce({ rank: e, skillKey: t, category: n, onRankToggle: r }) {

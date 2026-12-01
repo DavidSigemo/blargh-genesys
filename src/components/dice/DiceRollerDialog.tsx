@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { BaseDicePool } from './BaseDicePool';
 import { AdditionalDiceModifier } from './AdditionalDiceModifier';
 import styles from './DiceRollerDialog.module.css';
@@ -23,14 +23,14 @@ export function DiceRollerDialog({
     challenge: 0,
   });
 
-  const incrementDice = (type: string) => {
+  const incrementDice = (type: "boost" | "setback" | "difficulty" | "challenge") => {
     setAdditionalDice((prev) => ({
       ...prev,
       [type]: prev[type as keyof typeof prev] + 1,
     }));
   };
 
-  const decrementDice = (type: string) => {
+  const decrementDice = (type: "boost" | "setback" | "difficulty" | "challenge") => {
     setAdditionalDice((prev) => ({
       ...prev,
       [type]: Math.max(0, prev[type as keyof typeof prev] - 1),
@@ -42,6 +42,22 @@ export function DiceRollerDialog({
       onRoll({ additionalDice });
     }
   };
+
+  const boostDieString = useMemo(() => {
+    return ' j '.repeat(additionalDice.boost);
+  }, [additionalDice.boost]);
+
+  const setbackDieString = useMemo(() => {
+    return ' j '.repeat(additionalDice.setback);
+  }, [additionalDice.setback]);
+
+  const challengeDieString = useMemo(() => {
+    return ' k '.repeat(additionalDice.challenge);
+  }, [additionalDice.challenge]);
+
+  const difficultyDieString = useMemo(() => {
+    return ' l '.repeat(additionalDice.difficulty);
+  }, [additionalDice.difficulty]);
 
   return (
     <div className={styles['diceRollerDialog']}>
@@ -57,17 +73,17 @@ export function DiceRollerDialog({
               label="Boost Dice"
               diceType="boost"
               value={additionalDice.boost}
+              displayValue={boostDieString}
               onIncrement={incrementDice}
               onDecrement={decrementDice}
-              diceInfo="d6 (Blue)"
             />
             <AdditionalDiceModifier
               label="Setback Dice"
               diceType="setback"
               value={additionalDice.setback}
+              displayValue={setbackDieString}
               onIncrement={incrementDice}
               onDecrement={decrementDice}
-              diceInfo="d6 (Black)"
             />
           </div>
 
@@ -76,17 +92,17 @@ export function DiceRollerDialog({
               label="Difficulty Dice"
               diceType="difficulty"
               value={additionalDice.difficulty}
+              displayValue={difficultyDieString}
               onIncrement={incrementDice}
               onDecrement={decrementDice}
-              diceInfo="d8 (Purple)"
             />
             <AdditionalDiceModifier
               label="Challenge Dice"
               diceType="challenge"
               value={additionalDice.challenge}
+              displayValue={challengeDieString}
               onIncrement={incrementDice}
               onDecrement={decrementDice}
-              diceInfo="d12 (Dark Red)"
             />
           </div>
         </div>

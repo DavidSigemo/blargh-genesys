@@ -1,21 +1,22 @@
 import styles from './AdditionalDiceModifier.module.css';
+import classNames from 'classnames';
 
 interface AdditionalDiceModifierProps {
   label: string;
-  diceType: string;
+  diceType: "boost" | "setback" | "difficulty" | "challenge";
   value: number;
-  onIncrement: (diceType: string) => void;
-  onDecrement: (diceType: string) => void;
-  diceInfo: string;
+  displayValue: string;
+  onIncrement: (diceType: "boost" | "setback" | "difficulty" | "challenge") => void;
+  onDecrement: (diceType: "boost" | "setback" | "difficulty" | "challenge") => void;
 }
 
 export function AdditionalDiceModifier({
   label,
   diceType,
   value,
+  displayValue,
   onIncrement,
   onDecrement,
-  diceInfo,
 }: AdditionalDiceModifierProps) {
   return (
     <div className={styles['diceModifier']}>
@@ -37,7 +38,7 @@ export function AdditionalDiceModifier({
           +
         </button>
       </div>
-      <span className={styles['diceInfo']}>{diceInfo}</span>
+      <span className={classNames(styles['diceInfo'], styles[diceType])}>{displayValue}</span>
     </div>
   );
 }
