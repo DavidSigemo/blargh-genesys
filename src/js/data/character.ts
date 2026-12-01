@@ -46,8 +46,6 @@ const SKILLS = {
   knowledge: [],
 };
 
-const CUSTOM_SKILLS: Array<{ name: string; characteristic: string }> = [];
-
 const CUSTOM_KNOWLEDGE_SKILLS: Array<{ name: string; characteristic: string }> = [
   { name: "Knowledge", characteristic: "intellect" },
 ];

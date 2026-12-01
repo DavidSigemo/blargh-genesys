@@ -9,6 +9,10 @@ declare global {
   const ChatMessage: any;
   const Dialog: any;
   const ActorSheet: any;
+  const Hooks: any;
+  const CONFIG: any;
+  const Actors: any;
+  const Handlebars: any;
 
   interface JQuery<TElement = HTMLElement> {
     find(selector: string): JQuery<TElement>;

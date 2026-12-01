@@ -1,10 +1,11 @@
-import { createApp, h } from "vue";
+import { createRoot } from "react-dom/client";
+import React from "react";
 import { DiceRoller, DiceRollerResult } from "../utils/dice-roller";
-import DiceRollerDialogComponent from "../../components/DiceRollerDialog.vue";
+import { DiceRollerDialog as DiceRollerDialogComponent } from "../../components/DiceRollerDialog";
 
 export class DiceRollerDialog extends Dialog {
   diceRoller: DiceRoller;
-  private vueApp: any = null;
+  private reactRoot: any = null;
 
   constructor(skillName: string, abilityDice: number, proficiencyDice: number) {
     const diceRoller = new DiceRoller(skillName, abilityDice, proficiencyDice);
@@ -37,7 +38,7 @@ export class DiceRollerDialog extends Dialog {
   activateListeners(html: any): void {
     super.activateListeners(html);
 
-    // Mount Vue component
+    // Mount React component
     const container = (html[0] || html) as HTMLElement;
     const mountPoint = container.querySelector("#dice-roller-mount");
     if (!mountPoint) return;
@@ -45,25 +46,23 @@ export class DiceRollerDialog extends Dialog {
     const diceRoller = this.diceRoller;
     const handleRoll = this._onRollDice.bind(this);
 
-    this.vueApp = createApp({
-      components: { DiceRollerDialogComponent },
-      render: () =>
-        h(DiceRollerDialogComponent, {
-          skillName: diceRoller.skillName,
-          proficiencyDice: diceRoller.baseDice.proficiency,
-          abilityDice: diceRoller.baseDice.ability,
-          onRoll: handleRoll,
-        }),
-    });
+    this.reactRoot = createRoot(mountPoint);
 
-    this.vueApp.mount(mountPoint);
+    this.reactRoot.render(
+      React.createElement(DiceRollerDialogComponent, {
+        skillName: diceRoller.skillName,
+        proficiencyDice: diceRoller.baseDice.proficiency,
+        abilityDice: diceRoller.baseDice.ability,
+        onRoll: handleRoll,
+      })
+    );
   }
 
   close(options = {}): Promise<void> {
-    // Clean up Vue instance
-    if (this.vueApp) {
-      this.vueApp.unmount();
-      this.vueApp = null;
+    // Clean up React root
+    if (this.reactRoot) {
+      this.reactRoot.unmount();
+      this.reactRoot = null;
     }
 
     return super.close(options);

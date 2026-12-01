@@ -1,9 +1,10 @@
-import { createApp, h } from "vue";
+import { createRoot } from "react-dom/client";
+import React from "react";
 import { DiceRollerDialog } from "../dialogs/dice-roller";
-import CharacterSheet from "../../components/CharacterSheet.vue";
+import { CharacterSheet } from "../../components/CharacterSheet";
 
 export class GenesysCharacterSheet extends ActorSheet {
-  private vueApp: any = null;
+  private reactRoot: any = null;
 
   static get defaultOptions(): any {
     return foundry.utils.mergeObject(super.defaultOptions, {
@@ -27,10 +28,10 @@ export class GenesysCharacterSheet extends ActorSheet {
   }
 
   async render(force = false, options = {}): Promise<string | void> {
-    // Clean up previous Vue instance if it exists
-    if (this.vueApp) {
-      this.vueApp.unmount();
-      this.vueApp = null;
+    // Clean up previous React root if it exists
+    if (this.reactRoot) {
+      this.reactRoot.unmount();
+      this.reactRoot = null;
     }
 
     return super.render(force, options);
@@ -39,7 +40,6 @@ export class GenesysCharacterSheet extends ActorSheet {
   activateListeners(html: any): void {
     super.activateListeners(html);
 
-    // Store the form reference and mount Vue
     const container = (html[0] || html) as HTMLElement;
     let form = container.querySelector("form") as HTMLFormElement;
     if (!form && container.tagName === "FORM") {
@@ -51,7 +51,7 @@ export class GenesysCharacterSheet extends ActorSheet {
       return;
     }
 
-    console.log("Character Sheet | Mounting Vue app");
+    console.log("Character Sheet | Mounting React app");
 
     const actor = this.actor;
     const handleUpdateField = this.handleUpdateField.bind(this);
@@ -59,30 +59,22 @@ export class GenesysCharacterSheet extends ActorSheet {
     const handleAddSkill = this.handleAddSkill.bind(this);
     const handleRemoveSkill = this.handleRemoveSkill.bind(this);
 
-    // Create a wrapper div to mount Vue into
+    // Create a wrapper div to mount React into
     const wrapper = document.createElement("div");
-    wrapper.id = "vue-app-container";
+    wrapper.id = "react-app-container";
     form.appendChild(wrapper);
 
-    this.vueApp = createApp({
-      render: () =>
-        h(CharacterSheet, {
-          actor: actor,
-          onUpdateField: handleUpdateField,
-          onOpenRoller: handleOpenRoller,
-          onAddSkill: handleAddSkill,
-          onRemoveSkill: handleRemoveSkill,
-        }),
-      data() {
-        return { actor };
-      },
-    });
+    this.reactRoot = createRoot(wrapper);
 
-    this.vueApp.config.errorHandler = (err: any) => {
-      console.error("Vue error:", err);
-    };
-
-    this.vueApp.mount(wrapper);
+    this.reactRoot.render(
+      React.createElement(CharacterSheet, {
+        actor: actor,
+        onUpdateField: handleUpdateField,
+        onOpenRoller: handleOpenRoller,
+        onAddSkill: handleAddSkill,
+        onRemoveSkill: handleRemoveSkill,
+      })
+    );
   }
 
   private handleUpdateField(payload: {
