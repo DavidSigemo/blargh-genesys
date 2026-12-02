@@ -26,15 +26,19 @@ export function CharacterHeader({ actor, system, onUpdateField }: CharacterHeade
     <div className={styles['sheetHeader']}>
       <div className={styles['headerRow']}>
         <div className={styles['formGroup']}>
-          <label htmlFor="name">Character Name</label>
-          <input type="text" id="name" name="name" value={actor.name} onChange={(e) => handleChange('name', e)} />
+          <label htmlFor="charName">Character Name</label>
+          <input
+            type="text"
+            id="charName"
+            value={system.charName}
+            onChange={(e) => handleChange('system.charName', e)}
+          />
         </div>
         <div className={styles['formGroup']}>
           <label htmlFor="species">Species/Archetype</label>
           <input
             type="text"
             id="species"
-            name="system.species"
             value={system.species}
             onChange={(e) => handleChange('system.species', e)}
           />
@@ -44,7 +48,6 @@ export function CharacterHeader({ actor, system, onUpdateField }: CharacterHeade
           <input
             type="text"
             id="career"
-            name="system.career"
             value={system.career}
             onChange={(e) => handleChange('system.career', e)}
           />
@@ -54,7 +57,6 @@ export function CharacterHeader({ actor, system, onUpdateField }: CharacterHeade
           <input
             type="text"
             id="player"
-            name="system.player"
             value={system.player}
             onChange={(e) => handleChange('system.player', e)}
           />

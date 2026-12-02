@@ -93,8 +93,10 @@ export class GenesysCharacterData extends (foundry as any).abstract.TypeDataMode
     const fields = (foundry as any).data.fields;
     return {
       // Character Info
+      charName: new fields.StringField({ initial: "" }),
       species: new fields.StringField({ initial: "" }),
       career: new fields.StringField({ initial: "" }),
+      player: new fields.StringField({ initial: "" }),
 
       // Defense & Health
       soakValue: new fields.NumberField({ initial: 0, min: 0 }),

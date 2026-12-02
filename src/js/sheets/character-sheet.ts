@@ -28,12 +28,16 @@ export class GenesysCharacterSheet extends ActorSheet {
   }
 
   async render(force = false, options = {}): Promise<string | void> {
-    // Clean up previous React root if it exists
-    if (this.reactRoot) {
-      this.reactRoot.unmount();
-      this.reactRoot = null;
+    // For data updates (not forced renders), skip HTML regeneration to preserve React app
+    // Only regenerate HTML on forced renders or initial render
+    if (!force && this.element && this.element.length > 0) {
+      console.log("Character Sheet | Skipping HTML regeneration for data update");
+      // Update React component with new actor data
+      this.activateListeners(this.element);
+      return;
     }
 
+    // For initial render or forced refresh, allow super.render() but don't unmount React
     return super.render(force, options);
   }
 
@@ -51,7 +55,18 @@ export class GenesysCharacterSheet extends ActorSheet {
       return;
     }
 
-    console.log("Character Sheet | Mounting React app");
+    // Check if wrapper already exists
+    let wrapper = form.querySelector("#react-app-container") as HTMLElement;
+
+    if (!wrapper) {
+      console.log("Character Sheet | Creating React wrapper");
+      wrapper = document.createElement("div");
+      wrapper.id = "react-app-container";
+      form.appendChild(wrapper);
+      this.reactRoot = createRoot(wrapper);
+    } else {
+      console.log("Character Sheet | Reusing existing React wrapper");
+    }
 
     const actor = this.actor;
     const handleUpdateField = this.handleUpdateField.bind(this);
@@ -59,14 +74,8 @@ export class GenesysCharacterSheet extends ActorSheet {
     const handleAddSkill = this.handleAddSkill.bind(this);
     const handleRemoveSkill = this.handleRemoveSkill.bind(this);
 
-    // Create a wrapper div to mount React into
-    const wrapper = document.createElement("div");
-    wrapper.id = "react-app-container";
-    form.appendChild(wrapper);
-
-    this.reactRoot = createRoot(wrapper);
-
-    this.reactRoot.render(
+    // Always re-render with updated props
+    this.reactRoot!.render(
       React.createElement(CharacterSheet, {
         actor: actor,
         onUpdateField: handleUpdateField,

@@ -200,8 +200,10 @@ var m = class extends foundry.abstract.TypeDataModel {
 	static defineSchema() {
 		let e = foundry.data.fields;
 		return {
+			charName: new e.StringField({ initial: "" }),
 			species: new e.StringField({ initial: "" }),
 			career: new e.StringField({ initial: "" }),
+			player: new e.StringField({ initial: "" }),
 			soakValue: new e.NumberField({
 				initial: 0,
 				min: 0
@@ -9487,15 +9489,15 @@ var m = class extends foundry.abstract.TypeDataModel {
 		}) : window.classNames = r;
 	})();
 })))(), 1), C = {
-	baseDice: "_baseDice_1qjev_2",
-	diceRow: "_diceRow_1qjev_10",
-	diceGroup: "_diceGroup_1qjev_21",
-	diceDisplay: "_diceDisplay_1qjev_40",
-	proficiencyDisplay: "_proficiencyDisplay_1qjev_50",
-	abilityDisplay: "_abilityDisplay_1qjev_53",
-	dieIcon: "_dieIcon_1qjev_56",
-	dieProficiency: "_dieProficiency_1qjev_65",
-	dieAbility: "_dieAbility_1qjev_69"
+	baseDice: "_baseDice_w281q_3",
+	diceRow: "_diceRow_w281q_19",
+	diceGroup: "_diceGroup_w281q_41",
+	diceDisplay: "_diceDisplay_w281q_79",
+	proficiencyDisplay: "_proficiencyDisplay_w281q_99",
+	abilityDisplay: "_abilityDisplay_w281q_105",
+	dieIcon: "_dieIcon_w281q_111",
+	dieProficiency: "_dieProficiency_w281q_129",
+	dieAbility: "_dieAbility_w281q_137"
 }, oe = /* @__PURE__ */ o(((e) => {
 	var t = Symbol.for("react.transitional.element");
 	function n(e, n, r) {
@@ -9591,29 +9593,29 @@ function le({ label: e, diceType: t, value: n, displayValue: r, onIncrement: i, 
 	});
 }
 var T = {
-	diceRollerDialog: "_diceRollerDialog_12isv_2",
-	diceRow: "_diceRow_12isv_31",
-	diceConfiguration: "_diceConfiguration_12isv_42",
-	diceActions: "_diceActions_12isv_46",
-	btn: "_btn_12isv_53",
-	btnPrimary: "_btnPrimary_12isv_72",
-	diceResults: "_diceResults_12isv_91",
-	diceRolls: "_diceRolls_12isv_99",
-	diceTypeGroup: "_diceTypeGroup_12isv_106",
-	diceGroupDisplay: "_diceGroupDisplay_12isv_113",
-	dieResult: "_dieResult_12isv_119",
-	dieShape: "_dieShape_12isv_129",
-	dieSymbols: "_dieSymbols_12isv_137",
-	rollSummary: "_rollSummary_12isv_149",
-	summaryItem: "_summaryItem_12isv_159",
-	symbol: "_symbol_12isv_168",
-	count: "_count_12isv_176",
-	success: "_success_12isv_182",
-	failure: "_failure_12isv_186",
-	advantage: "_advantage_12isv_190",
-	threat: "_threat_12isv_194",
-	triumph: "_triumph_12isv_198",
-	despair: "_despair_12isv_202"
+	diceRollerDialog: "_diceRollerDialog_kvoqf_3",
+	diceRow: "_diceRow_kvoqf_61",
+	diceConfiguration: "_diceConfiguration_kvoqf_83",
+	diceActions: "_diceActions_kvoqf_91",
+	btn: "_btn_kvoqf_105",
+	btnPrimary: "_btnPrimary_kvoqf_143",
+	diceResults: "_diceResults_kvoqf_181",
+	diceRolls: "_diceRolls_kvoqf_197",
+	diceTypeGroup: "_diceTypeGroup_kvoqf_211",
+	diceGroupDisplay: "_diceGroupDisplay_kvoqf_225",
+	dieResult: "_dieResult_kvoqf_237",
+	dieShape: "_dieShape_kvoqf_257",
+	dieSymbols: "_dieSymbols_kvoqf_273",
+	rollSummary: "_rollSummary_kvoqf_297",
+	summaryItem: "_summaryItem_kvoqf_317",
+	symbol: "_symbol_kvoqf_335",
+	count: "_count_kvoqf_351",
+	success: "_success_kvoqf_363",
+	failure: "_failure_kvoqf_371",
+	advantage: "_advantage_kvoqf_379",
+	threat: "_threat_kvoqf_387",
+	triumph: "_triumph_kvoqf_395",
+	despair: "_despair_kvoqf_403"
 };
 // src/components/dice/DiceRollerDialog.tsx
 function ue({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
@@ -9810,11 +9812,11 @@ var de = class extends Dialog {
 		});
 	}
 }, fe = {
-	genesysCharacterSheet: "_genesysCharacterSheet_kdd0g_3",
-	sheetHeader: "_sheetHeader_kdd0g_13",
-	headerRow: "_headerRow_kdd0g_19",
-	formGroup: "_formGroup_kdd0g_26",
-	sheetBody: "_sheetBody_kdd0g_58"
+	genesysCharacterSheet: "_genesysCharacterSheet_1vmwy_5",
+	sheetHeader: "_sheetHeader_1vmwy_25",
+	headerRow: "_headerRow_1vmwy_37",
+	formGroup: "_formGroup_1vmwy_51",
+	sheetBody: "_sheetBody_1vmwy_115"
 };
 // src/components/character/CharacterHeader.tsx
 function pe({ actor: e, system: t, onUpdateField: n }) {
@@ -9832,14 +9834,13 @@ function pe({ actor: e, system: t, onUpdateField: n }) {
 				/* @__PURE__ */ (0, w.jsxs)("div", {
 					className: fe.formGroup,
 					children: [/* @__PURE__ */ (0, w.jsx)("label", {
-						htmlFor: "name",
+						htmlFor: "charName",
 						children: "Character Name"
 					}), /* @__PURE__ */ (0, w.jsx)("input", {
 						type: "text",
-						id: "name",
-						name: "name",
-						value: e.name,
-						onChange: (e) => r("name", e)
+						id: "charName",
+						value: t.charName,
+						onChange: (e) => r("system.charName", e)
 					})]
 				}),
 				/* @__PURE__ */ (0, w.jsxs)("div", {
@@ -9850,7 +9851,6 @@ function pe({ actor: e, system: t, onUpdateField: n }) {
 					}), /* @__PURE__ */ (0, w.jsx)("input", {
 						type: "text",
 						id: "species",
-						name: "system.species",
 						value: t.species,
 						onChange: (e) => r("system.species", e)
 					})]
@@ -9863,7 +9863,6 @@ function pe({ actor: e, system: t, onUpdateField: n }) {
 					}), /* @__PURE__ */ (0, w.jsx)("input", {
 						type: "text",
 						id: "career",
-						name: "system.career",
 						value: t.career,
 						onChange: (e) => r("system.career", e)
 					})]
@@ -9876,7 +9875,6 @@ function pe({ actor: e, system: t, onUpdateField: n }) {
 					}), /* @__PURE__ */ (0, w.jsx)("input", {
 						type: "text",
 						id: "player",
-						name: "system.player",
 						value: t.player,
 						onChange: (e) => r("system.player", e)
 					})]
@@ -10529,7 +10527,8 @@ var ke = class extends ActorSheet {
 		return t.system = this.actor.system, t.actor = this.actor, t;
 	}
 	async render(e = !1, t = {}) {
-		return this.reactRoot &&= (this.reactRoot.unmount(), null), super.render(e, t);
+		if (!e && this.element && this.element.length > 0) console.log("Character Sheet | Skipping HTML regeneration for data update"), this.activateListeners(this.element);
+		else return super.render(e, t);
 	}
 	activateListeners(e) {
 		super.activateListeners(e);
@@ -10538,14 +10537,15 @@ var ke = class extends ActorSheet {
 			console.error("Character Sheet | No form found");
 			return;
 		}
-		console.log("Character Sheet | Mounting React app");
-		let r = this.actor, i = this.handleUpdateField.bind(this), a = this.handleOpenRoller.bind(this), o = this.handleAddSkill.bind(this), s = this.handleRemoveSkill.bind(this), c = document.createElement("div");
-		c.id = "react-app-container", n.appendChild(c), this.reactRoot = (0, re.createRoot)(c), this.reactRoot.render(ne.createElement(k, {
-			actor: r,
-			onUpdateField: i,
-			onOpenRoller: a,
-			onAddSkill: o,
-			onRemoveSkill: s
+		let r = n.querySelector("#react-app-container");
+		r ? console.log("Character Sheet | Reusing existing React wrapper") : (console.log("Character Sheet | Creating React wrapper"), r = document.createElement("div"), r.id = "react-app-container", n.appendChild(r), this.reactRoot = (0, re.createRoot)(r));
+		let i = this.actor, a = this.handleUpdateField.bind(this), o = this.handleOpenRoller.bind(this), s = this.handleAddSkill.bind(this), c = this.handleRemoveSkill.bind(this);
+		this.reactRoot.render(ne.createElement(k, {
+			actor: i,
+			onUpdateField: a,
+			onOpenRoller: o,
+			onAddSkill: s,
+			onRemoveSkill: c
 		}));
 	}
 	handleUpdateField(e) {
