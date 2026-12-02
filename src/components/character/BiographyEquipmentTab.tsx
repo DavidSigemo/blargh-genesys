@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import styles from './BiographyEquipmentTab.module.css';
 
 interface Actor {
@@ -38,9 +38,10 @@ interface Actor {
 interface BiographyEquipmentTabProps {
   actor: Actor;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
+  onEditImage?: (fieldPath: string) => Promise<void>;
 }
 
-export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipmentTabProps) {
+export function BiographyEquipmentTab({ actor, onUpdateField, onEditImage }: BiographyEquipmentTabProps) {
   const biography = actor.system.biography || {};
   const motivations = biography.motivations || {};
   const description = biography.description || {};
@@ -70,20 +71,6 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
     onUpdateField({ fieldPath, value });
   };
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const base64 = event.target?.result as string;
-        handleUpdateField('system.biography.illustration', base64);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const system = actor.system || {};
-
   return (
     <div className={styles['biographyContainer']}>
       {/* Motivations Section */}
@@ -101,7 +88,7 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
                 data-input-id={`motivations-${motivation}-title`}
                 value={motivations[motivation as keyof typeof motivations]?.title || ''}
                 onChange={(e) => {
-                  focusedInputRef.current = { id: `motivations-${motivation}-title`, selectionStart: e.currentTarget.selectionStart };
+                  focusedInputRef.current = { id: `motivations-${motivation}-title`, selectionStart: e.currentTarget.selectionStart ?? 0 };
                   handleUpdateField(`system.biography.motivations.${motivation}.title`, e.target.value);
                 }}
                 placeholder={`Enter ${motivation}...`}
@@ -111,7 +98,7 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
                 data-input-id={`motivations-${motivation}-description`}
                 value={motivations[motivation as keyof typeof motivations]?.description || ''}
                 onChange={(e) => {
-                  focusedInputRef.current = { id: `motivations-${motivation}-description`, selectionStart: e.currentTarget.selectionStart };
+                  focusedInputRef.current = { id: `motivations-${motivation}-description`, selectionStart: e.currentTarget.selectionStart ?? 0 };
                   handleUpdateField(`system.biography.motivations.${motivation}.description`, e.target.value);
                 }}
                 placeholder={`Describe your ${motivation}...`}
@@ -129,12 +116,21 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
           {biography.illustration && (
             <img src={biography.illustration} alt="Character" className={styles['illustrationImage']} />
           )}
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageUpload}
-            className={styles['fileInput']}
-          />
+          <button
+            type="button"
+            onClick={() => onEditImage?.('system.biography.illustration')}
+            style={{
+              padding: '8px 15px',
+              background: '#505050',
+              border: '1px solid #606060',
+              color: '#e0e0e0',
+              borderRadius: '3px',
+              cursor: 'pointer',
+              fontWeight: 600
+            }}
+          >
+            Browse Image
+          </button>
         </div>
       </div>
 
@@ -158,7 +154,7 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
                 data-input-id={`description-${field.key}`}
                 value={description[field.key as keyof typeof description] || ''}
                 onChange={(e) => {
-                  focusedInputRef.current = { id: `description-${field.key}`, selectionStart: e.currentTarget.selectionStart };
+                  focusedInputRef.current = { id: `description-${field.key}`, selectionStart: e.currentTarget.selectionStart ?? 0 };
                   handleUpdateField(`system.biography.description.${field.key}`, e.target.value);
                 }}
                 placeholder={`Enter ${field.label.toLowerCase()}...`}
@@ -173,8 +169,7 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
             data-input-id="description-notableFeatures"
             value={description.notableFeatures || ''}
             onChange={(e) => {
-              focusedInputRef.current = { id: 'description-notableFeatures', selectionStart: e.currentTarget.selectionStart };
-              e.currentTarget.focus();
+              focusedInputRef.current = { id: 'description-notableFeatures', selectionStart: e.currentTarget.selectionStart ?? 0 };
               handleUpdateField('system.biography.description.notableFeatures', e.target.value);
             }}
             placeholder="Describe any notable features..."
@@ -192,7 +187,6 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
           value={biography.archetypeAbilities || ''}
           onChange={(e) => {
             focusedInputRef.current = { id: 'archetypeAbilities', selectionStart: e.currentTarget.selectionStart };
-            e.currentTarget.focus();
             handleUpdateField('system.biography.archetypeAbilities', e.target.value);
           }}
           placeholder="Describe your archetype or species abilities..."
@@ -211,8 +205,7 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
             data-input-id="equipment-money"
             value={equipment.money || ''}
             onChange={(e) => {
-              focusedInputRef.current = { id: 'equipment-money', selectionStart: e.currentTarget.selectionStart };
-              e.currentTarget.focus();
+              focusedInputRef.current = { id: 'equipment-money', selectionStart: e.currentTarget.selectionStart ?? 0 };
               handleUpdateField('system.biography.equipment.money', e.target.value);
             }}
             placeholder="Enter amount..."
@@ -225,8 +218,7 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
             data-input-id="equipment-weaponsArmor"
             value={equipment.weaponsArmor || ''}
             onChange={(e) => {
-              focusedInputRef.current = { id: 'equipment-weaponsArmor', selectionStart: e.currentTarget.selectionStart };
-              e.currentTarget.focus();
+              focusedInputRef.current = { id: 'equipment-weaponsArmor', selectionStart: e.currentTarget.selectionStart ?? 0 };
               handleUpdateField('system.biography.equipment.weaponsArmor', e.target.value);
             }}
             placeholder="List your weapons and armor..."
@@ -240,8 +232,7 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
             data-input-id="equipment-personalGear"
             value={equipment.personalGear || ''}
             onChange={(e) => {
-              focusedInputRef.current = { id: 'equipment-personalGear', selectionStart: e.currentTarget.selectionStart };
-              e.currentTarget.focus();
+              focusedInputRef.current = { id: 'equipment-personalGear', selectionStart: e.currentTarget.selectionStart ?? 0 };
               handleUpdateField('system.biography.equipment.personalGear', e.target.value);
             }}
             placeholder="List your personal gear..."
@@ -280,7 +271,7 @@ export function BiographyEquipmentTab({ actor, onUpdateField }: BiographyEquipme
                 data-input-id={`injury-result-${index}`}
                 value={injury.result || ''}
                 onChange={(e) => {
-                  focusedInputRef.current = { id: `injury-result-${index}`, selectionStart: e.currentTarget.selectionStart };
+                  focusedInputRef.current = { id: `injury-result-${index}`, selectionStart: e.currentTarget.selectionStart ?? 0 };
                   const updated = [...criticalInjuries];
                   updated[index].result = e.target.value;
                   handleUpdateField('system.biography.criticalInjuries', updated);

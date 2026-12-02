@@ -10465,8 +10465,8 @@ var k = {
 	checkbox: "_checkbox_1q2z8_363"
 };
 // src/components/character/BiographyEquipmentTab.tsx
-function A({ actor: e, onUpdateField: t }) {
-	let n = e.system.biography || {}, r = n.motivations || {}, i = n.description || {}, a = n.equipment || {}, o = n.criticalInjuries || [
+function A({ actor: e, onUpdateField: t, onEditImage: n }) {
+	let r = e.system.biography || {}, i = r.motivations || {}, a = r.description || {}, o = r.equipment || {}, s = r.criticalInjuries || [
 		{
 			severity: 1,
 			result: ""
@@ -10483,22 +10483,22 @@ function A({ actor: e, onUpdateField: t }) {
 			severity: 4,
 			result: ""
 		}
-	], s = (0, ne.useRef)(null);
+	], c = (0, ne.useRef)(null);
 	(0, ne.useEffect)(() => {
-		if (s.current) {
-			let e = document.querySelector(`[data-input-id="${s.current.id}"]`);
+		if (c.current) {
+			let e = document.querySelector(`[data-input-id="${c.current.id}"]`);
 			e && setTimeout(() => {
-				e.focus(), e.setSelectionRange(s.current.selectionStart, s.current.selectionStart);
+				e.focus(), e.setSelectionRange(c.current.selectionStart, c.current.selectionStart);
 			}, 0);
 		}
 	});
-	let c = (e, n) => {
+	let l = (e, n) => {
 		t({
 			fieldPath: e,
 			value: n
 		});
 	};
-	return e.system, /* @__PURE__ */ (0, w.jsxs)("div", {
+	return /* @__PURE__ */ (0, w.jsxs)("div", {
 		className: k.biographyContainer,
 		children: [
 			/* @__PURE__ */ (0, w.jsxs)("div", {
@@ -10524,24 +10524,24 @@ function A({ actor: e, onUpdateField: t }) {
 								type: "text",
 								className: k.input,
 								"data-input-id": `motivations-${e}-title`,
-								value: r[e]?.title || "",
+								value: i[e]?.title || "",
 								onChange: (t) => {
-									s.current = {
+									c.current = {
 										id: `motivations-${e}-title`,
-										selectionStart: t.currentTarget.selectionStart
-									}, c(`system.biography.motivations.${e}.title`, t.target.value);
+										selectionStart: t.currentTarget.selectionStart ?? 0
+									}, l(`system.biography.motivations.${e}.title`, t.target.value);
 								},
 								placeholder: `Enter ${e}...`
 							}),
 							/* @__PURE__ */ (0, w.jsx)("textarea", {
 								className: k.textarea,
 								"data-input-id": `motivations-${e}-description`,
-								value: r[e]?.description || "",
+								value: i[e]?.description || "",
 								onChange: (t) => {
-									s.current = {
+									c.current = {
 										id: `motivations-${e}-description`,
-										selectionStart: t.currentTarget.selectionStart
-									}, c(`system.biography.motivations.${e}.description`, t.target.value);
+										selectionStart: t.currentTarget.selectionStart ?? 0
+									}, l(`system.biography.motivations.${e}.description`, t.target.value);
 								},
 								placeholder: `Describe your ${e}...`,
 								rows: 3
@@ -10557,24 +10557,23 @@ function A({ actor: e, onUpdateField: t }) {
 					children: "Character Illustration"
 				}), /* @__PURE__ */ (0, w.jsxs)("div", {
 					className: k.illustrationContainer,
-					children: [n.illustration && /* @__PURE__ */ (0, w.jsx)("img", {
-						src: n.illustration,
+					children: [r.illustration && /* @__PURE__ */ (0, w.jsx)("img", {
+						src: r.illustration,
 						alt: "Character",
 						className: k.illustrationImage
-					}), /* @__PURE__ */ (0, w.jsx)("input", {
-						type: "file",
-						accept: "image/*",
-						onChange: (e) => {
-							let t = e.target.files?.[0];
-							if (t) {
-								let e = new FileReader();
-								e.onload = (e) => {
-									let t = e.target?.result;
-									c("system.biography.illustration", t);
-								}, e.readAsDataURL(t);
-							}
+					}), /* @__PURE__ */ (0, w.jsx)("button", {
+						type: "button",
+						onClick: () => n?.("system.biography.illustration"),
+						style: {
+							padding: "8px 15px",
+							background: "#505050",
+							border: "1px solid #606060",
+							color: "#e0e0e0",
+							borderRadius: "3px",
+							cursor: "pointer",
+							fontWeight: 600
 						},
-						className: k.fileInput
+						children: "Browse Image"
 					})]
 				})]
 			}),
@@ -10621,12 +10620,12 @@ function A({ actor: e, onUpdateField: t }) {
 								type: "text",
 								className: k.input,
 								"data-input-id": `description-${e.key}`,
-								value: i[e.key] || "",
+								value: a[e.key] || "",
 								onChange: (t) => {
-									s.current = {
+									c.current = {
 										id: `description-${e.key}`,
-										selectionStart: t.currentTarget.selectionStart
-									}, c(`system.biography.description.${e.key}`, t.target.value);
+										selectionStart: t.currentTarget.selectionStart ?? 0
+									}, l(`system.biography.description.${e.key}`, t.target.value);
 								},
 								placeholder: `Enter ${e.label.toLowerCase()}...`
 							})]
@@ -10640,12 +10639,12 @@ function A({ actor: e, onUpdateField: t }) {
 						}), /* @__PURE__ */ (0, w.jsx)("textarea", {
 							className: k.textarea,
 							"data-input-id": "description-notableFeatures",
-							value: i.notableFeatures || "",
+							value: a.notableFeatures || "",
 							onChange: (e) => {
-								s.current = {
+								c.current = {
 									id: "description-notableFeatures",
-									selectionStart: e.currentTarget.selectionStart
-								}, e.currentTarget.focus(), c("system.biography.description.notableFeatures", e.target.value);
+									selectionStart: e.currentTarget.selectionStart ?? 0
+								}, l("system.biography.description.notableFeatures", e.target.value);
 							},
 							placeholder: "Describe any notable features...",
 							rows: 4
@@ -10661,12 +10660,12 @@ function A({ actor: e, onUpdateField: t }) {
 				}), /* @__PURE__ */ (0, w.jsx)("textarea", {
 					className: k.textarea,
 					"data-input-id": "archetypeAbilities",
-					value: n.archetypeAbilities || "",
+					value: r.archetypeAbilities || "",
 					onChange: (e) => {
-						s.current = {
+						c.current = {
 							id: "archetypeAbilities",
 							selectionStart: e.currentTarget.selectionStart
-						}, e.currentTarget.focus(), c("system.biography.archetypeAbilities", e.target.value);
+						}, l("system.biography.archetypeAbilities", e.target.value);
 					},
 					placeholder: "Describe your archetype or species abilities...",
 					rows: 5
@@ -10688,12 +10687,12 @@ function A({ actor: e, onUpdateField: t }) {
 							type: "text",
 							className: k.input,
 							"data-input-id": "equipment-money",
-							value: a.money || "",
+							value: o.money || "",
 							onChange: (e) => {
-								s.current = {
+								c.current = {
 									id: "equipment-money",
-									selectionStart: e.currentTarget.selectionStart
-								}, e.currentTarget.focus(), c("system.biography.equipment.money", e.target.value);
+									selectionStart: e.currentTarget.selectionStart ?? 0
+								}, l("system.biography.equipment.money", e.target.value);
 							},
 							placeholder: "Enter amount..."
 						})]
@@ -10706,12 +10705,12 @@ function A({ actor: e, onUpdateField: t }) {
 						}), /* @__PURE__ */ (0, w.jsx)("textarea", {
 							className: k.textarea,
 							"data-input-id": "equipment-weaponsArmor",
-							value: a.weaponsArmor || "",
+							value: o.weaponsArmor || "",
 							onChange: (e) => {
-								s.current = {
+								c.current = {
 									id: "equipment-weaponsArmor",
-									selectionStart: e.currentTarget.selectionStart
-								}, e.currentTarget.focus(), c("system.biography.equipment.weaponsArmor", e.target.value);
+									selectionStart: e.currentTarget.selectionStart ?? 0
+								}, l("system.biography.equipment.weaponsArmor", e.target.value);
 							},
 							placeholder: "List your weapons and armor...",
 							rows: 5
@@ -10725,12 +10724,12 @@ function A({ actor: e, onUpdateField: t }) {
 						}), /* @__PURE__ */ (0, w.jsx)("textarea", {
 							className: k.textarea,
 							"data-input-id": "equipment-personalGear",
-							value: a.personalGear || "",
+							value: o.personalGear || "",
 							onChange: (e) => {
-								s.current = {
+								c.current = {
 									id: "equipment-personalGear",
-									selectionStart: e.currentTarget.selectionStart
-								}, e.currentTarget.focus(), c("system.biography.equipment.personalGear", e.target.value);
+									selectionStart: e.currentTarget.selectionStart ?? 0
+								}, l("system.biography.equipment.personalGear", e.target.value);
 							},
 							placeholder: "List your personal gear...",
 							rows: 5
@@ -10754,7 +10753,7 @@ function A({ actor: e, onUpdateField: t }) {
 							className: k.injuryHeader,
 							children: "Result"
 						}),
-						o.map((e, t) => /* @__PURE__ */ (0, w.jsxs)("div", {
+						s.map((e, t) => /* @__PURE__ */ (0, w.jsxs)("div", {
 							className: k.injuryRow,
 							children: [/* @__PURE__ */ (0, w.jsx)("div", {
 								className: k.severityCheckboxes,
@@ -10769,8 +10768,8 @@ function A({ actor: e, onUpdateField: t }) {
 										type: "checkbox",
 										checked: e.severity === n,
 										onChange: () => {
-											let e = [...o];
-											e[t].severity = n, c("system.biography.criticalInjuries", e);
+											let e = [...s];
+											e[t].severity = n, l("system.biography.criticalInjuries", e);
 										}
 									}), n]
 								}, n))
@@ -10780,12 +10779,12 @@ function A({ actor: e, onUpdateField: t }) {
 								"data-input-id": `injury-result-${t}`,
 								value: e.result || "",
 								onChange: (e) => {
-									s.current = {
+									c.current = {
 										id: `injury-result-${t}`,
-										selectionStart: e.currentTarget.selectionStart
+										selectionStart: e.currentTarget.selectionStart ?? 0
 									};
-									let n = [...o];
-									n[t].result = e.target.value, c("system.biography.criticalInjuries", n);
+									let n = [...s];
+									n[t].result = e.target.value, l("system.biography.criticalInjuries", n);
 								},
 								placeholder: "Enter injury result..."
 							})]
@@ -10814,34 +10813,34 @@ function Oe(e, t) {
 	}), n;
 }
 // src/components/character/CharacterSheet.tsx
-function ke({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemoveSkill: i }) {
-	let [a, o] = (0, ne.useState)(() => localStorage.getItem("characterSheetActiveTab") || "stats"), s = (e) => {
-		o(e), localStorage.setItem("characterSheetActiveTab", e);
-	}, c = [
+function ke({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemoveSkill: i, onEditImage: a }) {
+	let [o, s] = (0, ne.useState)(() => localStorage.getItem("characterSheetActiveTab") || "stats"), c = (e) => {
+		s(e), localStorage.setItem("characterSheetActiveTab", e);
+	}, l = [
 		"brawn",
 		"agility",
 		"intellect",
 		"cunning",
 		"willpower",
 		"presence"
-	], l = e.system || {};
+	], u = e.system || {};
 	console.log("CharacterSheet rendering, actor:", e);
-	let u = Oe(l.skills || {}, l.characteristics || {}), d = {
-		general: u.general || {},
-		magic: u.magic || {},
-		combat: u.combat || {},
-		social: u.social || {},
-		customKnowledge: u.customKnowledge || {},
-		custom: u.custom || {}
-	}, f = (e) => {
+	let d = Oe(u.skills || {}, u.characteristics || {}), f = {
+		general: d.general || {},
+		magic: d.magic || {},
+		combat: d.combat || {},
+		social: d.social || {},
+		customKnowledge: d.customKnowledge || {},
+		custom: d.custom || {}
+	}, p = (e) => {
 		t(e);
-	}, p = (e, n, r) => {
+	}, m = (e, n, r) => {
 		t({
 			fieldPath: `system.skills.${r}.${e}.rank`,
 			value: n + 1,
 			isRankToggle: !0
 		});
-	}, m = (e, t, r, i) => {
+	}, h = (e, t, r, i) => {
 		let a = i || r;
 		n({
 			skillName: e.name,
@@ -10849,13 +10848,13 @@ function ke({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 			proficiencyDice: e.proficiencyDice,
 			abilityDice: e.abilityDice
 		});
-	}, h = (e, t, n) => {
+	}, g = (e, t, n) => {
 		r({
 			category: e,
 			skillKey: t,
 			skillData: n
 		});
-	}, g = (e, t) => {
+	}, _ = (e, t) => {
 		i({ fieldPath: `system.skills.${e}.${t}` });
 	};
 	try {
@@ -10865,59 +10864,60 @@ function ke({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 			children: [
 				/* @__PURE__ */ (0, w.jsx)(pe, {
 					actor: e,
-					system: l,
-					onUpdateField: f
+					system: u,
+					onUpdateField: p
 				}),
 				/* @__PURE__ */ (0, w.jsxs)("div", {
 					className: fe.tabNavigation,
 					children: [/* @__PURE__ */ (0, w.jsx)("button", {
 						type: "button",
-						className: `${fe.tabButton} ${a === "stats" ? fe.active : ""}`,
-						onClick: () => s("stats"),
+						className: `${fe.tabButton} ${o === "stats" ? fe.active : ""}`,
+						onClick: () => c("stats"),
 						children: "Stats & Skills"
 					}), /* @__PURE__ */ (0, w.jsx)("button", {
 						type: "button",
-						className: `${fe.tabButton} ${a === "biography" ? fe.active : ""}`,
-						onClick: () => s("biography"),
+						className: `${fe.tabButton} ${o === "biography" ? fe.active : ""}`,
+						onClick: () => c("biography"),
 						children: "Biography & Equipment"
 					})]
 				}),
 				/* @__PURE__ */ (0, w.jsxs)("div", {
 					className: fe.sheetBody,
-					children: [a === "stats" && /* @__PURE__ */ (0, w.jsxs)("div", { children: [
+					children: [o === "stats" && /* @__PURE__ */ (0, w.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, w.jsx)(me, {
-							soakValue: l.soakValue || 0,
-							wounds: l.wounds || {
+							soakValue: u.soakValue || 0,
+							wounds: u.wounds || {
 								threshold: 0,
 								current: 0
 							},
-							strain: l.strain || {
+							strain: u.strain || {
 								threshold: 0,
 								current: 0
 							},
-							defense: l.defense || {
+							defense: u.defense || {
 								ranged: 0,
 								melee: 0
 							},
-							onUpdateField: f
+							onUpdateField: p
 						}),
 						/* @__PURE__ */ (0, w.jsx)(_e, {
-							characteristics: l.characteristics || {},
-							characteristicNames: c,
-							onUpdateField: f
+							characteristics: u.characteristics || {},
+							characteristicNames: l,
+							onUpdateField: p
 						}),
 						/* @__PURE__ */ (0, w.jsx)(De, {
-							skillsWithDice: d,
-							characteristics: c,
-							onUpdateField: f,
-							onRankToggle: p,
-							onOpenRoller: m,
-							onAddSkill: h,
-							onRemoveSkill: g
+							skillsWithDice: f,
+							characteristics: l,
+							onUpdateField: p,
+							onRankToggle: m,
+							onOpenRoller: h,
+							onAddSkill: g,
+							onRemoveSkill: _
 						})
-					] }, "stats-tab"), a === "biography" && /* @__PURE__ */ (0, w.jsx)("div", { children: /* @__PURE__ */ (0, w.jsx)(A, {
+					] }, "stats-tab"), o === "biography" && /* @__PURE__ */ (0, w.jsx)("div", { children: /* @__PURE__ */ (0, w.jsx)(A, {
 						actor: e,
-						onUpdateField: f
+						onUpdateField: p,
+						onEditImage: a
 					}) }, "biography-tab")]
 				})
 			]
@@ -10963,26 +10963,27 @@ var Ae = class extends ActorSheet {
 		}
 		let r = n.querySelector("#react-app-container");
 		r ? console.log("Character Sheet | Reusing existing React wrapper") : (console.log("Character Sheet | Creating React wrapper"), r = document.createElement("div"), r.id = "react-app-container", n.appendChild(r), this.reactRoot = (0, re.createRoot)(r));
-		let i = this.actor, a = this.handleUpdateField.bind(this), o = this.handleOpenRoller.bind(this), s = this.handleAddSkill.bind(this), c = this.handleRemoveSkill.bind(this);
+		let i = this.actor, a = this.handleUpdateField.bind(this), o = this.handleOpenRoller.bind(this), s = this.handleAddSkill.bind(this), c = this.handleRemoveSkill.bind(this), l = this.handleEditImage.bind(this);
 		this.reactRoot.render(ne.createElement(ke, {
 			actor: i,
 			onUpdateField: a,
 			onOpenRoller: o,
 			onAddSkill: s,
-			onRemoveSkill: c
+			onRemoveSkill: c,
+			onEditImage: l
 		}));
 	}
 	handleUpdateField(e) {
-		let { fieldPath: t, value: n, isRankToggle: r } = e;
+		let { fieldPath: t, value: n, isRankToggle: r } = e, i = {};
 		if (r) {
 			let e = t.split("."), r = 0;
 			if (e.length === 5) {
 				let [, , t, n] = e;
 				r = this.actor.system.skills[t][n].rank || 0;
 			}
-			let i = r === n ? Math.max(0, n - 1) : n;
-			this.actor.update({ [t]: i });
-		} else this.actor.update({ [t]: n });
+			i[t] = r === n ? Math.max(0, n - 1) : n;
+		} else i[t] = n, t === "system.charName" && (i.name = n), t === "system.biography.illustration" && (i.img = n);
+		this.actor.update(i);
 	}
 	handleOpenRoller(e) {
 		new de(e.skillName, e.abilityDice, e.proficiencyDice).render(!0);
@@ -10997,6 +10998,23 @@ var Ae = class extends ActorSheet {
 			console.error("Character Sheet | skill removal update failed:", e);
 		});
 	}
+	handleEditImage = async (e) => {
+		let t = foundry.utils.getProperty(this.actor._source, e), n = this.actor.constructor.getDefaultArtwork?.(this.actor._source) ?? {}, r = foundry.utils.getProperty(n, e);
+		await new foundry.applications.apps.FilePicker.implementation({
+			current: t,
+			type: "image",
+			redirectToRoot: r ? [r] : [],
+			callback: (t) => {
+				let n = { [e]: t };
+				e === "system.biography.illustration" && (n.img = t), this.actor.update(n);
+			},
+			position: {
+				top: this.position.top + 40,
+				left: this.position.left + 10
+			},
+			document: this.actor
+		}).browse();
+	};
 };
 console.log("Genesys | Loading system"), Hooks.once("init", () => {
 	console.log("Genesys | Initializing"), CONFIG.Actor.dataModels.player = m, CONFIG.Actor.typeLabels = {

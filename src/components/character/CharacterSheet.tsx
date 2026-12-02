@@ -28,6 +28,7 @@ interface CharacterSheetProps {
   onOpenRoller: (skillData: any) => void;
   onAddSkill: (payload: { category: string; skillKey: string; skillData: any }) => void;
   onRemoveSkill: (payload: { fieldPath: string }) => void;
+  onEditImage?: (fieldPath: string) => Promise<void>;
 }
 
 export function CharacterSheet({
@@ -36,6 +37,7 @@ export function CharacterSheet({
   onOpenRoller,
   onAddSkill,
   onRemoveSkill,
+  onEditImage,
 }: CharacterSheetProps) {
   const [activeTab, setActiveTab] = useState<'stats' | 'biography'>(() => {
     const saved = localStorage.getItem('characterSheetActiveTab');
@@ -151,6 +153,7 @@ export function CharacterSheet({
               <BiographyEquipmentTab
                 actor={actor}
                 onUpdateField={handleUpdateField}
+                onEditImage={onEditImage}
               />
             </div>
           )}
