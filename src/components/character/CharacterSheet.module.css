@@ -54,6 +54,38 @@
   background: #454545;
 }
 
+/* Tab Navigation */
+.tabNavigation {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #404040;
+}
+
+.tabButton {
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #a0a0a0;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+
+.tabButton:hover {
+  color: #e0e0e0;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tabButton.active {
+  color: #8b7a3e;
+  border-bottom-color: #8b7a3e;
+}
+
 /* Body Section */
 .sheetBody {
   flex: 1;
@@ -64,5 +96,14 @@
 @media (max-width: 768px) {
   .headerRow {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .tabNavigation {
+    flex-wrap: wrap;
+  }
+
+  .tabButton {
+    flex: 1;
+    min-width: 150px;
   }
 }

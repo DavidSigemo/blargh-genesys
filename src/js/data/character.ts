@@ -132,6 +132,51 @@ export class GenesysCharacterData extends (foundry as any).abstract.TypeDataMode
         customKnowledge: createCustomKnowledgeField(CUSTOM_KNOWLEDGE_SKILLS),
         custom: createCustomSkillField(),
       }),
+
+      // Biography
+      biography: new fields.SchemaField({
+        motivations: new fields.SchemaField({
+          strength: new fields.SchemaField({
+            title: new fields.StringField({ initial: "" }),
+            description: new fields.StringField({ initial: "" }),
+          }),
+          flaw: new fields.SchemaField({
+            title: new fields.StringField({ initial: "" }),
+            description: new fields.StringField({ initial: "" }),
+          }),
+          desire: new fields.SchemaField({
+            title: new fields.StringField({ initial: "" }),
+            description: new fields.StringField({ initial: "" }),
+          }),
+          fear: new fields.SchemaField({
+            title: new fields.StringField({ initial: "" }),
+            description: new fields.StringField({ initial: "" }),
+          }),
+        }),
+        illustration: new fields.StringField({ initial: "" }),
+        description: new fields.SchemaField({
+          gender: new fields.StringField({ initial: "" }),
+          age: new fields.StringField({ initial: "" }),
+          height: new fields.StringField({ initial: "" }),
+          build: new fields.StringField({ initial: "" }),
+          hair: new fields.StringField({ initial: "" }),
+          eyes: new fields.StringField({ initial: "" }),
+          notableFeatures: new fields.StringField({ initial: "" }),
+        }),
+        archetypeAbilities: new fields.StringField({ initial: "" }),
+        equipment: new fields.SchemaField({
+          money: new fields.StringField({ initial: "" }),
+          weaponsArmor: new fields.StringField({ initial: "" }),
+          personalGear: new fields.StringField({ initial: "" }),
+        }),
+        criticalInjuries: new fields.ArrayField(
+          new fields.SchemaField({
+            severity: new fields.NumberField({ initial: 1, min: 1, max: 4 }),
+            result: new fields.StringField({ initial: "" }),
+          }),
+          { initial: [] }
+        ),
+      }),
     };
   }
 }

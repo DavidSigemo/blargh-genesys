@@ -1,0 +1,211 @@
+@import '../shared/shared.module.css';
+
+.biographyContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.section {
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  border-radius: 5px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #8b7a3e;
+  margin: 0 0 15px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #505050;
+  padding-bottom: 10px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 8px 10px;
+  background: #2a2a2a;
+  border: 1px solid #404040;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #333333;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* Motivations Grid */
+.motivationsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.motivationItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .motivationsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Character Illustration */
+.illustrationContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: #2a2a2a;
+  border: 2px dashed #505050;
+  border-radius: 5px;
+  min-height: 200px;
+  justify-content: center;
+}
+
+.illustrationImage {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.fileInput {
+  padding: 10px;
+  font-size: 13px;
+  color: #e0e0e0;
+  cursor: pointer;
+}
+
+.fileInput::file-selector-button {
+  padding: 8px 15px;
+  background: #505050;
+  border: 1px solid #606060;
+  color: #e0e0e0;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.fileInput::file-selector-button:hover {
+  background: #606060;
+}
+
+/* Description Grid */
+.descriptionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  .descriptionGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Critical Injuries */
+.injuriesGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 15px;
+  align-items: start;
+}
+
+.injuryHeader {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  letter-spacing: 0.5px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #505050;
+}
+
+.injuryRow {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 15px;
+  align-items: center;
+  padding: 10px;
+  background: #2a2a2a;
+  border-radius: 3px;
+  border: 1px solid #404040;
+}
+
+.severityCheckboxes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #e0e0e0;
+  user-select: none;
+}
+
+.checkbox input[type='checkbox'] {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  accent-color: #8b7a3e;
+}
+
+@media (max-width: 768px) {
+  .injuriesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .injuryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .severityCheckboxes {
+    flex-direction: row;
+  }
+}

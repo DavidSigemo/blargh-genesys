@@ -13,7 +13,7 @@ export function BaseDicePool({ proficiencyDice, abilityDice }: BaseDicePoolProps
       <div className={styles['diceRow']}>
         <div className={styles['diceGroup']}>
           <label>Proficiency Dice</label>
-          <div className={classNames(styles['diceDisplay'], styles['proficiencyDisplay'])}>
+          <div className={styles['diceDisplay']}>
             {Array.from({ length: proficiencyDice }).map((_, i) => (
               <div key={`prof-${i}`} className={classNames(styles['dieIcon'], styles['dieProficiency'])}>
                 l
@@ -23,7 +23,7 @@ export function BaseDicePool({ proficiencyDice, abilityDice }: BaseDicePoolProps
         </div>
         <div className={styles['diceGroup']}>
           <label>Ability Dice</label>
-          <div className={classNames(styles['diceDisplay'], styles['abilityDisplay'])}>
+          <div className={styles['diceDisplay']}>
             {Array.from({ length: abilityDice }).map((_, i) => (
               <div key={`abil-${i}`} className={classNames(styles['dieIcon'], styles['dieAbility'])}>
                 k
