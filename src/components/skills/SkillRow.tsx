@@ -39,16 +39,16 @@ export function SkillRow({
   const abilityDice = skill.abilityDice || 0;
 
   return (
-    <div className={styles["skillRow"]}>
-      <div className={styles["skillName"]}>
+    <div className={styles.skillRow}>
+      <div className={styles.skillName}>
         <span
-          className={styles["skillNameClickable"]}
+          className={styles.skillNameClickable}
           onClick={() => onOpenRoller(skill, skillKey, category, customCategory)}
         >
           {skill.name}
         </span>
       </div>
-      <div className={styles["skillChar"]}>
+      <div className={styles.skillChar}>
         <CharacteristicSelect
           characteristic={skill.characteristic}
           characteristics={characteristics}
@@ -57,13 +57,13 @@ export function SkillRow({
           fieldPath={`system.skills.${targetCategory}.${skillKey}.characteristic`}
         />
       </div>
-      <div className={styles["skillDice"]}>
+      <div className={styles.skillDice}>
         <DicePool proficiencyDice={proficiencyDice} abilityDice={abilityDice} />
       </div>
-      <div className={styles["skillCareer"]}>
+      <div className={styles.skillCareer}>
         <input
           type="checkbox"
-          className={styles["skillCareerCheckbox"]}
+          className={styles.skillCareerCheckbox}
           checked={skill.career || false}
           onChange={(e) =>
             onUpdateField({

@@ -223,6 +223,7 @@ export class WeaponRollerDialog extends Dialog {
       // Check for critical
       if (summary.advantage >= this.critThreshold) {
         content += `<div style="font-size: 14px; color: #991b1b;"><strong>⚠ CRITICAL HIT!</strong> (${summary.advantage} Advantages ≥ ${this.critThreshold} Threshold)</div>`;
+        content += `<button class="d100-crit-roll" data-action="roll-d100" style="margin-top: 8px; padding: 6px 12px; background: #991b1b; color: white; border: none; border-radius: 3px; cursor: pointer; font-weight: bold;">Roll d100</button>`;
       }
     } else if (summary.failure > 0) {
       content += `<div style="font-size: 14px; margin-bottom: 8px;"><strong style="color: #ef4444;">✗ Attack Misses!</strong> (${summary.failure} ${summary.failure === 1 ? 'Failure' : 'Failures'})</div>`;
