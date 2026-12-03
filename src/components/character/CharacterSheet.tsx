@@ -26,12 +26,12 @@ export function CharacterSheet({
   onRemoveSkill,
   onEditImage,
 }: CharacterSheetProps) {
-  const [activeTab, setActiveTab] = useState<'stats' | 'biography'>(() => {
+  const [activeTab, setActiveTab] = useState<'stats' | 'biography' | 'talents'>(() => {
     const saved = localStorage.getItem('characterSheetActiveTab');
-    return (saved as 'stats' | 'biography') || 'stats';
+    return (saved as 'stats' | 'biography' | 'talents') || 'stats';
   });
 
-  const handleTabChange = (tab: 'stats' | 'biography') => {
+  const handleTabChange = (tab: 'stats' | 'biography' | 'talents') => {
     setActiveTab(tab);
     localStorage.setItem('characterSheetActiveTab', tab);
   };
@@ -69,6 +69,10 @@ export function CharacterSheet({
     });
   };
 
+  const handleOpenWeaponRoller = (weaponData: any) => {
+    onOpenRoller(weaponData);
+  };
+
   const handleAddSkill = (category: string, skillKey: string, skillData: any) => {
     onAddSkill({ category, skillKey, skillData });
   };
@@ -101,6 +105,13 @@ export function CharacterSheet({
         >
           Biography & Equipment
         </button>
+        <button
+          type="button"
+          className={`${styles['tabButton']} ${activeTab === 'talents' ? styles['active'] : ''}`}
+          onClick={() => handleTabChange('talents')}
+        >
+          Talents
+        </button>
       </div>
 
       <div className={styles['sheetBody']}>
@@ -132,7 +143,10 @@ export function CharacterSheet({
 
             <CharacterWeapons
               weapons={system.weapons || []}
+              combatSkills={allDicePools.combat || {}}
+              brawn={system.characteristics?.brawn || 0}
               onUpdateField={handleUpdateField}
+              onOpenRoller={handleOpenWeaponRoller}
             />
           </div>
         )}
@@ -144,6 +158,11 @@ export function CharacterSheet({
               onUpdateField={handleUpdateField}
               onEditImage={onEditImage}
             />
+          </div>
+        )}
+        {activeTab === 'talents' && (
+          <div key="talents-tab">
+            <h1>Talents</h1>
           </div>
         )}
       </div>

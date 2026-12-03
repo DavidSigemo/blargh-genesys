@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import React from "react";
 import { DiceRollerDialog } from "../dialogs/dice-roller";
+import { WeaponRollerDialog } from "../dialogs/weapon-roller";
 import { CharacterSheet } from "../../components/character/CharacterSheet";
 import { ErrorBoundary } from "../../components/ErrorBoundary";
 
@@ -151,11 +152,24 @@ export class GenesysCharacterSheet extends ActorSheet {
   }
 
   private handleOpenRoller(skillData: any): void {
-    new DiceRollerDialog(
-      skillData.skillName,
-      skillData.abilityDice,
-      skillData.proficiencyDice
-    ).render(true);
+    // Check if this is a weapon roll (has weaponName) or a skill roll (has skillPath)
+    if (skillData.weaponName) {
+      new WeaponRollerDialog(
+        skillData.weaponName,
+        skillData.skillName,
+        skillData.proficiencyDice,
+        skillData.abilityDice,
+        skillData.damageFormula,
+        skillData.brawn,
+        skillData.critThreshold
+      ).render(true);
+    } else {
+      new DiceRollerDialog(
+        skillData.skillName,
+        skillData.abilityDice,
+        skillData.proficiencyDice
+      ).render(true);
+    }
   }
 
   private handleAddSkill(payload: { category: string; skillKey: string; skillData: any }): void {

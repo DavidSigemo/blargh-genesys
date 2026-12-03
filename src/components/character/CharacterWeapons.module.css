@@ -16,7 +16,7 @@
 
 .weaponList {
   display: grid;
-  grid-template-columns: 3fr 2fr 1fr 1fr 1fr 4fr;
+  grid-template-columns: 3fr 2fr 1fr 1fr 1fr 4fr 0.8fr;
   gap: 8px;
   background: #2d2d2d;
   border: 1px solid #404040;
@@ -31,7 +31,68 @@
 }
 
 .weaponField {
-  gap: 8px;
+  display: flex;
+  align-items: center;
+
+  input, select {
+    width: 100%;
+    padding: 6px 8px;
+    background: #3a3a3a;
+    border: 1px solid #505050;
+    color: #e0e0e0;
+    border-radius: 4px;
+    font-family: inherit;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: #8b7a3e;
+    background: #454545;
+  }
+}
+
+.weaponSkill {
+  width: 100%;
+  padding: 4px 6px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+
+.weaponSkill:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}
+
+.weaponSkill option {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+
+.attackButton {
+  width: 100%;
+  padding: 6px 8px;
+  background: #d4af37;
+  color: #1a1a1a;
+  border: 1px solid #8b7a3e;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.attackButton:hover {
+  background: #e6c547;
+  border-color: #a0963c;
 }
 
 .weaponButtons {
