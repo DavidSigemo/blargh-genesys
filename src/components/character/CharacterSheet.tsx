@@ -7,6 +7,7 @@ import { BiographyEquipmentTab } from './BiographyEquipmentTab';
 import { calculateDicePools } from '../../utils/diceCalculator';
 import { Actor } from '../../types/actor';
 import styles from './CharacterSheet.module.css';
+import { CharacterWeapons } from './CharacterWeapons';
 
 interface CharacterSheetProps {
   actor: Actor;
@@ -127,6 +128,11 @@ export function CharacterSheet({
               onOpenRoller={handleOpenRoller}
               onAddSkill={handleAddSkill}
               onRemoveSkill={handleRemoveSkill}
+            />
+
+            <CharacterWeapons
+              weapons={system.weapons || []}
+              onUpdateField={handleUpdateField}
             />
           </div>
         )}

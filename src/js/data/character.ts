@@ -134,6 +134,30 @@ export class GenesysCharacterData extends (foundry as any).abstract.TypeDataMode
         custom: createCustomSkillField(),
       }),
 
+      // Weapons
+      weapons: new fields.ArrayField(
+        new fields.SchemaField({
+          name: new fields.StringField({ initial: "" }),
+          skill: new fields.StringField({ initial: "" }),
+          damage: new fields.StringField({ initial: "" }),
+          crit: new fields.StringField({ initial: "" }),
+          range: new fields.StringField({ initial: "" }),
+          special: new fields.StringField({ initial: "" }),
+        }),
+        {
+          initial: [
+            {
+              name: "",
+              skill: "",
+              damage: "",
+              crit: "",
+              range: "",
+              special: "",
+            },
+          ],
+        }
+      ),
+
       // Biography
       biography: new fields.SchemaField({
         motivations: new fields.SchemaField({

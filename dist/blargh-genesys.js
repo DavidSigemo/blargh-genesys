@@ -277,6 +277,21 @@ var m = class extends foundry.abstract.TypeDataModel {
 				customKnowledge: p(u),
 				custom: f()
 			}),
+			weapons: new e.ArrayField(new e.SchemaField({
+				name: new e.StringField({ initial: "" }),
+				skill: new e.StringField({ initial: "" }),
+				damage: new e.StringField({ initial: "" }),
+				crit: new e.StringField({ initial: "" }),
+				range: new e.StringField({ initial: "" }),
+				special: new e.StringField({ initial: "" })
+			}), { initial: [{
+				name: "",
+				skill: "",
+				damage: "",
+				crit: "",
+				range: "",
+				special: ""
+			}] }),
 			biography: new e.SchemaField({
 				motivations: new e.SchemaField({
 					strength: new e.SchemaField({
@@ -9572,8 +9587,8 @@ var m = class extends foundry.abstract.TypeDataModel {
 	dieProficiency: "_dieProficiency_5qd6o_117",
 	dieAbility: "_dieAbility_5qd6o_125"
 }, oe = /* @__PURE__ */ o(((e) => {
-	var t = Symbol.for("react.transitional.element");
-	function n(e, n, r) {
+	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
+	function r(e, n, r) {
 		var i = null;
 		if (r !== void 0 && (i = "" + r), n.key !== void 0 && (i = "" + n.key), "key" in n) for (var a in r = {}, n) a !== "key" && (r[a] = n[a]);
 		else r = n;
@@ -9585,7 +9600,7 @@ var m = class extends foundry.abstract.TypeDataModel {
 			props: r
 		};
 	}
-	e.jsx = n, e.jsxs = n;
+	e.Fragment = n, e.jsx = r, e.jsxs = r;
 })), w = (/* @__PURE__ */ o(((e, t) => {
 	t.exports = oe();
 })))();
@@ -10867,8 +10882,148 @@ function Oe(e, t) {
 		});
 	}), n;
 }
+var ke = {
+	weaponsSection: "_weaponsSection_10vxu_1",
+	weaponList: "_weaponList_10vxu_33",
+	weaponListHeader: "_weaponListHeader_10vxu_55",
+	weaponField: "_weaponField_10vxu_65",
+	weaponButtons: "_weaponButtons_10vxu_73"
+};
+// src/components/character/CharacterWeapons.tsx
+function Ae({ weapons: e, onUpdateField: t }) {
+	return /* @__PURE__ */ (0, w.jsxs)("div", {
+		className: ke.weaponsSection,
+		children: [
+			/* @__PURE__ */ (0, w.jsx)("h2", { children: "Weapons" }),
+			/* @__PURE__ */ (0, w.jsxs)("div", {
+				className: ke.weaponList,
+				children: [
+					/* @__PURE__ */ (0, w.jsx)("h3", {
+						className: ke.weaponListHeader,
+						children: "Weapon"
+					}),
+					/* @__PURE__ */ (0, w.jsx)("h3", {
+						className: ke.weaponListHeader,
+						children: "Skill"
+					}),
+					/* @__PURE__ */ (0, w.jsx)("h3", {
+						className: ke.weaponListHeader,
+						children: "Damage"
+					}),
+					/* @__PURE__ */ (0, w.jsx)("h3", {
+						className: ke.weaponListHeader,
+						children: "Crit"
+					}),
+					/* @__PURE__ */ (0, w.jsx)("h3", {
+						className: ke.weaponListHeader,
+						children: "Range"
+					}),
+					/* @__PURE__ */ (0, w.jsx)("h3", {
+						className: ke.weaponListHeader,
+						children: "Special"
+					}),
+					e.map((e, n) => /* @__PURE__ */ (0, w.jsxs)(w.Fragment, { children: [
+						/* @__PURE__ */ (0, w.jsx)("div", {
+							className: ke.weaponField,
+							children: /* @__PURE__ */ (0, w.jsx)("input", {
+								type: "text",
+								value: e.name,
+								onChange: (e) => t({
+									fieldPath: `weapons.${n}.name`,
+									value: e.target.value
+								})
+							})
+						}),
+						/* @__PURE__ */ (0, w.jsx)("div", {
+							className: ke.weaponField,
+							children: /* @__PURE__ */ (0, w.jsx)("input", {
+								type: "text",
+								value: e.skill,
+								onChange: (e) => t({
+									fieldPath: `weapons.${n}.skill`,
+									value: e.target.value
+								})
+							})
+						}),
+						/* @__PURE__ */ (0, w.jsx)("div", {
+							className: ke.weaponField,
+							children: /* @__PURE__ */ (0, w.jsx)("input", {
+								type: "text",
+								value: e.damage,
+								onChange: (e) => t({
+									fieldPath: `weapons.${n}.damage`,
+									value: e.target.value
+								})
+							})
+						}),
+						/* @__PURE__ */ (0, w.jsx)("div", {
+							className: ke.weaponField,
+							children: /* @__PURE__ */ (0, w.jsx)("input", {
+								type: "text",
+								value: e.crit,
+								onChange: (e) => t({
+									fieldPath: `weapons.${n}.crit`,
+									value: e.target.value
+								})
+							})
+						}),
+						/* @__PURE__ */ (0, w.jsx)("div", {
+							className: ke.weaponField,
+							children: /* @__PURE__ */ (0, w.jsx)("input", {
+								type: "text",
+								value: e.range,
+								onChange: (e) => t({
+									fieldPath: `weapons.${n}.range`,
+									value: e.target.value
+								})
+							})
+						}),
+						/* @__PURE__ */ (0, w.jsx)("div", {
+							className: ke.weaponField,
+							children: /* @__PURE__ */ (0, w.jsx)("input", {
+								type: "text",
+								value: e.special,
+								onChange: (e) => t({
+									fieldPath: `weapons.${n}.special`,
+									value: e.target.value
+								})
+							})
+						})
+					] }, n))
+				]
+			}),
+			/* @__PURE__ */ (0, w.jsxs)("div", {
+				className: ke.weaponButtons,
+				children: [/* @__PURE__ */ (0, w.jsx)("button", {
+					type: "button",
+					name: "addWeapon",
+					onClick: () => t({
+						fieldPath: `weapons.${e.length}`,
+						value: {
+							name: "",
+							skill: "",
+							damage: "",
+							crit: "",
+							range: "",
+							special: ""
+						}
+					}),
+					children: "+"
+				}), /* @__PURE__ */ (0, w.jsx)("button", {
+					type: "button",
+					name: "removeWeapon",
+					onClick: () => t({
+						fieldPath: "weapons",
+						value: e.slice(0, -1)
+					}),
+					children: "-"
+				})]
+			})
+		]
+	});
+}
 // src/components/character/CharacterSheet.tsx
-function ke({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemoveSkill: i, onEditImage: a }) {
+function je({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemoveSkill: i, onEditImage: a }) {
 	let [o, s] = (0, x.useState)(() => localStorage.getItem("characterSheetActiveTab") || "stats"), c = (e) => {
 		s(e), localStorage.setItem("characterSheetActiveTab", e);
 	}, l = [
@@ -10965,6 +11120,10 @@ function ke({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 						onRemoveSkill: (e, t) => {
 							i({ fieldPath: `system.skills.${e}.${t}` });
 						}
+					}),
+					/* @__PURE__ */ (0, w.jsx)(Ae, {
+						weapons: u.weapons || [],
+						onUpdateField: p
 					})
 				] }, "stats-tab"), o === "biography" && /* @__PURE__ */ (0, w.jsx)("div", { children: /* @__PURE__ */ (0, w.jsx)(A, {
 					actor: e,
@@ -10976,7 +11135,7 @@ function ke({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 	});
 }
 // src/components/ErrorBoundary.tsx
-var Ae = class extends x.Component {
+var Me = class extends x.Component {
 	constructor(e) {
 		super(e), this.state = {
 			hasError: !1,
@@ -10995,7 +11154,7 @@ var Ae = class extends x.Component {
 	render() {
 		return this.state.hasError ? /* @__PURE__ */ (0, w.jsxs)("div", { children: ["Error rendering character sheet: ", this.state.error?.message] }) : this.props.children;
 	}
-}, je = class extends ActorSheet {
+}, Ne = class extends ActorSheet {
 	reactRoot = null;
 	static get defaultOptions() {
 		return foundry.utils.mergeObject(super.defaultOptions, {
@@ -11032,7 +11191,7 @@ var Ae = class extends x.Component {
 		let r = n.querySelector("#react-app-container");
 		r || (console.log("Character Sheet | Creating React wrapper"), r = document.createElement("div"), r.id = "react-app-container", n.appendChild(r), this.reactRoot = (0, ne.createRoot)(r));
 		let i = this.actor, a = this.handleUpdateField.bind(this), o = this.handleOpenRoller.bind(this), s = this.handleAddSkill.bind(this), c = this.handleRemoveSkill.bind(this), l = this.handleEditImage.bind(this);
-		this.reactRoot.render(x.createElement(Ae, null, x.createElement(ke, {
+		this.reactRoot.render(x.createElement(Me, null, x.createElement(je, {
 			actor: i,
 			onUpdateField: a,
 			onOpenRoller: o,
@@ -11050,6 +11209,23 @@ var Ae = class extends x.Component {
 				r = this.actor.system.skills[t][n].rank || 0;
 			}
 			i[t] = r === n ? Math.max(0, n - 1) : n;
+		} else if (t === "weapons" || t.startsWith("weapons.")) {
+			if (t === "weapons") i["system.weapons"] = n;
+			else {
+				let e = t.split("."), r = parseInt(e[1], 10);
+				if (!isNaN(r)) {
+					let t = [...this.actor.system.weapons || []];
+					if (e.length === 2) t[r] = n;
+					else if (e.length > 2) {
+						let i = e[2];
+						t[r] = {
+							...t[r],
+							[i]: n
+						};
+					}
+					i["system.weapons"] = t;
+				}
+			}
 		} else i[t] = n, t === "system.biography.illustration" && (i.img = n);
 		this.actor.update(i);
 	}
@@ -11088,7 +11264,7 @@ console.log("Genesys | Loading system"), Hooks.once("init", () => {
 	console.log("Genesys | Initializing"), CONFIG.Actor.dataModels.player = m, CONFIG.Actor.typeLabels = {
 		player: "Character",
 		vehicle: "Vehicle"
-	}, Actors.unregisterSheet("core", ActorSheet), Actors.registerSheet("blargh-genesys", je, {
+	}, Actors.unregisterSheet("core", ActorSheet), Actors.registerSheet("blargh-genesys", Ne, {
 		types: ["player"],
 		makeDefault: !0
 	}), Handlebars.registerHelper("substring", function(e, t, n) {

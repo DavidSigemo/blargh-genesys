@@ -110,11 +110,40 @@ export class GenesysCharacterSheet extends ActorSheet {
       const finalRank = currentRank === value ? Math.max(0, value - 1) : value;
       updateData[fieldPath] = finalRank;
     } else {
-      updateData[fieldPath] = value;
+      // Special handling for weapons array updates
+      if (fieldPath === 'weapons' || fieldPath.startsWith('weapons.')) {
+        if (fieldPath === 'weapons') {
+          // Direct array replacement (e.g., removing a weapon)
+          updateData['system.weapons'] = value;
+        } else {
+          // weapons.X updates (either adding or updating a weapon)
+          const pathParts = fieldPath.split(".");
+          const weaponIndex = parseInt(pathParts[1], 10);
 
-      // Sync biography illustration to actor portrait
-      if (fieldPath === 'system.biography.illustration') {
-        updateData['img'] = value;
+          if (!isNaN(weaponIndex)) {
+            const weapons = [...((this.actor as any).system.weapons || [])];
+
+            if (pathParts.length === 2) {
+              // Adding a new weapon or replacing entire weapon object (weapons.2)
+              weapons[weaponIndex] = value;
+            } else if (pathParts.length > 2) {
+              // Updating a weapon property (weapons.0.name)
+              const propertyName = pathParts[2];
+              weapons[weaponIndex] = {
+                ...weapons[weaponIndex],
+                [propertyName]: value
+              };
+            }
+            updateData['system.weapons'] = weapons;
+          }
+        }
+      } else {
+        updateData[fieldPath] = value;
+
+        // Sync biography illustration to actor portrait
+        if (fieldPath === 'system.biography.illustration') {
+          updateData['img'] = value;
+        }
       }
     }
 

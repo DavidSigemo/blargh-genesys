@@ -1,3 +1,5 @@
+import { Weapon } from "./weapon";
+
 export interface SystemData {
   species?: string;
   career?: string;
@@ -8,6 +10,7 @@ export interface SystemData {
   defense?: { ranged: number; melee: number };
   characteristics?: Record<string, number>;
   skills?: Record<string, Record<string, any>>;
+  weapons?: Array<Weapon>;
   biography?: {
     motivations?: {
       strength?: { title: string; description: string };
