@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import React from "react";
 import { DiceRollerDialog } from "../dialogs/dice-roller";
 import { CharacterSheet } from "../../components/character/CharacterSheet";
+import { ErrorBoundary } from "../../components/ErrorBoundary";
 
 export class GenesysCharacterSheet extends ActorSheet {
   private reactRoot: any = null;
@@ -31,7 +32,6 @@ export class GenesysCharacterSheet extends ActorSheet {
     // For data updates (not forced renders), skip HTML regeneration to preserve React app
     // Only regenerate HTML on forced renders or initial render
     if (!force && this.element && this.element.length > 0) {
-      console.log("Character Sheet | Skipping HTML regeneration for data update");
       // Update React component with new actor data
       this.activateListeners(this.element);
       return;
@@ -64,8 +64,6 @@ export class GenesysCharacterSheet extends ActorSheet {
       wrapper.id = "react-app-container";
       form.appendChild(wrapper);
       this.reactRoot = createRoot(wrapper);
-    } else {
-      console.log("Character Sheet | Reusing existing React wrapper");
     }
 
     const actor = this.actor;
@@ -77,14 +75,16 @@ export class GenesysCharacterSheet extends ActorSheet {
 
     // Always re-render with updated props
     this.reactRoot!.render(
-      React.createElement(CharacterSheet, {
-        actor: actor,
-        onUpdateField: handleUpdateField,
-        onOpenRoller: handleOpenRoller,
-        onAddSkill: handleAddSkill,
-        onRemoveSkill: handleRemoveSkill,
-        onEditImage: handleEditImage,
-      })
+      React.createElement(ErrorBoundary, null,
+        React.createElement(CharacterSheet, {
+          actor: actor,
+          onUpdateField: handleUpdateField,
+          onOpenRoller: handleOpenRoller,
+          onAddSkill: handleAddSkill,
+          onRemoveSkill: handleRemoveSkill,
+          onEditImage: handleEditImage,
+        })
+      )
     );
   }
 
@@ -111,11 +111,6 @@ export class GenesysCharacterSheet extends ActorSheet {
       updateData[fieldPath] = finalRank;
     } else {
       updateData[fieldPath] = value;
-
-      // Sync character name to actor name
-      if (fieldPath === 'system.charName') {
-        updateData['name'] = value;
-      }
 
       // Sync biography illustration to actor portrait
       if (fieldPath === 'system.biography.illustration') {

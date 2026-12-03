@@ -1,23 +1,6 @@
 import { SkillsTable } from './SkillsTable';
+import { SkillData, SkillsByCategory } from '../../types/skills';
 import styles from './SkillsContainer.module.css';
-
-interface SkillData {
-  name: string;
-  characteristic: string;
-  rank?: number;
-  career?: boolean;
-  proficiencyDice?: number;
-  abilityDice?: number;
-}
-
-interface SkillsByCategory {
-  general: Record<string, SkillData>;
-  magic: Record<string, SkillData>;
-  combat: Record<string, SkillData>;
-  social: Record<string, SkillData>;
-  customKnowledge: Record<string, SkillData>;
-  custom: Record<string, SkillData>;
-}
 
 interface SkillsContainerProps {
   skillsWithDice: SkillsByCategory;

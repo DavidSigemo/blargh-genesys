@@ -1,17 +1,8 @@
+import { SystemData } from '../../types/actor';
 import styles from './CharacterSheet.module.css';
 
-interface Actor {
-  name: string;
-}
-
-interface SystemData {
-  species: string;
-  career: string;
-  player: string;
-}
-
 interface CharacterHeaderProps {
-  actor: Actor;
+  actor: { name: string };
   system: SystemData;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
 }
@@ -30,8 +21,8 @@ export function CharacterHeader({ actor, system, onUpdateField }: CharacterHeade
           <input
             type="text"
             id="charName"
-            value={system.charName}
-            onChange={(e) => handleChange('system.charName', e)}
+            value={actor.name}
+            onChange={(e) => handleChange('name', e)}
           />
         </div>
         <div className={styles['formGroup']}>

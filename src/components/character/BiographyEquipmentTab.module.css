@@ -15,6 +15,25 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+.twoColumnSection {
+  display: flex;
+  gap: 16px;
+
+  .section {
+    flex-grow: 1;
+  }
+}
+
+.illustrationSection {
+  composes: section;
+  display: flex;
+  flex-direction: column;
+
+  & > .illustrationContainer {
+    flex-grow: 1;
+  }
+}
+
 .sectionTitle {
   font-size: 16px;
   font-weight: 700;
@@ -48,6 +67,10 @@
   font-family: inherit;
   transition: border-color 0.2s;
   box-sizing: border-box;
+}
+
+.injuryRow .input {
+  flex: 1;
 }
 
 .input:focus,
@@ -147,9 +170,33 @@
 /* Critical Injuries */
 .injuriesGrid {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr 1fr;
   gap: 15px;
-  align-items: start;
+}
+
+.injuryColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.injuryHeaderRow {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 5px;
+  border-bottom: 2px solid #505050;
+}
+
+.headerCell {
+  flex: 1;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  letter-spacing: 0.5px;
 }
 
 .injuryHeader {
@@ -163,8 +210,8 @@
 }
 
 .injuryRow {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
+  display: flex;
+  flex-direction: row;
   gap: 15px;
   align-items: center;
   padding: 10px;
@@ -176,7 +223,7 @@
 .severityCheckboxes {
   display: flex;
   gap: 10px;
-  flex-wrap: wrap;
+  flex: 1;
 }
 
 .checkbox {

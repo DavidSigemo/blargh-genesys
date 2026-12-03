@@ -1,14 +1,6 @@
 import { SkillRow } from './SkillRow';
+import { SkillData } from '../../types/skills';
 import styles from './SkillsTable.module.css';
-
-interface SkillData {
-  name: string;
-  characteristic: string;
-  rank?: number;
-  career?: boolean;
-  proficiencyDice?: number;
-  abilityDice?: number;
-}
 
 interface SkillTableBodyProps {
   skills: Record<string, SkillData>;

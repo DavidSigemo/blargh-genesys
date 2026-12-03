@@ -71,7 +71,9 @@ function createCustomSkillField() {
   });
 }
 
-function createCustomKnowledgeField(initialSkills: Array<{ name: string; characteristic: string }>) {
+function createCustomKnowledgeField(
+  initialSkills: Array<{ name: string; characteristic: string }>
+) {
   const fields = (foundry as any).data.fields;
   const initial: any = {};
   initialSkills.forEach((skill, index) => {
@@ -93,7 +95,6 @@ export class GenesysCharacterData extends (foundry as any).abstract.TypeDataMode
     const fields = (foundry as any).data.fields;
     return {
       // Character Info
-      charName: new fields.StringField({ initial: "" }),
       species: new fields.StringField({ initial: "" }),
       career: new fields.StringField({ initial: "" }),
       player: new fields.StringField({ initial: "" }),
@@ -171,10 +172,45 @@ export class GenesysCharacterData extends (foundry as any).abstract.TypeDataMode
         }),
         criticalInjuries: new fields.ArrayField(
           new fields.SchemaField({
-            severity: new fields.NumberField({ initial: 1, min: 1, max: 4 }),
+            severities: new fields.ArrayField(new fields.NumberField({ min: 1, max: 4 })),
             result: new fields.StringField({ initial: "" }),
           }),
-          { initial: [] }
+          {
+            initial: [
+              {
+                severities: [],
+                result: "",
+              },
+              {
+                severities: [],
+                result: "",
+              },
+              {
+                severities: [],
+                result: "",
+              },
+              {
+                severities: [],
+                result: "",
+              },
+              {
+                severities: [],
+                result: "",
+              },
+              {
+                severities: [],
+                result: "",
+              },
+              {
+                severities: [],
+                result: "",
+              },
+              {
+                severities: [],
+                result: "",
+              },
+            ],
+          }
         ),
       }),
     };

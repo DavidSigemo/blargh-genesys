@@ -1,16 +1,8 @@
 import { SkillTableHeader } from './SkillTableHeader';
 import { SkillTableBody } from './SkillTableBody';
+import { SkillData } from '../../types/skills';
 import styles from './SkillsTable.module.css';
 import classNames from 'classnames';
-
-interface SkillData {
-  name: string;
-  characteristic: string;
-  rank?: number;
-  career?: boolean;
-  proficiencyDice?: number;
-  abilityDice?: number;
-}
 
 interface SkillsTableProps {
   title: string;

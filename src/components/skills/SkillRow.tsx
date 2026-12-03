@@ -1,16 +1,8 @@
 import { DicePool } from '../dice/DicePool';
 import { RankSelector } from './RankSelector';
 import { CharacteristicSelect } from './CharacteristicSelect';
+import { SkillData } from '../../types/skills';
 import styles from './SkillRow.module.css';
-
-interface SkillData {
-  name: string;
-  characteristic: string;
-  rank?: number;
-  career?: boolean;
-  proficiencyDice?: number;
-  abilityDice?: number;
-}
 
 interface SkillRowProps {
   skill: SkillData;

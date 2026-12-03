@@ -70,3 +70,19 @@ body.game .app.window-app .window-content {
 }
 
 
+/* Inputs */
+input,
+textarea {
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #707070;
+}
