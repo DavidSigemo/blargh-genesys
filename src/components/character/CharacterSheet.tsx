@@ -1,13 +1,15 @@
-import { useState } from 'react';
-import { CharacterHeader } from './CharacterHeader';
-import { CharacterStats } from './CharacterStats';
-import { CharacterCharacteristics } from './CharacterCharacteristics';
-import { SkillsContainer } from '../skills/SkillsContainer';
-import { BiographyEquipmentTab } from './BiographyEquipmentTab';
-import { calculateDicePools } from '../../utils/diceCalculator';
-import { Actor } from '../../types/actor';
-import styles from './CharacterSheet.module.css';
-import { CharacterWeapons } from './CharacterWeapons';
+import { useState } from "react";
+import { TalentTab } from "../talents/TalentTab";
+import { CharacterHeader } from "./CharacterHeader";
+import { CharacterStats } from "./CharacterStats";
+import { CharacterCharacteristics } from "./CharacterCharacteristics";
+import { SkillsContainer } from "../skills/SkillsContainer";
+import { BiographyEquipmentTab } from "./BiographyEquipmentTab";
+import { calculateDicePools } from "../../utils/diceCalculator";
+import { Actor } from "../../types/actor";
+import styles from "./CharacterSheet.module.css";
+import { CharacterWeapons } from "./CharacterWeapons";
+import { CharacterExperience } from "./CharacterExperience";
 
 interface CharacterSheetProps {
   actor: Actor;
@@ -26,17 +28,17 @@ export function CharacterSheet({
   onRemoveSkill,
   onEditImage,
 }: CharacterSheetProps) {
-  const [activeTab, setActiveTab] = useState<'stats' | 'biography' | 'talents'>(() => {
-    const saved = localStorage.getItem('characterSheetActiveTab');
-    return (saved as 'stats' | 'biography' | 'talents') || 'stats';
+  const [activeTab, setActiveTab] = useState<"stats" | "biography" | "talents">(() => {
+    const saved = localStorage.getItem("characterSheetActiveTab");
+    return (saved as "stats" | "biography" | "talents") || "stats";
   });
 
-  const handleTabChange = (tab: 'stats' | 'biography' | 'talents') => {
+  const handleTabChange = (tab: "stats" | "biography" | "talents") => {
     setActiveTab(tab);
-    localStorage.setItem('characterSheetActiveTab', tab);
+    localStorage.setItem("characterSheetActiveTab", tab);
   };
 
-  const characteristicNames = ['brawn', 'agility', 'intellect', 'cunning', 'willpower', 'presence'];
+  const characteristicNames = ["brawn", "agility", "intellect", "cunning", "willpower", "presence"];
   const system = actor.system || {};
 
   const allDicePools = calculateDicePools(system.skills || {}, system.characteristics || {});
@@ -59,7 +61,12 @@ export function CharacterSheet({
     onUpdateField({ fieldPath, value: boxIndex + 1, isRankToggle: true });
   };
 
-  const handleOpenRoller = (skillData: any, skillKey: string, category: string, customCategory?: string | null) => {
+  const handleOpenRoller = (
+    skillData: any,
+    skillKey: string,
+    category: string,
+    customCategory?: string | null
+  ) => {
     const targetCategory = customCategory || category;
     onOpenRoller({
       skillName: skillData.name,
@@ -83,39 +90,35 @@ export function CharacterSheet({
   };
 
   return (
-    <form className={styles['genesysCharacterSheet']} autoComplete="off">
-      <CharacterHeader
-        actor={actor}
-        system={system}
-        onUpdateField={handleUpdateField}
-      />
+    <form className={styles["genesysCharacterSheet"]} autoComplete="off">
+      <CharacterHeader actor={actor} system={system} onUpdateField={handleUpdateField} />
 
-      <div className={styles['tabNavigation']}>
+      <div className={styles["tabNavigation"]}>
         <button
           type="button"
-          className={`${styles['tabButton']} ${activeTab === 'stats' ? styles['active'] : ''}`}
-          onClick={() => handleTabChange('stats')}
+          className={`${styles["tabButton"]} ${activeTab === "stats" ? styles["active"] : ""}`}
+          onClick={() => handleTabChange("stats")}
         >
           Stats & Skills
         </button>
         <button
           type="button"
-          className={`${styles['tabButton']} ${activeTab === 'biography' ? styles['active'] : ''}`}
-          onClick={() => handleTabChange('biography')}
+          className={`${styles["tabButton"]} ${activeTab === "biography" ? styles["active"] : ""}`}
+          onClick={() => handleTabChange("biography")}
         >
           Biography & Equipment
         </button>
         <button
           type="button"
-          className={`${styles['tabButton']} ${activeTab === 'talents' ? styles['active'] : ''}`}
-          onClick={() => handleTabChange('talents')}
+          className={`${styles["tabButton"]} ${activeTab === "talents" ? styles["active"] : ""}`}
+          onClick={() => handleTabChange("talents")}
         >
           Talents
         </button>
       </div>
 
-      <div className={styles['sheetBody']}>
-        {activeTab === 'stats' && (
+      <div className={styles["sheetBody"]}>
+        {activeTab === "stats" && (
           <div key="stats-tab">
             <CharacterStats
               soakValue={system.soakValue || 0}
@@ -148,10 +151,21 @@ export function CharacterSheet({
               onUpdateField={handleUpdateField}
               onOpenRoller={handleOpenWeaponRoller}
             />
+
+            <CharacterExperience
+              experience={system.experience || { totalXp: 0, availableXp: 0 }}
+              onChangeAvailableXp={(amount) => {
+                handleUpdateField({ fieldPath: "system.experience.availableXp", value: amount });
+                const totalXp = system.experience?.totalXp || 0;
+                if (totalXp < amount) {
+                  handleUpdateField({ fieldPath: "system.experience.totalXp", value: amount });
+                }
+              }}
+            />
           </div>
         )}
 
-        {activeTab === 'biography' && (
+        {activeTab === "biography" && (
           <div key="biography-tab">
             <BiographyEquipmentTab
               actor={actor}
@@ -160,9 +174,13 @@ export function CharacterSheet({
             />
           </div>
         )}
-        {activeTab === 'talents' && (
+        {activeTab === "talents" && (
           <div key="talents-tab">
-            <h1>Talents</h1>
+            <TalentTab
+              talents={system.talents || []}
+              xp={system.experience?.availableXp || 0}
+              onUpdateField={handleUpdateField}
+            />
           </div>
         )}
       </div>

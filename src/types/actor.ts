@@ -1,4 +1,6 @@
+import { Experience } from "./experience";
 import { Weapon } from "./weapon";
+import { Talent } from "./talent";
 
 export interface SystemData {
   species?: string;
@@ -11,6 +13,7 @@ export interface SystemData {
   characteristics?: Record<string, number>;
   skills?: Record<string, Record<string, any>>;
   weapons?: Array<Weapon>;
+  experience?: Experience;
   biography?: {
     motivations?: {
       strength?: { title: string; description: string };
@@ -39,6 +42,7 @@ export interface SystemData {
       result: string;
     }>;
   };
+  talents?: Array<Talent>;
 }
 
 export interface Actor {

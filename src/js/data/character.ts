@@ -21,6 +21,23 @@ function createCustomSkillField() {
   });
 }
 
+function createTalentsField() {
+  const fields = (foundry as any).data.fields;
+  return new fields.ArrayField(
+    new fields.SchemaField({
+      name: new fields.StringField({ initial: "" }),
+      tier: new fields.NumberField({ initial: 1, min: 1, max: 5 }),
+      activation: new fields.BooleanField({ initial: false }),
+      ranked: new fields.BooleanField({ initial: false }),
+      ranks: new fields.NumberField({ initial: 0, min: 0 }),
+      rules: new fields.StringField({ initial: "" }),
+    }),
+    {
+      initial: [],
+    }
+  );
+}
+
 function createCustomKnowledgeField(
   initialSkills: Array<{ name: string; characteristic: string }>
 ) {
@@ -107,6 +124,15 @@ export class GenesysCharacterData extends (foundry as any).abstract.TypeDataMode
           ],
         }
       ),
+
+      // Experience
+      experience: new fields.SchemaField({
+        availableXp: new fields.NumberField({ initial: 5, min: 0 }),
+        totalXp: new fields.NumberField({ initial: 5, min: 0 }),
+      }),
+
+      // Talents - using ObjectField like custom skills for better update support
+      talents: createTalentsField(),
 
       // Biography
       biography: new fields.SchemaField({

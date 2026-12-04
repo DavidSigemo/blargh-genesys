@@ -1,0 +1,72 @@
+.experienceSection {
+  margin-top: 20px;
+  background: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 5px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.experienceSection h2 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  text-transform: uppercase;
+  color: #d4af37;
+  letter-spacing: 1px;
+  font-weight: bold;
+  border-bottom: 1px solid #404040;
+  padding-bottom: 10px;
+}
+
+.experienceBoxes {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+}
+
+.experienceBox {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  border-radius: 5px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.experienceBox label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.experienceValue {
+  font-size: 24px;
+  color: #d4af37;
+  font-weight: bold;
+}
+
+.experienceBox input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  background: #2d2d2d;
+  border: 1px solid #505050;
+  color: #e0e0e0;
+  border-radius: 3px;
+  font-size: 20px;
+  text-align: center;
+  font-weight: bold;
+  transition: border-color 0.2s;
+}
+
+.experienceBox input[type="number"]:focus {
+  outline: none;
+  border-color: #8b7a3e;
+  background: #454545;
+}

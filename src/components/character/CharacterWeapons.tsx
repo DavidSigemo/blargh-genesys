@@ -3,6 +3,7 @@ import type { Weapon } from "../../types/weapon";
 import { Fragment } from "react/jsx-runtime";
 import { SkillWithDice } from "@/utils/diceCalculator";
 import { getSkillName } from "@/js/data/skills";
+import type { Talent } from "../../types/talent";
 interface CharacterWeaponsProps {
   weapons: Weapon[];
   combatSkills: Record<string, SkillWithDice>;
@@ -11,7 +12,13 @@ interface CharacterWeaponsProps {
   onOpenRoller?: (weaponData: any) => void;
 }
 
-export function CharacterWeapons({ weapons, combatSkills, brawn, onUpdateField, onOpenRoller }: CharacterWeaponsProps) {
+export function CharacterWeapons({
+  weapons,
+  combatSkills,
+  brawn,
+  onUpdateField,
+  onOpenRoller,
+}: CharacterWeaponsProps) {
   const handleWeaponAttack = (weapon: Weapon) => {
     if (onOpenRoller) {
       const skillData = combatSkills[weapon.skill];
@@ -31,9 +38,9 @@ export function CharacterWeapons({ weapons, combatSkills, brawn, onUpdateField, 
 
   const validateDamageInput = (value: string): string => {
     // Allow empty string
-    if (value === '') return value;
+    if (value === "") return value;
     // Allow just a + for typing
-    if (value === '+') return value;
+    if (value === "+") return value;
     // Validate: either numbers or +numbers
     if (/^(\+)?\d+$/.test(value)) return value;
     // If invalid, keep the previous value (handled by not updating state)
@@ -43,12 +50,12 @@ export function CharacterWeapons({ weapons, combatSkills, brawn, onUpdateField, 
   const handleDamageBlur = (index: number, value: string) => {
     // Sanitize on blur: remove everything except first char if it's + and remaining digits
     let sanitized = value.trim();
-    if (sanitized === '' || sanitized === '+') {
-      sanitized = '0'; // Default to 0 if empty or just +
+    if (sanitized === "" || sanitized === "+") {
+      sanitized = "0"; // Default to 0 if empty or just +
     } else if (!/^(\+)?\d+$/.test(sanitized)) {
       // Extract just the number part if it has invalid characters
       const match = sanitized.match(/^(\+)?(\d+)/);
-      sanitized = match ? (match[1] || '') + match[2] : '0';
+      sanitized = match ? (match[1] || "") + match[2] : "0";
     }
     onUpdateField({ fieldPath: `weapons.${index}.damage`, value: sanitized });
   };
@@ -146,12 +153,23 @@ export function CharacterWeapons({ weapons, combatSkills, brawn, onUpdateField, 
         <button
           type="button"
           name="addWeapon"
-          onClick={() =>
-            onUpdateField({
-              fieldPath: `weapons.${weapons.length}`,
-              value: { name: "", skill: "", damage: "", crit: "", range: "", special: "" },
-            })
-          }
+          onClick={() => {
+            // return onUpdateField({
+            //   fieldPath: `weapons.${weapons.length}`,
+            //   value: { name: "", skill: "", damage: "", crit: "", range: "", special: "" },
+            // });
+            return onUpdateField({
+              fieldPath: `talents.0`,
+              value: {
+                name: "Tier 1 talent asdf",
+                activation: true,
+                ranked: false,
+                ranks: 1,
+                rules: "asdf",
+                tier: 1,
+              } as Talent,
+            });
+          }}
         >
           +
         </button>

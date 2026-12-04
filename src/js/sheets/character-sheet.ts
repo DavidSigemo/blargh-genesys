@@ -76,7 +76,9 @@ export class GenesysCharacterSheet extends ActorSheet {
 
     // Always re-render with updated props
     this.reactRoot!.render(
-      React.createElement(ErrorBoundary, null,
+      React.createElement(
+        ErrorBoundary,
+        null,
         React.createElement(CharacterSheet, {
           actor: actor,
           onUpdateField: handleUpdateField,
@@ -112,10 +114,10 @@ export class GenesysCharacterSheet extends ActorSheet {
       updateData[fieldPath] = finalRank;
     } else {
       // Special handling for weapons array updates
-      if (fieldPath === 'weapons' || fieldPath.startsWith('weapons.')) {
-        if (fieldPath === 'weapons') {
+      if (fieldPath === "weapons" || fieldPath.startsWith("weapons.")) {
+        if (fieldPath === "weapons") {
           // Direct array replacement (e.g., removing a weapon)
-          updateData['system.weapons'] = value;
+          updateData["system.weapons"] = value;
         } else {
           // weapons.X updates (either adding or updating a weapon)
           const pathParts = fieldPath.split(".");
@@ -132,18 +134,44 @@ export class GenesysCharacterSheet extends ActorSheet {
               const propertyName = pathParts[2];
               weapons[weaponIndex] = {
                 ...weapons[weaponIndex],
-                [propertyName]: value
+                [propertyName]: value,
               };
             }
-            updateData['system.weapons'] = weapons;
+            updateData["system.weapons"] = weapons;
+          }
+        }
+      } else if (fieldPath === "talents" || fieldPath.startsWith("talents.")) {
+        if (fieldPath === "talents") {
+          // Direct array replacement
+          updateData["system.talents"] = value;
+        } else {
+          // talents.X updates (talents is an ArrayField, like weapons)
+          const pathParts = fieldPath.split(".");
+          const talentIndex = parseInt(pathParts[1], 10);
+
+          if (!isNaN(talentIndex)) {
+            const talents = [...((this.actor as any).system.talents || [])];
+
+            if (pathParts.length === 2) {
+              // Adding a new talent or replacing entire talent object (talents.0)
+              talents[talentIndex] = value;
+            } else if (pathParts.length > 2) {
+              // Updating a talent property (talents.0.name)
+              const propertyName = pathParts[2];
+              talents[talentIndex] = {
+                ...talents[talentIndex],
+                [propertyName]: value,
+              };
+            }
+            updateData["system.talents"] = talents;
           }
         }
       } else {
         updateData[fieldPath] = value;
 
         // Sync biography illustration to actor portrait
-        if (fieldPath === 'system.biography.illustration') {
-          updateData['img'] = value;
+        if (fieldPath === "system.biography.illustration") {
+          updateData["img"] = value;
         }
       }
     }
@@ -192,28 +220,28 @@ export class GenesysCharacterSheet extends ActorSheet {
 
   private handleEditImage = async (fieldPath: string): Promise<void> => {
     const current = (foundry as any).utils.getProperty((this.actor as any)._source, fieldPath);
-    const defaultArtwork = (this.actor as any).constructor.getDefaultArtwork?.((this.actor as any)._source) ?? {};
+    const defaultArtwork =
+      (this.actor as any).constructor.getDefaultArtwork?.((this.actor as any)._source) ?? {};
     const defaultImage = (foundry as any).utils.getProperty(defaultArtwork, fieldPath);
 
-    const fp = new ((foundry as any).applications.apps.FilePicker.implementation)({
+    const fp = new (foundry as any).applications.apps.FilePicker.implementation({
       current,
       type: "image",
       redirectToRoot: defaultImage ? [defaultImage] : [],
       callback: (path: string) => {
         const updateData: any = { [fieldPath]: path };
         // Also update actor portrait if updating the biography illustration
-        if (fieldPath === 'system.biography.illustration') {
-          updateData['img'] = path;
+        if (fieldPath === "system.biography.illustration") {
+          updateData["img"] = path;
         }
         (this.actor as any).update(updateData);
       },
       position: {
         top: (this.position as any).top + 40,
-        left: (this.position as any).left + 10
+        left: (this.position as any).left + 10,
       },
-      document: this.actor
+      document: this.actor,
     });
     await fp.browse();
   };
 }
-

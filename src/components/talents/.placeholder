@@ -1,0 +1,67 @@
+# Talent components folder
+
+
+# Talent pyramid: sheet requirements
+
+Rule basis: strict reading (the one we settled on). Since this is going into software, check it once against the Core Rulebook's talent pyramid passage.
+
+## Data model
+
+- Each talent has `tier` (1-5), `ranked` (boolean), and `ranks` purchased (integer).
+- Each purchased talent or rank has an **effective tier**:
+  - Non-ranked: its listed tier.
+  - Ranked: the base tier for rank 1, then base tier + 1 for rank 2, +2 for rank 3, and so on (the rank offset is capped at tier 5).
+- Derived value: `n[t]` = count of purchased talents/ranks whose effective tier is `t`, for t = 1..5.
+
+## Rules
+
+1. **Cost:** a purchase costs `5 × effective tier` XP. For a ranked talent, the effective tier of the rank being bought is used.
+2. **Pyramid invariant:** for every tier t ≥ 2 where `n[t] ≥ 1`, `n[t-1] > n[t]` must hold.
+3. **Purchase check (t ≥ 2):** allowed only if `n[t-1] ≥ n[t] + 2` before the purchase, which is the same as the invariant holding afterward. Tier 1 has no requirement.
+4. **XP check:** available XP ≥ cost. Both this and rule 3 must pass.
+5. **Tier 5 cap:** a ranked talent can't go past rank 5 in effective tier terms. Define how your system handles ranked talents already at Tier 5 (block, or allow at Tier 5 cost) in line with the book.
+
+The `n[t] ≥ 1` guard in rule 2 matters. Without it, an empty Tier 5 with an empty Tier 4 would fail `0 > 0`.
+
+## UI behavior
+
+- Show the pyramid counts (`n1..n5`) on the talent tab.
+- Disable or grey out the "buy" button on any talent whose effective tier fails rule 3, with a tooltip such as "Need 2 more Tier 1 talents than you have Tier 2 (currently 3 T1, 2 T2)."
+- For ranked talents, run the check against the tier of the **next rank**, not the base tier.
+- Display the next-rank cost on the button.
+
+## Edge cases to decide
+
+- **Removal or refund:** deleting a lower-tier talent can break the invariant for higher tiers. Either block the removal when it would leave `n[t-1] ≤ n[t]` for any t, or allow it and show a warning flag. Blocking is the safer default.
+- **GM override:** add a toggle to bypass the pyramid and XP checks, for GM-granted talents, NPCs, and corrections.
+- **Character creation vs. advancement:** the same rules apply to both, so one validation function can serve both.
+- **Imported or legacy characters:** run the invariant check on load and flag violations rather than silently changing data.
+
+## Reference implementation
+
+```js
+function effectiveTier(talent, rankIndex) {
+  // rankIndex: 1-based rank being considered
+  return Math.min(5, talent.tier + (talent.ranked ? rankIndex - 1 : 0));
+}
+
+function counts(ownedEffectiveTiers) {
+  const n = [0, 0, 0, 0, 0, 0]; // index 1..5
+  for (const t of ownedEffectiveTiers) n[t]++;
+  return n;
+}
+
+function canBuy(n, t, xp) {
+  const pyramidOk = t === 1 || n[t - 1] >= n[t] + 2;
+  return pyramidOk && xp >= 5 * t;
+}
+
+function isValid(n) {
+  for (let t = 2; t <= 5; t++) {
+    if (n[t] >= 1 && n[t - 1] <= n[t]) return false;
+  }
+  return true;
+}
+```
+
+Use `canBuy` for the buy button and `isValid` for removal checks and load-time validation.

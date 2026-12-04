@@ -1,0 +1,184 @@
+.talentTab {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pyramidCounts {
+  background: var(--color-background-secondary);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.countsRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-around;
+}
+
+.countItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.countTier {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.countValue {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.talentsAccordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.accordionItem {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.accordionHeader {
+  background: var(--color-background-secondary);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.accordionHeader:hover {
+  background: var(--color-background-tertiary);
+}
+
+.accordionToggle {
+  display: inline-block;
+  font-size: 0.75rem;
+  transition: transform 0.2s;
+}
+
+.accordionTitle {
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.accordionContent {
+  padding: 1rem;
+  background: var(--color-background-primary);
+  border-top: 1px solid var(--color-border);
+}
+
+.noTalents {
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 0 0 1rem 0;
+}
+
+.talentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.talentItem {
+  background: var(--color-background-secondary);
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  border-left: 3px solid var(--color-accent);
+}
+
+.talentHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.talentName {
+  font-weight: bold;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.talentRanked,
+.talentActivation {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: bold;
+}
+
+.talentRanked {
+  background: var(--color-info-background);
+  color: var(--color-info-text);
+}
+
+.talentActivation {
+  background: var(--color-success-background);
+  color: var(--color-success-text);
+}
+
+.talentRules {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.addTalentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.addTalentBtn {
+  padding: 0.75rem 1rem;
+  background: var(--color-success-background);
+  color: var(--color-success-text);
+  border: 1px solid var(--color-success-border);
+  border-radius: 0.375rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.addTalentBtn:hover:not(:disabled) {
+  background: var(--color-success-background-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.addTalentBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--color-background-tertiary);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
+.disabledReason {
+  color: var(--color-warning-text);
+  font-size: 0.875rem;
+  margin: 0;
+  padding: 0.5rem;
+  background: var(--color-warning-background);
+  border-radius: 0.25rem;
+}
+
