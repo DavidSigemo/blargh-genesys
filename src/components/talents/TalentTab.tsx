@@ -5,11 +5,12 @@ import styles from "./TalentTab.module.css";
 
 interface TalentTabProps {
   talents: Talent[];
-  xp: number;
+  availableXp: number;
+  totalXp: number;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
 }
 
-export function TalentTab({ talents = [], xp = 0, onUpdateField }: TalentTabProps) {
+export function TalentTab({ talents = [], availableXp = 0, totalXp = 0, onUpdateField }: TalentTabProps) {
   const [expandedTiers, setExpandedTiers] = useState<Set<number>>(
     new Set([1])
   );
@@ -46,11 +47,22 @@ export function TalentTab({ talents = [], xp = 0, onUpdateField }: TalentTabProp
         </div>
       </div>
 
+      <div className={styles.xpDisplay}>
+        <div className={styles.xpItem}>
+          <span className={styles.xpLabel}>Available XP:</span>
+          <span className={styles.xpValue}>{availableXp}</span>
+        </div>
+        <div className={styles.xpItem}>
+          <span className={styles.xpLabel}>Total XP:</span>
+          <span className={styles.xpValue}>{totalXp}</span>
+        </div>
+      </div>
+
       <div className={styles.talentsAccordion}>
         {[1, 2, 3, 4, 5].map((tier) => {
           const tierTalents = talentsByTier.get(tier) || [];
           const isExpanded = expandedTiers.has(tier);
-          const disabledReason = getDisabledReasonForTier(tier, counts, xp);
+          const disabledReason = getDisabledReasonForTier(tier, counts, availableXp);
           const canPurchase = !disabledReason;
 
           return (

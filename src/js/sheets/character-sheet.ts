@@ -4,6 +4,7 @@ import { DiceRollerDialog } from "../dialogs/dice-roller";
 import { WeaponRollerDialog } from "../dialogs/weapon-roller";
 import { CharacterSheet } from "../../components/character/CharacterSheet";
 import { ErrorBoundary } from "../../components/ErrorBoundary";
+import { calculateCharacteristicCost, calculateSkillRankCostRange } from "../../utils/xpCalculator";
 
 export class GenesysCharacterSheet extends ActorSheet {
   private reactRoot: any = null;
@@ -111,7 +112,30 @@ export class GenesysCharacterSheet extends ActorSheet {
 
       // If clicking the same rank, decrease by 1; otherwise set to new rank
       const finalRank = currentRank === value ? Math.max(0, value - 1) : value;
-      updateData[fieldPath] = finalRank;
+
+      // Handle XP cost for skill rank increase
+      if (finalRank > currentRank) {
+        const pathParts = fieldPath.split(".");
+        const [, , category, skillKey] = pathParts;
+        const skill = (this.actor as any).system.skills[category][skillKey];
+        const isCareer = skill?.career || false;
+        const cost = calculateSkillRankCostRange(currentRank, finalRank, isCareer);
+        const currentAvailableXp = (this.actor as any).system.experience?.availableXp || 0;
+        const currentTotalXp = (this.actor as any).system.experience?.totalXp || 0;
+
+        if (currentAvailableXp >= cost) {
+          updateData[fieldPath] = finalRank;
+          updateData["system.experience.availableXp"] = currentAvailableXp - cost;
+          updateData["system.experience.totalXp"] = currentTotalXp - cost;
+        } else {
+          console.warn(
+            `Character Sheet | Not enough XP to increase ${skill?.name} to rank ${finalRank}. Required: ${cost}, Available: ${currentAvailableXp}`
+          );
+          return; // Don't increase rank if not enough XP
+        }
+      } else {
+        updateData[fieldPath] = finalRank;
+      }
     } else {
       // Special handling for weapons array updates
       if (fieldPath === "weapons" || fieldPath.startsWith("weapons.")) {
@@ -151,10 +175,29 @@ export class GenesysCharacterSheet extends ActorSheet {
 
           if (!isNaN(talentIndex)) {
             const talents = [...((this.actor as any).system.talents || [])];
+            const currentTalentsLength = talents.length;
 
             if (pathParts.length === 2) {
               // Adding a new talent or replacing entire talent object (talents.0)
               talents[talentIndex] = value;
+
+              // If adding a new talent (index >= current length), deduct XP
+              if (talentIndex >= currentTalentsLength && value.tier) {
+                const cost = 5 * value.tier;
+                const currentAvailableXp = (this.actor as any).system.experience?.availableXp || 0;
+                const currentTotalXp = (this.actor as any).system.experience?.totalXp || 0;
+
+                // Check if there's enough XP
+                if (currentAvailableXp >= cost) {
+                  updateData["system.experience.availableXp"] = currentAvailableXp - cost;
+                  updateData["system.experience.totalXp"] = currentTotalXp - cost;
+                } else {
+                  console.warn(
+                    `Character Sheet | Not enough XP to purchase talent. Required: ${cost}, Available: ${currentAvailableXp}`
+                  );
+                  return; // Don't add talent if not enough XP
+                }
+              }
             } else if (pathParts.length > 2) {
               // Updating a talent property (talents.0.name)
               const propertyName = pathParts[2];
@@ -167,11 +210,38 @@ export class GenesysCharacterSheet extends ActorSheet {
           }
         }
       } else {
-        updateData[fieldPath] = value;
+        // Handle characteristic updates with XP cost
+        if (fieldPath.startsWith("system.characteristics.")) {
+          const charName = fieldPath.split(".")[2];
+          const newRating = value;
+          const currentRating = (this.actor as any).system.characteristics[charName] || 0;
 
-        // Sync biography illustration to actor portrait
-        if (fieldPath === "system.biography.illustration") {
-          updateData["img"] = value;
+          // If increasing a characteristic, deduct XP
+          if (newRating > currentRating) {
+            const cost = calculateCharacteristicCost(newRating);
+            const currentAvailableXp = (this.actor as any).system.experience?.availableXp || 0;
+            const currentTotalXp = (this.actor as any).system.experience?.totalXp || 0;
+
+            if (currentAvailableXp >= cost) {
+              updateData[fieldPath] = newRating;
+              updateData["system.experience.availableXp"] = currentAvailableXp - cost;
+              updateData["system.experience.totalXp"] = currentTotalXp - cost;
+            } else {
+              console.warn(
+                `Character Sheet | Not enough XP to increase ${charName} to ${newRating}. Required: ${cost}, Available: ${currentAvailableXp}`
+              );
+              return; // Don't increase characteristic if not enough XP
+            }
+          } else {
+            updateData[fieldPath] = newRating;
+          }
+        } else {
+          updateData[fieldPath] = value;
+
+          // Sync biography illustration to actor portrait
+          if (fieldPath === "system.biography.illustration") {
+            updateData["img"] = value;
+          }
         }
       }
     }

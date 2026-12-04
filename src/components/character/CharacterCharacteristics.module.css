@@ -58,6 +58,62 @@
   background: #454545;
 }
 
+.characteristicControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  background: #3a3a3a;
+  border: 1px solid #505050;
+  border-radius: 3px;
+}
+
+.ratingDisplay {
+  flex: 1;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #d4af37;
+}
+
+.increaseButton,
+.decreaseButton {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: #505050;
+  border: 1px solid #606060;
+  color: #e0e0e0;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.increaseButton:hover:not(:disabled),
+.decreaseButton:hover:not(:disabled) {
+  background: #606060;
+  border-color: #8b7a3e;
+  color: #d4af37;
+}
+
+.increaseButton:active:not(:disabled),
+.decreaseButton:active:not(:disabled) {
+  background: #404040;
+}
+
+.increaseButton:disabled,
+.decreaseButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: #707070;
+}
+
 /* Responsive Design */
 @media (max-width: 1200px) {
   .characteristicsGrid {

@@ -6,6 +6,8 @@ import { CharacterCharacteristics } from "./CharacterCharacteristics";
 import { SkillsContainer } from "../skills/SkillsContainer";
 import { BiographyEquipmentTab } from "./BiographyEquipmentTab";
 import { calculateDicePools } from "../../utils/diceCalculator";
+import { useXpCalculation } from "../../hooks/useXpCalculation";
+import { calculateSkillRankCost } from "../../utils/xpCalculator";
 import { Actor } from "../../types/actor";
 import styles from "./CharacterSheet.module.css";
 import { CharacterWeapons } from "./CharacterWeapons";
@@ -41,6 +43,15 @@ export function CharacterSheet({
   const characteristicNames = ["brawn", "agility", "intellect", "cunning", "willpower", "presence"];
   const system = actor.system || {};
 
+  useXpCalculation({
+    characteristics: system.characteristics || {},
+    skills: system.skills || {},
+    talents: system.talents || [],
+    availableXp: system.experience?.availableXp || 0,
+    currentTotalXp: system.experience?.totalXp || 0,
+    onUpdateField,
+  });
+
   const allDicePools = calculateDicePools(system.skills || {}, system.characteristics || {});
 
   const skillsWithDice: Record<string, any> = {
@@ -58,7 +69,23 @@ export function CharacterSheet({
 
   const handleRankToggle = (skillKey: string, boxIndex: number, category: string) => {
     const fieldPath = `system.skills.${category}.${skillKey}.rank`;
-    onUpdateField({ fieldPath, value: boxIndex + 1, isRankToggle: true });
+    const currentRank = system.skills?.[category]?.[skillKey]?.rank || 0;
+    const isCareer = system.skills?.[category]?.[skillKey]?.career || false;
+
+    // If clicking a marked box, set rank to that index; otherwise set to index + 1
+    const newRank = boxIndex < currentRank ? boxIndex : boxIndex + 1;
+
+    onUpdateField({ fieldPath, value: newRank, isRankToggle: true });
+
+    // Handle XP refund when decreasing rank
+    if (newRank < currentRank) {
+      let refund = 0;
+      for (let r = newRank + 1; r <= currentRank; r++) {
+        refund += calculateSkillRankCost(r, isCareer);
+      }
+      const newAvailableXp = (system.experience?.availableXp || 0) + refund;
+      onUpdateField({ fieldPath: "system.experience.availableXp", value: newAvailableXp });
+    }
   };
 
   const handleOpenRoller = (
@@ -132,6 +159,7 @@ export function CharacterSheet({
               characteristics={system.characteristics || {}}
               characteristicNames={characteristicNames}
               onUpdateField={handleUpdateField}
+              availableXp={system.experience?.availableXp || 0}
             />
 
             <SkillsContainer
@@ -178,7 +206,8 @@ export function CharacterSheet({
           <div key="talents-tab">
             <TalentTab
               talents={system.talents || []}
-              xp={system.experience?.availableXp || 0}
+              availableXp={system.experience?.availableXp || 0}
+              totalXp={system.experience?.totalXp || 0}
               onUpdateField={handleUpdateField}
             />
           </div>

@@ -77,6 +77,7 @@ export function SkillRow({
         rank={skill.rank || 0}
         skillKey={skillKey}
         category={targetCategory}
+        isCareer={skill.career || false}
         onRankToggle={onRankToggle}
       />
     </div>
