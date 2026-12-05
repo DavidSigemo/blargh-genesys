@@ -182,11 +182,13 @@ export function CharacterSheet({
 
             <CharacterExperience
               experience={system.experience || { totalXp: 0, availableXp: 0 }}
-              onChangeAvailableXp={(amount) => {
-                handleUpdateField({ fieldPath: "system.experience.availableXp", value: amount });
+              onAddXp={(amountToAdd) => {
+                const currentAvailable = system.experience?.availableXp || 0;
+                const newAvailable = currentAvailable + amountToAdd;
+                handleUpdateField({ fieldPath: "system.experience.availableXp", value: newAvailable });
                 const totalXp = system.experience?.totalXp || 0;
-                if (totalXp < amount) {
-                  handleUpdateField({ fieldPath: "system.experience.totalXp", value: amount });
+                if (totalXp < newAvailable) {
+                  handleUpdateField({ fieldPath: "system.experience.totalXp", value: newAvailable });
                 }
               }}
             />
