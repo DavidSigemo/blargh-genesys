@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Talent } from "@/types/talent";
 import { TalentEditDialog } from "./TalentEditDialog";
 import styles from "./TalentTab.module.css";
-import { Button } from "../../elements/Button";
+import { Button } from "../../elements/Button/Button";
 
 interface TalentItemProps {
   talent: Talent;

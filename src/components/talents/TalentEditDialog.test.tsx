@@ -225,4 +225,28 @@ describe("TalentEditDialog", () => {
     // onCancel should NOT be called when clicking inside the dialog
     expect(onCancel).not.toHaveBeenCalled();
   });
+
+  it("links each label to its control so clicking the label works", () => {
+    render(<TalentEditDialog talent={mockTalent} onSave={vi.fn()} onCancel={vi.fn()} />);
+
+    expect(screen.getByLabelText<HTMLInputElement>("Name").value).toBe("Test Talent");
+    expect(screen.getByLabelText<HTMLTextAreaElement>("Rules / Description").value).toBe(
+      "This is a test talent"
+    );
+    expect(screen.getByLabelText<HTMLInputElement>("Ranked").type).toBe("checkbox");
+    expect(screen.getByLabelText<HTMLInputElement>("Active (Requires Activation)").type).toBe(
+      "checkbox"
+    );
+  });
+
+  it("links the hints to their controls", () => {
+    render(<TalentEditDialog talent={mockTalent} onSave={vi.fn()} onCancel={vi.fn()} />);
+
+    expect(screen.getByLabelText("Tier").getAttribute("aria-describedby")).toBe(
+      screen.getByText("Tier cannot be changed after creation").id
+    );
+    expect(screen.getByLabelText("Ranked").getAttribute("aria-describedby")).toBe(
+      screen.getByText("If checked, this talent can be purchased multiple times").id
+    );
+  });
 });

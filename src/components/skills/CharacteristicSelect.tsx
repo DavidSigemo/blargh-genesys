@@ -1,3 +1,4 @@
+import { Select } from "../../elements/Select/Select";
 import styles from "./SkillRow.module.css";
 
 interface CharacteristicSelectProps {
@@ -26,17 +27,16 @@ export function CharacteristicSelect({
 }: CharacteristicSelectProps) {
   if (isEditable && onChange && fieldPath) {
     return (
-      <select
+      <Select
+        aria-label="Characteristic"
         className={styles["skillCharacteristicSelect"]}
         value={characteristic}
-        onChange={(e) => onChange(fieldPath, e.target.value)}
-      >
-        {characteristics.map((char) => (
-          <option key={char} value={char}>
-            {charNameMap[char] || char.substring(0, 3)}
-          </option>
-        ))}
-      </select>
+        options={characteristics.map((char) => ({
+          value: char,
+          label: charNameMap[char] || char.substring(0, 3),
+        }))}
+        onCommit={(value) => onChange(fieldPath, value)}
+      />
     );
   }
 

@@ -26,10 +26,6 @@
   composes: headerRow from '../components/character/CharacterSheet.module.css';
 }
 
-.form-group {
-  composes: formGroup from '../components/character/CharacterSheet.module.css';
-}
-
 .sheet-body {
   composes: sheetBody from '../components/character/CharacterSheet.module.css';
 }
@@ -44,10 +40,6 @@
 
 .stat-pair {
   composes: statPair from '../components/character/CharacterStats.module.css';
-}
-
-.stat-input {
-  composes: statInput from '../components/character/CharacterStats.module.css';
 }
 
 .characteristics-section {
@@ -72,10 +64,6 @@
 
 .skills-column {
   composes: skillsColumn from '../components/skills/SkillsContainer.module.css';
-}
-
-.skills-table {
-  composes: skillsTable from '../components/skills/SkillsTable.module.css';
 }
 
 .skill-table {
@@ -128,14 +116,6 @@
 
 .skill-rank-box {
   composes: skillRankBox from '../components/skills/SkillRow.module.css';
-}
-
-.skills-table-header {
-  composes: skillsTableHeader from '../components/skills/SkillsTable.module.css';
-}
-
-.skills-table-actions {
-  composes: skillsTableActions from '../components/skills/SkillsTable.module.css';
 }
 
 .skill-remove-dialog-label {

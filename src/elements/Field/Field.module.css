@@ -1,0 +1,54 @@
+/*
+ * Field
+ *
+ * Selectors use :where() for zero specificity, so a className passed in (for
+ * centering or spacing) always wins. They are unlayered, so they still win
+ * over Foundry's label styles, which live in CSS cascade layers.
+ */
+:where(.field) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+:where(.label) {
+  display: block;
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+:where(.hint) {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+}
+
+/* Checkbox layout: box, then label on one line, then any hint below */
+:where(.inline) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 5px;
+}
+
+:where(.inline) :where(.label) {
+  color: var(--text-primary);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: normal;
+  font-size: var(--font-size-md);
+}
+
+:where(.inline) :where(.hint) {
+  grid-column: 2;
+}

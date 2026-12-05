@@ -7,52 +7,25 @@
   padding: 10px 0;
 }
 
-.section {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
-  border-radius: 5px;
-  padding: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
+/* Sections are Panels; these rules only lay them out */
 .twoColumnSection {
   display: flex;
   gap: 16px;
 
-  .section {
+  & > section {
     flex-grow: 1;
   }
 }
 
-.illustrationSection {
-  composes: section;
+.illustrationSection > .illustrationContainer {
+  flex-grow: 1;
+}
+
+/* Fields stacked in one column */
+.fieldStack {
   display: flex;
   flex-direction: column;
-
-  & > .illustrationContainer {
-    flex-grow: 1;
-  }
-}
-
-.sectionTitle {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--color-primary-dark);
-  margin: 0 0 15px 0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 2px solid var(--border-color-light);
-  padding-bottom: 10px;
-}
-
-.label {
-  font-weight: 600;
-  font-size: 12px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-  letter-spacing: 0.5px;
-  display: block;
+  gap: 12px;
 }
 
 /* Field look comes from the global form field styles */
@@ -132,13 +105,6 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  margin-bottom: 15px;
-}
-
-.formGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 @media (max-width: 768px) {

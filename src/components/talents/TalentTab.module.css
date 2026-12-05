@@ -225,37 +225,17 @@
   padding-bottom: 0.75rem;
 }
 
-.formGroup {
-  margin-bottom: 1rem;
-}
-
-.formGroup label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: bold;
-  color: var(--text-primary);
-  font-size: 0.875rem;
+/* The dialog's fields; labels and hints come from Field */
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 /* Field look comes from the global form field styles */
 .formInput,
 .formTextarea {
   width: 100%;
-}
-
-.checkboxLabel {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  font-weight: normal;
-}
-
-.formHint {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  margin: 0.25rem 0 0 0;
-  font-style: italic;
 }
 
 .dialogActions {

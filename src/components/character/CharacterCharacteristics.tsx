@@ -1,7 +1,8 @@
 import { capitalizeFirst } from '../../utils/stringUtils';
 import { calculateCharacteristicCost } from '../../utils/xpCalculator';
 import styles from './CharacterCharacteristics.module.css';
-import { Button } from '../../elements/Button';
+import { Button } from '../../elements/Button/Button';
+import { Panel } from '../../elements/Panel/Panel';
 
 interface CharacteristicData {
   [key: string]: number;
@@ -67,34 +68,35 @@ export function CharacterCharacteristics({
   };
 
   return (
-    <div className={styles['characteristicsSection']}>
-      <h2>Characteristics</h2>
-      <div className={styles['characteristicsGrid']}>
-        {characteristicNames.map((char) => (
-          <div key={char} className={styles['characteristic']}>
-            <label>{capitalizeFirst(char)}</label>
-            <div className={styles['characteristicControls']}>
-              <Button
-                square
-                onClick={() => handleDecrease(char)}
-                disabled={!characteristics[char] || characteristics[char] <= 0}
-                title={getDecreaseTooltip(char)}
-              >
-                ▼
-              </Button>
-              <span className={styles['ratingDisplay']}>{characteristics[char] || 0}</span>
-              <Button
-                square
-                onClick={() => handleIncrease(char)}
-                disabled={!canIncrease(char)}
-                title={getIncreaseTooltip(char)}
-              >
-                ▲
-              </Button>
-            </div>
+    <Panel
+      title="Characteristics"
+      className={styles['characteristicsSection']}
+      bodyClassName={styles['characteristicsGrid']}
+    >
+      {characteristicNames.map((char) => (
+        <div key={char} className={styles['characteristic']}>
+          <label>{capitalizeFirst(char)}</label>
+          <div className={styles['characteristicControls']}>
+            <Button
+              square
+              onClick={() => handleDecrease(char)}
+              disabled={!characteristics[char] || characteristics[char] <= 0}
+              title={getDecreaseTooltip(char)}
+            >
+              ▼
+            </Button>
+            <span className={styles['ratingDisplay']}>{characteristics[char] || 0}</span>
+            <Button
+              square
+              onClick={() => handleIncrease(char)}
+              disabled={!canIncrease(char)}
+              title={getIncreaseTooltip(char)}
+            >
+              ▲
+            </Button>
           </div>
-        ))}
-      </div>
-    </div>
+        </div>
+      ))}
+    </Panel>
   );
 }

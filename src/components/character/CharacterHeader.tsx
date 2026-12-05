@@ -1,4 +1,6 @@
 import { SystemData } from '../../types/actor';
+import { TextInput } from '../../elements/TextInput/TextInput';
+import { Field } from '../../elements/Field/Field';
 import styles from './CharacterSheet.module.css';
 
 interface CharacterHeaderProps {
@@ -7,51 +9,33 @@ interface CharacterHeaderProps {
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
 }
 
+const HEADER_FIELDS = [
+  { id: 'charName', label: 'Character Name', fieldPath: 'name' },
+  { id: 'species', label: 'Species/Archetype', fieldPath: 'system.species' },
+  { id: 'career', label: 'Career', fieldPath: 'system.career' },
+  { id: 'player', label: 'Player', fieldPath: 'system.player' },
+] as const;
+
 export function CharacterHeader({ actor, system, onUpdateField }: CharacterHeaderProps) {
-  const handleChange = (fieldPath: string, event: React.ChangeEvent<HTMLInputElement>) => {
-    const value = event.target.type === 'number' ? parseInt(event.target.value, 10) || 0 : event.target.value;
-    onUpdateField({ fieldPath, value });
+  const values: Record<(typeof HEADER_FIELDS)[number]['id'], string> = {
+    charName: actor.name,
+    species: system.species ?? '',
+    career: system.career ?? '',
+    player: system.player ?? '',
   };
 
   return (
     <div className={styles['sheetHeader']}>
       <div className={styles['headerRow']}>
-        <div className={styles['formGroup']}>
-          <label htmlFor="charName">Character Name</label>
-          <input
-            type="text"
-            id="charName"
-            value={actor.name}
-            onChange={(e) => handleChange('name', e)}
-          />
-        </div>
-        <div className={styles['formGroup']}>
-          <label htmlFor="species">Species/Archetype</label>
-          <input
-            type="text"
-            id="species"
-            value={system.species}
-            onChange={(e) => handleChange('system.species', e)}
-          />
-        </div>
-        <div className={styles['formGroup']}>
-          <label htmlFor="career">Career</label>
-          <input
-            type="text"
-            id="career"
-            value={system.career}
-            onChange={(e) => handleChange('system.career', e)}
-          />
-        </div>
-        <div className={styles['formGroup']}>
-          <label htmlFor="player">Player</label>
-          <input
-            type="text"
-            id="player"
-            value={system.player}
-            onChange={(e) => handleChange('system.player', e)}
-          />
-        </div>
+        {HEADER_FIELDS.map(({ id, label, fieldPath }) => (
+          <Field key={id} label={label} className={styles['headerField']}>
+            <TextInput
+              id={id}
+              value={values[id]}
+              onCommit={(value) => onUpdateField({ fieldPath, value })}
+            />
+          </Field>
+        ))}
       </div>
     </div>
   );

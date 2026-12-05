@@ -1,6 +1,6 @@
 import styles from './AdditionalDiceModifier.module.css';
 import classNames from 'classnames';
-import { Button } from '../../elements/Button';
+import { Button } from '../../elements/Button/Button';
 
 interface AdditionalDiceModifierProps {
   label: string;

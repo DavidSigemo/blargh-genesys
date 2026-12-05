@@ -3,8 +3,8 @@ import { SkillTableBody } from './SkillTableBody';
 import { SkillData } from '../../types/skills';
 import { escapeHtml } from '../../utils/stringUtils';
 import styles from './SkillsTable.module.css';
-import classNames from 'classnames';
-import { Button } from '../../elements/Button';
+import { Panel } from '../../elements/Panel/Panel';
+import { Button } from '../../elements/Button/Button';
 
 interface SkillsTableProps {
   title: string;
@@ -15,7 +15,6 @@ interface SkillsTableProps {
   characteristics: string[];
   isCustom?: boolean;
   isCustomKnowledge?: boolean;
-  isCustomCategory?: boolean;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
   onRankToggle: (skillKey: string, boxIndex: number, category: string) => void;
   onOpenRoller: (skillData: any, skillKey: string, category: string, customCategory?: string | null) => void;
@@ -27,7 +26,6 @@ export function SkillsTable({
   title,
   skills,
   customSkills = {},
-  isCustomCategory = false,
   category,
   customCategory = null,
   characteristics,
@@ -117,11 +115,13 @@ export function SkillsTable({
   const hasSkills = Object.keys(skillsToCheck).length > 0;
 
   return (
-    <div className={styles['skillsTable']}>
-      <div className={classNames(styles['skillsTableHeader'], { [styles['customCategory']]: isCustomCategory })}>
-        <h3>{title}</h3>
-        {canRemove && (
-          <div className={styles['skillsTableActions']}>
+    <Panel
+      title={title}
+      level={3}
+      bodyClassName={styles['skillTable']}
+      actions={
+        canRemove && (
+          <>
             <Button square size="sm" onClick={handleAddSkill} title="Add skill">
               +
             </Button>
@@ -134,26 +134,24 @@ export function SkillsTable({
             >
               −
             </Button>
-          </div>
-        )}
-      </div>
+          </>
+        )
+      }
+    >
+      <SkillTableHeader isCustomKnowledge={isCustomKnowledge} />
 
-      <div className={styles['skillTable']}>
-        <SkillTableHeader isCustomKnowledge={isCustomKnowledge} />
-
-        <SkillTableBody
-          skills={skills}
-          customSkills={customSkills}
-          category={category}
-          customCategory={customCategory}
-          characteristics={characteristics}
-          isCustom={isCustom}
-          isCustomKnowledge={isCustomKnowledge}
-          onUpdateField={onUpdateField}
-          onRankToggle={onRankToggle}
-          onOpenRoller={onOpenRoller}
-        />
-      </div>
-    </div>
+      <SkillTableBody
+        skills={skills}
+        customSkills={customSkills}
+        category={category}
+        customCategory={customCategory}
+        characteristics={characteristics}
+        isCustom={isCustom}
+        isCustomKnowledge={isCustomKnowledge}
+        onUpdateField={onUpdateField}
+        onRankToggle={onRankToggle}
+        onOpenRoller={onOpenRoller}
+      />
+    </Panel>
   );
 }

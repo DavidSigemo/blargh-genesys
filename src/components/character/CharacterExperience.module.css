@@ -1,21 +1,6 @@
+/* The section and its boxes are Panels; these rules only lay them out */
 .experienceSection {
   margin-top: 20px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  padding: 15px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.experienceSection h2 {
-  margin: 0 0 15px 0;
-  font-size: 16px;
-  text-transform: uppercase;
-  color: var(--color-primary);
-  letter-spacing: 1px;
-  font-weight: bold;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 10px;
 }
 
 .experienceBoxes {
@@ -26,14 +11,13 @@
 
 .experienceBox {
   flex: 1;
+  justify-content: center;
+}
+
+.experienceBoxBody {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
-  border-radius: 5px;
-  padding: 15px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   justify-content: center;
 }
 

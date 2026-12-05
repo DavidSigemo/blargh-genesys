@@ -75,7 +75,6 @@ export function SkillsContainer({
             category="knowledge"
             customCategory="customKnowledge"
             isCustomKnowledge
-            isCustomCategory
             characteristics={characteristics}
             onUpdateField={onUpdateField}
             onRankToggle={onRankToggle}
@@ -89,7 +88,6 @@ export function SkillsContainer({
             skills={skillsWithDice.custom}
             category="custom"
             isCustom
-            isCustomCategory
             characteristics={characteristics}
             onUpdateField={onUpdateField}
             onRankToggle={onRankToggle}

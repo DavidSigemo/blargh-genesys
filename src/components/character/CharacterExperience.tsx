@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Experience } from "@/types/experience";
 import styles from "./CharacterExperience.module.css";
-import { Button } from "../../elements/Button";
+import { Button } from "../../elements/Button/Button";
+import { Panel } from "../../elements/Panel/Panel";
 
 interface CharacterExperienceProps {
   experience: Experience;
@@ -27,38 +28,37 @@ export function CharacterExperience({ experience, onAddXp }: CharacterExperience
   };
 
   return (
-    <div className={styles.experienceSection}>
-      <div className={styles.experienceBoxes}>
-        <div className={styles.experienceBox}>
-          <label>Total Experience</label>
-          <div className={styles.experienceValue}>{experience.totalXp}</div>
-        </div>
+    <Panel className={styles.experienceSection} bodyClassName={styles.experienceBoxes}>
+      <Panel variant="inset" className={styles.experienceBox} bodyClassName={styles.experienceBoxBody}>
+        <label>Total Experience</label>
+        <div className={styles.experienceValue}>{experience.totalXp}</div>
+      </Panel>
 
-        <div className={styles.experienceBox}>
-          <div className={styles.availableXpBox}>
-            <label>Available Experience</label>
-            <div className={styles.experienceValue}>{experience.availableXp}</div>
-          </div>
-          <div className={styles.addXpSection}>
-            <input
-              type="number"
-              value={xpToAdd}
-              onChange={(e) => setXpToAdd(e.target.value)}
-              onKeyPress={handleKeyPress}
-              placeholder="XP to add"
-              min="0"
-            />
-            <Button variant="primary" onClick={handleAddXp}>
-              Add XP
-            </Button>
-          </div>
+      <Panel variant="inset" className={styles.experienceBox} bodyClassName={styles.experienceBoxBody}>
+        <div className={styles.availableXpBox}>
+          <label>Available Experience</label>
+          <div className={styles.experienceValue}>{experience.availableXp}</div>
         </div>
+        <div className={styles.addXpSection}>
+          <input
+            type="number"
+            aria-label="XP to add"
+            value={xpToAdd}
+            onChange={(e) => setXpToAdd(e.target.value)}
+            onKeyPress={handleKeyPress}
+            placeholder="XP to add"
+            min="0"
+          />
+          <Button variant="primary" onClick={handleAddXp}>
+            Add XP
+          </Button>
+        </div>
+      </Panel>
 
-        <div className={styles.experienceBox}>
-          <label>Spent Experience</label>
-          <div className={styles.experienceValue}>{spentXp}</div>
-        </div>
-      </div>
-    </div>
+      <Panel variant="inset" className={styles.experienceBox} bodyClassName={styles.experienceBoxBody}>
+        <label>Spent Experience</label>
+        <div className={styles.experienceValue}>{spentXp}</div>
+      </Panel>
+    </Panel>
   );
 }

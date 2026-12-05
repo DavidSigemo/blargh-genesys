@@ -13,7 +13,7 @@ import { Actor } from "../../types/actor";
 import styles from "./CharacterSheet.module.css";
 import { CharacterWeapons } from "./CharacterWeapons";
 import { CharacterExperience } from "./CharacterExperience";
-import { Button } from "../../elements/Button";
+import { Button } from "../../elements/Button/Button";
 
 interface CharacterSheetProps {
   actor: Actor;

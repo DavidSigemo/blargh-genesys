@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { BaseDicePool } from './BaseDicePool';
 import { AdditionalDiceModifier } from './AdditionalDiceModifier';
 import styles from './DiceRollerDialog.module.css';
-import { Button } from '../../elements/Button';
+import { Button } from '../../elements/Button/Button';
 
 interface DiceRollerDialogProps {
   skillName: string;

@@ -23,21 +23,7 @@
   margin-bottom: 10px;
 }
 
-.formGroup {
-  display: flex;
-  flex-direction: column;
-}
-
-.formGroup label {
-  font-weight: bold;
-  font-size: 12px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-  letter-spacing: 1px;
-}
-
-.formGroup input[type="text"] {
+.headerField input {
   text-align: center;
 }
 

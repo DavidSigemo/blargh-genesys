@@ -1,5 +1,5 @@
 import styles from "./TalentTab.module.css";
-import { Button } from "../../elements/Button";
+import { Button } from "../../elements/Button/Button";
 
 interface AddTalentSectionProps {
   tier: number;
