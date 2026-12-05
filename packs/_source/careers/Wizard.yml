@@ -1,0 +1,16 @@
+_id: V6n1Av7E2aV6gALI
+name: Wizard
+type: career
+system:
+  description: "A specialist in arcane magic as a discipline learned through study and practice, channeling it through rituals, cantrips and chanted spells."
+  careerSkills:
+  - Arcana
+  - Coercion
+  - Discipline
+  - Knowledge
+  - Leadership
+  - Skulduggery
+  - Stealth
+  - Vigilance
+flags: {}
+_key: '!items!V6n1Av7E2aV6gALI'

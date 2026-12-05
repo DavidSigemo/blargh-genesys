@@ -1,0 +1,16 @@
+_id: abtOnLpKtJ7E8od7
+name: Tradesperson
+type: career
+system:
+  description: "Anyone with a job that needs special training and manual labor, such as a medieval blacksmith, modern mechanic or starship chief engineer."
+  careerSkills:
+  - Athletics
+  - Brawl
+  - Discipline
+  - Mechanics
+  - Negotiation
+  - Perception
+  - Resilience
+  - Streetwise
+flags: {}
+_key: '!items!abtOnLpKtJ7E8od7'

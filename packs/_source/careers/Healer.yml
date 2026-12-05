@@ -1,0 +1,16 @@
+_id: Es4sncfSWrQE1zIQ
+name: Healer
+type: career
+system:
+  description: "Keeps themself and their allies alive under dire circumstances. Calm and focused under pressure; may also be a negotiator, a tough medic or a morally depraved surgeon."
+  careerSkills:
+  - Cool
+  - Discipline
+  - Knowledge
+  - Medicine
+  - Melee
+  - Resilience
+  - Survival
+  - Vigilance
+flags: {}
+_key: '!items!Es4sncfSWrQE1zIQ'

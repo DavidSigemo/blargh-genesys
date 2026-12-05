@@ -13,15 +13,16 @@
       "discord": ".blargh"
     }
   ],
-  "esmodules": ["dist/blargh-genesys.js"],
-  "styles": ["dist/blargh-genesys.css"],
+  "esmodules": ["blargh-genesys.js"],
+  "styles": ["blargh-genesys.css"],
   "documentTypes": {
     "Actor": {
       "player": {},
       "vehicle": {}
     },
     "Item": {
-      "item": {}
+      "item": {},
+      "career": {}
     }
   },
   "languages": [
@@ -29,6 +30,33 @@
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "careers",
+      "label": "Careers (SRD)",
+      "system": "blargh-genesys",
+      "path": "packs/careers",
+      "type": "Item",
+      "private": false,
+      "flags": {
+        "blargh-genesys": {
+          "rulesVersion": "legacy",
+          "sourceBook": "Genesys Core Rules",
+          "types": ["career"]
+        }
+      }
+    }
+  ],
+   "packFolders": [
+    {
+      "name": "Genesys",
+      "color": "#cd2c1e",
+      "sorting": "m",
+      "packs": [
+        "careers"
+      ]
     }
   ]
 }

@@ -1,0 +1,16 @@
+_id: BoKVJafNRHY4J7TW
+name: Scoundrel
+type: career
+system:
+  description: "A criminal of any kind, with the skills to separate marks from their money and valuables: cat burglar, con artist, quick-draw specialist or card cheat."
+  careerSkills:
+  - Charm
+  - Cool
+  - Coordination
+  - Deception
+  - Ranged
+  - Skulduggery
+  - Stealth
+  - Streetwise
+flags: {}
+_key: '!items!BoKVJafNRHY4J7TW'

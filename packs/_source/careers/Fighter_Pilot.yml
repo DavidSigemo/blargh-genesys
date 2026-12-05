@@ -1,0 +1,16 @@
+_id: 0jhJqKrQYLTWSjgj
+name: Fighter Pilot
+type: career
+system:
+  description: "A cool, cocky and confident pilot with lightning-fast reflexes, flying anything from prop fighters to starfighters."
+  careerSkills:
+  - Cool
+  - Driving
+  - Gunnery
+  - Mechanics
+  - Perception
+  - Piloting
+  - Ranged (Light)
+  - Vigilance
+flags: {}
+_key: '!items!0jhJqKrQYLTWSjgj'

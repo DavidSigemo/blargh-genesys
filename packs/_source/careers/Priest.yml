@@ -1,0 +1,16 @@
+_id: C74knke3IRpIoGbj
+name: Priest
+type: career
+system:
+  description: "A devout believer whose prayers to their deity have tangible results. May be a gentle healer or a battle-priest."
+  careerSkills:
+  - Charm
+  - Coercion
+  - Cool
+  - Discipline
+  - Divine
+  - Medicine
+  - Melee
+  - Negotiation
+flags: {}
+_key: '!items!C74knke3IRpIoGbj'

@@ -279,6 +279,13 @@ declare namespace foundry.applications.sheets {
     /** The actor this sheet is for. */
     get actor(): TActor;
   }
+
+  /** The V2 sheet class for Items. */
+  class ItemSheetV2<TItem extends Item<object> = Item> extends foundry.applications.api
+    .DocumentSheetV2<TItem> {
+    /** The item this sheet is for. */
+    get item(): TItem;
+  }
 }
 
 declare namespace foundry.appv1.sheets {

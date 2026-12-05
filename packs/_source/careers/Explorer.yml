@@ -1,0 +1,16 @@
+_id: F9AB2K3vMINCwQMb
+name: Explorer
+type: career
+system:
+  description: "A wilderness expert who excels at survival and is often good with ranged weapons. May be a military scout, a hunter or simply someone who prefers living in the wild."
+  careerSkills:
+  - Athletics
+  - Brawl
+  - Coordination
+  - Deception
+  - Perception
+  - Ranged
+  - Stealth
+  - Survival
+flags: {}
+_key: '!items!F9AB2K3vMINCwQMb'

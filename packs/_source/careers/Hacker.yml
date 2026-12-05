@@ -1,0 +1,16 @@
+_id: ROhpn5M1YQXZhCEc
+name: Hacker
+type: career
+system:
+  description: "A computer operator who can do things well beyond modern reality, such as breaking into remote servers, overriding drones and fighting virtual duels."
+  careerSkills:
+  - Computers
+  - Discipline
+  - Knowledge
+  - Mechanics
+  - Perception
+  - Piloting
+  - Streetwise
+  - Vigilance
+flags: {}
+_key: '!items!ROhpn5M1YQXZhCEc'

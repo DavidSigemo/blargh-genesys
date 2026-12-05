@@ -1,0 +1,16 @@
+_id: eLfld1gD3j3dng7p
+name: Soldier
+type: career
+system:
+  description: "A career warrior at home on the battlefield who knows how to survive combat. The gear depends on the setting, from spear and shield to assault rifle to laser cannon."
+  careerSkills:
+  - Athletics
+  - Brawl
+  - Coercion
+  - Melee
+  - Perception
+  - Ranged
+  - Survival
+  - Vigilance
+flags: {}
+_key: '!items!eLfld1gD3j3dng7p'

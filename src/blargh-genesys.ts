@@ -1,5 +1,7 @@
 import { GenesysCharacterData } from "./js/data/character";
+import { GenesysCareerData } from "./js/data/career";
 import { GenesysCharacterSheet } from "./js/sheets/character-sheet";
+import { GenesysCareerSheet } from "./js/sheets/career-sheet";
 import "./styles/index.css";
 
 const CRITICAL_INJURIES = [
@@ -95,11 +97,25 @@ Hooks.once("init", () => {
     vehicle: "Vehicle",
   };
 
+  CONFIG.Item.dataModels.career = GenesysCareerData;
+
+  CONFIG.Item.typeLabels = {
+    item: "Item",
+    career: "Career",
+  };
+
   // Register character sheet, replacing the core v1 sheet
   const { Actors } = foundry.documents.collections;
   Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
   Actors.registerSheet("blargh-genesys", GenesysCharacterSheet, {
     types: ["player"],
+    makeDefault: true,
+  });
+
+  // Register career item sheet
+  const { Items } = foundry.documents.collections;
+  Items.registerSheet("blargh-genesys", GenesysCareerSheet, {
+    types: ["career"],
     makeDefault: true,
   });
 });

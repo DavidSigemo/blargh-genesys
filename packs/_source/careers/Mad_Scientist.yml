@@ -1,0 +1,16 @@
+_id: Dqbf5bKi6x7cq4Fc
+name: Mad Scientist
+type: career
+system:
+  description: "A brilliant, single-minded inventor or arcane researcher for whom physics is a guideline. Often ignores the consequences of their goals, though not necessarily evil."
+  careerSkills:
+  - Alchemy
+  - Coercion
+  - Knowledge
+  - Mechanics
+  - Medicine
+  - Operating
+  - Skulduggery
+  - Ranged (Heavy)
+flags: {}
+_key: '!items!Dqbf5bKi6x7cq4Fc'

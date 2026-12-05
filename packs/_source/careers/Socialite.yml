@@ -1,0 +1,16 @@
+_id: 51P04sk0kBqfbqp1
+name: Socialite
+type: career
+system:
+  description: "A social butterfly at ease in any conversation, from a wealthy debutante to a friendly bartender. Knows how to get the best out of any social interaction."
+  careerSkills:
+  - Charm
+  - Cool
+  - Deception
+  - Knowledge
+  - Negotiation
+  - Perception
+  - Streetwise
+  - Vigilance
+flags: {}
+_key: '!items!51P04sk0kBqfbqp1'

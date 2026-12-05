@@ -1,0 +1,16 @@
+_id: KXtaRW1jMBpQfSgQ
+name: Knight
+type: career
+system:
+  description: "A warrior of the nobility who has title, lands and wealth, and a duty to defend their liege lord and the common people. Trained for war from childhood."
+  careerSkills:
+  - Athletics
+  - Discipline
+  - Leadership
+  - Melee (Heavy)
+  - Melee (Light)
+  - Resilience
+  - Riding
+  - Vigilance
+flags: {}
+_key: '!items!KXtaRW1jMBpQfSgQ'

@@ -1,0 +1,16 @@
+_id: QPUE1ASNhniJVGtM
+name: Entertainer
+type: career
+system:
+  description: "Artists, actors and musicians who make a living brightening other people's days. Some use the act to cover a more serious agenda."
+  careerSkills:
+  - Charm
+  - Coordination
+  - Deception
+  - Discipline
+  - Leadership
+  - Melee
+  - Skulduggery
+  - Stealth
+flags: {}
+_key: '!items!QPUE1ASNhniJVGtM'

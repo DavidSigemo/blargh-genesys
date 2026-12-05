@@ -1,0 +1,16 @@
+_id: M2fUI9Dk4bz4bCvQ
+name: Druid
+type: career
+system:
+  description: "Someone with a connection to the primal powers of the natural world, who taps the power of life to perform magic."
+  careerSkills:
+  - Athletics
+  - Brawl
+  - Coordination
+  - Melee
+  - Primal
+  - Resilience
+  - Survival
+  - Vigilance
+flags: {}
+_key: '!items!M2fUI9Dk4bz4bCvQ'

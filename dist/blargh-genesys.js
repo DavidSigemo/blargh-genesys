@@ -413,7 +413,49 @@ var v = class extends foundry.abstract.TypeDataModel {
 			})
 		};
 	}
-}, y = /* @__PURE__ */ o(((e) => {
+}, y = class extends foundry.abstract.TypeDataModel {
+	static defineSchema() {
+		let e = foundry.data.fields;
+		return {
+			description: new e.StringField({ initial: "" }),
+			startingCharacteristics: new e.SchemaField({
+				brawn: new e.NumberField({
+					initial: 0,
+					min: 0,
+					max: 5
+				}),
+				agility: new e.NumberField({
+					initial: 0,
+					min: 0,
+					max: 5
+				}),
+				intellect: new e.NumberField({
+					initial: 0,
+					min: 0,
+					max: 5
+				}),
+				cunning: new e.NumberField({
+					initial: 0,
+					min: 0,
+					max: 5
+				}),
+				willpower: new e.NumberField({
+					initial: 0,
+					min: 0,
+					max: 5
+				}),
+				presence: new e.NumberField({
+					initial: 0,
+					min: 0,
+					max: 5
+				})
+			}),
+			careerSkills: new e.ArrayField(new e.StringField({ initial: "" }), { initial: [] }),
+			startingTalents: new e.ArrayField(new e.StringField({ initial: "" }), { initial: [] }),
+			notes: new e.StringField({ initial: "" })
+		};
+	}
+}, b = /* @__PURE__ */ o(((e) => {
 	function t(e, t) {
 		var n = e.length;
 		for (e.push(t); 0 < n;) {
@@ -465,10 +507,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function ee(e) {
 		if (h = !1, b(e), !m) {
-			if (n(c) !== null) m = !0, te || (te = !0, ae());
+			if (n(c) !== null) m = !0, te || (te = !0, C());
 			else {
 				var t = n(l);
-				t !== null && ce(ee, t.startTime - e);
+				t !== null && se(ee, t.startTime - e);
 			}
 		}
 	}
@@ -503,7 +545,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 							if (d !== null) i = !0;
 							else {
 								var u = n(l);
-								u !== null && ce(ee, u.startTime - t), i = !1;
+								u !== null && se(ee, u.startTime - t), i = !1;
 							}
 						}
 						break e;
@@ -513,23 +555,23 @@ var v = class extends foundry.abstract.TypeDataModel {
 					i = void 0;
 				}
 			} finally {
-				i ? ae() : te = !1;
+				i ? C() : te = !1;
 			}
 		}
 	}
-	var ae;
-	if (typeof y == "function") ae = function() {
+	var C;
+	if (typeof y == "function") C = function() {
 		y(S);
 	};
 	else if (typeof MessageChannel < "u") {
-		var oe = new MessageChannel(), se = oe.port2;
-		oe.port1.onmessage = S, ae = function() {
-			se.postMessage(null);
+		var ae = new MessageChannel(), oe = ae.port2;
+		ae.port1.onmessage = S, C = function() {
+			oe.postMessage(null);
 		};
-	} else ae = function() {
+	} else C = function() {
 		_(S, 0);
 	};
-	function ce(t, n) {
+	function se(t, n) {
 		ne = _(function() {
 			t(e.unstable_now());
 		}, n);
@@ -598,7 +640,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			startTime: a,
 			expirationTime: s,
 			sortIndex: -1
-		}, a > o ? (r.sortIndex = a, t(l, r), n(c) === null && r === n(l) && (h ? (v(ne), ne = -1) : h = !0, ce(ee, a - o))) : (r.sortIndex = s, t(c, r), m || p || (m = !0, te || (te = !0, ae()))), r;
+		}, a > o ? (r.sortIndex = a, t(l, r), n(c) === null && r === n(l) && (h ? (v(ne), ne = -1) : h = !0, se(ee, a - o))) : (r.sortIndex = s, t(c, r), m || p || (m = !0, te || (te = !0, C()))), r;
 	}, e.unstable_shouldYield = ie, e.unstable_wrapCallback = function(e) {
 		var t = f;
 		return function() {
@@ -611,9 +653,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 		};
 	};
-})), b = /* @__PURE__ */ o(((e, t) => {
-	t.exports = y();
-})), ee = /* @__PURE__ */ o(((e) => {
+})), ee = /* @__PURE__ */ o(((e, t) => {
+	t.exports = b();
+})), te = /* @__PURE__ */ o(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.portal"), r = Symbol.for("react.fragment"), i = Symbol.for("react.strict_mode"), a = Symbol.for("react.profiler"), o = Symbol.for("react.consumer"), s = Symbol.for("react.context"), c = Symbol.for("react.forward_ref"), l = Symbol.for("react.suspense"), u = Symbol.for("react.memo"), d = Symbol.for("react.lazy"), f = Symbol.for("react.activity"), p = Symbol.for("react.view_transition"), m = Symbol.iterator;
 	function h(e) {
 		return typeof e != "object" || !e ? null : (e = m && e[m] || e["@@iterator"], typeof e == "function" ? e : null);
@@ -660,13 +702,13 @@ var v = class extends foundry.abstract.TypeDataModel {
 			props: r
 		};
 	}
-	function ae(e, t) {
+	function C(e, t) {
 		return S(e.type, t, e.props);
 	}
-	function oe(e) {
+	function ae(e) {
 		return typeof e == "object" && !!e && e.$$typeof === t;
 	}
-	function se(e) {
+	function oe(e) {
 		var t = {
 			"=": "=0",
 			":": "=2"
@@ -675,11 +717,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 			return t[e];
 		});
 	}
-	var ce = /\/+/g;
-	function le(e, t) {
-		return typeof e == "object" && e && e.key != null ? se("" + e.key) : t.toString(36);
+	var se = /\/+/g;
+	function ce(e, t) {
+		return typeof e == "object" && e && e.key != null ? oe("" + e.key) : t.toString(36);
 	}
-	function ue(e) {
+	function le(e) {
 		switch (e.status) {
 			case "fulfilled": return e.value;
 			case "rejected": throw e.reason;
@@ -694,7 +736,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		throw e;
 	}
-	function de(e, r, i, a, o) {
+	function w(e, r, i, a, o) {
 		var s = typeof e;
 		(s === "undefined" || s === "boolean") && (e = null);
 		var c = !1;
@@ -710,30 +752,30 @@ var v = class extends foundry.abstract.TypeDataModel {
 				case n:
 					c = !0;
 					break;
-				case d: return c = e._init, de(c(e._payload), r, i, a, o);
+				case d: return c = e._init, w(c(e._payload), r, i, a, o);
 			}
 		}
-		if (c) return o = o(e), c = a === "" ? "." + le(e, 0) : a, ne(o) ? (i = "", c != null && (i = c.replace(ce, "$&/") + "/"), de(o, r, i, "", function(e) {
+		if (c) return o = o(e), c = a === "" ? "." + ce(e, 0) : a, ne(o) ? (i = "", c != null && (i = c.replace(se, "$&/") + "/"), w(o, r, i, "", function(e) {
 			return e;
-		})) : o != null && (oe(o) && (o = ae(o, i + (o.key == null || e && e.key === o.key ? "" : ("" + o.key).replace(ce, "$&/") + "/") + c)), r.push(o)), 1;
+		})) : o != null && (ae(o) && (o = C(o, i + (o.key == null || e && e.key === o.key ? "" : ("" + o.key).replace(se, "$&/") + "/") + c)), r.push(o)), 1;
 		c = 0;
 		var l = a === "" ? "." : a + ":";
-		if (ne(e)) for (var u = 0; u < e.length; u++) a = e[u], s = l + le(a, u), c += de(a, r, i, s, o);
-		else if (u = h(e), typeof u == "function") for (e = u.call(e), u = 0; !(a = e.next()).done;) a = a.value, s = l + le(a, u++), c += de(a, r, i, s, o);
+		if (ne(e)) for (var u = 0; u < e.length; u++) a = e[u], s = l + ce(a, u), c += w(a, r, i, s, o);
+		else if (u = h(e), typeof u == "function") for (e = u.call(e), u = 0; !(a = e.next()).done;) a = a.value, s = l + ce(a, u++), c += w(a, r, i, s, o);
 		else if (s === "object") {
-			if (typeof e.then == "function") return de(ue(e), r, i, a, o);
+			if (typeof e.then == "function") return w(le(e), r, i, a, o);
 			throw r = String(e), Error("Objects are not valid as a React child (found: " + (r === "[object Object]" ? "object with keys {" + Object.keys(e).join(", ") + "}" : r) + "). If you meant to render a collection of children, use an array instead.");
 		}
 		return c;
 	}
-	function fe(e, t, n) {
+	function T(e, t, n) {
 		if (e == null) return e;
 		var r = [], i = 0;
-		return de(e, r, "", "", function(e) {
+		return w(e, r, "", "", function(e) {
 			return t.call(n, e, i++);
 		}), r;
 	}
-	function C(e) {
+	function ue(e) {
 		if (e._status === -1) {
 			var t = (0, e._result)();
 			t.then(function(n) {
@@ -745,7 +787,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (e._status === 1) return e._result.default;
 		throw e._result;
 	}
-	var pe = typeof reportError == "function" ? reportError : function(e) {
+	var E = typeof reportError == "function" ? reportError : function(e) {
 		if (typeof window == "object" && typeof window.ErrorEvent == "function") {
 			var t = new window.ErrorEvent("error", {
 				bubbles: !0,
@@ -760,54 +802,54 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		console.error(e);
 	};
-	function me(e) {
+	function de(e) {
 		var t = x.T, n = {};
 		n.types = t === null ? null : t.types, x.T = n;
 		try {
 			var r = e(), i = x.S;
-			i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && r.then(re, pe);
+			i !== null && i(n, r), typeof r == "object" && r && typeof r.then == "function" && r.then(re, E);
 		} catch (e) {
-			pe(e);
+			E(e);
 		} finally {
 			t !== null && n.types !== null && (t.types = n.types), x.T = t;
 		}
 	}
-	function he(e) {
+	function fe(e) {
 		var t = x.T;
 		if (t !== null) {
 			var n = t.types;
 			n === null ? t.types = [e] : n.indexOf(e) === -1 && n.push(e);
-		} else me(he.bind(null, e));
+		} else de(fe.bind(null, e));
 	}
-	var w = {
-		map: fe,
+	var pe = {
+		map: T,
 		forEach: function(e, t, n) {
-			fe(e, function() {
+			T(e, function() {
 				t.apply(this, arguments);
 			}, n);
 		},
 		count: function(e) {
 			var t = 0;
-			return fe(e, function() {
+			return T(e, function() {
 				t++;
 			}), t;
 		},
 		toArray: function(e) {
-			return fe(e, function(e) {
+			return T(e, function(e) {
 				return e;
 			}) || [];
 		},
 		only: function(e) {
-			if (!oe(e)) throw Error("React.Children.only expected to receive a single React element child.");
+			if (!ae(e)) throw Error("React.Children.only expected to receive a single React element child.");
 			return e;
 		}
 	};
-	e.Activity = f, e.Children = w, e.Component = y, e.Fragment = r, e.Profiler = a, e.PureComponent = ee, e.StrictMode = i, e.Suspense = l, e.ViewTransition = p, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = x, e.__COMPILER_RUNTIME = {
+	e.Activity = f, e.Children = pe, e.Component = y, e.Fragment = r, e.Profiler = a, e.PureComponent = ee, e.StrictMode = i, e.Suspense = l, e.ViewTransition = p, e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = x, e.__COMPILER_RUNTIME = {
 		__proto__: null,
 		c: function(e) {
 			return x.H.useMemoCache(e);
 		}
-	}, e.addTransitionType = he, e.cache = function(e) {
+	}, e.addTransitionType = fe, e.cache = function(e) {
 		return function() {
 			return e.apply(null, arguments);
 		};
@@ -854,14 +896,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 			$$typeof: c,
 			render: e
 		};
-	}, e.isValidElement = oe, e.lazy = function(e) {
+	}, e.isValidElement = ae, e.lazy = function(e) {
 		return {
 			$$typeof: d,
 			_payload: {
 				_status: -1,
 				_result: e
 			},
-			_init: C
+			_init: ue
 		};
 	}, e.memo = function(e, t) {
 		return {
@@ -869,7 +911,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			type: e,
 			compare: t === void 0 ? null : t
 		};
-	}, e.startTransition = me, e.unstable_useCacheRefresh = function() {
+	}, e.startTransition = de, e.unstable_useCacheRefresh = function() {
 		return x.H.useCacheRefresh();
 	}, e.use = function(e) {
 		return x.H.use(e);
@@ -908,10 +950,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}, e.useTransition = function() {
 		return x.H.useTransition();
 	}, e.version = "19.3.1";
-})), te = /* @__PURE__ */ o(((e, t) => {
-	t.exports = ee();
-})), ne = /* @__PURE__ */ o(((e) => {
-	var t = te();
+})), ne = /* @__PURE__ */ o(((e, t) => {
+	t.exports = te();
+})), re = /* @__PURE__ */ o(((e) => {
+	var t = ne();
 	function n(e) {
 		var t = "https://react.dev/errors/" + e;
 		if (1 < arguments.length) {
@@ -1038,7 +1080,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}, e.useFormStatus = function() {
 		return l.H.useHostTransitionStatus();
 	}, e.version = "19.3.1";
-})), re = /* @__PURE__ */ o(((e, t) => {
+})), x = /* @__PURE__ */ o(((e, t) => {
 	function n() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE == "function") try {
 			__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(n);
@@ -1046,9 +1088,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 			console.error(e);
 		}
 	}
-	n(), t.exports = ne();
-})), x = /* @__PURE__ */ o(((e) => {
-	var t = b(), n = te(), r = re();
+	n(), t.exports = re();
+})), ie = /* @__PURE__ */ o(((e) => {
+	var t = ee(), n = ne(), r = x();
 	function i(e) {
 		var t = "https://react.dev/errors/" + e;
 		if (1 < arguments.length) {
@@ -1193,13 +1235,13 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	var v = null, y = null;
-	function ee(e, t, n) {
+	function b(e, t, n) {
 		return e === n || e === t && (v = e, !0);
 	}
-	function ne(e, t, n) {
+	function te(e, t, n) {
 		return e === n ? (y = e, !1) : e === t && (y !== null && (v = e), !0);
 	}
-	function x(e) {
+	function re(e) {
 		if (e === null) return null;
 		do
 			e = e === null ? null : e.return;
@@ -1218,58 +1260,58 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		return null;
 	}
-	var S = Object.assign, ae = Symbol.for("react.element"), oe = Symbol.for("react.transitional.element"), se = Symbol.for("react.portal"), ce = Symbol.for("react.fragment"), le = Symbol.for("react.strict_mode"), ue = Symbol.for("react.profiler"), de = Symbol.for("react.consumer"), fe = Symbol.for("react.context"), C = Symbol.for("react.forward_ref"), pe = Symbol.for("react.suspense"), me = Symbol.for("react.suspense_list"), he = Symbol.for("react.memo"), w = Symbol.for("react.lazy"), ge = Symbol.for("react.activity"), _e = Symbol.for("react.legacy_hidden"), ve = Symbol.for("react.memo_cache_sentinel"), ye = Symbol.for("react.view_transition"), be = Symbol.for("react.recoverable"), xe = Symbol.iterator;
-	function Se(e) {
-		return typeof e != "object" || !e ? null : (e = xe && e[xe] || e["@@iterator"], typeof e == "function" ? e : null);
+	var S = Object.assign, C = Symbol.for("react.element"), ae = Symbol.for("react.transitional.element"), oe = Symbol.for("react.portal"), se = Symbol.for("react.fragment"), ce = Symbol.for("react.strict_mode"), le = Symbol.for("react.profiler"), w = Symbol.for("react.consumer"), T = Symbol.for("react.context"), ue = Symbol.for("react.forward_ref"), E = Symbol.for("react.suspense"), de = Symbol.for("react.suspense_list"), fe = Symbol.for("react.memo"), pe = Symbol.for("react.lazy"), D = Symbol.for("react.activity"), me = Symbol.for("react.legacy_hidden"), he = Symbol.for("react.memo_cache_sentinel"), ge = Symbol.for("react.view_transition"), _e = Symbol.for("react.recoverable"), ve = Symbol.iterator;
+	function ye(e) {
+		return typeof e != "object" || !e ? null : (e = ve && e[ve] || e["@@iterator"], typeof e == "function" ? e : null);
 	}
-	var Ce = Symbol.for("react.client.reference");
-	function we(e) {
+	var be = Symbol.for("react.client.reference");
+	function xe(e) {
 		if (e == null) return null;
-		if (typeof e == "function") return e.$$typeof === Ce ? null : e.displayName || e.name || null;
+		if (typeof e == "function") return e.$$typeof === be ? null : e.displayName || e.name || null;
 		if (typeof e == "string") return e;
 		switch (e) {
-			case ce: return "Fragment";
-			case ue: return "Profiler";
-			case le: return "StrictMode";
-			case pe: return "Suspense";
-			case me: return "SuspenseList";
-			case ge: return "Activity";
-			case ye: return "ViewTransition";
+			case se: return "Fragment";
+			case le: return "Profiler";
+			case ce: return "StrictMode";
+			case E: return "Suspense";
+			case de: return "SuspenseList";
+			case D: return "Activity";
+			case ge: return "ViewTransition";
 		}
 		if (typeof e == "object") switch (e.$$typeof) {
-			case se: return "Portal";
-			case fe: return e.displayName || "Context";
-			case de: return (e._context.displayName || "Context") + ".Consumer";
-			case C:
+			case oe: return "Portal";
+			case T: return e.displayName || "Context";
+			case w: return (e._context.displayName || "Context") + ".Consumer";
+			case ue:
 				var t = e.render;
 				return e = e.displayName, e ||= (e = t.displayName || t.name || "", e === "" ? "ForwardRef" : "ForwardRef(" + e + ")"), e;
-			case he: return t = e.displayName || null, t === null ? we(e.type) || "Memo" : t;
-			case w:
+			case fe: return t = e.displayName || null, t === null ? xe(e.type) || "Memo" : t;
+			case pe:
 				t = e._payload, e = e._init;
 				try {
-					return we(e(t));
+					return xe(e(t));
 				} catch {}
 		}
 		return null;
 	}
-	var Te = Array.isArray, T = n.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, E = r.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, Ee = {
+	var Se = Array.isArray, O = n.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, k = r.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, Ce = {
 		pending: !1,
 		data: null,
 		method: null,
 		action: null
-	}, De = [], Oe = -1;
-	function D(e) {
+	}, we = [], Te = -1;
+	function Ee(e) {
 		return { current: e };
 	}
-	function O(e) {
-		0 > Oe || (e.current = De[Oe], De[Oe] = null, Oe--);
+	function A(e) {
+		0 > Te || (e.current = we[Te], we[Te] = null, Te--);
 	}
-	function k(e, t) {
-		Oe++, De[Oe] = e.current, e.current = t;
+	function j(e, t) {
+		Te++, we[Te] = e.current, e.current = t;
 	}
-	var ke = D(null), Ae = D(null), je = D(null), Me = D(null);
-	function Ne(e, t) {
-		switch (k(je, t), k(Ae, e), k(ke, null), t.nodeType) {
+	var M = Ee(null), De = Ee(null), Oe = Ee(null), ke = Ee(null);
+	function Ae(e, t) {
+		switch (j(Oe, t), j(De, e), j(M, null), t.nodeType) {
 			case 9:
 			case 11:
 				e = (e = t.documentElement) && (e = e.namespaceURI) ? up(e) : 0;
@@ -1285,34 +1327,34 @@ var v = class extends foundry.abstract.TypeDataModel {
 				default: e = 0;
 			}
 		}
-		O(ke), k(ke, e);
+		A(M), j(M, e);
 	}
-	function Pe() {
-		O(ke), O(Ae), O(je);
+	function je() {
+		A(M), A(De), A(Oe);
 	}
-	function Fe(e) {
+	function Me(e) {
 		var t = e.memoizedState;
-		t !== null && (sh._currentValue = t.memoizedState, k(Me, e)), t = ke.current;
+		t !== null && (sh._currentValue = t.memoizedState, j(ke, e)), t = M.current;
 		var n = dp(t, e.type);
-		t !== n && (k(Ae, e), k(ke, n));
+		t !== n && (j(De, e), j(M, n));
 	}
+	function Ne(e) {
+		De.current === e && (A(M), A(De)), ke.current === e && (A(ke), sh._currentValue = Ce);
+	}
+	var Pe, Fe;
 	function Ie(e) {
-		Ae.current === e && (O(ke), O(Ae)), Me.current === e && (O(Me), sh._currentValue = Ee);
-	}
-	var Le, Re;
-	function ze(e) {
-		if (Le === void 0) try {
+		if (Pe === void 0) try {
 			throw Error();
 		} catch (e) {
 			var t = e.stack.trim().match(/\n( *(at )?)/);
-			Le = t && t[1] || "", Re = -1 < e.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < e.stack.indexOf("@") ? "@unknown:0:0" : "";
+			Pe = t && t[1] || "", Fe = -1 < e.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < e.stack.indexOf("@") ? "@unknown:0:0" : "";
 		}
-		return "\n" + Le + e + Re;
+		return "\n" + Pe + e + Fe;
 	}
-	var Be = !1;
-	function Ve(e, t) {
-		if (!e || Be) return "";
-		Be = !0;
+	var Le = !1;
+	function Re(e, t) {
+		if (!e || Le) return "";
+		Le = !0;
 		var n = Error.prepareStackTrace;
 		Error.prepareStackTrace = void 0;
 		try {
@@ -1383,50 +1425,50 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 			}
 		} finally {
-			Be = !1, Error.prepareStackTrace = n;
+			Le = !1, Error.prepareStackTrace = n;
 		}
-		return (n = e ? e.displayName || e.name : "") ? ze(n) : "";
+		return (n = e ? e.displayName || e.name : "") ? Ie(n) : "";
 	}
-	function He(e, t) {
+	function ze(e, t) {
 		switch (e.tag) {
 			case 26:
 			case 27:
-			case 5: return ze(e.type);
-			case 16: return ze("Lazy");
-			case 13: return e.child !== t && t !== null ? ze("Suspense Fallback") : ze("Suspense");
-			case 19: return ze("SuspenseList");
+			case 5: return Ie(e.type);
+			case 16: return Ie("Lazy");
+			case 13: return e.child !== t && t !== null ? Ie("Suspense Fallback") : Ie("Suspense");
+			case 19: return Ie("SuspenseList");
 			case 0:
-			case 15: return Ve(e.type, !1);
-			case 11: return Ve(e.type.render, !1);
-			case 1: return Ve(e.type, !0);
-			case 31: return ze("Activity");
-			case 30: return ze("ViewTransition");
+			case 15: return Re(e.type, !1);
+			case 11: return Re(e.type.render, !1);
+			case 1: return Re(e.type, !0);
+			case 31: return Ie("Activity");
+			case 30: return Ie("ViewTransition");
 			default: return "";
 		}
 	}
-	function Ue(e) {
+	function Be(e) {
 		try {
 			var t = "", n = null;
 			do
-				t += He(e, n), n = e, e = e.return;
+				t += ze(e, n), n = e, e = e.return;
 			while (e);
 			return t;
 		} catch (e) {
 			return "\nError generating stack: " + e.message + "\n" + e.stack;
 		}
 	}
-	var We = Object.prototype.hasOwnProperty, Ge = t.unstable_scheduleCallback, Ke = t.unstable_cancelCallback, qe = t.unstable_shouldYield, Je = t.unstable_requestPaint, Ye = t.unstable_now, Xe = t.unstable_getCurrentPriorityLevel, Ze = t.unstable_ImmediatePriority, Qe = t.unstable_UserBlockingPriority, $e = t.unstable_NormalPriority, et = t.unstable_LowPriority, tt = t.unstable_IdlePriority, nt = t.log, rt = t.unstable_setDisableYieldValue, it = null, at = null;
-	function ot(e) {
-		if (typeof nt == "function" && rt(e), at && typeof at.setStrictMode == "function") try {
-			at.setStrictMode(it, e);
+	var Ve = Object.prototype.hasOwnProperty, He = t.unstable_scheduleCallback, Ue = t.unstable_cancelCallback, We = t.unstable_shouldYield, Ge = t.unstable_requestPaint, Ke = t.unstable_now, qe = t.unstable_getCurrentPriorityLevel, Je = t.unstable_ImmediatePriority, Ye = t.unstable_UserBlockingPriority, Xe = t.unstable_NormalPriority, Ze = t.unstable_LowPriority, Qe = t.unstable_IdlePriority, $e = t.log, et = t.unstable_setDisableYieldValue, tt = null, nt = null;
+	function rt(e) {
+		if (typeof $e == "function" && et(e), nt && typeof nt.setStrictMode == "function") try {
+			nt.setStrictMode(tt, e);
 		} catch {}
 	}
-	var st = Math.clz32 ? Math.clz32 : ut, ct = Math.log, lt = Math.LN2;
-	function ut(e) {
-		return e >>>= 0, e === 0 ? 32 : 31 - (ct(e) / lt | 0) | 0;
+	var it = Math.clz32 ? Math.clz32 : st, at = Math.log, ot = Math.LN2;
+	function st(e) {
+		return e >>>= 0, e === 0 ? 32 : 31 - (at(e) / ot | 0) | 0;
 	}
-	var dt = 256, A = 262144, ft = 4194304;
-	function pt(e) {
+	var ct = 256, lt = 262144, N = 4194304;
+	function ut(e) {
 		var t = e & 42;
 		if (t !== 0) return t;
 		switch (e & -e) {
@@ -1464,27 +1506,27 @@ var v = class extends foundry.abstract.TypeDataModel {
 			default: return e;
 		}
 	}
-	function mt(e, t, n) {
+	function dt(e, t, n) {
 		var r = e.pendingLanes;
 		if (r === 0) return 0;
 		var i = 0, a = e.suspendedLanes, o = e.pingedLanes;
 		e = e.warmLanes;
 		var s = r & 0x7ffffff;
-		return s === 0 ? (s = r & ~a, s === 0 ? o === 0 ? n || (n = r & ~e, n !== 0 && (i = pt(n))) : i = pt(o) : i = pt(s)) : (r = s & ~a, r === 0 ? (o &= s, o === 0 ? n || (n = s & ~e, n !== 0 && (i = pt(n))) : i = pt(o)) : i = pt(r)), i === 0 ? 0 : t !== 0 && t !== i && (t & a) === 0 && (a = i & -i, n = t & -t, a >= n || a === 32 && n & 4194048) ? t : i;
+		return s === 0 ? (s = r & ~a, s === 0 ? o === 0 ? n || (n = r & ~e, n !== 0 && (i = ut(n))) : i = ut(o) : i = ut(s)) : (r = s & ~a, r === 0 ? (o &= s, o === 0 ? n || (n = s & ~e, n !== 0 && (i = ut(n))) : i = ut(o)) : i = ut(r)), i === 0 ? 0 : t !== 0 && t !== i && (t & a) === 0 && (a = i & -i, n = t & -t, a >= n || a === 32 && n & 4194048) ? t : i;
 	}
-	function ht(e, t) {
+	function ft(e, t) {
 		return (e.pendingLanes & ~(e.suspendedLanes & ~e.pingedLanes) & t) === 0;
 	}
-	function gt(e, t) {
+	function pt(e, t) {
 		t & 8 && (t |= t & 32);
 		var n = e.entangledLanes;
 		if (n !== 0) for (e = e.entanglements, n &= t; 0 < n;) {
-			var r = 31 - st(n), i = 1 << r;
+			var r = 31 - it(n), i = 1 << r;
 			t |= e[r], n &= ~i;
 		}
 		return t;
 	}
-	function _t(e, t) {
+	function mt(e, t) {
 		switch (e) {
 			case 1:
 			case 2:
@@ -1511,23 +1553,23 @@ var v = class extends foundry.abstract.TypeDataModel {
 			default: return -1;
 		}
 	}
-	function j() {
-		var e = ft;
-		return ft <<= 1, !(ft & 62914560) && (ft = 4194304), e;
+	function ht() {
+		var e = N;
+		return N <<= 1, !(N & 62914560) && (N = 4194304), e;
 	}
-	function vt(e) {
+	function gt(e) {
 		for (var t = [], n = 0; 31 > n; n++) t.push(e);
 		return t;
 	}
-	function yt(e, t) {
+	function _t(e, t) {
 		e.pendingLanes |= t, t !== 268435456 && (e.suspendedLanes = 0, e.pingedLanes = 0, e.warmLanes = 0);
 	}
-	function bt(e, t, n, r, i, a) {
+	function vt(e, t, n, r, i, a) {
 		var o = e.pendingLanes;
 		e.pendingLanes = n, e.suspendedLanes = 0, e.pingedLanes = 0, e.warmLanes = 0, e.expiredLanes &= n, e.entangledLanes &= n, e.errorRecoveryDisabledLanes &= n, e.shellSuspendCounter = 0;
 		var s = e.entanglements, c = e.expirationTimes, l = e.hiddenUpdates;
 		for (n = o & ~n; 0 < n;) {
-			var u = 31 - st(n), d = 1 << u;
+			var u = 31 - it(n), d = 1 << u;
 			s[u] = 0, c[u] = -1;
 			var f = l[u];
 			if (f !== null) for (l[u] = null, u = 0; u < f.length; u++) {
@@ -1536,25 +1578,25 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 			n &= ~d;
 		}
-		r !== 0 && xt(e, r, 0), a !== 0 && i === 0 && e.tag !== 0 && (e.suspendedLanes |= a & ~(o & ~t));
+		r !== 0 && yt(e, r, 0), a !== 0 && i === 0 && e.tag !== 0 && (e.suspendedLanes |= a & ~(o & ~t));
 	}
-	function xt(e, t, n) {
+	function yt(e, t, n) {
 		e.pendingLanes |= t, e.suspendedLanes &= ~t;
-		var r = 31 - st(t);
+		var r = 31 - it(t);
 		e.entangledLanes |= t, e.entanglements[r] = e.entanglements[r] | 0x40000000 | n & 261930;
 	}
-	function St(e, t) {
+	function bt(e, t) {
 		var n = e.entangledLanes |= t;
 		for (e = e.entanglements; n;) {
-			var r = 31 - st(n), i = 1 << r;
+			var r = 31 - it(n), i = 1 << r;
 			i & t | e[r] & t && (e[r] |= t), n &= ~i;
 		}
 	}
-	function Ct(e, t) {
+	function xt(e, t) {
 		var n = t & -t;
-		return n = n & 42 ? 1 : wt(n), (n & (e.suspendedLanes | t)) === 0 ? n : 0;
+		return n = n & 42 ? 1 : St(n), (n & (e.suspendedLanes | t)) === 0 ? n : 0;
 	}
-	function wt(e) {
+	function St(e) {
 		switch (e) {
 			case 2:
 				e = 1;
@@ -1592,32 +1634,32 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		return e;
 	}
-	function Tt(e) {
+	function Ct(e) {
 		return e &= -e, 2 < e ? 8 < e ? e & 0x7ffffff ? 32 : 268435456 : 8 : 2;
 	}
-	function M() {
-		var e = E.p;
+	function wt() {
+		var e = k.p;
 		return e === 0 ? (e = window.event, e === void 0 ? 32 : Ch(e.type)) : e;
 	}
-	function Et(e, t) {
-		var n = E.p;
+	function Tt(e, t) {
+		var n = k.p;
 		try {
-			return E.p = e, t();
+			return k.p = e, t();
 		} finally {
-			E.p = n;
+			k.p = n;
 		}
 	}
-	var Dt = Math.random().toString(36).slice(2), Ot = "__reactFiber$" + Dt, kt = "__reactProps$" + Dt, At = "__reactContainer$" + Dt, jt = "__reactEvents$" + Dt, Mt = "__reactListeners$" + Dt, Nt = "__reactHandles$" + Dt, Pt = "__reactResources$" + Dt, Ft = "__reactMarker$" + Dt, It = "__reactLoad$" + Dt;
-	function Lt(e) {
-		delete e[Ot], delete e[kt], delete e[Mt], delete e[Nt];
+	var Et = Math.random().toString(36).slice(2), Dt = "__reactFiber$" + Et, P = "__reactProps$" + Et, Ot = "__reactContainer$" + Et, kt = "__reactEvents$" + Et, At = "__reactListeners$" + Et, jt = "__reactHandles$" + Et, Mt = "__reactResources$" + Et, Nt = "__reactMarker$" + Et, Pt = "__reactLoad$" + Et;
+	function Ft(e) {
+		delete e[Dt], delete e[P], delete e[At], delete e[jt];
 	}
-	function Rt(e) {
+	function It(e) {
 		var t;
-		if (t = e[Ot]) return t;
+		if (t = e[Dt]) return t;
 		for (var n = e.parentNode; n;) {
-			if (t = n[At] || n[Ot]) {
+			if (t = n[Ot] || n[Dt]) {
 				if (n = t.alternate, t.child !== null || n !== null && n.child !== null) for (e = fm(e); e !== null;) {
-					if (n = e[Ot]) return n;
+					if (n = e[Dt]) return n;
 					e = fm(e);
 				}
 				return t;
@@ -1626,49 +1668,49 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		return null;
 	}
-	function zt(e) {
-		if (e = e[Ot] || e[At]) {
+	function Lt(e) {
+		if (e = e[Dt] || e[Ot]) {
 			var t = e.tag;
 			if (t === 5 || t === 6 || t === 13 || t === 31 || t === 26 || t === 27 || t === 3) return e;
 		}
 		return null;
 	}
-	function Bt(e) {
+	function Rt(e) {
 		var t = e.tag;
 		if (t === 5 || t === 26 || t === 27 || t === 6) return e.stateNode;
 		throw Error(i(33));
 	}
-	function Vt(e) {
-		var t = e[Pt];
-		return t ||= e[Pt] = {
+	function zt(e) {
+		var t = e[Mt];
+		return t ||= e[Mt] = {
 			hoistableStyles: /* @__PURE__ */ new Map(),
 			hoistableScripts: /* @__PURE__ */ new Map()
 		}, t;
 	}
-	function Ht(e) {
-		e[Ft] = !0;
+	function Bt(e) {
+		e[Nt] = !0;
 	}
-	function Ut(e) {
-		e[It] = void 0;
+	function Vt(e) {
+		e[Pt] = void 0;
 	}
-	var Wt = /* @__PURE__ */ new Set(), Gt = {};
-	function Kt(e, t) {
-		qt(e, t), qt(e + "Capture", t);
+	var Ht = /* @__PURE__ */ new Set(), Ut = {};
+	function Wt(e, t) {
+		Gt(e, t), Gt(e + "Capture", t);
 	}
-	function qt(e, t) {
-		for (Gt[e] = t, e = 0; e < t.length; e++) Wt.add(t[e]);
+	function Gt(e, t) {
+		for (Ut[e] = t, e = 0; e < t.length; e++) Ht.add(t[e]);
 	}
-	var Jt = RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$"), Yt = {}, Xt = {};
-	function Zt(e) {
-		return We.call(Xt, e) ? !0 : We.call(Yt, e) ? !1 : Jt.test(e) ? Xt[e] = !0 : (Yt[e] = !0, !1);
+	var Kt = RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$"), qt = {}, Jt = {};
+	function Yt(e) {
+		return Ve.call(Jt, e) ? !0 : Ve.call(qt, e) ? !1 : Kt.test(e) ? Jt[e] = !0 : (qt[e] = !0, !1);
 	}
-	var N = !1;
-	function Qt() {
-		var e = N;
-		return N = !1, e;
+	var F = !1;
+	function Xt() {
+		var e = F;
+		return F = !1, e;
 	}
-	function $t(e, t, n) {
-		if (Zt(t)) {
+	function Zt(e, t, n) {
+		if (Yt(t)) {
 			if (n === null) e.removeAttribute(t);
 			else {
 				switch (typeof n) {
@@ -1688,7 +1730,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 		}
 	}
-	function en(e, t, n) {
+	function Qt(e, t, n) {
 		if (n === null) e.removeAttribute(t);
 		else {
 			switch (typeof n) {
@@ -1702,7 +1744,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			e.setAttribute(t, n);
 		}
 	}
-	function tn(e, t, n, r) {
+	function $t(e, t, n, r) {
 		if (r === null) e.removeAttribute(n);
 		else {
 			switch (typeof r) {
@@ -1716,7 +1758,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			e.setAttributeNS(t, n, r);
 		}
 	}
-	function nn(e) {
+	function en(e) {
 		switch (typeof e) {
 			case "bigint":
 			case "boolean":
@@ -1727,11 +1769,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 			default: return "";
 		}
 	}
-	function rn(e) {
+	function tn(e) {
 		var t = e.type;
 		return (e = e.nodeName) && e.toLowerCase() === "input" && (t === "checkbox" || t === "radio");
 	}
-	function an(e, t, n) {
+	function nn(e, t, n) {
 		var r = Object.getOwnPropertyDescriptor(e.constructor.prototype, t);
 		if (!e.hasOwnProperty(t) && r !== void 0 && typeof r.get == "function" && typeof r.set == "function") {
 			var i = r.get, a = r.set;
@@ -1756,48 +1798,48 @@ var v = class extends foundry.abstract.TypeDataModel {
 			};
 		}
 	}
-	function on(e) {
+	function rn(e) {
 		if (!e._valueTracker) {
-			var t = rn(e) ? "checked" : "value";
-			e._valueTracker = an(e, t, "" + e[t]);
+			var t = tn(e) ? "checked" : "value";
+			e._valueTracker = nn(e, t, "" + e[t]);
 		}
 	}
-	function sn(e) {
+	function an(e) {
 		if (!e) return !1;
 		var t = e._valueTracker;
 		if (!t) return !0;
 		var n = t.getValue(), r = "";
-		return e && (r = rn(e) ? e.checked ? "true" : "false" : e.value), e = r, e !== n && (t.setValue(e), !0);
+		return e && (r = tn(e) ? e.checked ? "true" : "false" : e.value), e = r, e !== n && (t.setValue(e), !0);
 	}
-	var cn = /[\n"\\]/g;
-	function ln(e) {
-		return e.replace(cn, function(e) {
+	var on = /[\n"\\]/g;
+	function sn(e) {
+		return e.replace(on, function(e) {
 			return "\\" + e.charCodeAt(0).toString(16) + " ";
 		});
 	}
-	function un(e, t, n, r, i, a, o, s) {
-		e.name = "", o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" ? e.type = o : e.removeAttribute("type"), t == null ? o !== "submit" && o !== "reset" || e.removeAttribute("value") : o === "number" ? (t === 0 && e.value === "" || e.value != t) && (e.value = "" + nn(t)) : e.value !== "" + nn(t) && (e.value = "" + nn(t)), t == null ? n == null ? r != null && e.removeAttribute("value") : fn(e, nn(n)) : o === "number" && e.value == t ? fn(e, nn(e.value)) : fn(e, nn(t)), i == null && a != null && (e.defaultChecked = !!a), i != null && (e.checked = i && typeof i != "function" && typeof i != "symbol"), s != null && typeof s != "function" && typeof s != "symbol" && typeof s != "boolean" ? e.name = "" + nn(s) : e.removeAttribute("name");
+	function cn(e, t, n, r, i, a, o, s) {
+		e.name = "", o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" ? e.type = o : e.removeAttribute("type"), t == null ? o !== "submit" && o !== "reset" || e.removeAttribute("value") : o === "number" ? (t === 0 && e.value === "" || e.value != t) && (e.value = "" + en(t)) : e.value !== "" + en(t) && (e.value = "" + en(t)), t == null ? n == null ? r != null && e.removeAttribute("value") : un(e, en(n)) : o === "number" && e.value == t ? un(e, en(e.value)) : un(e, en(t)), i == null && a != null && (e.defaultChecked = !!a), i != null && (e.checked = i && typeof i != "function" && typeof i != "symbol"), s != null && typeof s != "function" && typeof s != "symbol" && typeof s != "boolean" ? e.name = "" + en(s) : e.removeAttribute("name");
 	}
-	function dn(e, t, n, r, i, a, o, s) {
+	function ln(e, t, n, r, i, a, o, s) {
 		if (a != null && typeof a != "function" && typeof a != "symbol" && typeof a != "boolean" && (e.type = a), t != null || n != null) {
 			if (!(a !== "submit" && a !== "reset" || t != null)) {
-				on(e);
+				rn(e);
 				return;
 			}
-			n = n == null ? "" : "" + nn(n), t = t == null ? n : "" + nn(t), s || t === e.value || (e.value = t), e.defaultValue = t;
+			n = n == null ? "" : "" + en(n), t = t == null ? n : "" + en(t), s || t === e.value || (e.value = t), e.defaultValue = t;
 		}
-		r ??= i, r = typeof r != "function" && typeof r != "symbol" && !!r, e.checked = s ? e.checked : !!r, e.defaultChecked = !!r, o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" && (e.name = o), on(e);
+		r ??= i, r = typeof r != "function" && typeof r != "symbol" && !!r, e.checked = s ? e.checked : !!r, e.defaultChecked = !!r, o != null && typeof o != "function" && typeof o != "symbol" && typeof o != "boolean" && (e.name = o), rn(e);
 	}
-	function fn(e, t) {
+	function un(e, t) {
 		e.defaultValue !== "" + t && (e.defaultValue = "" + t);
 	}
-	function pn(e, t, n, r) {
+	function dn(e, t, n, r) {
 		if (e = e.options, t) {
 			t = {};
 			for (var i = 0; i < n.length; i++) t["$" + n[i]] = !0;
 			for (n = 0; n < e.length; n++) i = t.hasOwnProperty("$" + e[n].value), e[n].selected !== i && (e[n].selected = i), i && r && (e[n].defaultSelected = !0);
 		} else {
-			for (n = "" + nn(n), t = null, i = 0; i < e.length; i++) {
+			for (n = "" + en(n), t = null, i = 0; i < e.length; i++) {
 				if (e[i].value === n) {
 					e[i].selected = !0, r && (e[i].defaultSelected = !0);
 					return;
@@ -1807,14 +1849,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 			t !== null && (t.selected = !0);
 		}
 	}
-	function mn(e, t, n) {
-		t != null && (t = "" + nn(t), t !== e.value && (e.value = t), n == null) ? e.defaultValue !== t && (e.defaultValue = t) : e.defaultValue = n == null ? "" : "" + nn(n);
+	function fn(e, t, n) {
+		t != null && (t = "" + en(t), t !== e.value && (e.value = t), n == null) ? e.defaultValue !== t && (e.defaultValue = t) : e.defaultValue = n == null ? "" : "" + en(n);
 	}
-	function hn(e, t, n, r) {
+	function pn(e, t, n, r) {
 		if (t == null) {
 			if (r != null) {
 				if (n != null) throw Error(i(92));
-				if (Te(r)) {
+				if (Se(r)) {
 					if (1 < r.length) throw Error(i(93));
 					r = r[0];
 				}
@@ -1822,9 +1864,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 			n ??= "", t = n;
 		}
-		n = nn(t), e.defaultValue = n, r = e.textContent, r === n && r !== "" && r !== null && (e.value = r), on(e);
+		n = en(t), e.defaultValue = n, r = e.textContent, r === n && r !== "" && r !== null && (e.value = r), rn(e);
 	}
-	function gn(e, t) {
+	function mn(e, t) {
 		if (t) {
 			var n = e.firstChild;
 			if (n && n === e.lastChild && n.nodeType === 3) {
@@ -1834,19 +1876,19 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		e.textContent = t;
 	}
-	var _n = new Set("animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" "));
-	function vn(e, t, n) {
+	var hn = new Set("animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" "));
+	function gn(e, t, n) {
 		var r = t.indexOf("--") === 0;
-		n == null || typeof n == "boolean" || n === "" ? r ? e.setProperty(t, "") : t === "float" ? e.cssFloat = "" : e[t] = "" : r ? e.setProperty(t, n) : typeof n != "number" || n === 0 || _n.has(t) ? t === "float" ? e.cssFloat = n : e[t] = ("" + n).trim() : e[t] = n + "px";
+		n == null || typeof n == "boolean" || n === "" ? r ? e.setProperty(t, "") : t === "float" ? e.cssFloat = "" : e[t] = "" : r ? e.setProperty(t, n) : typeof n != "number" || n === 0 || hn.has(t) ? t === "float" ? e.cssFloat = n : e[t] = ("" + n).trim() : e[t] = n + "px";
 	}
-	function yn(e, t, n) {
+	function _n(e, t, n) {
 		if (t != null && typeof t != "object") throw Error(i(62));
 		if (e = e.style, n != null) {
-			for (var r in n) !n.hasOwnProperty(r) || t != null && t.hasOwnProperty(r) || (r.indexOf("--") === 0 ? e.setProperty(r, "") : r === "float" ? e.cssFloat = "" : e[r] = "", N = !0);
-			for (var a in t) r = t[a], t.hasOwnProperty(a) && n[a] !== r && (vn(e, a, r), N = !0);
-		} else for (var o in t) t.hasOwnProperty(o) && vn(e, o, t[o]);
+			for (var r in n) !n.hasOwnProperty(r) || t != null && t.hasOwnProperty(r) || (r.indexOf("--") === 0 ? e.setProperty(r, "") : r === "float" ? e.cssFloat = "" : e[r] = "", F = !0);
+			for (var a in t) r = t[a], t.hasOwnProperty(a) && n[a] !== r && (gn(e, a, r), F = !0);
+		} else for (var o in t) t.hasOwnProperty(o) && gn(e, o, t[o]);
 	}
-	function bn(e) {
+	function vn(e) {
 		if (e.indexOf("-") === -1) return !1;
 		switch (e) {
 			case "annotation-xml":
@@ -1860,7 +1902,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			default: return !0;
 		}
 	}
-	var xn = /* @__PURE__ */ new Map([
+	var yn = /* @__PURE__ */ new Map([
 		["acceptCharset", "accept-charset"],
 		["htmlFor", "for"],
 		["httpEquiv", "http-equiv"],
@@ -1940,56 +1982,56 @@ var v = class extends foundry.abstract.TypeDataModel {
 		["writingMode", "writing-mode"],
 		["xmlnsXlink", "xmlns:xlink"],
 		["xHeight", "x-height"]
-	]), Sn = /^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
-	function Cn(e) {
-		return Sn.test("" + e) ? "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')" : e;
+	]), bn = /^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;
+	function xn(e) {
+		return bn.test("" + e) ? "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')" : e;
 	}
-	function wn() {}
-	var Tn = null;
-	function En(e) {
+	function Sn() {}
+	var Cn = null;
+	function wn(e) {
 		return e = e.target || e.srcElement || window, e.correspondingUseElement && (e = e.correspondingUseElement), e.nodeType === 3 ? e.parentNode : e;
 	}
-	var Dn = null, On = null;
-	function kn(e) {
-		var t = zt(e);
+	var Tn = null, En = null;
+	function Dn(e) {
+		var t = Lt(e);
 		if (t && (e = t.stateNode)) {
-			var n = e[kt] || null;
+			var n = e[P] || null;
 			switch (e = t.stateNode, t.type) {
 				case "input":
-					if (un(e, n.value, n.defaultValue, n.defaultValue, n.checked, n.defaultChecked, n.type, n.name), t = n.name, n.type === "radio" && t != null) {
+					if (cn(e, n.value, n.defaultValue, n.defaultValue, n.checked, n.defaultChecked, n.type, n.name), t = n.name, n.type === "radio" && t != null) {
 						for (n = e; n.parentNode;) n = n.parentNode;
-						for (n = n.querySelectorAll("input[name=\"" + ln("" + t) + "\"][type=\"radio\"]"), t = 0; t < n.length; t++) {
+						for (n = n.querySelectorAll("input[name=\"" + sn("" + t) + "\"][type=\"radio\"]"), t = 0; t < n.length; t++) {
 							var r = n[t];
 							if (r !== e && r.form === e.form) {
-								var a = r[kt] || null;
+								var a = r[P] || null;
 								if (!a) throw Error(i(90));
-								un(r, a.value, a.defaultValue, a.defaultValue, a.checked, a.defaultChecked, a.type, a.name);
+								cn(r, a.value, a.defaultValue, a.defaultValue, a.checked, a.defaultChecked, a.type, a.name);
 							}
 						}
-						for (t = 0; t < n.length; t++) r = n[t], r.form === e.form && sn(r);
+						for (t = 0; t < n.length; t++) r = n[t], r.form === e.form && an(r);
 					}
 					break;
 				case "textarea":
-					mn(e, n.value, n.defaultValue);
+					fn(e, n.value, n.defaultValue);
 					break;
-				case "select": t = n.value, t != null && pn(e, !!n.multiple, t, !1);
+				case "select": t = n.value, t != null && dn(e, !!n.multiple, t, !1);
 			}
 		}
 	}
-	var An = !1;
-	function jn(e, t, n) {
-		if (An) return e(t, n);
-		An = !0;
+	var On = !1;
+	function kn(e, t, n) {
+		if (On) return e(t, n);
+		On = !0;
 		try {
 			return e(t);
 		} finally {
-			if (An = !1, (Dn !== null || On !== null) && (zd(), Dn && (t = Dn, e = On, On = Dn = null, kn(t), e))) for (t = 0; t < e.length; t++) kn(e[t]);
+			if (On = !1, (Tn !== null || En !== null) && (zd(), Tn && (t = Tn, e = En, En = Tn = null, Dn(t), e))) for (t = 0; t < e.length; t++) Dn(e[t]);
 		}
 	}
-	function Mn(e, t) {
+	function An(e, t) {
 		var n = e.stateNode;
 		if (n === null) return null;
-		var r = n[kt] || null;
+		var r = n[P] || null;
 		if (r === null) return null;
 		switch (n = r[t], t) {
 			case "onClick":
@@ -2011,54 +2053,54 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (n && typeof n != "function") throw Error(i(231, t, typeof n));
 		return n;
 	}
-	var Nn = typeof window < "u" && window.document !== void 0 && window.document.createElement !== void 0, Pn = !1;
-	if (Nn) try {
-		var Fn = {};
-		Object.defineProperty(Fn, "passive", { get: function() {
-			Pn = !0;
-		} }), window.addEventListener("test", Fn, Fn), window.removeEventListener("test", Fn, Fn);
+	var jn = typeof window < "u" && window.document !== void 0 && window.document.createElement !== void 0, Mn = !1;
+	if (jn) try {
+		var Nn = {};
+		Object.defineProperty(Nn, "passive", { get: function() {
+			Mn = !0;
+		} }), window.addEventListener("test", Nn, Nn), window.removeEventListener("test", Nn, Nn);
 	} catch {
-		Pn = !1;
+		Mn = !1;
 	}
-	var In = null, Ln = null, Rn = null;
-	function zn() {
-		if (Rn) return Rn;
-		var e, t = Ln, n = t.length, r, i = "value" in In ? In.value : In.textContent, a = i.length;
+	var Pn = null, Fn = null, In = null;
+	function Ln() {
+		if (In) return In;
+		var e, t = Fn, n = t.length, r, i = "value" in Pn ? Pn.value : Pn.textContent, a = i.length;
 		for (e = 0; e < n && t[e] === i[e]; e++);
 		var o = n - e;
 		for (r = 1; r <= o && t[n - r] === i[a - r]; r++);
-		return Rn = i.slice(e, 1 < r ? 1 - r : void 0);
+		return In = i.slice(e, 1 < r ? 1 - r : void 0);
 	}
-	function Bn(e) {
+	function Rn(e) {
 		var t = e.keyCode;
 		return "charCode" in e ? (e = e.charCode, e === 0 && t === 13 && (e = 13)) : e = t, e === 10 && (e = 13), 32 <= e || e === 13 ? e : 0;
 	}
-	function Vn() {
+	function zn() {
 		return !0;
 	}
-	function Hn() {
+	function Bn() {
 		return !1;
 	}
-	function Un(e) {
+	function Vn(e) {
 		function t(t, n, r, i, a) {
 			for (var o in this._reactName = t, this._targetInst = r, this.type = n, this.nativeEvent = i, this.target = a, this.currentTarget = null, e) e.hasOwnProperty(o) && (t = e[o], this[o] = t ? t(i) : i[o]);
-			return this.isDefaultPrevented = (i.defaultPrevented == null ? !1 === i.returnValue : i.defaultPrevented) ? Vn : Hn, this.isPropagationStopped = Hn, this;
+			return this.isDefaultPrevented = (i.defaultPrevented == null ? !1 === i.returnValue : i.defaultPrevented) ? zn : Bn, this.isPropagationStopped = Bn, this;
 		}
 		return S(t.prototype, {
 			preventDefault: function() {
 				this.defaultPrevented = !0;
 				var e = this.nativeEvent;
-				e && (e.preventDefault ? e.preventDefault() : typeof e.returnValue != "unknown" && (e.returnValue = !1), this.isDefaultPrevented = Vn);
+				e && (e.preventDefault ? e.preventDefault() : typeof e.returnValue != "unknown" && (e.returnValue = !1), this.isDefaultPrevented = zn);
 			},
 			stopPropagation: function() {
 				var e = this.nativeEvent;
-				e && (e.stopPropagation ? e.stopPropagation() : typeof e.cancelBubble != "unknown" && (e.cancelBubble = !0), this.isPropagationStopped = Vn);
+				e && (e.stopPropagation ? e.stopPropagation() : typeof e.cancelBubble != "unknown" && (e.cancelBubble = !0), this.isPropagationStopped = zn);
 			},
 			persist: function() {},
-			isPersistent: Vn
+			isPersistent: zn
 		}), t;
 	}
-	var Wn = {
+	var Hn = {
 		eventPhase: 0,
 		bubbles: 0,
 		cancelable: 0,
@@ -2067,10 +2109,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 		},
 		defaultPrevented: 0,
 		isTrusted: 0
-	}, Gn = Un(Wn), Kn = S({}, Wn, {
+	}, Un = Vn(Hn), Wn = S({}, Hn, {
 		view: 0,
 		detail: 0
-	}), qn = Un(Kn), Jn, Yn, Xn, Zn = S({}, Kn, {
+	}), Gn = Vn(Wn), Kn, qn, Jn, Yn = S({}, Wn, {
 		screenX: 0,
 		screenY: 0,
 		clientX: 0,
@@ -2081,25 +2123,25 @@ var v = class extends foundry.abstract.TypeDataModel {
 		shiftKey: 0,
 		altKey: 0,
 		metaKey: 0,
-		getModifierState: cr,
+		getModifierState: or,
 		button: 0,
 		buttons: 0,
 		relatedTarget: function(e) {
 			return e.relatedTarget === void 0 ? e.fromElement === e.srcElement ? e.toElement : e.fromElement : e.relatedTarget;
 		},
 		movementX: function(e) {
-			return "movementX" in e ? e.movementX : (e !== Xn && (Xn && e.type === "mousemove" ? (Jn = e.screenX - Xn.screenX, Yn = e.screenY - Xn.screenY) : Yn = Jn = 0, Xn = e), Jn);
+			return "movementX" in e ? e.movementX : (e !== Jn && (Jn && e.type === "mousemove" ? (Kn = e.screenX - Jn.screenX, qn = e.screenY - Jn.screenY) : qn = Kn = 0, Jn = e), Kn);
 		},
 		movementY: function(e) {
-			return "movementY" in e ? e.movementY : Yn;
+			return "movementY" in e ? e.movementY : qn;
 		}
-	}), Qn = Un(Zn), $n = Un(S({}, Zn, { dataTransfer: 0 })), er = Un(S({}, Kn, { relatedTarget: 0 })), tr = Un(S({}, Wn, {
+	}), Xn = Vn(Yn), Zn = Vn(S({}, Yn, { dataTransfer: 0 })), Qn = Vn(S({}, Wn, { relatedTarget: 0 })), $n = Vn(S({}, Hn, {
 		animationName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	})), nr = Un(S({}, Wn, { clipboardData: function(e) {
+	})), er = Vn(S({}, Hn, { clipboardData: function(e) {
 		return "clipboardData" in e ? e.clipboardData : window.clipboardData;
-	} })), rr = Un(S({}, Wn, { data: 0 })), ir = {
+	} })), tr = Vn(S({}, Hn, { data: 0 })), nr = {
 		Esc: "Escape",
 		Spacebar: " ",
 		Left: "ArrowLeft",
@@ -2112,7 +2154,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		Apps: "ContextMenu",
 		Scroll: "ScrollLock",
 		MozPrintableKey: "Unidentified"
-	}, ar = {
+	}, rr = {
 		8: "Backspace",
 		9: "Tab",
 		12: "Clear",
@@ -2149,26 +2191,26 @@ var v = class extends foundry.abstract.TypeDataModel {
 		144: "NumLock",
 		145: "ScrollLock",
 		224: "Meta"
-	}, or = {
+	}, ir = {
 		Alt: "altKey",
 		Control: "ctrlKey",
 		Meta: "metaKey",
 		Shift: "shiftKey"
 	};
-	function sr(e) {
+	function ar(e) {
 		var t = this.nativeEvent;
-		return t.getModifierState ? t.getModifierState(e) : (e = or[e]) ? !!t[e] : !1;
+		return t.getModifierState ? t.getModifierState(e) : (e = ir[e]) ? !!t[e] : !1;
 	}
-	function cr() {
-		return sr;
+	function or() {
+		return ar;
 	}
-	var lr = Un(S({}, Kn, {
+	var sr = Vn(S({}, Wn, {
 		key: function(e) {
 			if (e.key) {
-				var t = ir[e.key] || e.key;
+				var t = nr[e.key] || e.key;
 				if (t !== "Unidentified") return t;
 			}
-			return e.type === "keypress" ? (e = Bn(e), e === 13 ? "Enter" : String.fromCharCode(e)) : e.type === "keydown" || e.type === "keyup" ? ar[e.keyCode] || "Unidentified" : "";
+			return e.type === "keypress" ? (e = Rn(e), e === 13 ? "Enter" : String.fromCharCode(e)) : e.type === "keydown" || e.type === "keyup" ? rr[e.keyCode] || "Unidentified" : "";
 		},
 		code: 0,
 		location: 0,
@@ -2178,17 +2220,17 @@ var v = class extends foundry.abstract.TypeDataModel {
 		metaKey: 0,
 		repeat: 0,
 		locale: 0,
-		getModifierState: cr,
+		getModifierState: or,
 		charCode: function(e) {
-			return e.type === "keypress" ? Bn(e) : 0;
+			return e.type === "keypress" ? Rn(e) : 0;
 		},
 		keyCode: function(e) {
 			return e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
 		},
 		which: function(e) {
-			return e.type === "keypress" ? Bn(e) : e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
+			return e.type === "keypress" ? Rn(e) : e.type === "keydown" || e.type === "keyup" ? e.keyCode : 0;
 		}
-	})), ur = Un(S({}, Zn, {
+	})), cr = Vn(S({}, Yn, {
 		pointerId: 0,
 		width: 0,
 		height: 0,
@@ -2199,7 +2241,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		twist: 0,
 		pointerType: 0,
 		isPrimary: 0
-	})), dr = Un(S({}, Wn, { submitter: 0 })), fr = Un(S({}, Kn, {
+	})), lr = Vn(S({}, Hn, { submitter: 0 })), ur = Vn(S({}, Wn, {
 		touches: 0,
 		targetTouches: 0,
 		changedTouches: 0,
@@ -2207,12 +2249,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 		metaKey: 0,
 		ctrlKey: 0,
 		shiftKey: 0,
-		getModifierState: cr
-	})), pr = Un(S({}, Wn, {
+		getModifierState: or
+	})), dr = Vn(S({}, Hn, {
 		propertyName: 0,
 		elapsedTime: 0,
 		pseudoElement: 0
-	})), mr = Un(S({}, Zn, {
+	})), fr = Vn(S({}, Yn, {
 		deltaX: function(e) {
 			return "deltaX" in e ? e.deltaX : "wheelDeltaX" in e ? -e.wheelDeltaX : 0;
 		},
@@ -2221,21 +2263,21 @@ var v = class extends foundry.abstract.TypeDataModel {
 		},
 		deltaZ: 0,
 		deltaMode: 0
-	})), hr = Un(S({}, Wn, {
+	})), pr = Vn(S({}, Hn, {
 		newState: 0,
 		oldState: 0,
 		source: 0
-	})), gr = [
+	})), mr = [
 		9,
 		13,
 		27,
 		32
-	], _r = Nn && "CompositionEvent" in window, vr = null;
-	Nn && "documentMode" in document && (vr = document.documentMode);
-	var yr = Nn && "TextEvent" in window && !vr, br = Nn && (!_r || vr && 8 < vr && 11 >= vr), xr = " ", Sr = !1;
-	function Cr(e, t) {
+	], hr = jn && "CompositionEvent" in window, gr = null;
+	jn && "documentMode" in document && (gr = document.documentMode);
+	var _r = jn && "TextEvent" in window && !gr, vr = jn && (!hr || gr && 8 < gr && 11 >= gr), yr = " ", br = !1;
+	function xr(e, t) {
 		switch (e) {
-			case "keyup": return gr.indexOf(t.keyCode) !== -1;
+			case "keyup": return mr.indexOf(t.keyCode) !== -1;
 			case "keydown": return t.keyCode !== 229;
 			case "keypress":
 			case "mousedown":
@@ -2243,20 +2285,20 @@ var v = class extends foundry.abstract.TypeDataModel {
 			default: return !1;
 		}
 	}
-	function wr(e) {
+	function Sr(e) {
 		return e = e.detail, typeof e == "object" && "data" in e ? e.data : null;
 	}
-	var Tr = !1;
-	function Er(e, t) {
+	var Cr = !1;
+	function wr(e, t) {
 		switch (e) {
-			case "compositionend": return wr(t);
-			case "keypress": return t.which === 32 ? (Sr = !0, xr) : null;
-			case "textInput": return e = t.data, e === xr && Sr ? null : e;
+			case "compositionend": return Sr(t);
+			case "keypress": return t.which === 32 ? (br = !0, yr) : null;
+			case "textInput": return e = t.data, e === yr && br ? null : e;
 			default: return null;
 		}
 	}
-	function Dr(e, t) {
-		if (Tr) return e === "compositionend" || !_r && Cr(e, t) ? (e = zn(), Rn = Ln = In = null, Tr = !1, e) : null;
+	function Tr(e, t) {
+		if (Cr) return e === "compositionend" || !hr && xr(e, t) ? (e = Ln(), In = Fn = Pn = null, Cr = !1, e) : null;
 		switch (e) {
 			case "paste": return null;
 			case "keypress":
@@ -2265,11 +2307,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 					if (t.which) return String.fromCharCode(t.which);
 				}
 				return null;
-			case "compositionend": return br && t.locale !== "ko" ? null : t.data;
+			case "compositionend": return vr && t.locale !== "ko" ? null : t.data;
 			default: return null;
 		}
 	}
-	var Or = {
+	var Er = {
 		color: !0,
 		date: !0,
 		datetime: !0,
@@ -2286,76 +2328,76 @@ var v = class extends foundry.abstract.TypeDataModel {
 		url: !0,
 		week: !0
 	};
-	function kr(e) {
+	function Dr(e) {
 		var t = e && e.nodeName && e.nodeName.toLowerCase();
-		return t === "input" ? !!Or[e.type] : t === "textarea";
+		return t === "input" ? !!Er[e.type] : t === "textarea";
 	}
-	function Ar(e, t, n, r) {
-		Dn ? On ? On.push(r) : On = [r] : Dn = r, t = Jf(t, "onChange"), 0 < t.length && (n = new Gn("onChange", "change", null, n, r), e.push({
+	function Or(e, t, n, r) {
+		Tn ? En ? En.push(r) : En = [r] : Tn = r, t = Jf(t, "onChange"), 0 < t.length && (n = new Un("onChange", "change", null, n, r), e.push({
 			event: n,
 			listeners: t
 		}));
 	}
-	var jr = null, Mr = null;
-	function Nr(e) {
+	var kr = null, Ar = null;
+	function jr(e) {
 		Vf(e, 0);
 	}
-	function Pr(e) {
-		if (sn(Bt(e))) return e;
+	function Mr(e) {
+		if (an(Rt(e))) return e;
 	}
-	function Fr(e, t) {
+	function Nr(e, t) {
 		if (e === "change") return t;
 	}
-	var Ir = !1;
-	if (Nn) {
-		var Lr;
-		if (Nn) {
-			var Rr = "oninput" in document;
-			if (!Rr) {
-				var zr = document.createElement("div");
-				zr.setAttribute("oninput", "return;"), Rr = typeof zr.oninput == "function";
+	var Pr = !1;
+	if (jn) {
+		var Fr;
+		if (jn) {
+			var Ir = "oninput" in document;
+			if (!Ir) {
+				var Lr = document.createElement("div");
+				Lr.setAttribute("oninput", "return;"), Ir = typeof Lr.oninput == "function";
 			}
-			Lr = Rr;
-		} else Lr = !1;
-		Ir = Lr && (!document.documentMode || 9 < document.documentMode);
+			Fr = Ir;
+		} else Fr = !1;
+		Pr = Fr && (!document.documentMode || 9 < document.documentMode);
 	}
-	function Br() {
-		jr && (jr.detachEvent("onpropertychange", Vr), Mr = jr = null);
+	function Rr() {
+		kr && (kr.detachEvent("onpropertychange", zr), Ar = kr = null);
 	}
-	function Vr(e) {
-		if (e.propertyName === "value" && Pr(Mr)) {
+	function zr(e) {
+		if (e.propertyName === "value" && Mr(Ar)) {
 			var t = [];
-			Ar(t, Mr, e, En(e)), jn(Nr, t);
+			Or(t, Ar, e, wn(e)), kn(jr, t);
 		}
 	}
-	function Hr(e, t, n) {
-		e === "focusin" ? (Br(), jr = t, Mr = n, jr.attachEvent("onpropertychange", Vr)) : e === "focusout" && Br();
+	function Br(e, t, n) {
+		e === "focusin" ? (Rr(), kr = t, Ar = n, kr.attachEvent("onpropertychange", zr)) : e === "focusout" && Rr();
 	}
-	function Ur(e) {
-		if (e === "selectionchange" || e === "keyup" || e === "keydown") return Pr(Mr);
+	function Vr(e) {
+		if (e === "selectionchange" || e === "keyup" || e === "keydown") return Mr(Ar);
+	}
+	function Hr(e, t) {
+		if (e === "click") return Mr(t);
+	}
+	function Ur(e, t) {
+		if (e === "input" || e === "change") return Mr(t);
 	}
 	function Wr(e, t) {
-		if (e === "click") return Pr(t);
-	}
-	function Gr(e, t) {
-		if (e === "input" || e === "change") return Pr(t);
-	}
-	function Kr(e, t) {
 		return e === t && (e !== 0 || 1 / e == 1 / t) || e !== e && t !== t;
 	}
-	var qr = typeof Object.is == "function" ? Object.is : Kr;
-	function Jr(e, t) {
-		if (qr(e, t)) return !0;
+	var Gr = typeof Object.is == "function" ? Object.is : Wr;
+	function Kr(e, t) {
+		if (Gr(e, t)) return !0;
 		if (typeof e != "object" || !e || typeof t != "object" || !t) return !1;
 		var n = Object.keys(e), r = Object.keys(t);
 		if (n.length !== r.length) return !1;
 		for (r = 0; r < n.length; r++) {
 			var i = n[r];
-			if (!We.call(t, i) || !qr(e[i], t[i])) return !1;
+			if (!Ve.call(t, i) || !Gr(e[i], t[i])) return !1;
 		}
 		return !0;
 	}
-	function Yr(e) {
+	function qr(e) {
 		if (e ||= typeof document < "u" ? document : void 0, e === void 0) return null;
 		try {
 			return e.activeElement || e.body;
@@ -2363,12 +2405,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 			return e.body;
 		}
 	}
-	function Xr(e) {
+	function Jr(e) {
 		for (; e && e.firstChild;) e = e.firstChild;
 		return e;
 	}
-	function Zr(e, t) {
-		var n = Xr(e);
+	function Yr(e, t) {
+		var n = Jr(e);
 		e = 0;
 		for (var r; n;) {
 			if (n.nodeType === 3) {
@@ -2388,15 +2430,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				n = void 0;
 			}
-			n = Xr(n);
+			n = Jr(n);
 		}
 	}
-	function Qr(e, t) {
-		return e && t ? e === t ? !0 : e && e.nodeType === 3 ? !1 : t && t.nodeType === 3 ? Qr(e, t.parentNode) : "contains" in e ? e.contains(t) : e.compareDocumentPosition ? !!(e.compareDocumentPosition(t) & 16) : !1 : !1;
+	function Xr(e, t) {
+		return e && t ? e === t ? !0 : e && e.nodeType === 3 ? !1 : t && t.nodeType === 3 ? Xr(e, t.parentNode) : "contains" in e ? e.contains(t) : e.compareDocumentPosition ? !!(e.compareDocumentPosition(t) & 16) : !1 : !1;
 	}
-	function $r(e) {
+	function Zr(e) {
 		e = e != null && e.ownerDocument != null && e.ownerDocument.defaultView != null ? e.ownerDocument.defaultView : window;
-		for (var t = Yr(e.document); t instanceof e.HTMLIFrameElement;) {
+		for (var t = qr(e.document); t instanceof e.HTMLIFrameElement;) {
 			try {
 				var n = typeof t.contentWindow.location.href == "string";
 			} catch {
@@ -2404,18 +2446,18 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 			if (n) e = t.contentWindow;
 			else break;
-			t = Yr(e.document);
+			t = qr(e.document);
 		}
 		return t;
 	}
-	function ei(e) {
+	function Qr(e) {
 		var t = e && e.nodeName && e.nodeName.toLowerCase();
 		return t && (t === "input" && (e.type === "text" || e.type === "search" || e.type === "tel" || e.type === "url" || e.type === "password") || t === "textarea" || e.contentEditable === "true");
 	}
-	var ti = Nn && "documentMode" in document && 11 >= document.documentMode, ni = null, ri = null, ii = null, ai = !1;
-	function oi(e, t, n) {
+	var $r = jn && "documentMode" in document && 11 >= document.documentMode, ei = null, ti = null, ni = null, ri = !1;
+	function ii(e, t, n) {
 		var r = n.window === n ? n.document : n.nodeType === 9 ? n : n.ownerDocument;
-		ai || ni == null || ni !== Yr(r) || (r = ni, "selectionStart" in r && ei(r) ? r = {
+		ri || ei == null || ei !== qr(r) || (r = ei, "selectionStart" in r && Qr(r) ? r = {
 			start: r.selectionStart,
 			end: r.selectionEnd
 		} : (r = (r.ownerDocument && r.ownerDocument.defaultView || window).getSelection(), r = {
@@ -2423,46 +2465,46 @@ var v = class extends foundry.abstract.TypeDataModel {
 			anchorOffset: r.anchorOffset,
 			focusNode: r.focusNode,
 			focusOffset: r.focusOffset
-		}), ii && Jr(ii, r) || (ii = r, r = Jf(ri, "onSelect"), 0 < r.length && (t = new Gn("onSelect", "select", null, t, n), e.push({
+		}), ni && Kr(ni, r) || (ni = r, r = Jf(ti, "onSelect"), 0 < r.length && (t = new Un("onSelect", "select", null, t, n), e.push({
 			event: t,
 			listeners: r
-		}), t.target = ni)));
+		}), t.target = ei)));
 	}
-	function si(e, t) {
+	function ai(e, t) {
 		var n = {};
 		return n[e.toLowerCase()] = t.toLowerCase(), n["Webkit" + e] = "webkit" + t, n["Moz" + e] = "moz" + t, n;
 	}
-	var ci = {
-		animationend: si("Animation", "AnimationEnd"),
-		animationiteration: si("Animation", "AnimationIteration"),
-		animationstart: si("Animation", "AnimationStart"),
-		transitionrun: si("Transition", "TransitionRun"),
-		transitionstart: si("Transition", "TransitionStart"),
-		transitioncancel: si("Transition", "TransitionCancel"),
-		transitionend: si("Transition", "TransitionEnd")
-	}, li = {}, ui = {};
-	Nn && (ui = document.createElement("div").style, "AnimationEvent" in window || (delete ci.animationend.animation, delete ci.animationiteration.animation, delete ci.animationstart.animation), "TransitionEvent" in window || delete ci.transitionend.transition);
-	function di(e) {
-		if (li[e]) return li[e];
-		if (!ci[e]) return e;
-		var t = ci[e], n;
-		for (n in t) if (t.hasOwnProperty(n) && n in ui) return li[e] = t[n];
+	var oi = {
+		animationend: ai("Animation", "AnimationEnd"),
+		animationiteration: ai("Animation", "AnimationIteration"),
+		animationstart: ai("Animation", "AnimationStart"),
+		transitionrun: ai("Transition", "TransitionRun"),
+		transitionstart: ai("Transition", "TransitionStart"),
+		transitioncancel: ai("Transition", "TransitionCancel"),
+		transitionend: ai("Transition", "TransitionEnd")
+	}, si = {}, ci = {};
+	jn && (ci = document.createElement("div").style, "AnimationEvent" in window || (delete oi.animationend.animation, delete oi.animationiteration.animation, delete oi.animationstart.animation), "TransitionEvent" in window || delete oi.transitionend.transition);
+	function li(e) {
+		if (si[e]) return si[e];
+		if (!oi[e]) return e;
+		var t = oi[e], n;
+		for (n in t) if (t.hasOwnProperty(n) && n in ci) return si[e] = t[n];
 		return e;
 	}
-	var fi = di("animationend"), pi = di("animationiteration"), mi = di("animationstart"), hi = di("transitionrun"), gi = di("transitionstart"), _i = di("transitioncancel"), vi = di("transitionend"), yi = /* @__PURE__ */ new Map(), bi = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error fullscreenChange fullscreenError gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
-	bi.push("scrollEnd");
-	function xi(e, t) {
-		yi.set(e, t), Kt(t, [e]);
+	var ui = li("animationend"), di = li("animationiteration"), fi = li("animationstart"), pi = li("transitionrun"), mi = li("transitionstart"), hi = li("transitioncancel"), gi = li("transitionend"), _i = /* @__PURE__ */ new Map(), vi = "abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error fullscreenChange fullscreenError gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
+	vi.push("scrollEnd");
+	function yi(e, t) {
+		_i.set(e, t), Wt(t, [e]);
 	}
-	var Si = 0;
-	function Ci(e, t) {
+	var bi = 0;
+	function xi(e, t) {
 		if (e.name != null && e.name !== "auto") return e.name;
 		if (t.autoName !== null) return t.autoName;
 		e = bd.identifierPrefix;
-		var n = Si++;
+		var n = bi++;
 		return e = "_" + e + "t_" + n.toString(32) + "_", t.autoName = e;
 	}
-	function wi(e) {
+	function Si(e) {
 		if (e == null || typeof e == "string") return e;
 		var t = null, n = Od;
 		if (n !== null) for (var r = 0; r < n.length; r++) {
@@ -2474,10 +2516,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		return t ?? e.default;
 	}
-	function Ti(e, t) {
-		return e = wi(e), t = wi(t), t == null ? e === "auto" ? null : e : t === "auto" ? null : t;
+	function Ci(e, t) {
+		return e = Si(e), t = Si(t), t == null ? e === "auto" ? null : e : t === "auto" ? null : t;
 	}
-	var Ei = typeof reportError == "function" ? reportError : function(e) {
+	var wi = typeof reportError == "function" ? reportError : function(e) {
 		if (typeof window == "object" && typeof window.ErrorEvent == "function") {
 			var t = new window.ErrorEvent("error", {
 				bubbles: !0,
@@ -2491,62 +2533,62 @@ var v = class extends foundry.abstract.TypeDataModel {
 			return;
 		}
 		console.error(e);
-	}, Di = [], Oi = 0, ki = 0;
-	function Ai() {
-		for (var e = Oi, t = ki = Oi = 0; t < e;) {
-			var n = Di[t];
-			Di[t++] = null;
-			var r = Di[t];
-			Di[t++] = null;
-			var i = Di[t];
-			Di[t++] = null;
-			var a = Di[t];
-			if (Di[t++] = null, r !== null && i !== null) {
+	}, Ti = [], Ei = 0, Di = 0;
+	function Oi() {
+		for (var e = Ei, t = Di = Ei = 0; t < e;) {
+			var n = Ti[t];
+			Ti[t++] = null;
+			var r = Ti[t];
+			Ti[t++] = null;
+			var i = Ti[t];
+			Ti[t++] = null;
+			var a = Ti[t];
+			if (Ti[t++] = null, r !== null && i !== null) {
 				var o = r.pending;
 				o === null ? i.next = i : (i.next = o.next, o.next = i), r.pending = i;
 			}
-			a !== 0 && Pi(n, i, a);
+			a !== 0 && Mi(n, i, a);
 		}
 	}
-	function ji(e, t, n, r) {
-		Di[Oi++] = e, Di[Oi++] = t, Di[Oi++] = n, Di[Oi++] = r, ki |= r, e.lanes |= r, e = e.alternate, e !== null && (e.lanes |= r);
+	function ki(e, t, n, r) {
+		Ti[Ei++] = e, Ti[Ei++] = t, Ti[Ei++] = n, Ti[Ei++] = r, Di |= r, e.lanes |= r, e = e.alternate, e !== null && (e.lanes |= r);
 	}
-	function Mi(e, t, n, r) {
-		return ji(e, t, n, r), Fi(e);
+	function Ai(e, t, n, r) {
+		return ki(e, t, n, r), Ni(e);
 	}
-	function Ni(e, t) {
-		return ji(e, null, null, t), Fi(e);
+	function ji(e, t) {
+		return ki(e, null, null, t), Ni(e);
 	}
-	function Pi(e, t, n) {
+	function Mi(e, t, n) {
 		e.lanes |= n;
 		var r = e.alternate;
 		r !== null && (r.lanes |= n);
 		for (var i = !1, a = e.return; a !== null;) a.childLanes |= n, r = a.alternate, r !== null && (r.childLanes |= n), a.tag === 22 && (e = a.stateNode, e === null || e._visibility & 1 || (i = !0)), e = a, a = a.return;
-		return e.tag === 3 ? (a = e.stateNode, i && t !== null && (i = 31 - st(n), e = a.hiddenUpdates, r = e[i], r === null ? e[i] = [t] : r.push(t), t.lane = n | 536870912), a) : null;
+		return e.tag === 3 ? (a = e.stateNode, i && t !== null && (i = 31 - it(n), e = a.hiddenUpdates, r = e[i], r === null ? e[i] = [t] : r.push(t), t.lane = n | 536870912), a) : null;
 	}
-	function Fi(e) {
+	function Ni(e) {
 		if (50 < kd) throw kd = 0, Ad = null, Error(i(185));
 		for (var t = e.return; t !== null;) e = t, t = e.return;
 		return e.tag === 3 ? e.stateNode : null;
 	}
-	var Ii = {};
-	function Li(e, t, n, r) {
+	var Pi = {};
+	function Fi(e, t, n, r) {
 		this.tag = e, this.key = n, this.sibling = this.child = this.return = this.stateNode = this.type = this.elementType = null, this.index = 0, this.refCleanup = this.ref = null, this.pendingProps = t, this.dependencies = this.memoizedState = this.updateQueue = this.memoizedProps = null, this.mode = r, this.subtreeFlags = this.flags = 0, this.deletions = null, this.childLanes = this.lanes = 0, this.alternate = null;
 	}
-	function Ri(e, t, n, r) {
-		return new Li(e, t, n, r);
+	function Ii(e, t, n, r) {
+		return new Fi(e, t, n, r);
 	}
-	function zi(e) {
+	function Li(e) {
 		return e = e.prototype, !(!e || !e.isReactComponent);
 	}
-	function Bi(e, t) {
+	function Ri(e, t) {
 		var n = e.alternate;
-		return n === null ? (n = Ri(e.tag, t, e.key, e.mode), n.elementType = e.elementType, n.type = e.type, n.stateNode = e.stateNode, n.alternate = e, e.alternate = n) : (n.pendingProps = t, n.type = e.type, n.flags = 0, n.subtreeFlags = 0, n.deletions = null), n.flags = e.flags & 0x47f00000, n.childLanes = e.childLanes, n.lanes = e.lanes, n.child = e.child, n.memoizedProps = e.memoizedProps, n.memoizedState = e.memoizedState, n.updateQueue = e.updateQueue, t = e.dependencies, n.dependencies = t === null ? null : {
+		return n === null ? (n = Ii(e.tag, t, e.key, e.mode), n.elementType = e.elementType, n.type = e.type, n.stateNode = e.stateNode, n.alternate = e, e.alternate = n) : (n.pendingProps = t, n.type = e.type, n.flags = 0, n.subtreeFlags = 0, n.deletions = null), n.flags = e.flags & 0x47f00000, n.childLanes = e.childLanes, n.lanes = e.lanes, n.child = e.child, n.memoizedProps = e.memoizedProps, n.memoizedState = e.memoizedState, n.updateQueue = e.updateQueue, t = e.dependencies, n.dependencies = t === null ? null : {
 			lanes: t.lanes,
 			firstContext: t.firstContext
 		}, n.sibling = e.sibling, n.index = e.index, n.ref = e.ref, n.refCleanup = e.refCleanup, n;
 	}
-	function Vi(e, t) {
+	function zi(e, t) {
 		e.flags &= 0x47f00002;
 		var n = e.alternate;
 		return n === null ? (e.childLanes = 0, e.lanes = t, e.child = null, e.subtreeFlags = 0, e.memoizedProps = null, e.memoizedState = null, e.updateQueue = null, e.dependencies = null, e.stateNode = null) : (e.childLanes = n.childLanes, e.lanes = n.lanes, e.child = n.child, e.subtreeFlags = 0, e.deletions = null, e.memoizedProps = n.memoizedProps, e.memoizedState = n.memoizedState, e.updateQueue = n.updateQueue, e.type = n.type, t = n.dependencies, e.dependencies = t === null ? null : {
@@ -2554,21 +2596,21 @@ var v = class extends foundry.abstract.TypeDataModel {
 			firstContext: t.firstContext
 		}), e;
 	}
-	function Hi(e, t, n, r, a, o) {
+	function Bi(e, t, n, r, a, o) {
 		var s = 0;
-		if (r = e, typeof r == "function") zi(r) && (s = 1);
-		else if (typeof r == "string") s = qm(e, n, ke.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
+		if (r = e, typeof r == "function") Li(r) && (s = 1);
+		else if (typeof r == "string") s = qm(e, n, M.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
 		else e: switch (r) {
-			case ge: return e = Ri(31, n, t, a), e.elementType = ge, e.lanes = o, e;
-			case ce: return Ui(n.children, a, o, t);
-			case le:
+			case D: return e = Ii(31, n, t, a), e.elementType = D, e.lanes = o, e;
+			case se: return Vi(n.children, a, o, t);
+			case ce:
 				s = 8, a |= 24;
 				break;
-			case ue: return e = Ri(12, n, t, a | 2), e.elementType = ue, e.lanes = o, e;
-			case pe: return e = Ri(13, n, t, a), e.elementType = pe, e.lanes = o, e;
-			case me: return e = Ri(19, n, t, a), e.elementType = me, e.lanes = o, e;
-			case _e:
-			case ye: return e = a | 32, e = Ri(30, n, t, e), e.elementType = ye, e.lanes = o, e.stateNode = {
+			case le: return e = Ii(12, n, t, a | 2), e.elementType = le, e.lanes = o, e;
+			case E: return e = Ii(13, n, t, a), e.elementType = E, e.lanes = o, e;
+			case de: return e = Ii(19, n, t, a), e.elementType = de, e.lanes = o, e;
+			case me:
+			case ge: return e = a | 32, e = Ii(30, n, t, e), e.elementType = ge, e.lanes = o, e.stateNode = {
 				autoName: null,
 				paired: null,
 				clones: null,
@@ -2576,92 +2618,92 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}, e;
 			default:
 				if (typeof r == "object" && r) switch (r.$$typeof) {
-					case fe:
+					case T:
 						s = 10;
 						break e;
-					case de:
+					case w:
 						s = 9;
 						break e;
-					case C:
+					case ue:
 						s = 11;
 						break e;
-					case he:
+					case fe:
 						s = 14;
 						break e;
-					case w:
+					case pe:
 						s = 16, r = null;
 						break e;
 				}
 				s = 29, n = Error(i(130, e === null ? "null" : typeof e, "")), r = null;
 		}
-		return t = Ri(s, n, t, a), t.elementType = e, t.type = r, t.lanes = o, t;
+		return t = Ii(s, n, t, a), t.elementType = e, t.type = r, t.lanes = o, t;
 	}
-	function Ui(e, t, n, r) {
-		return e = Ri(7, e, r, t), e.lanes = n, e;
+	function Vi(e, t, n, r) {
+		return e = Ii(7, e, r, t), e.lanes = n, e;
 	}
-	function Wi(e, t, n) {
-		return e = Ri(6, e, null, t), e.lanes = n, e;
+	function Hi(e, t, n) {
+		return e = Ii(6, e, null, t), e.lanes = n, e;
 	}
-	function Gi(e) {
-		var t = Ri(18, null, null, 0);
+	function Ui(e) {
+		var t = Ii(18, null, null, 0);
 		return t.stateNode = e, t;
 	}
-	function Ki(e, t, n) {
-		return t = Ri(4, e.children === null ? [] : e.children, e.key, t), t.lanes = n, t.stateNode = {
+	function Wi(e, t, n) {
+		return t = Ii(4, e.children === null ? [] : e.children, e.key, t), t.lanes = n, t.stateNode = {
 			containerInfo: e.containerInfo,
 			pendingChildren: null,
 			implementation: e.implementation
 		}, t;
 	}
-	var qi = /* @__PURE__ */ new WeakMap();
-	function Ji(e, t) {
+	var Gi = /* @__PURE__ */ new WeakMap();
+	function Ki(e, t) {
 		if (typeof e == "object" && e) {
-			var n = qi.get(e);
+			var n = Gi.get(e);
 			return n === void 0 ? (t = {
 				value: e,
 				source: t,
-				stack: Ue(t)
-			}, qi.set(e, t), t) : n;
+				stack: Be(t)
+			}, Gi.set(e, t), t) : n;
 		}
 		return {
 			value: e,
 			source: t,
-			stack: Ue(t)
+			stack: Be(t)
 		};
 	}
-	var Yi = [], Xi = 0, Zi = null, Qi = 0, $i = [], ea = 0, ta = null, na = 1, ra = "";
-	function ia(e, t) {
-		Yi[Xi++] = Qi, Yi[Xi++] = Zi, Zi = e, Qi = t;
+	var qi = [], Ji = 0, Yi = null, Xi = 0, Zi = [], Qi = 0, $i = null, ea = 1, ta = "";
+	function na(e, t) {
+		qi[Ji++] = Xi, qi[Ji++] = Yi, Yi = e, Xi = t;
 	}
-	function aa(e, t, n) {
-		$i[ea++] = na, $i[ea++] = ra, $i[ea++] = ta, ta = e;
-		var r = na;
-		e = ra;
-		var i = 32 - st(r) - 1;
+	function ra(e, t, n) {
+		Zi[Qi++] = ea, Zi[Qi++] = ta, Zi[Qi++] = $i, $i = e;
+		var r = ea;
+		e = ta;
+		var i = 32 - it(r) - 1;
 		r &= ~(1 << i), n += 1;
-		var a = 32 - st(t) + i;
+		var a = 32 - it(t) + i;
 		if (30 < a) {
 			var o = i - i % 5;
-			a = (r & (1 << o) - 1).toString(32), r >>= o, i -= o, na = 1 << 32 - st(t) + i | n << i | r, ra = a + e;
-		} else na = 1 << a | n << i | r, ra = e;
+			a = (r & (1 << o) - 1).toString(32), r >>= o, i -= o, ea = 1 << 32 - it(t) + i | n << i | r, ta = a + e;
+		} else ea = 1 << a | n << i | r, ta = e;
 	}
-	function oa(e) {
-		e.return !== null && (ia(e, 1), aa(e, 1, 0));
+	function ia(e) {
+		e.return !== null && (na(e, 1), ra(e, 1, 0));
 	}
-	function sa(e) {
-		for (; e === Zi;) Zi = Yi[--Xi], Yi[Xi] = null, Qi = Yi[--Xi], Yi[Xi] = null;
-		for (; e === ta;) ta = $i[--ea], $i[ea] = null, ra = $i[--ea], $i[ea] = null, na = $i[--ea], $i[ea] = null;
+	function aa(e) {
+		for (; e === Yi;) Yi = qi[--Ji], qi[Ji] = null, Xi = qi[--Ji], qi[Ji] = null;
+		for (; e === $i;) $i = Zi[--Qi], Zi[Qi] = null, ta = Zi[--Qi], Zi[Qi] = null, ea = Zi[--Qi], Zi[Qi] = null;
 	}
-	function ca(e, t) {
-		$i[ea++] = na, $i[ea++] = ra, $i[ea++] = ta, na = t.id, ra = t.overflow, ta = e;
+	function oa(e, t) {
+		Zi[Qi++] = ea, Zi[Qi++] = ta, Zi[Qi++] = $i, ea = t.id, ta = t.overflow, $i = e;
 	}
-	var la = null, P = null, F = !1, ua = null, da = !1, fa = Error(i(519));
-	function pa(e) {
-		throw ya(Ji(Error(i(418, 1 < arguments.length && arguments[1] !== void 0 && arguments[1] ? "text" : "HTML", "")), e)), fa;
+	var sa = null, I = null, L = !1, ca = null, la = !1, ua = Error(i(519));
+	function da(e) {
+		throw _a(Ki(Error(i(418, 1 < arguments.length && arguments[1] !== void 0 && arguments[1] ? "text" : "HTML", "")), e)), ua;
 	}
-	function ma(e) {
+	function fa(e) {
 		var t = e.stateNode, n = e.type, r = e.memoizedProps;
-		switch (t[Ot] = e, t[kt] = r, n) {
+		switch (t[Dt] = e, t[P] = r, n) {
 			case "dialog":
 				Q("cancel", t), Q("close", t);
 				break;
@@ -2686,67 +2728,67 @@ var v = class extends foundry.abstract.TypeDataModel {
 				Q("toggle", t);
 				break;
 			case "input":
-				Q("invalid", t), dn(t, r.value, r.defaultValue, r.checked, r.defaultChecked, r.type, r.name, !0);
+				Q("invalid", t), ln(t, r.value, r.defaultValue, r.checked, r.defaultChecked, r.type, r.name, !0);
 				break;
 			case "select":
 				Q("invalid", t);
 				break;
-			case "textarea": Q("invalid", t), hn(t, r.value, r.defaultValue, r.children);
+			case "textarea": Q("invalid", t), pn(t, r.value, r.defaultValue, r.children);
 		}
-		n = r.children, typeof n != "string" && typeof n != "number" && typeof n != "bigint" || t.textContent === "" + n || !0 === r.suppressHydrationWarning || ep(t.textContent, n) ? (r.popover != null && (Q("beforetoggle", t), Q("toggle", t)), r.onScroll != null && Q("scroll", t), r.onScrollEnd != null && Q("scrollend", t), r.onClick != null && (t.onclick = wn), t = !0) : t = !1, t || pa(e, !0);
+		n = r.children, typeof n != "string" && typeof n != "number" && typeof n != "bigint" || t.textContent === "" + n || !0 === r.suppressHydrationWarning || ep(t.textContent, n) ? (r.popover != null && (Q("beforetoggle", t), Q("toggle", t)), r.onScroll != null && Q("scroll", t), r.onScrollEnd != null && Q("scrollend", t), r.onClick != null && (t.onclick = Sn), t = !0) : t = !1, t || da(e, !0);
 	}
-	function ha(e) {
-		for (la = e.return; la;) switch (la.tag) {
+	function pa(e) {
+		for (sa = e.return; sa;) switch (sa.tag) {
 			case 5:
 			case 31:
 			case 13:
-				da = !1;
+				la = !1;
 				return;
 			case 27:
 			case 3:
-				da = !0;
+				la = !0;
 				return;
-			default: la = la.return;
+			default: sa = sa.return;
 		}
 	}
-	function ga(e) {
-		if (e !== la) return !1;
-		if (!F) return ha(e), F = !0, !1;
+	function ma(e) {
+		if (e !== sa) return !1;
+		if (!L) return pa(e), L = !0, !1;
 		var t = e.tag, n;
-		if ((n = t !== 3 && t !== 27) && ((n = t === 5) && (n = e.type, n = n === "form" || n === "button" || pp(e.type, e.memoizedProps)), n = !n), n && P && pa(e), ha(e), t === 13) {
+		if ((n = t !== 3 && t !== 27) && ((n = t === 5) && (n = e.type, n = n === "form" || n === "button" || pp(e.type, e.memoizedProps)), n = !n), n && I && da(e), pa(e), t === 13) {
 			if (e = e.memoizedState, e = e === null ? null : e.dehydrated, !e) throw Error(i(317));
-			P = dm(e);
+			I = dm(e);
 		} else if (t === 31) {
 			if (e = e.memoizedState, e = e === null ? null : e.dehydrated, !e) throw Error(i(317));
-			P = dm(e);
-		} else t === 27 ? (t = P, Sp(e.type) ? (e = um, um = null, P = e) : P = t) : P = la ? lm(e.stateNode.nextSibling) : null;
+			I = dm(e);
+		} else t === 27 ? (t = I, Sp(e.type) ? (e = um, um = null, I = e) : I = t) : I = sa ? lm(e.stateNode.nextSibling) : null;
 		return !0;
 	}
-	function _a() {
-		P = la = null, F = !1;
+	function ha() {
+		I = sa = null, L = !1;
 	}
-	function va() {
-		var e = ua;
-		return e !== null && (pd === null ? pd = e : pd.push.apply(pd, e), ua = null), e;
+	function ga() {
+		var e = ca;
+		return e !== null && (pd === null ? pd = e : pd.push.apply(pd, e), ca = null), e;
 	}
-	function ya(e) {
-		ua === null ? ua = [e] : ua.push(e);
+	function _a(e) {
+		ca === null ? ca = [e] : ca.push(e);
 	}
-	var ba = D(null), xa = null, Sa = null;
+	var va = Ee(null), ya = null, ba = null;
+	function xa(e, t, n) {
+		j(va, t._currentValue), t._currentValue = n;
+	}
+	function Sa(e) {
+		e._currentValue = va.current, A(va);
+	}
 	function Ca(e, t, n) {
-		k(ba, t._currentValue), t._currentValue = n;
-	}
-	function wa(e) {
-		e._currentValue = ba.current, O(ba);
-	}
-	function Ta(e, t, n) {
 		for (; e !== null;) {
 			var r = e.alternate;
 			if ((e.childLanes & t) === t ? r !== null && (r.childLanes & t) !== t && (r.childLanes |= t) : (e.childLanes |= t, r !== null && (r.childLanes |= t)), e === n) break;
 			e = e.return;
 		}
 	}
-	function Ea(e, t, n, r) {
+	function wa(e, t, n, r) {
 		var a = e.child;
 		for (a !== null && (a.return = e); a !== null;) {
 			var o = a.dependencies;
@@ -2757,15 +2799,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 					var c = o;
 					o = a;
 					for (var l = 0; l < t.length; l++) if (c.context === t[l]) {
-						o.lanes |= n, c = o.alternate, c !== null && (c.lanes |= n), Ta(o.return, n, e), r || (s = null);
+						o.lanes |= n, c = o.alternate, c !== null && (c.lanes |= n), Ca(o.return, n, e), r || (s = null);
 						break e;
 					}
 					o = c.next;
 				}
 			} else if (a.tag === 18) {
 				if (s = a.return, s === null) throw Error(i(341));
-				s.lanes |= n, o = s.alternate, o !== null && (o.lanes |= n), Ta(s, n, e), s = null;
-			} else a.tag === 13 && a.memoizedState !== null && a.memoizedState.dehydrated === null ? (a.lanes |= n, s = a.alternate, s !== null && (s.lanes |= n), Ta(a.return, n, e), s = a.child, s = s === null ? null : s.sibling) : s = a.child;
+				s.lanes |= n, o = s.alternate, o !== null && (o.lanes |= n), Ca(s, n, e), s = null;
+			} else a.tag === 13 && a.memoizedState !== null && a.memoizedState.dehydrated === null ? (a.lanes |= n, s = a.alternate, s !== null && (s.lanes |= n), Ca(a.return, n, e), s = a.child, s = s === null ? null : s.sibling) : s = a.child;
 			if (s !== null) s.return = a;
 			else for (s = a; s !== null;) {
 				if (s === e) {
@@ -2781,7 +2823,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			a = s;
 		}
 	}
-	function Da(e, t, n, r) {
+	function Ta(e, t, n, r) {
 		e = null;
 		for (var a = t, o = !1; a !== null;) {
 			if (!o) {
@@ -2793,48 +2835,48 @@ var v = class extends foundry.abstract.TypeDataModel {
 				if (s === null) throw Error(i(387));
 				if (s = s.memoizedProps, s !== null) {
 					var c = a.type;
-					qr(a.pendingProps.value, s.value) || (e === null ? e = [c] : e.push(c));
+					Gr(a.pendingProps.value, s.value) || (e === null ? e = [c] : e.push(c));
 				}
-			} else if (a === Me.current) {
+			} else if (a === ke.current) {
 				if (s = a.alternate, s === null) throw Error(i(387));
 				s.memoizedState.memoizedState !== a.memoizedState.memoizedState && (e === null ? e = [sh] : e.push(sh));
 			}
 			a = a.return;
 		}
-		return e !== null && Ea(t, e, n, r), t.flags |= 262144, e !== null;
+		return e !== null && wa(t, e, n, r), t.flags |= 262144, e !== null;
 	}
-	function Oa(e) {
+	function Ea(e) {
 		for (e = e.firstContext; e !== null;) {
-			if (!qr(e.context._currentValue, e.memoizedValue)) return !0;
+			if (!Gr(e.context._currentValue, e.memoizedValue)) return !0;
 			e = e.next;
 		}
 		return !1;
 	}
-	function ka(e) {
-		xa = e, Sa = null, e = e.dependencies, e !== null && (e.firstContext = null);
+	function Da(e) {
+		ya = e, ba = null, e = e.dependencies, e !== null && (e.firstContext = null);
 	}
-	function Aa(e) {
-		return Ma(xa, e);
+	function Oa(e) {
+		return Aa(ya, e);
 	}
-	function ja(e, t) {
-		return xa === null && ka(e), Ma(e, t);
+	function ka(e, t) {
+		return ya === null && Da(e), Aa(e, t);
 	}
-	function Ma(e, t) {
+	function Aa(e, t) {
 		var n = t._currentValue;
 		if (t = {
 			context: t,
 			memoizedValue: n,
 			next: null
-		}, Sa === null) {
+		}, ba === null) {
 			if (e === null) throw Error(i(308));
-			Sa = t, e.dependencies = {
+			ba = t, e.dependencies = {
 				lanes: 0,
 				firstContext: t
 			}, e.flags |= 524288;
-		} else Sa = Sa.next = t;
+		} else ba = ba.next = t;
 		return n;
 	}
-	var Na = typeof AbortController < "u" ? AbortController : function() {
+	var ja = typeof AbortController < "u" ? AbortController : function() {
 		var e = [], t = this.signal = {
 			aborted: !1,
 			addEventListener: function(t, n) {
@@ -2846,27 +2888,27 @@ var v = class extends foundry.abstract.TypeDataModel {
 				return e();
 			});
 		};
-	}, Pa = t.unstable_scheduleCallback, Fa = t.unstable_NormalPriority, I = {
-		$$typeof: fe,
+	}, Ma = t.unstable_scheduleCallback, Na = t.unstable_NormalPriority, Pa = {
+		$$typeof: T,
 		Consumer: null,
 		Provider: null,
 		_currentValue: null,
 		_currentValue2: null,
 		_threadCount: 0
 	};
-	function Ia() {
+	function Fa() {
 		return {
-			controller: new Na(),
+			controller: new ja(),
 			data: /* @__PURE__ */ new Map(),
 			refCount: 0
 		};
 	}
-	function La(e) {
-		e.refCount--, e.refCount === 0 && Pa(Fa, function() {
+	function Ia(e) {
+		e.refCount--, e.refCount === 0 && Ma(Na, function() {
 			e.controller.abort();
 		});
 	}
-	function Ra(e, t) {
+	function La(e, t) {
 		if (e.pendingLanes & 4194048) {
 			var n = e.transitionTypes;
 			for (n === null && (n = e.transitionTypes = []), e = 0; e < t.length; e++) {
@@ -2875,16 +2917,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 		}
 	}
-	var za = null;
-	function Ba(e) {
+	var Ra = null;
+	function za(e) {
 		var t = e.transitionTypes;
 		return e.transitionTypes = null, t;
 	}
-	var Va = null, Ha = 0, Ua = 0, Wa = null;
-	function Ga(e, t) {
-		if (Va === null) {
-			var n = Va = [];
-			Ha = 0, Ua = Pf(), Wa = {
+	var Ba = null, Va = 0, Ha = 0, Ua = null;
+	function Wa(e, t) {
+		if (Ba === null) {
+			var n = Ba = [];
+			Va = 0, Ha = Pf(), Ua = {
 				status: "pending",
 				value: void 0,
 				then: function(e) {
@@ -2892,17 +2934,17 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 			};
 		}
-		return Ha++, t.then(Ka, Ka), t;
+		return Va++, t.then(Ga, Ga), t;
 	}
-	function Ka() {
-		if (--Ha === 0 && (za = null, Va !== null)) {
-			Wa !== null && (Wa.status = "fulfilled");
-			var e = Va;
-			Va = null, Ua = 0, Wa = null;
+	function Ga() {
+		if (--Va === 0 && (Ra = null, Ba !== null)) {
+			Ua !== null && (Ua.status = "fulfilled");
+			var e = Ba;
+			Ba = null, Ha = 0, Ua = null;
 			for (var t = 0; t < e.length; t++) (0, e[t])();
 		}
 	}
-	function qa(e, t) {
+	function Ka(e, t) {
 		var n = [], r = {
 			status: "pending",
 			value: null,
@@ -2918,46 +2960,46 @@ var v = class extends foundry.abstract.TypeDataModel {
 			for (r.status = "rejected", r.reason = e, e = 0; e < n.length; e++) (0, n[e])(void 0);
 		}), r;
 	}
-	var Ja = T.S;
-	T.S = function(e, t) {
-		if (gd = Ye(), typeof t == "object" && t && typeof t.then == "function" && Ga(e, t), za !== null) for (var n = bf; n !== null;) Ra(n, za), n = n.next;
+	var qa = O.S;
+	O.S = function(e, t) {
+		if (gd = Ke(), typeof t == "object" && t && typeof t.then == "function" && Wa(e, t), Ra !== null) for (var n = bf; n !== null;) La(n, Ra), n = n.next;
 		if (n = e.types, n !== null) {
-			for (var r = bf; r !== null;) Ra(r, n), r = r.next;
-			if (Ua !== 0) {
-				r = za, r === null && (r = za = []);
+			for (var r = bf; r !== null;) La(r, n), r = r.next;
+			if (Ha !== 0) {
+				r = Ra, r === null && (r = Ra = []);
 				for (var i = 0; i < n.length; i++) {
 					var a = n[i];
 					r.indexOf(a) === -1 && r.push(a);
 				}
 			}
 		}
-		Ja !== null && Ja(e, t);
+		qa !== null && qa(e, t);
 	};
-	var Ya = D(null);
-	function Xa() {
-		var e = Ya.current;
+	var Ja = Ee(null);
+	function Ya() {
+		var e = Ja.current;
 		return e === null ? G.pooledCache : e;
 	}
-	function Za(e, t) {
-		t === null ? k(Ya, Ya.current) : k(Ya, t.pool);
+	function Xa(e, t) {
+		t === null ? j(Ja, Ja.current) : j(Ja, t.pool);
 	}
-	function Qa() {
-		var e = Xa();
+	function Za() {
+		var e = Ya();
 		return e === null ? null : {
-			parent: I._currentValue,
+			parent: Pa._currentValue,
 			pool: e
 		};
 	}
-	var $a = Error(i(460)), eo = Error(i(474)), to = Error(i(542)), no = { then: function() {} };
-	function ro(e) {
+	var Qa = Error(i(460)), $a = Error(i(474)), eo = Error(i(542)), to = { then: function() {} };
+	function no(e) {
 		return e = e.status, e === "fulfilled" || e === "rejected";
 	}
-	function io(e, t, n) {
-		switch (n = e[n], n === void 0 ? e.push(t) : n !== t && (t.then(wn, wn), t = n), t.status) {
+	function ro(e, t, n) {
+		switch (n = e[n], n === void 0 ? e.push(t) : n !== t && (t.then(Sn, Sn), t = n), t.status) {
 			case "fulfilled": return t.value;
-			case "rejected": throw e = t.reason, co(e), e === void 0 && !("reason" in t) ? Error(i(600)) : e;
+			case "rejected": throw e = t.reason, so(e), e === void 0 && !("reason" in t) ? Error(i(600)) : e;
 			default:
-				if (typeof t.status == "string") t.then(wn, wn);
+				if (typeof t.status == "string") t.then(Sn, Sn);
 				else {
 					if (e = G, e !== null && 100 < e.shellSuspendCounter) throw Error(i(482));
 					e = t, e.status = "pending", e.then(function(e) {
@@ -2974,39 +3016,39 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				switch (t.status) {
 					case "fulfilled": return t.value;
-					case "rejected": throw e = t.reason, co(e), e;
+					case "rejected": throw e = t.reason, so(e), e;
 				}
-				throw oo = t, $a;
+				throw ao = t, Qa;
 		}
 	}
-	function ao(e) {
+	function io(e) {
 		try {
 			return (0, e._init)(e._payload);
 		} catch (e) {
-			throw typeof e == "object" && e && typeof e.then == "function" ? (oo = e, $a) : e;
+			throw typeof e == "object" && e && typeof e.then == "function" ? (ao = e, Qa) : e;
 		}
 	}
-	var oo = null;
-	function so() {
-		if (oo === null) throw Error(i(459));
-		var e = oo;
-		return oo = null, e;
+	var ao = null;
+	function oo() {
+		if (ao === null) throw Error(i(459));
+		var e = ao;
+		return ao = null, e;
 	}
-	function co(e) {
-		if (e === $a || e === to) throw Error(i(483));
+	function so(e) {
+		if (e === Qa || e === eo) throw Error(i(483));
 	}
-	var lo = null, uo = 0;
-	function fo(e) {
-		var t = uo;
-		return uo += 1, lo === null && (lo = []), io(lo, e, t);
+	var co = null, lo = 0;
+	function uo(e) {
+		var t = lo;
+		return lo += 1, co === null && (co = []), ro(co, e, t);
 	}
-	function po(e, t) {
+	function fo(e, t) {
 		t = t.props.ref, e.ref = t === void 0 ? null : t;
 	}
-	function mo(e, t) {
-		throw t.$$typeof === ae ? Error(i(525)) : (e = Object.prototype.toString.call(t), Error(i(31, e === "[object Object]" ? "object with keys {" + Object.keys(t).join(", ") + "}" : e)));
+	function po(e, t) {
+		throw t.$$typeof === C ? Error(i(525)) : (e = Object.prototype.toString.call(t), Error(i(31, e === "[object Object]" ? "object with keys {" + Object.keys(t).join(", ") + "}" : e)));
 	}
-	function ho(e) {
+	function mo(e) {
 		function t(t, n) {
 			if (e) {
 				var r = t.deletions;
@@ -3023,7 +3065,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			return t;
 		}
 		function a(e, t) {
-			return e = Bi(e, t), e.index = 0, e.sibling = null, e;
+			return e = Ri(e, t), e.index = 0, e.sibling = null, e;
 		}
 		function o(t, n, r) {
 			return t.index = r, e ? (r = t.alternate, r === null ? (t.flags |= 0x8000002, n) : (r = r.index, r < n ? (t.flags |= 2, n) : r)) : (t.flags |= 1048576, n);
@@ -3032,30 +3074,30 @@ var v = class extends foundry.abstract.TypeDataModel {
 			return e && t.alternate === null && (t.flags |= 0x8000002), t;
 		}
 		function c(e, t, n, r) {
-			return t === null || t.tag !== 6 ? (t = Wi(n, e.mode, r), t.return = e, t) : (t = a(t, n), t.return = e, t);
+			return t === null || t.tag !== 6 ? (t = Hi(n, e.mode, r), t.return = e, t) : (t = a(t, n), t.return = e, t);
 		}
 		function l(e, t, n, r) {
 			var i = n.type;
-			return i === ce ? (e = d(e, t, n.props.children, r, n.key), po(e, n), e) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === w && ao(i) === t.type) ? (t = a(t, n.props), po(t, n), t.return = e, t) : (t = Hi(n.type, n.key, n.props, null, e.mode, r), po(t, n), t.return = e, t);
+			return i === se ? (e = d(e, t, n.props.children, r, n.key), fo(e, n), e) : t !== null && (t.elementType === i || typeof i == "object" && i && i.$$typeof === pe && io(i) === t.type) ? (t = a(t, n.props), fo(t, n), t.return = e, t) : (t = Bi(n.type, n.key, n.props, null, e.mode, r), fo(t, n), t.return = e, t);
 		}
 		function u(e, t, n, r) {
-			return t === null || t.tag !== 4 || t.stateNode.containerInfo !== n.containerInfo || t.stateNode.implementation !== n.implementation ? (t = Ki(n, e.mode, r), t.return = e, t) : (t = a(t, n.children || []), t.return = e, t);
+			return t === null || t.tag !== 4 || t.stateNode.containerInfo !== n.containerInfo || t.stateNode.implementation !== n.implementation ? (t = Wi(n, e.mode, r), t.return = e, t) : (t = a(t, n.children || []), t.return = e, t);
 		}
 		function d(e, t, n, r, i) {
-			return t === null || t.tag !== 7 ? (t = Ui(n, e.mode, r, i), t.return = e, t) : (t = a(t, n), t.return = e, t);
+			return t === null || t.tag !== 7 ? (t = Vi(n, e.mode, r, i), t.return = e, t) : (t = a(t, n), t.return = e, t);
 		}
 		function f(e, t, n) {
-			if (typeof t == "string" && t !== "" || typeof t == "number" || typeof t == "bigint") return t = Wi("" + t, e.mode, n), t.return = e, t;
+			if (typeof t == "string" && t !== "" || typeof t == "number" || typeof t == "bigint") return t = Hi("" + t, e.mode, n), t.return = e, t;
 			if (typeof t == "object" && t) {
 				switch (t.$$typeof) {
-					case oe: return n = Hi(t.type, t.key, t.props, null, e.mode, n), po(n, t), n.return = e, n;
-					case se: return t = Ki(t, e.mode, n), t.return = e, t;
-					case w: return t = ao(t), f(e, t, n);
+					case ae: return n = Bi(t.type, t.key, t.props, null, e.mode, n), fo(n, t), n.return = e, n;
+					case oe: return t = Wi(t, e.mode, n), t.return = e, t;
+					case pe: return t = io(t), f(e, t, n);
 				}
-				if (Te(t) || Se(t)) return t = Ui(t, e.mode, n, null), t.return = e, t;
-				if (typeof t.then == "function") return f(e, fo(t), n);
-				if (t.$$typeof === fe) return f(e, ja(e, t), n);
-				mo(e, t);
+				if (Se(t) || ye(t)) return t = Vi(t, e.mode, n, null), t.return = e, t;
+				if (typeof t.then == "function") return f(e, uo(t), n);
+				if (t.$$typeof === T) return f(e, ka(e, t), n);
+				po(e, t);
 			}
 			return null;
 		}
@@ -3064,14 +3106,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 			if (typeof n == "string" && n !== "" || typeof n == "number" || typeof n == "bigint") return i === null ? c(e, t, "" + n, r) : null;
 			if (typeof n == "object" && n) {
 				switch (n.$$typeof) {
-					case oe: return n.key === i ? l(e, t, n, r) : null;
-					case se: return n.key === i ? u(e, t, n, r) : null;
-					case w: return n = ao(n), p(e, t, n, r);
+					case ae: return n.key === i ? l(e, t, n, r) : null;
+					case oe: return n.key === i ? u(e, t, n, r) : null;
+					case pe: return n = io(n), p(e, t, n, r);
 				}
-				if (Te(n) || Se(n)) return i === null ? d(e, t, n, r, null) : null;
-				if (typeof n.then == "function") return p(e, t, fo(n), r);
-				if (n.$$typeof === fe) return p(e, t, ja(e, n), r);
-				mo(e, n);
+				if (Se(n) || ye(n)) return i === null ? d(e, t, n, r, null) : null;
+				if (typeof n.then == "function") return p(e, t, uo(n), r);
+				if (n.$$typeof === T) return p(e, t, ka(e, n), r);
+				po(e, n);
 			}
 			return null;
 		}
@@ -3079,14 +3121,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 			if (typeof r == "string" && r !== "" || typeof r == "number" || typeof r == "bigint") return e = e.get(n) || null, c(t, e, "" + r, i);
 			if (typeof r == "object" && r) {
 				switch (r.$$typeof) {
-					case oe: return e = e.get(r.key === null ? n : r.key) || null, l(t, e, r, i);
-					case se: return e = e.get(r.key === null ? n : r.key) || null, u(t, e, r, i);
-					case w: return r = ao(r), m(e, t, n, r, i);
+					case ae: return e = e.get(r.key === null ? n : r.key) || null, l(t, e, r, i);
+					case oe: return e = e.get(r.key === null ? n : r.key) || null, u(t, e, r, i);
+					case pe: return r = io(r), m(e, t, n, r, i);
 				}
-				if (Te(r) || Se(r)) return e = e.get(n) || null, d(t, e, r, i, null);
-				if (typeof r.then == "function") return m(e, t, n, fo(r), i);
-				if (r.$$typeof === fe) return m(e, t, n, ja(t, r), i);
-				mo(t, r);
+				if (Se(r) || ye(r)) return e = e.get(n) || null, d(t, e, r, i, null);
+				if (typeof r.then == "function") return m(e, t, n, uo(r), i);
+				if (r.$$typeof === T) return m(e, t, n, ka(t, r), i);
+				po(t, r);
 			}
 			return null;
 		}
@@ -3100,15 +3142,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				e && d && _.alternate === null && t(i, d), a = o(_, a, h), u === null ? l = _ : u.sibling = _, u = _, d = g;
 			}
-			if (h === s.length) return n(i, d), F && ia(i, h), l;
+			if (h === s.length) return n(i, d), L && na(i, h), l;
 			if (d === null) {
 				for (; h < s.length; h++) d = f(i, s[h], c), d !== null && (a = o(d, a, h), u === null ? l = d : u.sibling = d, u = d);
-				return F && ia(i, h), l;
+				return L && na(i, h), l;
 			}
 			for (d = r(d); h < s.length; h++) g = m(d, i, h, s[h], c), g !== null && (e && (_ = g.alternate, _ !== null && d.delete(_.key === null ? h : _.key)), a = o(g, a, h), u === null ? l = g : u.sibling = g, u = g);
 			return e && d.forEach(function(e) {
 				return t(i, e);
-			}), F && ia(i, h), l;
+			}), L && na(i, h), l;
 		}
 		function g(a, s, c, l) {
 			if (c == null) throw Error(i(151));
@@ -3121,30 +3163,30 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				e && h && y.alternate === null && t(a, h), s = o(y, s, g), d === null ? u = y : d.sibling = y, d = y, h = _;
 			}
-			if (v.done) return n(a, h), F && ia(a, g), u;
+			if (v.done) return n(a, h), L && na(a, g), u;
 			if (h === null) {
 				for (; !v.done; g++, v = c.next()) v = f(a, v.value, l), v !== null && (s = o(v, s, g), d === null ? u = v : d.sibling = v, d = v);
-				return F && ia(a, g), u;
+				return L && na(a, g), u;
 			}
 			for (h = r(h); !v.done; g++, v = c.next()) v = m(h, a, g, v.value, l), v !== null && (e && (_ = v.alternate, _ !== null && h.delete(_.key === null ? g : _.key)), s = o(v, s, g), d === null ? u = v : d.sibling = v, d = v);
 			return e && h.forEach(function(e) {
 				return t(a, e);
-			}), F && ia(a, g), u;
+			}), L && na(a, g), u;
 		}
 		function _(e, r, o, c) {
-			if (typeof o == "object" && o && o.type === ce && o.key === null && o.props.ref === void 0 && (o = o.props.children), typeof o == "object" && o) {
+			if (typeof o == "object" && o && o.type === se && o.key === null && o.props.ref === void 0 && (o = o.props.children), typeof o == "object" && o) {
 				switch (o.$$typeof) {
-					case oe:
+					case ae:
 						e: {
 							for (var l = o.key; r !== null;) {
 								if (r.key === l) {
-									if (l = o.type, l === ce) {
+									if (l = o.type, l === se) {
 										if (r.tag === 7) {
-											n(e, r.sibling), c = a(r, o.props.children), po(c, o), c.return = e, e = c;
+											n(e, r.sibling), c = a(r, o.props.children), fo(c, o), c.return = e, e = c;
 											break e;
 										}
-									} else if (r.elementType === l || typeof l == "object" && l && l.$$typeof === w && ao(l) === r.type) {
-										n(e, r.sibling), c = a(r, o.props), po(c, o), c.return = e, e = c;
+									} else if (r.elementType === l || typeof l == "object" && l && l.$$typeof === pe && io(l) === r.type) {
+										n(e, r.sibling), c = a(r, o.props), fo(c, o), c.return = e, e = c;
 										break e;
 									}
 									n(e, r);
@@ -3152,10 +3194,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 								}
 								t(e, r), r = r.sibling;
 							}
-							o.type === ce ? (c = Ui(o.props.children, e.mode, c, o.key), po(c, o), c.return = e, e = c) : (c = Hi(o.type, o.key, o.props, null, e.mode, c), po(c, o), c.return = e, e = c);
+							o.type === se ? (c = Vi(o.props.children, e.mode, c, o.key), fo(c, o), c.return = e, e = c) : (c = Bi(o.type, o.key, o.props, null, e.mode, c), fo(c, o), c.return = e, e = c);
 						}
 						return s(e);
-					case se:
+					case oe:
 						e: {
 							for (l = o.key; r !== null;) {
 								if (r.key === l) {
@@ -3168,36 +3210,36 @@ var v = class extends foundry.abstract.TypeDataModel {
 								}
 								t(e, r), r = r.sibling;
 							}
-							c = Ki(o, e.mode, c), c.return = e, e = c;
+							c = Wi(o, e.mode, c), c.return = e, e = c;
 						}
 						return s(e);
-					case w: return o = ao(o), _(e, r, o, c);
+					case pe: return o = io(o), _(e, r, o, c);
 				}
-				if (Te(o)) return h(e, r, o, c);
-				if (Se(o)) {
-					if (l = Se(o), typeof l != "function") throw Error(i(150));
+				if (Se(o)) return h(e, r, o, c);
+				if (ye(o)) {
+					if (l = ye(o), typeof l != "function") throw Error(i(150));
 					return o = l.call(o), g(e, r, o, c);
 				}
-				if (typeof o.then == "function") return _(e, r, fo(o), c);
-				if (o.$$typeof === fe) return _(e, r, ja(e, o), c);
-				mo(e, o);
+				if (typeof o.then == "function") return _(e, r, uo(o), c);
+				if (o.$$typeof === T) return _(e, r, ka(e, o), c);
+				po(e, o);
 			}
-			return typeof o == "string" && o !== "" || typeof o == "number" || typeof o == "bigint" ? (o = "" + o, r !== null && r.tag === 6 ? (n(e, r.sibling), c = a(r, o), c.return = e, e = c) : (n(e, r), c = Wi(o, e.mode, c), c.return = e, e = c), s(e)) : n(e, r);
+			return typeof o == "string" && o !== "" || typeof o == "number" || typeof o == "bigint" ? (o = "" + o, r !== null && r.tag === 6 ? (n(e, r.sibling), c = a(r, o), c.return = e, e = c) : (n(e, r), c = Hi(o, e.mode, c), c.return = e, e = c), s(e)) : n(e, r);
 		}
 		return function(e, t, n, r) {
 			try {
-				uo = 0;
+				lo = 0;
 				var i = _(e, t, n, r);
-				return lo = null, i;
+				return co = null, i;
 			} catch (t) {
-				if (t === $a || t === to) throw t;
-				var a = Ri(29, t, null, e.mode);
+				if (t === Qa || t === eo) throw t;
+				var a = Ii(29, t, null, e.mode);
 				return a.lanes = r, a.return = e, a;
 			}
 		};
 	}
-	var go = ho(!0), _o = ho(!1), vo = !1;
-	function yo(e) {
+	var ho = mo(!0), go = mo(!1), _o = !1;
+	function vo(e) {
 		e.updateQueue = {
 			baseState: e.memoizedState,
 			firstBaseUpdate: null,
@@ -3210,7 +3252,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			callbacks: null
 		};
 	}
-	function bo(e, t) {
+	function yo(e, t) {
 		e = e.updateQueue, t.updateQueue === e && (t.updateQueue = {
 			baseState: e.baseState,
 			firstBaseUpdate: e.firstBaseUpdate,
@@ -3219,7 +3261,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			callbacks: null
 		});
 	}
-	function xo(e) {
+	function bo(e) {
 		return {
 			lane: e,
 			tag: 0,
@@ -3228,22 +3270,22 @@ var v = class extends foundry.abstract.TypeDataModel {
 			next: null
 		};
 	}
-	function So(e, t, n) {
+	function xo(e, t, n) {
 		var r = e.updateQueue;
 		if (r === null) return null;
 		if (r = r.shared, W & 2) {
 			var i = r.pending;
-			return i === null ? t.next = t : (t.next = i.next, i.next = t), r.pending = t, t = Fi(e), Pi(e, null, n), t;
+			return i === null ? t.next = t : (t.next = i.next, i.next = t), r.pending = t, t = Ni(e), Mi(e, null, n), t;
 		}
-		return ji(e, r, t, n), Fi(e);
+		return ki(e, r, t, n), Ni(e);
 	}
-	function Co(e, t, n) {
+	function So(e, t, n) {
 		if (t = t.updateQueue, t !== null && (t = t.shared, n & 4194048)) {
 			var r = t.lanes;
-			r &= e.pendingLanes, n |= r, t.lanes = n, St(e, n);
+			r &= e.pendingLanes, n |= r, t.lanes = n, bt(e, n);
 		}
 	}
-	function wo(e, t) {
+	function Co(e, t) {
 		var n = e.updateQueue, r = e.alternate;
 		if (r !== null && (r = r.updateQueue, n === r)) {
 			var i = null, a = null;
@@ -3269,17 +3311,17 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}, e.updateQueue = n;
 		} else e = n.lastBaseUpdate, e === null ? n.firstBaseUpdate = t : e.next = t, n.lastBaseUpdate = t;
 	}
-	var To = !1;
-	function Eo() {
-		if (To) {
-			var e = Wa;
+	var wo = !1;
+	function To() {
+		if (wo) {
+			var e = Ua;
 			if (e !== null) throw e;
 		}
 	}
-	function Do(e, t, n, r) {
-		To = !1;
+	function Eo(e, t, n, r) {
+		wo = !1;
 		var i = e.updateQueue;
-		vo = !1;
+		_o = !1;
 		var a = i.firstBaseUpdate, o = i.lastBaseUpdate, s = i.shared.pending;
 		if (s !== null) {
 			i.shared.pending = null;
@@ -3294,7 +3336,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			do {
 				var f = s.lane & -536870913, p = f !== s.lane;
 				if (p ? (q & f) === f : (r & f) === f) {
-					f !== 0 && f === Ua && (To = !0), u !== null && (u = u.next = {
+					f !== 0 && f === Ha && (wo = !0), u !== null && (u = u.next = {
 						lane: 0,
 						tag: s.tag,
 						payload: s.payload,
@@ -3318,7 +3360,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 								if (m = h.payload, f = typeof m == "function" ? m.call(g, d, f) : m, f == null) break e;
 								d = S({}, d, f);
 								break e;
-							case 2: vo = !0;
+							case 2: _o = !0;
 						}
 					}
 					f = s.callback, f !== null && (e.flags |= 64, p && (e.flags |= 8192), p = i.callbacks, p === null ? i.callbacks = [f] : p.push(f));
@@ -3337,49 +3379,49 @@ var v = class extends foundry.abstract.TypeDataModel {
 			u === null && (c = d), i.baseState = c, i.firstBaseUpdate = l, i.lastBaseUpdate = u, a === null && (i.shared.lanes = 0), sd |= o, e.lanes = o, e.memoizedState = d;
 		}
 	}
-	function Oo(e, t) {
+	function Do(e, t) {
 		if (typeof e != "function") throw Error(i(191, e));
 		e.call(t);
 	}
-	function ko(e, t) {
+	function Oo(e, t) {
 		var n = e.callbacks;
-		if (n !== null) for (e.callbacks = null, e = 0; e < n.length; e++) Oo(n[e], t);
+		if (n !== null) for (e.callbacks = null, e = 0; e < n.length; e++) Do(n[e], t);
 	}
-	var Ao = D(null), jo = D(0);
-	function Mo(e, t) {
-		e = od, k(jo, e), k(Ao, t), od = e | t.baseLanes;
+	var ko = Ee(null), Ao = Ee(0);
+	function jo(e, t) {
+		e = od, j(Ao, e), j(ko, t), od = e | t.baseLanes;
+	}
+	function Mo() {
+		j(Ao, od), j(ko, ko.current);
 	}
 	function No() {
-		k(jo, od), k(Ao, Ao.current);
+		od = Ao.current, A(ko), A(Ao);
 	}
-	function Po() {
-		od = jo.current, O(Ao), O(jo);
-	}
-	var Fo = D(null), Io = null;
-	function Lo(e) {
+	var Po = Ee(null), Fo = null;
+	function Io(e) {
 		var t = e.alternate;
-		k(Ho, Ho.current & 1), k(Fo, e), Io === null && (t === null || Ao.current !== null || t.memoizedState !== null) && (Io = e);
+		j(Vo, Vo.current & 1), j(Po, e), Fo === null && (t === null || ko.current !== null || t.memoizedState !== null) && (Fo = e);
+	}
+	function Lo(e) {
+		j(Vo, Vo.current), j(Po, e), Fo === null && (Fo = e);
 	}
 	function Ro(e) {
-		k(Ho, Ho.current), k(Fo, e), Io === null && (Io = e);
+		e.tag === 22 ? (j(Vo, Vo.current), j(Po, e), Fo === null && (Fo = e)) : zo();
 	}
-	function zo(e) {
-		e.tag === 22 ? (k(Ho, Ho.current), k(Fo, e), Io === null && (Io = e)) : Bo();
+	function zo() {
+		j(Vo, Vo.current), j(Po, Po.current);
 	}
-	function Bo() {
-		k(Ho, Ho.current), k(Fo, Fo.current);
+	function Bo(e) {
+		A(Po), Fo === e && (Fo = null), A(Vo);
 	}
-	function Vo(e) {
-		O(Fo), Io === e && (Io = null), O(Ho);
+	var Vo = Ee(0);
+	function Ho(e, t) {
+		j(Po, Po.current), j(Vo, t);
 	}
-	var Ho = D(0);
-	function Uo(e, t) {
-		k(Fo, Fo.current), k(Ho, t);
+	function Uo(e) {
+		A(Vo), A(Po), Fo === e && (Fo = null);
 	}
 	function Wo(e) {
-		O(Ho), O(Fo), Io === e && (Io = null);
-	}
-	function Go(e) {
 		for (var t = e; t !== null;) {
 			if (t.tag === 13) {
 				var n = t.memoizedState;
@@ -3399,59 +3441,59 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		return null;
 	}
-	var Ko = 0, L = null, R = null, qo = null, Jo = !1, Yo = !1, Xo = !1, Zo = 0, Qo = 0, $o = null, es = 0;
-	function z() {
+	var Go = 0, R = null, z = null, Ko = null, qo = !1, Jo = !1, Yo = !1, Xo = 0, Zo = 0, Qo = null, $o = 0;
+	function B() {
 		throw Error(i(321));
 	}
-	function ts(e, t) {
+	function es(e, t) {
 		if (t === null) return !1;
-		for (var n = 0; n < t.length && n < e.length; n++) if (!qr(e[n], t[n])) return !1;
+		for (var n = 0; n < t.length && n < e.length; n++) if (!Gr(e[n], t[n])) return !1;
 		return !0;
 	}
-	function ns(e, t, n, r, i, a) {
-		return Ko = a, L = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, T.H = e === null || e.memoizedState === null ? vc : yc, Xo = !1, a = n(r, i), Xo = !1, Yo && (a = is(t, n, r, i)), rs(e), a;
+	function ts(e, t, n, r, i, a) {
+		return Go = a, R = t, t.memoizedState = null, t.updateQueue = null, t.lanes = 0, O.H = e === null || e.memoizedState === null ? vc : yc, Yo = !1, a = n(r, i), Yo = !1, Jo && (a = rs(t, n, r, i)), ns(e), a;
 	}
-	function rs(e) {
-		T.H = _c;
-		var t = R !== null && R.next !== null;
-		if (Ko = 0, qo = R = L = null, Jo = !1, Qo = 0, $o = null, t) throw Error(i(300));
-		e === null || Ic || (e = e.dependencies, e !== null && Oa(e) && (Ic = !0));
+	function ns(e) {
+		O.H = _c;
+		var t = z !== null && z.next !== null;
+		if (Go = 0, Ko = z = R = null, qo = !1, Zo = 0, Qo = null, t) throw Error(i(300));
+		e === null || Ic || (e = e.dependencies, e !== null && Ea(e) && (Ic = !0));
 	}
-	function is(e, t, n, r) {
-		L = e;
+	function rs(e, t, n, r) {
+		R = e;
 		var a = 0;
 		do {
-			if (Yo && ($o = null), Qo = 0, Yo = !1, 25 <= a) throw Error(i(301));
-			if (a += 1, qo = R = null, e.updateQueue != null) {
+			if (Jo && (Qo = null), Zo = 0, Jo = !1, 25 <= a) throw Error(i(301));
+			if (a += 1, Ko = z = null, e.updateQueue != null) {
 				var o = e.updateQueue;
 				o.lastEffect = null, o.events = null, o.stores = null, o.memoCache != null && (o.memoCache.index = 0);
 			}
-			T.H = bc, o = t(n, r);
-		} while (Yo);
+			O.H = bc, o = t(n, r);
+		} while (Jo);
 		return o;
 	}
+	function is() {
+		var e = O.H, t = e.useState()[0];
+		return t = typeof t.then == "function" ? ds(t) : t, e = e.useState()[0], (z === null ? null : z.memoizedState) !== e && (R.flags |= 1024), t;
+	}
 	function as() {
-		var e = T.H, t = e.useState()[0];
-		return t = typeof t.then == "function" ? ds(t) : t, e = e.useState()[0], (R === null ? null : R.memoizedState) !== e && (L.flags |= 1024), t;
+		var e = Xo !== 0;
+		return Xo = 0, e;
 	}
-	function os() {
-		var e = Zo !== 0;
-		return Zo = 0, e;
-	}
-	function ss(e, t, n) {
+	function os(e, t, n) {
 		t.updateQueue = e.updateQueue, t.flags &= -2053, e.lanes &= ~n;
 	}
-	function cs(e) {
-		if (Jo) {
+	function ss(e) {
+		if (qo) {
 			for (e = e.memoizedState; e !== null;) {
 				var t = e.queue;
 				t !== null && (t.pending = null), e = e.next;
 			}
-			Jo = !1;
+			qo = !1;
 		}
-		Ko = 0, qo = R = L = null, Yo = !1, Qo = Zo = 0, $o = null;
+		Go = 0, Ko = z = R = null, Jo = !1, Zo = Xo = 0, Qo = null;
 	}
-	function ls() {
+	function cs() {
 		var e = {
 			memoizedState: null,
 			baseState: null,
@@ -3459,26 +3501,26 @@ var v = class extends foundry.abstract.TypeDataModel {
 			queue: null,
 			next: null
 		};
-		return qo === null ? L.memoizedState = qo = e : qo = qo.next = e, qo;
+		return Ko === null ? R.memoizedState = Ko = e : Ko = Ko.next = e, Ko;
 	}
-	function B() {
-		if (R === null) {
-			var e = L.alternate;
+	function ls() {
+		if (z === null) {
+			var e = R.alternate;
 			e = e === null ? null : e.memoizedState;
-		} else e = R.next;
-		var t = qo === null ? L.memoizedState : qo.next;
-		if (t !== null) qo = t, R = e;
+		} else e = z.next;
+		var t = Ko === null ? R.memoizedState : Ko.next;
+		if (t !== null) Ko = t, z = e;
 		else {
-			if (e === null) throw L.alternate === null ? Error(i(467)) : Error(i(310));
-			R = e, e = {
-				memoizedState: R.memoizedState,
-				baseState: R.baseState,
-				baseQueue: R.baseQueue,
-				queue: R.queue,
+			if (e === null) throw R.alternate === null ? Error(i(467)) : Error(i(310));
+			z = e, e = {
+				memoizedState: z.memoizedState,
+				baseState: z.baseState,
+				baseQueue: z.baseQueue,
+				queue: z.queue,
 				next: null
-			}, qo === null ? L.memoizedState = qo = e : qo = qo.next = e;
+			}, Ko === null ? R.memoizedState = Ko = e : Ko = Ko.next = e;
 		}
-		return qo;
+		return Ko;
 	}
 	function us() {
 		return {
@@ -3489,21 +3531,21 @@ var v = class extends foundry.abstract.TypeDataModel {
 		};
 	}
 	function ds(e) {
-		var t = Qo;
-		return Qo += 1, $o === null && ($o = []), e = io($o, e, t), t = L, (qo === null ? t.memoizedState : qo.next) === null && (t = t.alternate, T.H = t === null || t.memoizedState === null ? vc : yc), e;
+		var t = Zo;
+		return Zo += 1, Qo === null && (Qo = []), e = ro(Qo, e, t), t = R, (Ko === null ? t.memoizedState : Ko.next) === null && (t = t.alternate, O.H = t === null || t.memoizedState === null ? vc : yc), e;
 	}
 	function fs(e) {
 		if (typeof e == "object" && e) {
 			if (typeof e.then == "function") return ds(e);
-			if (e.$$typeof === be) return;
-			if (e.$$typeof === fe) return Aa(e);
+			if (e.$$typeof === _e) return;
+			if (e.$$typeof === T) return Oa(e);
 		}
 		throw Error(i(438, String(e)));
 	}
 	function ps(e) {
-		var t = null, n = L.updateQueue;
+		var t = null, n = R.updateQueue;
 		if (n !== null && (t = n.memoCache), t == null) {
-			var r = L.alternate;
+			var r = R.alternate;
 			r !== null && (r = r.updateQueue, r !== null && (r = r.memoCache, r != null && (t = {
 				data: r.data.map(function(e) {
 					return e.slice();
@@ -3514,14 +3556,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (t ??= {
 			data: [],
 			index: 0
-		}, n === null && (n = us(), L.updateQueue = n), n.memoCache = t, n = t.data[t.index], n === void 0) for (n = t.data[t.index] = Array(e), r = 0; r < e; r++) n[r] = ve;
+		}, n === null && (n = us(), R.updateQueue = n), n.memoCache = t, n = t.data[t.index], n === void 0) for (n = t.data[t.index] = Array(e), r = 0; r < e; r++) n[r] = he;
 		return t.index++, n;
 	}
 	function ms(e, t) {
 		return typeof t == "function" ? t(e) : t;
 	}
 	function hs(e) {
-		return gs(B(), R, e);
+		return gs(ls(), z, e);
 	}
 	function gs(e, t, n) {
 		var r = e.queue;
@@ -3541,7 +3583,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			var c = s = null, l = null, u = t, d = !1;
 			do {
 				var f = u.lane & -536870913;
-				if (f === u.lane ? (Ko & f) === f : (q & f) === f) {
+				if (f === u.lane ? (Go & f) === f : (q & f) === f) {
 					var p = u.revertLane;
 					if (p === 0) l !== null && (l = l.next = {
 						lane: 0,
@@ -3551,9 +3593,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 						hasEagerState: u.hasEagerState,
 						eagerState: u.eagerState,
 						next: null
-					}), f === Ua && (d = !0);
-					else if ((Ko & p) === p) {
-						u = u.next, p === Ua && (d = !0);
+					}), f === Ha && (d = !0);
+					else if ((Go & p) === p) {
+						u = u.next, p === Ha && (d = !0);
 						continue;
 					} else f = {
 						lane: 0,
@@ -3563,8 +3605,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 						hasEagerState: u.hasEagerState,
 						eagerState: u.eagerState,
 						next: null
-					}, l === null ? (c = l = f, s = o) : l = l.next = f, L.lanes |= p, sd |= p;
-					f = u.action, Xo && n(o, f), o = u.hasEagerState ? u.eagerState : n(o, f);
+					}, l === null ? (c = l = f, s = o) : l = l.next = f, R.lanes |= p, sd |= p;
+					f = u.action, Yo && n(o, f), o = u.hasEagerState ? u.eagerState : n(o, f);
 				} else p = {
 					lane: f,
 					revertLane: u.revertLane,
@@ -3573,16 +3615,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 					hasEagerState: u.hasEagerState,
 					eagerState: u.eagerState,
 					next: null
-				}, l === null ? (c = l = p, s = o) : l = l.next = p, L.lanes |= f, sd |= f;
+				}, l === null ? (c = l = p, s = o) : l = l.next = p, R.lanes |= f, sd |= f;
 				u = u.next;
 			} while (u !== null && u !== t);
-			if (l === null ? s = o : l.next = c, !qr(o, e.memoizedState) && (Ic = !0, d && (n = Wa, n !== null))) throw n;
+			if (l === null ? s = o : l.next = c, !Gr(o, e.memoizedState) && (Ic = !0, d && (n = Ua, n !== null))) throw n;
 			e.memoizedState = o, e.baseState = s, e.baseQueue = l, r.lastRenderedState = o;
 		}
 		return a === null && (r.lanes = 0), [e.memoizedState, r.dispatch];
 	}
 	function _s(e) {
-		var t = B(), n = t.queue;
+		var t = ls(), n = t.queue;
 		if (n === null) throw Error(i(311));
 		n.lastRenderedReducer = e;
 		var r = n.dispatch, a = n.pending, o = t.memoizedState;
@@ -3592,20 +3634,20 @@ var v = class extends foundry.abstract.TypeDataModel {
 			do
 				o = e(o, s.action), s = s.next;
 			while (s !== a);
-			qr(o, t.memoizedState) || (Ic = !0), t.memoizedState = o, t.baseQueue === null && (t.baseState = o), n.lastRenderedState = o;
+			Gr(o, t.memoizedState) || (Ic = !0), t.memoizedState = o, t.baseQueue === null && (t.baseState = o), n.lastRenderedState = o;
 		}
 		return [o, r];
 	}
 	function vs(e, t, n) {
-		var r = L, a = B(), o = F;
+		var r = R, a = ls(), o = L;
 		if (o) {
 			if (n === void 0) throw Error(i(407));
 			n = n();
 		} else n = t();
-		var s = !qr((R || a).memoizedState, n);
-		if (s && (a.memoizedState = n, Ic = !0), a = a.queue, Us(xs.bind(null, r, a, e), [e]), e = a.getSnapshot !== t || s || qo !== null && !!(qo.memoizedState.tag & 1), Rs(e ? 9 : 8, { destroy: void 0 }, bs.bind(null, r, a, n, t), null), e) {
+		var s = !Gr((z || a).memoizedState, n);
+		if (s && (a.memoizedState = n, Ic = !0), a = a.queue, Us(xs.bind(null, r, a, e), [e]), e = a.getSnapshot !== t || s || Ko !== null && !!(Ko.memoizedState.tag & 1), Rs(e ? 9 : 8, { destroy: void 0 }, bs.bind(null, r, a, n, t), null), e) {
 			if (r.flags |= 2048, G === null) throw Error(i(349));
-			o || Ko & 127 || ys(r, t, n);
+			o || Go & 127 || ys(r, t, n);
 		}
 		return n;
 	}
@@ -3613,7 +3655,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		e.flags |= 16384, e = {
 			getSnapshot: t,
 			value: n
-		}, t = L.updateQueue, t === null ? (t = us(), L.updateQueue = t, t.stores = [e]) : (n = t.stores, n === null ? t.stores = [e] : n.push(e));
+		}, t = R.updateQueue, t === null ? (t = us(), R.updateQueue = t, t.stores = [e]) : (n = t.stores, n === null ? t.stores = [e] : n.push(e));
 	}
 	function bs(e, t, n, r) {
 		t.value = n, t.getSnapshot = r, Ss(t) && Cs(e);
@@ -3628,25 +3670,25 @@ var v = class extends foundry.abstract.TypeDataModel {
 		e = e.value;
 		try {
 			var n = t();
-			return !qr(e, n);
+			return !Gr(e, n);
 		} catch {
 			return !0;
 		}
 	}
 	function Cs(e) {
-		var t = Ni(e, 2);
+		var t = ji(e, 2);
 		t !== null && Pd(t, e, 2);
 	}
 	function ws(e) {
-		var t = ls();
+		var t = cs();
 		if (typeof e == "function") {
 			var n = e;
-			if (e = n(), Xo) {
-				ot(!0);
+			if (e = n(), Yo) {
+				rt(!0);
 				try {
 					n();
 				} finally {
-					ot(!1);
+					rt(!1);
 				}
 			}
 		}
@@ -3659,7 +3701,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}, t;
 	}
 	function Ts(e, t, n, r) {
-		return e.baseState = n, gs(e, R, typeof r == "function" ? r : ms);
+		return e.baseState = n, gs(e, z, typeof r == "function" ? r : ms);
 	}
 	function Es(e, t, n, r, a) {
 		if (mc(e)) throw Error(i(485));
@@ -3677,21 +3719,21 @@ var v = class extends foundry.abstract.TypeDataModel {
 					o.listeners.push(e);
 				}
 			};
-			T.T === null ? o.isTransition = !1 : n(!0), r(o), n = t.pending, n === null ? (o.next = t.pending = o, Ds(t, o)) : (o.next = n.next, t.pending = n.next = o);
+			O.T === null ? o.isTransition = !1 : n(!0), r(o), n = t.pending, n === null ? (o.next = t.pending = o, Ds(t, o)) : (o.next = n.next, t.pending = n.next = o);
 		}
 	}
 	function Ds(e, t) {
 		var n = t.action, r = t.payload, i = e.state;
 		if (t.isTransition) {
-			var a = T.T, o = {};
-			o.types = a === null ? null : a.types, T.T = o;
+			var a = O.T, o = {};
+			o.types = a === null ? null : a.types, O.T = o;
 			try {
-				var s = n(i, r), c = T.S;
+				var s = n(i, r), c = O.S;
 				c !== null && c(o, s), Os(e, t, s);
 			} catch (n) {
 				As(e, t, n);
 			} finally {
-				a !== null && o.types !== null && (a.types = o.types), T.T = a;
+				a !== null && o.types !== null && (a.types = o.types), O.T = a;
 			}
 		} else try {
 			a = n(i, r), Os(e, t, a);
@@ -3727,62 +3769,62 @@ var v = class extends foundry.abstract.TypeDataModel {
 		return t;
 	}
 	function Ns(e, t) {
-		if (F) {
+		if (L) {
 			var n = G.formState;
 			if (n !== null) {
 				e: {
-					var r = L;
-					if (F) {
-						if (P) {
+					var r = R;
+					if (L) {
+						if (I) {
 							t: {
-								for (var i = P, a = da; i.nodeType !== 8;) if (!a || (i = lm(i.nextSibling), i === null)) {
+								for (var i = I, a = la; i.nodeType !== 8;) if (!a || (i = lm(i.nextSibling), i === null)) {
 									i = null;
 									break t;
 								}
 								a = i.data, i = a === "F!" || a === "F" ? i : null;
 							}
 							if (i) {
-								P = lm(i.nextSibling), r = i.data === "F!";
+								I = lm(i.nextSibling), r = i.data === "F!";
 								break e;
 							}
 						}
-						pa(r);
+						da(r);
 					}
 					r = !1;
 				}
 				r && (t = n[0]);
 			}
 		}
-		return n = ls(), n.memoizedState = n.baseState = t, r = {
+		return n = cs(), n.memoizedState = n.baseState = t, r = {
 			pending: null,
 			lanes: 0,
 			dispatch: null,
 			lastRenderedReducer: Ms,
 			lastRenderedState: t
-		}, n.queue = r, n = dc.bind(null, L, r), r.dispatch = n, r = ws(!1), a = pc.bind(null, L, !1, r.queue), r = ls(), i = {
+		}, n.queue = r, n = dc.bind(null, R, r), r.dispatch = n, r = ws(!1), a = pc.bind(null, R, !1, r.queue), r = cs(), i = {
 			state: t,
 			dispatch: null,
 			action: e,
 			pending: null
-		}, r.queue = i, n = Es.bind(null, L, i, a, n), i.dispatch = n, r.memoizedState = e, [
+		}, r.queue = i, n = Es.bind(null, R, i, a, n), i.dispatch = n, r.memoizedState = e, [
 			t,
 			n,
 			!1
 		];
 	}
 	function Ps(e) {
-		return Fs(B(), R, e);
+		return Fs(ls(), z, e);
 	}
 	function Fs(e, t, n) {
 		if (t = gs(e, t, Ms)[0], e = hs(ms)[0], typeof t == "object" && t && typeof t.then == "function") try {
 			var r = ds(t);
 		} catch (e) {
-			throw e === $a ? to : e;
+			throw e === Qa ? eo : e;
 		}
 		else r = t;
-		t = B();
+		t = ls();
 		var i = t.queue, a = i.dispatch;
-		return n !== t.memoizedState && (L.flags |= 2048, Rs(9, { destroy: void 0 }, Is.bind(null, i, n), null)), [
+		return n !== t.memoizedState && (R.flags |= 2048, Rs(9, { destroy: void 0 }, Is.bind(null, i, n), null)), [
 			r,
 			a,
 			e
@@ -3792,9 +3834,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 		e.action = t;
 	}
 	function Ls(e) {
-		var t = B(), n = R;
+		var t = ls(), n = z;
 		if (n !== null) return Fs(t, n, e);
-		B(), t = t.memoizedState, n = B();
+		ls(), t = t.memoizedState, n = ls();
 		var r = n.queue.dispatch;
 		return n.memoizedState = e, [
 			t,
@@ -3809,20 +3851,20 @@ var v = class extends foundry.abstract.TypeDataModel {
 			deps: r,
 			inst: t,
 			next: null
-		}, t = L.updateQueue, t === null && (t = us(), L.updateQueue = t), n = t.lastEffect, n === null ? t.lastEffect = e.next = e : (r = n.next, n.next = e, e.next = r, t.lastEffect = e), e;
+		}, t = R.updateQueue, t === null && (t = us(), R.updateQueue = t), n = t.lastEffect, n === null ? t.lastEffect = e.next = e : (r = n.next, n.next = e, e.next = r, t.lastEffect = e), e;
 	}
 	function zs() {
-		return B().memoizedState;
+		return ls().memoizedState;
 	}
 	function Bs(e, t, n, r) {
-		var i = ls();
-		L.flags |= e, i.memoizedState = Rs(1 | t, { destroy: void 0 }, n, r === void 0 ? null : r);
+		var i = cs();
+		R.flags |= e, i.memoizedState = Rs(1 | t, { destroy: void 0 }, n, r === void 0 ? null : r);
 	}
 	function Vs(e, t, n, r) {
-		var i = B();
+		var i = ls();
 		r = r === void 0 ? null : r;
 		var a = i.memoizedState.inst;
-		R !== null && r !== null && ts(r, R.memoizedState.deps) ? i.memoizedState = Rs(t, a, n, r) : (L.flags |= e, i.memoizedState = Rs(1 | t, a, n, r));
+		z !== null && r !== null && es(r, z.memoizedState.deps) ? i.memoizedState = Rs(t, a, n, r) : (R.flags |= e, i.memoizedState = Rs(1 | t, a, n, r));
 	}
 	function Hs(e, t) {
 		Bs(8390656, 8, e, t);
@@ -3831,16 +3873,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 		Vs(2048, 8, e, t);
 	}
 	function Ws(e) {
-		L.flags |= 4;
-		var t = L.updateQueue;
-		if (t === null) t = us(), L.updateQueue = t, t.events = [e];
+		R.flags |= 4;
+		var t = R.updateQueue;
+		if (t === null) t = us(), R.updateQueue = t, t.events = [e];
 		else {
 			var n = t.events;
 			n === null ? t.events = [e] : n.push(e);
 		}
 	}
 	function Gs(e) {
-		var t = B().memoizedState;
+		var t = ls().memoizedState;
 		return Ws({
 			ref: t,
 			nextImpl: e
@@ -3872,40 +3914,40 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function Xs() {}
 	function Zs(e, t) {
-		var n = B();
+		var n = ls();
 		t = t === void 0 ? null : t;
 		var r = n.memoizedState;
-		return t !== null && ts(t, r[1]) ? r[0] : (n.memoizedState = [e, t], e);
+		return t !== null && es(t, r[1]) ? r[0] : (n.memoizedState = [e, t], e);
 	}
 	function Qs(e, t) {
-		var n = B();
+		var n = ls();
 		t = t === void 0 ? null : t;
 		var r = n.memoizedState;
-		if (t !== null && ts(t, r[1])) return r[0];
-		if (r = e(), Xo) {
-			ot(!0);
+		if (t !== null && es(t, r[1])) return r[0];
+		if (r = e(), Yo) {
+			rt(!0);
 			try {
 				e();
 			} finally {
-				ot(!1);
+				rt(!1);
 			}
 		}
 		return n.memoizedState = [r, t], r;
 	}
 	function $s(e, t, n) {
-		return n === void 0 || Ko & 0x40000000 && !(q & 261930) ? e.memoizedState = t : (e.memoizedState = n, e = Md(), L.lanes |= e, sd |= e, n);
+		return n === void 0 || Go & 0x40000000 && !(q & 261930) ? e.memoizedState = t : (e.memoizedState = n, e = Md(), R.lanes |= e, sd |= e, n);
 	}
 	function ec(e, t, n, r) {
-		return qr(n, t) ? n : Ao.current === null ? !(Ko & 106) || Ko & 0x40000000 && !(q & 261930) ? (Ic = !0, e.memoizedState = n) : (e = Md(), L.lanes |= e, sd |= e, t) : (e = $s(e, n, r), qr(e, t) || (Ic = !0), e);
+		return Gr(n, t) ? n : ko.current === null ? !(Go & 106) || Go & 0x40000000 && !(q & 261930) ? (Ic = !0, e.memoizedState = n) : (e = Md(), R.lanes |= e, sd |= e, t) : (e = $s(e, n, r), Gr(e, t) || (Ic = !0), e);
 	}
 	function tc(e, t, n, r, i) {
-		var a = E.p;
-		E.p = a !== 0 && 8 > a ? a : 8;
-		var o = T.T, s = {};
-		s.types = o === null ? null : o.types, T.T = s, pc(e, !1, t, n);
+		var a = k.p;
+		k.p = a !== 0 && 8 > a ? a : 8;
+		var o = O.T, s = {};
+		s.types = o === null ? null : o.types, O.T = s, pc(e, !1, t, n);
 		try {
-			var c = i(), l = T.S;
-			l !== null && l(s, c), typeof c == "object" && c && typeof c.then == "function" ? fc(e, t, qa(c, r), jd(e)) : fc(e, t, r, jd(e));
+			var c = i(), l = O.S;
+			l !== null && l(s, c), typeof c == "object" && c && typeof c.then == "function" ? fc(e, t, Ka(c, r), jd(e)) : fc(e, t, r, jd(e));
 		} catch (n) {
 			fc(e, t, {
 				then: function() {},
@@ -3913,13 +3955,13 @@ var v = class extends foundry.abstract.TypeDataModel {
 				reason: n
 			}, jd());
 		} finally {
-			E.p = a, o !== null && s.types !== null && (o.types = s.types), T.T = o;
+			k.p = a, o !== null && s.types !== null && (o.types = s.types), O.T = o;
 		}
 	}
 	function nc() {}
 	function rc(e, t, n, r) {
 		if (e.tag !== 5) throw Error(i(476));
-		tc(e, ic(e).queue, t, Ee, n === null ? nc : function() {
+		tc(e, ic(e).queue, t, Ce, n === null ? nc : function() {
 			return ac(e), n(r);
 		});
 	}
@@ -3927,15 +3969,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 		var t = e.memoizedState;
 		if (t !== null) return t;
 		t = {
-			memoizedState: Ee,
-			baseState: Ee,
+			memoizedState: Ce,
+			baseState: Ce,
 			baseQueue: null,
 			queue: {
 				pending: null,
 				lanes: 0,
 				dispatch: null,
 				lastRenderedReducer: ms,
-				lastRenderedState: Ee
+				lastRenderedState: Ce
 			},
 			next: null
 		};
@@ -3959,13 +4001,13 @@ var v = class extends foundry.abstract.TypeDataModel {
 		t.next === null && (t = e.alternate.memoizedState), fc(e, t.next.queue, {}, jd());
 	}
 	function oc() {
-		return Aa(sh);
+		return Oa(sh);
 	}
 	function sc() {
-		return B().memoizedState;
+		return ls().memoizedState;
 	}
 	function cc() {
-		return B().memoizedState;
+		return ls().memoizedState;
 	}
 	function lc(e) {
 		for (var t = e.return; t !== null;) {
@@ -3973,9 +4015,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 				case 24:
 				case 3:
 					var n = jd();
-					e = xo(n);
-					var r = So(t, e, n);
-					r !== null && (Pd(r, t, n), Co(r, t, n)), t = { cache: Ia() }, e.payload = t;
+					e = bo(n);
+					var r = xo(t, e, n);
+					r !== null && (Pd(r, t, n), So(r, t, n)), t = { cache: Fa() }, e.payload = t;
 					return;
 			}
 			t = t.return;
@@ -3991,7 +4033,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			hasEagerState: !1,
 			eagerState: null,
 			next: null
-		}, mc(e) ? hc(t, n) : (n = Mi(e, t, n, r), n !== null && (Pd(n, e, r), gc(n, t, r)));
+		}, mc(e) ? hc(t, n) : (n = Ai(e, t, n, r), n !== null && (Pd(n, e, r), gc(n, t, r)));
 	}
 	function dc(e, t, n) {
 		fc(e, t, n, jd());
@@ -4011,9 +4053,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 			var a = e.alternate;
 			if (e.lanes === 0 && (a === null || a.lanes === 0) && (a = t.lastRenderedReducer, a !== null)) try {
 				var o = t.lastRenderedState, s = a(o, n);
-				if (i.hasEagerState = !0, i.eagerState = s, qr(s, o)) return ji(e, t, i, 0), G === null && Ai(), !1;
+				if (i.hasEagerState = !0, i.eagerState = s, Gr(s, o)) return ki(e, t, i, 0), G === null && Oi(), !1;
 			} catch {}
-			if (n = Mi(e, t, i, r), n !== null) return Pd(n, e, r), gc(n, t, r), !0;
+			if (n = Ai(e, t, i, r), n !== null) return Pd(n, e, r), gc(n, t, r), !0;
 		}
 		return !1;
 	}
@@ -4028,55 +4070,55 @@ var v = class extends foundry.abstract.TypeDataModel {
 			next: null
 		}, mc(e)) {
 			if (t) throw Error(i(479));
-		} else t = Mi(e, n, r, 2), t !== null && Pd(t, e, 2);
+		} else t = Ai(e, n, r, 2), t !== null && Pd(t, e, 2);
 	}
 	function mc(e) {
 		var t = e.alternate;
-		return e === L || t !== null && t === L;
+		return e === R || t !== null && t === R;
 	}
 	function hc(e, t) {
-		Yo = Jo = !0;
+		Jo = qo = !0;
 		var n = e.pending;
 		n === null ? t.next = t : (t.next = n.next, n.next = t), e.pending = t;
 	}
 	function gc(e, t, n) {
 		if (n & 4194048) {
 			var r = t.lanes;
-			r &= e.pendingLanes, n |= r, t.lanes = n, St(e, n);
+			r &= e.pendingLanes, n |= r, t.lanes = n, bt(e, n);
 		}
 	}
 	var _c = {
-		readContext: Aa,
+		readContext: Oa,
 		use: fs,
-		useCallback: z,
-		useContext: z,
-		useEffect: z,
-		useImperativeHandle: z,
-		useLayoutEffect: z,
-		useInsertionEffect: z,
-		useMemo: z,
-		useReducer: z,
-		useRef: z,
-		useState: z,
-		useDebugValue: z,
-		useDeferredValue: z,
-		useTransition: z,
-		useSyncExternalStore: z,
-		useId: z,
-		useHostTransitionStatus: z,
-		useFormState: z,
-		useActionState: z,
-		useOptimistic: z,
-		useMemoCache: z,
-		useCacheRefresh: z,
-		useEffectEvent: z
+		useCallback: B,
+		useContext: B,
+		useEffect: B,
+		useImperativeHandle: B,
+		useLayoutEffect: B,
+		useInsertionEffect: B,
+		useMemo: B,
+		useReducer: B,
+		useRef: B,
+		useState: B,
+		useDebugValue: B,
+		useDeferredValue: B,
+		useTransition: B,
+		useSyncExternalStore: B,
+		useId: B,
+		useHostTransitionStatus: B,
+		useFormState: B,
+		useActionState: B,
+		useOptimistic: B,
+		useMemoCache: B,
+		useCacheRefresh: B,
+		useEffectEvent: B
 	}, vc = {
-		readContext: Aa,
+		readContext: Oa,
 		use: fs,
 		useCallback: function(e, t) {
-			return ls().memoizedState = [e, t === void 0 ? null : t], e;
+			return cs().memoizedState = [e, t === void 0 ? null : t], e;
 		},
-		useContext: Aa,
+		useContext: Oa,
 		useEffect: Hs,
 		useImperativeHandle: function(e, t, n) {
 			n = n == null ? null : n.concat([e]), Bs(4194308, 4, Js.bind(null, t, e), n);
@@ -4088,29 +4130,29 @@ var v = class extends foundry.abstract.TypeDataModel {
 			Bs(4, 2, e, t);
 		},
 		useMemo: function(e, t) {
-			var n = ls();
+			var n = cs();
 			t = t === void 0 ? null : t;
 			var r = e();
-			if (Xo) {
-				ot(!0);
+			if (Yo) {
+				rt(!0);
 				try {
 					e();
 				} finally {
-					ot(!1);
+					rt(!1);
 				}
 			}
 			return n.memoizedState = [r, t], r;
 		},
 		useReducer: function(e, t, n) {
-			var r = ls();
+			var r = cs();
 			if (n !== void 0) {
 				var i = n(t);
-				if (Xo) {
-					ot(!0);
+				if (Yo) {
+					rt(!0);
 					try {
 						n(t);
 					} finally {
-						ot(!1);
+						rt(!1);
 					}
 				}
 			} else i = t;
@@ -4120,28 +4162,28 @@ var v = class extends foundry.abstract.TypeDataModel {
 				dispatch: null,
 				lastRenderedReducer: e,
 				lastRenderedState: i
-			}, r.queue = e, e = e.dispatch = uc.bind(null, L, e), [r.memoizedState, e];
+			}, r.queue = e, e = e.dispatch = uc.bind(null, R, e), [r.memoizedState, e];
 		},
 		useRef: function(e) {
-			var t = ls();
+			var t = cs();
 			return e = { current: e }, t.memoizedState = e;
 		},
 		useState: function(e) {
 			e = ws(e);
-			var t = e.queue, n = dc.bind(null, L, t);
+			var t = e.queue, n = dc.bind(null, R, t);
 			return t.dispatch = n, [e.memoizedState, n];
 		},
 		useDebugValue: Xs,
 		useDeferredValue: function(e, t) {
-			return $s(ls(), e, t);
+			return $s(cs(), e, t);
 		},
 		useTransition: function() {
 			var e = ws(!1);
-			return e = tc.bind(null, L, e.queue, !0, !1), ls().memoizedState = e, [!1, e];
+			return e = tc.bind(null, R, e.queue, !0, !1), cs().memoizedState = e, [!1, e];
 		},
 		useSyncExternalStore: function(e, t, n) {
-			var r = L, a = ls();
-			if (F) {
+			var r = R, a = cs();
+			if (L) {
 				if (n === void 0) throw Error(i(407));
 				n = n();
 			} else {
@@ -4156,18 +4198,18 @@ var v = class extends foundry.abstract.TypeDataModel {
 			return a.queue = o, Hs(xs.bind(null, r, o, e), [e]), r.flags |= 2048, Rs(9, { destroy: void 0 }, bs.bind(null, r, o, n, t), null), n;
 		},
 		useId: function() {
-			var e = ls(), t = G.identifierPrefix;
-			if (F) {
-				var n = ra, r = na;
-				n = (r & ~(1 << 32 - st(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = Zo++, 0 < n && (t += "H" + n.toString(32)), t += "_";
-			} else n = es++, t = "_" + t + "r_" + n.toString(32) + "_";
+			var e = cs(), t = G.identifierPrefix;
+			if (L) {
+				var n = ta, r = ea;
+				n = (r & ~(1 << 32 - it(r) - 1)).toString(32) + n, t = "_" + t + "R_" + n, n = Xo++, 0 < n && (t += "H" + n.toString(32)), t += "_";
+			} else n = $o++, t = "_" + t + "r_" + n.toString(32) + "_";
 			return e.memoizedState = t;
 		},
 		useHostTransitionStatus: oc,
 		useFormState: Ns,
 		useActionState: Ns,
 		useOptimistic: function(e) {
-			var t = ls();
+			var t = cs();
 			t.memoizedState = t.baseState = e;
 			var n = {
 				pending: null,
@@ -4176,24 +4218,24 @@ var v = class extends foundry.abstract.TypeDataModel {
 				lastRenderedReducer: null,
 				lastRenderedState: null
 			};
-			return t.queue = n, t = pc.bind(null, L, !0, n), n.dispatch = t, [e, t];
+			return t.queue = n, t = pc.bind(null, R, !0, n), n.dispatch = t, [e, t];
 		},
 		useMemoCache: ps,
 		useCacheRefresh: function() {
-			return ls().memoizedState = lc.bind(null, L);
+			return cs().memoizedState = lc.bind(null, R);
 		},
 		useEffectEvent: function(e) {
-			var t = ls(), n = { impl: e };
+			var t = cs(), n = { impl: e };
 			return t.memoizedState = n, function() {
 				if (W & 2) throw Error(i(440));
 				return n.impl.apply(void 0, arguments);
 			};
 		}
 	}, yc = {
-		readContext: Aa,
+		readContext: Oa,
 		use: fs,
 		useCallback: Zs,
-		useContext: Aa,
+		useContext: Oa,
 		useEffect: Us,
 		useImperativeHandle: Ys,
 		useInsertionEffect: Ks,
@@ -4206,10 +4248,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 		},
 		useDebugValue: Xs,
 		useDeferredValue: function(e, t) {
-			return ec(B(), R.memoizedState, e, t);
+			return ec(ls(), z.memoizedState, e, t);
 		},
 		useTransition: function() {
-			var e = hs(ms)[0], t = B().memoizedState;
+			var e = hs(ms)[0], t = ls().memoizedState;
 			return [typeof e == "boolean" ? e : ds(e), t];
 		},
 		useSyncExternalStore: vs,
@@ -4218,16 +4260,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 		useFormState: Ps,
 		useActionState: Ps,
 		useOptimistic: function(e, t) {
-			return Ts(B(), R, e, t);
+			return Ts(ls(), z, e, t);
 		},
 		useMemoCache: ps,
 		useCacheRefresh: cc,
 		useEffectEvent: Gs
 	}, bc = {
-		readContext: Aa,
+		readContext: Oa,
 		use: fs,
 		useCallback: Zs,
-		useContext: Aa,
+		useContext: Oa,
 		useEffect: Us,
 		useImperativeHandle: Ys,
 		useInsertionEffect: Ks,
@@ -4240,11 +4282,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 		},
 		useDebugValue: Xs,
 		useDeferredValue: function(e, t) {
-			var n = B();
-			return R === null ? $s(n, e, t) : ec(n, R.memoizedState, e, t);
+			var n = ls();
+			return z === null ? $s(n, e, t) : ec(n, z.memoizedState, e, t);
 		},
 		useTransition: function() {
-			var e = _s(ms)[0], t = B().memoizedState;
+			var e = _s(ms)[0], t = ls().memoizedState;
 			return [typeof e == "boolean" ? e : ds(e), t];
 		},
 		useSyncExternalStore: vs,
@@ -4253,8 +4295,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 		useFormState: Ls,
 		useActionState: Ls,
 		useOptimistic: function(e, t) {
-			var n = B();
-			return R === null ? (n.baseState = e, [e, n.queue.dispatch]) : Ts(n, R, e, t);
+			var n = ls();
+			return z === null ? (n.baseState = e, [e, n.queue.dispatch]) : Ts(n, z, e, t);
 		},
 		useMemoCache: ps,
 		useCacheRefresh: cc,
@@ -4266,22 +4308,22 @@ var v = class extends foundry.abstract.TypeDataModel {
 	var Sc = {
 		enqueueSetState: function(e, t, n) {
 			e = e._reactInternals;
-			var r = jd(), i = xo(r);
-			i.payload = t, n != null && (i.callback = n), t = So(e, i, r), t !== null && (Pd(t, e, r), Co(t, e, r));
+			var r = jd(), i = bo(r);
+			i.payload = t, n != null && (i.callback = n), t = xo(e, i, r), t !== null && (Pd(t, e, r), So(t, e, r));
 		},
 		enqueueReplaceState: function(e, t, n) {
 			e = e._reactInternals;
-			var r = jd(), i = xo(r);
-			i.tag = 1, i.payload = t, n != null && (i.callback = n), t = So(e, i, r), t !== null && (Pd(t, e, r), Co(t, e, r));
+			var r = jd(), i = bo(r);
+			i.tag = 1, i.payload = t, n != null && (i.callback = n), t = xo(e, i, r), t !== null && (Pd(t, e, r), So(t, e, r));
 		},
 		enqueueForceUpdate: function(e, t) {
 			e = e._reactInternals;
-			var n = jd(), r = xo(n);
-			r.tag = 2, t != null && (r.callback = t), t = So(e, r, n), t !== null && (Pd(t, e, n), Co(t, e, n));
+			var n = jd(), r = bo(n);
+			r.tag = 2, t != null && (r.callback = t), t = xo(e, r, n), t !== null && (Pd(t, e, n), So(t, e, n));
 		}
 	};
 	function Cc(e, t, n, r, i, a, o) {
-		return e = e.stateNode, typeof e.shouldComponentUpdate == "function" ? e.shouldComponentUpdate(r, a, o) : t.prototype && t.prototype.isPureReactComponent ? !Jr(n, r) || !Jr(i, a) : !0;
+		return e = e.stateNode, typeof e.shouldComponentUpdate == "function" ? e.shouldComponentUpdate(r, a, o) : t.prototype && t.prototype.isPureReactComponent ? !Kr(n, r) || !Kr(i, a) : !0;
 	}
 	function wc(e, t, n, r) {
 		e = t.state, typeof t.componentWillReceiveProps == "function" && t.componentWillReceiveProps(n, r), typeof t.UNSAFE_componentWillReceiveProps == "function" && t.UNSAFE_componentWillReceiveProps(n, r), t.state !== e && Sc.enqueueReplaceState(t, t.state, null);
@@ -4293,13 +4335,13 @@ var v = class extends foundry.abstract.TypeDataModel {
 		return n;
 	}
 	function Ec(e) {
-		Ei(e);
+		wi(e);
 	}
 	function Dc(e) {
 		console.error(e);
 	}
 	function Oc(e) {
-		Ei(e);
+		wi(e);
 	}
 	function kc(e, t) {
 		try {
@@ -4323,12 +4365,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function jc(e, t, n) {
-		return n = xo(n), n.tag = 3, n.payload = { element: null }, n.callback = function() {
+		return n = bo(n), n.tag = 3, n.payload = { element: null }, n.callback = function() {
 			kc(e, t);
 		}, n;
 	}
 	function Mc(e) {
-		return e = xo(e), e.tag = 3, e;
+		return e = bo(e), e.tag = 3, e;
 	}
 	function Nc(e, t, n, r) {
 		var i = n.type.getDerivedStateFromError;
@@ -4349,12 +4391,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function Pc(e, t, n, r, a) {
 		if (n.flags |= 32768, typeof r == "object" && r && typeof r.then == "function") {
-			if (t = n.alternate, t !== null && Da(t, n, a, !0), n = Fo.current, n !== null) {
+			if (t = n.alternate, t !== null && Ta(t, n, a, !0), n = Po.current, n !== null) {
 				switch (n.tag) {
 					case 31:
 					case 13:
-					case 19: return Io === null ? Kd() : n.alternate === null && Y === 0 && (Y = 3), n.flags &= -257, n.flags |= 65536, n.lanes = a, r === no ? n.flags |= 16384 : (t = n.updateQueue, t === null ? n.updateQueue = /* @__PURE__ */ new Set([r]) : t.add(r), mf(e, r, a)), !1;
-					case 22: return n.flags |= 65536, r === no ? n.flags |= 16384 : (t = n.updateQueue, t === null ? (t = {
+					case 19: return Fo === null ? Kd() : n.alternate === null && Y === 0 && (Y = 3), n.flags &= -257, n.flags |= 65536, n.lanes = a, r === to ? n.flags |= 16384 : (t = n.updateQueue, t === null ? n.updateQueue = /* @__PURE__ */ new Set([r]) : t.add(r), mf(e, r, a)), !1;
+					case 22: return n.flags |= 65536, r === to ? n.flags |= 16384 : (t = n.updateQueue, t === null ? (t = {
 						transitions: null,
 						markerInstances: null,
 						retryQueue: /* @__PURE__ */ new Set([r])
@@ -4364,15 +4406,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 			return mf(e, r, a), Kd(), !1;
 		}
-		if (F) return t = Fo.current, t === null ? (r !== fa && (t = Error(i(423), { cause: r }), ya(Ji(t, n))), e = e.current.alternate, e.flags |= 65536, a &= -a, e.lanes |= a, r = Ji(r, n), a = jc(e.stateNode, r, a), wo(e, a), Y !== 4 && (Y = 2)) : (!(t.flags & 65536) && (t.flags |= 256), t.flags |= 65536, t.lanes = a, r !== fa && (e = Error(i(422), { cause: r }), ya(Ji(e, n)))), !1;
+		if (L) return t = Po.current, t === null ? (r !== ua && (t = Error(i(423), { cause: r }), _a(Ki(t, n))), e = e.current.alternate, e.flags |= 65536, a &= -a, e.lanes |= a, r = Ki(r, n), a = jc(e.stateNode, r, a), Co(e, a), Y !== 4 && (Y = 2)) : (!(t.flags & 65536) && (t.flags |= 256), t.flags |= 65536, t.lanes = a, r !== ua && (e = Error(i(422), { cause: r }), _a(Ki(e, n)))), !1;
 		var o = Error(i(520), { cause: r });
-		if (o = Ji(o, n), fd === null ? fd = [o] : fd.push(o), Y !== 4 && (Y = 2), t === null) return !0;
-		r = Ji(r, n), n = t;
+		if (o = Ki(o, n), fd === null ? fd = [o] : fd.push(o), Y !== 4 && (Y = 2), t === null) return !0;
+		r = Ki(r, n), n = t;
 		do {
 			switch (n.tag) {
-				case 3: return n.flags |= 65536, e = a & -a, n.lanes |= e, e = jc(n.stateNode, r, e), wo(n, e), !1;
+				case 3: return n.flags |= 65536, e = a & -a, n.lanes |= e, e = jc(n.stateNode, r, e), Co(n, e), !1;
 				case 1:
-					if (t = n.type, o = n.stateNode, !(n.flags & 128) && (typeof t.getDerivedStateFromError == "function" || o !== null && typeof o.componentDidCatch == "function" && (yd === null || !yd.has(o)))) return n.flags |= 65536, a &= -a, n.lanes |= a, a = Mc(a), Nc(a, e, n, r), wo(n, a), !1;
+					if (t = n.type, o = n.stateNode, !(n.flags & 128) && (typeof t.getDerivedStateFromError == "function" || o !== null && typeof o.componentDidCatch == "function" && (yd === null || !yd.has(o)))) return n.flags |= 65536, a &= -a, n.lanes |= a, a = Mc(a), Nc(a, e, n, r), Co(n, a), !1;
 					break;
 				case 22: if (n.memoizedState !== null) return n.flags |= 65536, !1;
 			}
@@ -4382,7 +4424,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	var Fc = Error(i(461)), Ic = !1;
 	function Lc(e, t, n, r) {
-		t.child = e === null ? _o(t, null, n, r) : go(t, e.child, n, r);
+		t.child = e === null ? go(t, null, n, r) : ho(t, e.child, n, r);
 	}
 	function Rc(e, t, n, r, i) {
 		n = n.render;
@@ -4391,23 +4433,23 @@ var v = class extends foundry.abstract.TypeDataModel {
 			var o = {};
 			for (var s in r) s !== "ref" && (o[s] = r[s]);
 		} else o = r;
-		return ka(t), r = ns(e, t, n, o, a, i), s = os(), e !== null && !Ic ? (ss(e, t, i), fl(e, t, i)) : (F && s && oa(t), t.flags |= 1, Lc(e, t, r, i), t.child);
+		return Da(t), r = ts(e, t, n, o, a, i), s = as(), e !== null && !Ic ? (os(e, t, i), fl(e, t, i)) : (L && s && ia(t), t.flags |= 1, Lc(e, t, r, i), t.child);
 	}
 	function zc(e, t, n, r, i) {
 		if (e === null) {
 			var a = n.type;
-			return typeof a == "function" && !zi(a) && a.defaultProps === void 0 && n.compare === null ? (t.tag = 15, t.type = a, Bc(e, t, a, r, i)) : (e = Hi(n.type, null, r, t, t.mode, i), e.ref = t.ref, e.return = t, t.child = e);
+			return typeof a == "function" && !Li(a) && a.defaultProps === void 0 && n.compare === null ? (t.tag = 15, t.type = a, Bc(e, t, a, r, i)) : (e = Bi(n.type, null, r, t, t.mode, i), e.ref = t.ref, e.return = t, t.child = e);
 		}
 		if (a = e.child, !pl(e, i)) {
 			var o = a.memoizedProps;
-			if (n = n.compare, n = n === null ? Jr : n, n(o, r) && e.ref === t.ref) return fl(e, t, i);
+			if (n = n.compare, n = n === null ? Kr : n, n(o, r) && e.ref === t.ref) return fl(e, t, i);
 		}
-		return t.flags |= 1, e = Bi(a, r), e.ref = t.ref, e.return = t, t.child = e;
+		return t.flags |= 1, e = Ri(a, r), e.ref = t.ref, e.return = t, t.child = e;
 	}
 	function Bc(e, t, n, r, i) {
 		if (e !== null) {
 			var a = e.memoizedProps;
-			if (Jr(a, r) && e.ref === t.ref) {
+			if (Kr(a, r) && e.ref === t.ref) {
 				if (Ic = !1, t.pendingProps = r = a, pl(e, i)) e.flags & 131072 && (Ic = !0);
 				else return t.lanes = e.lanes, fl(e, t, i);
 			}
@@ -4432,9 +4474,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 			if (n & 536870912) t.memoizedState = {
 				baseLanes: 0,
 				cachePool: null
-			}, e !== null && Za(t, a === null ? null : a.cachePool), a === null ? No() : Mo(t, a), zo(t);
+			}, e !== null && Xa(t, a === null ? null : a.cachePool), a === null ? Mo() : jo(t, a), Ro(t);
 			else return r = t.lanes = 536870912, Uc(e, t, a === null ? n : a.baseLanes | n, n, r);
-		} else a === null ? (e !== null && Za(t, null), No(), Bo()) : (Za(t, a.cachePool), Mo(t, a), Bo(), t.memoizedState = null);
+		} else a === null ? (e !== null && Xa(t, null), Mo(), zo()) : (Xa(t, a.cachePool), jo(t, a), zo(), t.memoizedState = null);
 		return Lc(e, t, i, n), t.child;
 	}
 	function Hc(e, t) {
@@ -4446,14 +4488,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}), t.sibling;
 	}
 	function Uc(e, t, n, r, i) {
-		var a = Xa();
+		var a = Ya();
 		return a = a === null ? null : {
-			parent: I._currentValue,
+			parent: Pa._currentValue,
 			pool: a
 		}, t.memoizedState = {
 			baseLanes: n,
 			cachePool: a
-		}, e !== null && Za(t, null), No(), zo(t), e !== null && Da(e, t, r, !0), t.childLanes = i, null;
+		}, e !== null && Xa(t, null), Mo(), Ro(t), e !== null && Ta(e, t, r, !0), t.childLanes = i, null;
 	}
 	function Wc(e, t) {
 		return t = rl({
@@ -4462,25 +4504,25 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}, e.mode), t.ref = e.ref, e.child = t, t.return = e, t;
 	}
 	function Gc(e, t, n) {
-		return go(t, e.child, null, n), e = Wc(t, t.pendingProps), e.flags |= 2, Vo(t), t.memoizedState = null, e;
+		return ho(t, e.child, null, n), e = Wc(t, t.pendingProps), e.flags |= 2, Bo(t), t.memoizedState = null, e;
 	}
 	function Kc(e, t, n) {
 		var r = t.pendingProps, a = !!(t.flags & 128);
 		if (t.flags &= -129, e === null) {
-			if (F) {
+			if (L) {
 				if (r.mode === "hidden") return e = Wc(t, r), t.lanes = 536870912, e.memoizedState = {
 					baseLanes: 0,
 					cachePool: null
 				}, Hc(null, e);
-				if (Ro(t), (e = P) ? (e = am(e, da), e = e !== null && e.data === "&" ? e : null, e !== null && (t.memoizedState = {
+				if (Lo(t), (e = I) ? (e = am(e, la), e = e !== null && e.data === "&" ? e : null, e !== null && (t.memoizedState = {
 					dehydrated: e,
-					treeContext: ta === null ? null : {
-						id: na,
-						overflow: ra
+					treeContext: $i === null ? null : {
+						id: ea,
+						overflow: ta
 					},
 					retryLane: 536870912,
 					hydrationErrors: null
-				}, n = Gi(e), n.return = t, t.child = n, la = t, P = null)) : e = null, e === null) throw pa(t);
+				}, n = Ui(e), n.return = t, t.child = n, sa = t, I = null)) : e = null, e === null) throw da(t);
 				return t.lanes = 536870912, null;
 			}
 			return Wc(t, r);
@@ -4488,20 +4530,20 @@ var v = class extends foundry.abstract.TypeDataModel {
 		var o = e.memoizedState;
 		if (o !== null) {
 			var s = o.dehydrated;
-			if (Ro(t), a) {
+			if (Lo(t), a) {
 				if (t.flags & 256) t.flags &= -257, t = Gc(e, t, n);
 				else if (t.memoizedState !== null) t.child = e.child, t.flags |= 128, t = null;
 				else throw Error(i(558));
-			} else if (Ic || Da(e, t, n, !1), a = (n & e.childLanes) !== 0, Ic || a) {
-				if (Ao.current === null) {
-					if (r = G, r !== null && (s = Ct(r, n), s !== 0 && s !== o.retryLane)) throw o.retryLane = s, Ni(e, s), Pd(r, e, s), Fc;
+			} else if (Ic || Ta(e, t, n, !1), a = (n & e.childLanes) !== 0, Ic || a) {
+				if (ko.current === null) {
+					if (r = G, r !== null && (s = xt(r, n), s !== 0 && s !== o.retryLane)) throw o.retryLane = s, ji(e, s), Pd(r, e, s), Fc;
 					Kd();
 				}
 				t = Gc(e, t, n);
-			} else e = o.treeContext, P = lm(s.nextSibling), la = t, F = !0, ua = null, da = !1, e !== null && ca(t, e), t = Wc(t, r), t.flags |= 0x8001000;
+			} else e = o.treeContext, I = lm(s.nextSibling), sa = t, L = !0, ca = null, la = !1, e !== null && oa(t, e), t = Wc(t, r), t.flags |= 0x8001000;
 			return t;
 		}
-		return e = Bi(e.child, {
+		return e = Ri(e.child, {
 			mode: r.mode,
 			children: r.children
 		}), e.ref = t.ref, t.child = e, e.return = t, e;
@@ -4515,34 +4557,34 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function Jc(e, t, n, r, i) {
-		return ka(t), n = ns(e, t, n, r, void 0, i), r = os(), e !== null && !Ic ? (ss(e, t, i), fl(e, t, i)) : (F && r && oa(t), t.flags |= 1, Lc(e, t, n, i), t.child);
+		return Da(t), n = ts(e, t, n, r, void 0, i), r = as(), e !== null && !Ic ? (os(e, t, i), fl(e, t, i)) : (L && r && ia(t), t.flags |= 1, Lc(e, t, n, i), t.child);
 	}
 	function Yc(e, t, n, r, i, a) {
-		return ka(t), t.updateQueue = null, n = is(t, r, n, i), rs(e), r = os(), e !== null && !Ic ? (ss(e, t, a), fl(e, t, a)) : (F && r && oa(t), t.flags |= 1, Lc(e, t, n, a), t.child);
+		return Da(t), t.updateQueue = null, n = rs(t, r, n, i), ns(e), r = as(), e !== null && !Ic ? (os(e, t, a), fl(e, t, a)) : (L && r && ia(t), t.flags |= 1, Lc(e, t, n, a), t.child);
 	}
 	function Xc(e, t, n, r, i) {
-		if (ka(t), t.stateNode === null) {
-			var a = Ii, o = n.contextType;
-			typeof o == "object" && o && (a = Aa(o)), a = new n(r, a), t.memoizedState = a.state !== null && a.state !== void 0 ? a.state : null, a.updater = Sc, t.stateNode = a, a._reactInternals = t, a = t.stateNode, a.props = r, a.state = t.memoizedState, a.refs = {}, yo(t), o = n.contextType, a.context = typeof o == "object" && o ? Aa(o) : Ii, a.state = t.memoizedState, o = n.getDerivedStateFromProps, typeof o == "function" && (xc(t, n, o, r), a.state = t.memoizedState), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function" || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (o = a.state, typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount(), o !== a.state && Sc.enqueueReplaceState(a, a.state, null), Do(t, r, a, i), Eo(), a.state = t.memoizedState), typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !0;
+		if (Da(t), t.stateNode === null) {
+			var a = Pi, o = n.contextType;
+			typeof o == "object" && o && (a = Oa(o)), a = new n(r, a), t.memoizedState = a.state !== null && a.state !== void 0 ? a.state : null, a.updater = Sc, t.stateNode = a, a._reactInternals = t, a = t.stateNode, a.props = r, a.state = t.memoizedState, a.refs = {}, vo(t), o = n.contextType, a.context = typeof o == "object" && o ? Oa(o) : Pi, a.state = t.memoizedState, o = n.getDerivedStateFromProps, typeof o == "function" && (xc(t, n, o, r), a.state = t.memoizedState), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function" || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (o = a.state, typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount(), o !== a.state && Sc.enqueueReplaceState(a, a.state, null), Eo(t, r, a, i), To(), a.state = t.memoizedState), typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !0;
 		} else if (e === null) {
 			a = t.stateNode;
 			var s = t.memoizedProps, c = Tc(n, s);
 			a.props = c;
 			var l = a.context, u = n.contextType;
-			o = Ii, typeof u == "object" && u && (o = Aa(u));
+			o = Pi, typeof u == "object" && u && (o = Oa(u));
 			var d = n.getDerivedStateFromProps;
-			u = typeof d == "function" || typeof a.getSnapshotBeforeUpdate == "function", s = t.pendingProps !== s, u || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (s || l !== o) && wc(t, a, r, o), vo = !1;
+			u = typeof d == "function" || typeof a.getSnapshotBeforeUpdate == "function", s = t.pendingProps !== s, u || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (s || l !== o) && wc(t, a, r, o), _o = !1;
 			var f = t.memoizedState;
-			a.state = f, Do(t, r, a, i), Eo(), l = t.memoizedState, s || f !== l || vo ? (typeof d == "function" && (xc(t, n, d, r), l = t.memoizedState), (c = vo || Cc(t, n, c, r, f, l, o)) ? (u || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount()), typeof a.componentDidMount == "function" && (t.flags |= 4194308)) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), t.memoizedProps = r, t.memoizedState = l), a.props = r, a.state = l, a.context = o, r = c) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !1);
+			a.state = f, Eo(t, r, a, i), To(), l = t.memoizedState, s || f !== l || _o ? (typeof d == "function" && (xc(t, n, d, r), l = t.memoizedState), (c = _o || Cc(t, n, c, r, f, l, o)) ? (u || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount()), typeof a.componentDidMount == "function" && (t.flags |= 4194308)) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), t.memoizedProps = r, t.memoizedState = l), a.props = r, a.state = l, a.context = o, r = c) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !1);
 		} else {
-			a = t.stateNode, bo(e, t), o = t.memoizedProps, u = Tc(n, o), a.props = u, d = t.pendingProps, f = a.context, l = n.contextType, c = Ii, typeof l == "object" && l && (c = Aa(l)), s = n.getDerivedStateFromProps, (l = typeof s == "function" || typeof a.getSnapshotBeforeUpdate == "function") || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (o !== d || f !== c) && wc(t, a, r, c), vo = !1, f = t.memoizedState, a.state = f, Do(t, r, a, i), Eo();
+			a = t.stateNode, yo(e, t), o = t.memoizedProps, u = Tc(n, o), a.props = u, d = t.pendingProps, f = a.context, l = n.contextType, c = Pi, typeof l == "object" && l && (c = Oa(l)), s = n.getDerivedStateFromProps, (l = typeof s == "function" || typeof a.getSnapshotBeforeUpdate == "function") || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (o !== d || f !== c) && wc(t, a, r, c), _o = !1, f = t.memoizedState, a.state = f, Eo(t, r, a, i), To();
 			var p = t.memoizedState;
-			o !== d || f !== p || vo || e !== null && e.dependencies !== null && Oa(e.dependencies) ? (typeof s == "function" && (xc(t, n, s, r), p = t.memoizedState), (u = vo || Cc(t, n, u, r, f, p, c) || e !== null && e.dependencies !== null && Oa(e.dependencies)) ? (l || typeof a.UNSAFE_componentWillUpdate != "function" && typeof a.componentWillUpdate != "function" || (typeof a.componentWillUpdate == "function" && a.componentWillUpdate(r, p, c), typeof a.UNSAFE_componentWillUpdate == "function" && a.UNSAFE_componentWillUpdate(r, p, c)), typeof a.componentDidUpdate == "function" && (t.flags |= 4), typeof a.getSnapshotBeforeUpdate == "function" && (t.flags |= 1024)) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), t.memoizedProps = r, t.memoizedState = p), a.props = r, a.state = p, a.context = c, r = u) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), r = !1);
+			o !== d || f !== p || _o || e !== null && e.dependencies !== null && Ea(e.dependencies) ? (typeof s == "function" && (xc(t, n, s, r), p = t.memoizedState), (u = _o || Cc(t, n, u, r, f, p, c) || e !== null && e.dependencies !== null && Ea(e.dependencies)) ? (l || typeof a.UNSAFE_componentWillUpdate != "function" && typeof a.componentWillUpdate != "function" || (typeof a.componentWillUpdate == "function" && a.componentWillUpdate(r, p, c), typeof a.UNSAFE_componentWillUpdate == "function" && a.UNSAFE_componentWillUpdate(r, p, c)), typeof a.componentDidUpdate == "function" && (t.flags |= 4), typeof a.getSnapshotBeforeUpdate == "function" && (t.flags |= 1024)) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), t.memoizedProps = r, t.memoizedState = p), a.props = r, a.state = p, a.context = c, r = u) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), r = !1);
 		}
-		return a = r, qc(e, t), r = !!(t.flags & 128), a || r ? (a = t.stateNode, n = r && typeof n.getDerivedStateFromError != "function" ? null : a.render(), t.flags |= 1, e !== null && r ? (t.child = go(t, e.child, null, i), t.child = go(t, null, n, i)) : Lc(e, t, n, i), t.memoizedState = a.state, e = t.child) : e = fl(e, t, i), e;
+		return a = r, qc(e, t), r = !!(t.flags & 128), a || r ? (a = t.stateNode, n = r && typeof n.getDerivedStateFromError != "function" ? null : a.render(), t.flags |= 1, e !== null && r ? (t.child = ho(t, e.child, null, i), t.child = ho(t, null, n, i)) : Lc(e, t, n, i), t.memoizedState = a.state, e = t.child) : e = fl(e, t, i), e;
 	}
 	function Zc(e, t, n, r) {
-		return _a(), t.flags |= 256, Lc(e, t, n, r), t.child;
+		return ha(), t.flags |= 256, Lc(e, t, n, r), t.child;
 	}
 	var Qc = {
 		dehydrated: null,
@@ -4553,7 +4595,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function $c(e) {
 		return {
 			baseLanes: e,
-			cachePool: Qa()
+			cachePool: Za()
 		};
 	}
 	function el(e, t, n) {
@@ -4561,39 +4603,39 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function tl(e, t, n) {
 		var r = t.pendingProps, i = !1, a = !!(t.flags & 128), o;
-		if ((o = a) || (o = e !== null && e.memoizedState === null ? !1 : !!(Ho.current & 2)), o && (i = !0, t.flags &= -129), o = !!(t.flags & 32), t.flags &= -33, e === null) {
-			if (F) {
-				if (i ? Lo(t) : Bo(), (e = P) ? (e = am(e, da), e = e !== null && e.data !== "&" ? e : null, e !== null && (t.memoizedState = {
+		if ((o = a) || (o = e !== null && e.memoizedState === null ? !1 : !!(Vo.current & 2)), o && (i = !0, t.flags &= -129), o = !!(t.flags & 32), t.flags &= -33, e === null) {
+			if (L) {
+				if (i ? Io(t) : zo(), (e = I) ? (e = am(e, la), e = e !== null && e.data !== "&" ? e : null, e !== null && (t.memoizedState = {
 					dehydrated: e,
-					treeContext: ta === null ? null : {
-						id: na,
-						overflow: ra
+					treeContext: $i === null ? null : {
+						id: ea,
+						overflow: ta
 					},
 					retryLane: 536870912,
 					hydrationErrors: null
-				}, n = Gi(e), n.return = t, t.child = n, la = t, P = null)) : e = null, e === null) throw pa(t);
+				}, n = Ui(e), n.return = t, t.child = n, sa = t, I = null)) : e = null, e === null) throw da(t);
 				return t.lanes = sm(e) ? 32 : 536870912, null;
 			}
-			return a = r.children, r = r.fallback, i ? (Bo(), i = t.mode, a = rl({
+			return a = r.children, r = r.fallback, i ? (zo(), i = t.mode, a = rl({
 				mode: "hidden",
 				children: a
-			}, i), r = Ui(r, i, n, null), a.return = t, r.return = t, a.sibling = r, t.child = a, r = t.child, r.memoizedState = $c(n), r.childLanes = el(e, o, n), t.memoizedState = Qc, Hc(null, r)) : (Lo(t), nl(t, a));
+			}, i), r = Vi(r, i, n, null), a.return = t, r.return = t, a.sibling = r, t.child = a, r = t.child, r.memoizedState = $c(n), r.childLanes = el(e, o, n), t.memoizedState = Qc, Hc(null, r)) : (Io(t), nl(t, a));
 		}
 		var s = e.memoizedState;
 		if (s !== null) {
 			var c = s.dehydrated;
 			if (c !== null) return al(e, t, a, o, r, c, s, n);
 		}
-		return i ? (Bo(), i = r.fallback, a = t.mode, s = e.child, c = s.sibling, r = Bi(s, {
+		return i ? (zo(), i = r.fallback, a = t.mode, s = e.child, c = s.sibling, r = Ri(s, {
 			mode: "hidden",
 			children: r.children
-		}), r.subtreeFlags = s.subtreeFlags & 0x47f00000, c === null ? (i = Ui(i, a, n, null), i.flags |= 2) : i = Bi(c, i), i.return = t, r.return = t, r.sibling = i, t.child = r, Hc(null, r), r = t.child, i = e.child.memoizedState, i === null ? i = $c(n) : (a = i.cachePool, a === null ? a = Qa() : (s = I._currentValue, a = a.parent === s ? a : {
+		}), r.subtreeFlags = s.subtreeFlags & 0x47f00000, c === null ? (i = Vi(i, a, n, null), i.flags |= 2) : i = Ri(c, i), i.return = t, r.return = t, r.sibling = i, t.child = r, Hc(null, r), r = t.child, i = e.child.memoizedState, i === null ? i = $c(n) : (a = i.cachePool, a === null ? a = Za() : (s = Pa._currentValue, a = a.parent === s ? a : {
 			parent: s,
 			pool: s
 		}), i = {
 			baseLanes: i.baseLanes | n,
 			cachePool: a
-		}), r.memoizedState = i, r.childLanes = el(e, o, n), t.memoizedState = Qc, Hc(e.child, r)) : (Lo(t), n = e.child, e = n.sibling, n = Bi(n, {
+		}), r.memoizedState = i, r.childLanes = el(e, o, n), t.memoizedState = Qc, Hc(e.child, r)) : (Io(t), n = e.child, e = n.sibling, n = Ri(n, {
 			mode: "visible",
 			children: r.children
 		}), n.return = t, n.sibling = null, e !== null && (o = t.deletions, o === null ? (t.deletions = [e], t.flags |= 16) : o.push(e)), t.child = n, t.memoizedState = null, n);
@@ -4605,40 +4647,40 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}, e.mode), t.return = e, e.child = t;
 	}
 	function rl(e, t) {
-		return e = Ri(22, e, null, t), e.lanes = 0, e;
+		return e = Ii(22, e, null, t), e.lanes = 0, e;
 	}
 	function il(e, t, n) {
-		return go(t, e.child, null, n), e = nl(t, t.pendingProps.children), e.flags |= 2, t.memoizedState = null, e;
+		return ho(t, e.child, null, n), e = nl(t, t.pendingProps.children), e.flags |= 2, t.memoizedState = null, e;
 	}
 	function al(e, t, n, r, a, o, s, c) {
-		if (n) return t.flags & 256 ? (Lo(t), t.flags &= -257, il(e, t, c)) : t.memoizedState === null ? (Bo(), o = a.fallback, s = t.mode, a = rl({
+		if (n) return t.flags & 256 ? (Io(t), t.flags &= -257, il(e, t, c)) : t.memoizedState === null ? (zo(), o = a.fallback, s = t.mode, a = rl({
 			mode: "visible",
 			children: a.children
-		}, s), o = Ui(o, s, c, null), o.flags |= 2, a.return = t, o.return = t, a.sibling = o, t.child = a, go(t, e.child, null, c), a = t.child, a.memoizedState = $c(c), a.childLanes = el(e, r, c), t.memoizedState = Qc, Hc(null, a)) : (Bo(), t.child = e.child, t.flags |= 128, null);
-		if (Lo(t), sm(o)) {
+		}, s), o = Vi(o, s, c, null), o.flags |= 2, a.return = t, o.return = t, a.sibling = o, t.child = a, ho(t, e.child, null, c), a = t.child, a.memoizedState = $c(c), a.childLanes = el(e, r, c), t.memoizedState = Qc, Hc(null, a)) : (zo(), t.child = e.child, t.flags |= 128, null);
+		if (Io(t), sm(o)) {
 			if (r = o.nextSibling && o.nextSibling.dataset, r) var l = r.dgst;
-			return r = l, r !== "" && (a = Error(i(419)), a.stack = "", a.digest = r, ya({
+			return r = l, r !== "" && (a = Error(i(419)), a.stack = "", a.digest = r, _a({
 				value: a,
 				source: null,
 				stack: null
 			})), il(e, t, c);
 		}
-		if (Ic || Da(e, t, c, !1), r = (c & e.childLanes) !== 0, Ic || r) {
-			if (Ao.current !== null) return il(e, t, c);
-			if (r = G, r !== null && (a = Ct(r, c), a !== 0 && a !== s.retryLane)) throw s.retryLane = a, Ni(e, a), Pd(r, e, a), Fc;
+		if (Ic || Ta(e, t, c, !1), r = (c & e.childLanes) !== 0, Ic || r) {
+			if (ko.current !== null) return il(e, t, c);
+			if (r = G, r !== null && (a = xt(r, c), a !== 0 && a !== s.retryLane)) throw s.retryLane = a, ji(e, a), Pd(r, e, a), Fc;
 			return om(o) || Kd(), il(e, t, c);
 		}
-		return om(o) ? (t.flags |= 192, t.child = e.child, null) : (e = s.treeContext, P = lm(o.nextSibling), la = t, F = !0, ua = null, da = !1, e !== null && ca(t, e), t = nl(t, a.children), t.flags |= 0x8001000, t);
+		return om(o) ? (t.flags |= 192, t.child = e.child, null) : (e = s.treeContext, I = lm(o.nextSibling), sa = t, L = !0, ca = null, la = !1, e !== null && oa(t, e), t = nl(t, a.children), t.flags |= 0x8001000, t);
 	}
 	function ol(e, t, n) {
 		e.lanes |= t;
 		var r = e.alternate;
-		r !== null && (r.lanes |= t), Ta(e.return, t, n);
+		r !== null && (r.lanes |= t), Ca(e.return, t, n);
 	}
 	function sl(e) {
 		for (var t = null; e !== null;) {
 			var n = e.alternate;
-			n !== null && Go(n) === null && (t = e), e = e.sibling;
+			n !== null && Wo(n) === null && (t = e), e = e.sibling;
 		}
 		return t;
 	}
@@ -4664,10 +4706,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function ul(e, t, n) {
 		var r = t.pendingProps, i = r.revealOrder, a = r.tail;
 		r = r.children;
-		var o = Ho.current;
-		if (t.flags & 128) return Uo(t, o), null;
+		var o = Vo.current;
+		if (t.flags & 128) return Ho(t, o), null;
 		var s = !!(o & 2);
-		if (s ? (o = o & 1 | 2, t.flags |= 128) : o &= 1, Uo(t, o), i === "backwards" && e !== null ? (ll(e), Lc(e, t, r, n), ll(e)) : Lc(e, t, r, n), r = F ? Qi : 0, !s && e !== null && e.flags & 128) e: for (e = t.child; e !== null;) {
+		if (s ? (o = o & 1 | 2, t.flags |= 128) : o &= 1, Ho(t, o), i === "backwards" && e !== null ? (ll(e), Lc(e, t, r, n), ll(e)) : Lc(e, t, r, n), r = L ? Xi : 0, !s && e !== null && e.flags & 128) e: for (e = t.child; e !== null;) {
 			if (e.tag === 13) e.memoizedState !== null && ol(e, n, t);
 			else if (e.tag === 19) ol(e, n, t);
 			else if (e.child !== null) {
@@ -4687,7 +4729,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				break;
 			case "unstable_legacy-backwards":
 				for (n = null, i = t.child, t.child = null; i !== null;) {
-					if (e = i.alternate, e !== null && Go(e) === null) {
+					if (e = i.alternate, e !== null && Wo(e) === null) {
 						t.child = i;
 						break;
 					}
@@ -4707,62 +4749,62 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function dl(e, t, n) {
 		var r = t.pendingProps;
-		return Ca(t, t.type, r.value), Lc(e, t, r.children, n), t.child;
+		return xa(t, t.type, r.value), Lc(e, t, r.children, n), t.child;
 	}
 	function fl(e, t, n) {
 		if (e !== null && (t.dependencies = e.dependencies), sd |= t.lanes, (n & t.childLanes) === 0) {
 			if (e !== null) {
-				if (Da(e, t, n, !1), (n & t.childLanes) === 0) return null;
+				if (Ta(e, t, n, !1), (n & t.childLanes) === 0) return null;
 			} else return null;
 		}
 		if (e !== null && t.child !== e.child) throw Error(i(153));
 		if (t.child !== null) {
-			for (e = t.child, n = Bi(e, e.pendingProps), t.child = n, n.return = t; e.sibling !== null;) e = e.sibling, n = n.sibling = Bi(e, e.pendingProps), n.return = t;
+			for (e = t.child, n = Ri(e, e.pendingProps), t.child = n, n.return = t; e.sibling !== null;) e = e.sibling, n = n.sibling = Ri(e, e.pendingProps), n.return = t;
 			n.sibling = null;
 		}
 		return t.child;
 	}
 	function pl(e, t) {
-		return (e.lanes & t) !== 0 || (e = e.dependencies, !!(e !== null && Oa(e)));
+		return (e.lanes & t) !== 0 || (e = e.dependencies, !!(e !== null && Ea(e)));
 	}
 	function ml(e, t, n) {
 		switch (t.tag) {
 			case 3:
-				Ne(t, t.stateNode.containerInfo), Ca(t, I, e.memoizedState.cache), _a();
+				Ae(t, t.stateNode.containerInfo), xa(t, Pa, e.memoizedState.cache), ha();
 				break;
 			case 27:
 			case 5:
-				Fe(t);
+				Me(t);
 				break;
 			case 4:
-				Ne(t, t.stateNode.containerInfo);
+				Ae(t, t.stateNode.containerInfo);
 				break;
 			case 10:
-				Ca(t, t.type, t.memoizedProps.value);
+				xa(t, t.type, t.memoizedProps.value);
 				break;
 			case 31:
-				if (t.memoizedState !== null) return t.flags |= 128, Ro(t), null;
+				if (t.memoizedState !== null) return t.flags |= 128, Lo(t), null;
 				break;
 			case 13:
 				var r = t.memoizedState;
 				if (r !== null) {
-					if (r.dehydrated !== null) return Lo(t), t.flags |= 128, null;
-					r = Da(e, t, n, !1);
+					if (r.dehydrated !== null) return Io(t), t.flags |= 128, null;
+					r = Ta(e, t, n, !1);
 					var i = t.child.childLanes;
-					return r || (n & i) !== 0 ? tl(e, t, n) : (Lo(t), e = fl(e, t, n), e === null ? null : e.sibling);
+					return r || (n & i) !== 0 ? tl(e, t, n) : (Io(t), e = fl(e, t, n), e === null ? null : e.sibling);
 				}
-				Lo(t);
+				Io(t);
 				break;
 			case 19:
 				if (t.flags & 128) return ul(e, t, n);
-				if (i = !!(e.flags & 128), r = (n & t.childLanes) !== 0, r ||= (Da(e, t, n, !1), (n & t.childLanes) !== 0), i) {
+				if (i = !!(e.flags & 128), r = (n & t.childLanes) !== 0, r ||= (Ta(e, t, n, !1), (n & t.childLanes) !== 0), i) {
 					if (r) return ul(e, t, n);
 					t.flags |= 128;
 				}
-				if (i = t.memoizedState, i !== null && (i.rendering = null, i.tail = null, i.lastEffect = null), Uo(t, Ho.current), r) break;
+				if (i = t.memoizedState, i !== null && (i.rendering = null, i.tail = null, i.lastEffect = null), Ho(t, Vo.current), r) break;
 				return null;
 			case 22: return t.lanes = 0, Vc(e, t, n, t.pendingProps);
-			case 24: Ca(t, I, e.memoizedState.cache);
+			case 24: xa(t, Pa, e.memoizedState.cache);
 		}
 		return fl(e, t, n);
 	}
@@ -4773,29 +4815,29 @@ var v = class extends foundry.abstract.TypeDataModel {
 				if (!pl(e, n) && !(t.flags & 128)) return Ic = !1, ml(e, t, n);
 				Ic = !!(e.flags & 131072);
 			}
-		} else Ic = !1, F && t.flags & 1048576 && aa(t, Qi, t.index);
+		} else Ic = !1, L && t.flags & 1048576 && ra(t, Xi, t.index);
 		switch (t.lanes = 0, t.tag) {
 			case 16:
 				e: {
 					var r = t.pendingProps;
-					if (e = ao(t.elementType), t.type = e, typeof e == "function") zi(e) ? (r = Tc(e, r), t.tag = 1, t = Xc(null, t, e, r, n)) : (t.tag = 0, t = Jc(null, t, e, r, n));
+					if (e = io(t.elementType), t.type = e, typeof e == "function") Li(e) ? (r = Tc(e, r), t.tag = 1, t = Xc(null, t, e, r, n)) : (t.tag = 0, t = Jc(null, t, e, r, n));
 					else {
 						if (e != null) {
 							var a = e.$$typeof;
-							if (a === C) {
+							if (a === ue) {
 								t.tag = 11, t = Rc(null, t, e, r, n);
 								break e;
 							}
-							if (a === he) {
+							if (a === fe) {
 								t.tag = 14, t = zc(null, t, e, r, n);
 								break e;
 							}
-							if (a === fe) {
+							if (a === T) {
 								t.tag = 10, t.type = e, t = dl(null, t, n);
 								break e;
 							}
 						}
-						throw t = we(e) || e, Error(i(306, t, ""));
+						throw t = xe(e) || e, Error(i(306, t, ""));
 					}
 				}
 				return t;
@@ -4803,12 +4845,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case 1: return r = t.type, a = Tc(r, t.pendingProps), Xc(e, t, r, a, n);
 			case 3:
 				e: {
-					if (Ne(t, t.stateNode.containerInfo), e === null) throw Error(i(387));
+					if (Ae(t, t.stateNode.containerInfo), e === null) throw Error(i(387));
 					r = t.pendingProps;
 					var o = t.memoizedState;
-					a = o.element, bo(e, t), Do(t, r, null, n);
+					a = o.element, yo(e, t), Eo(t, r, null, n);
 					var s = t.memoizedState;
-					if (r = s.cache, Ca(t, I, r), r !== o.cache && Ea(t, [I], n, !0), Eo(), r = s.element, o.isDehydrated) {
+					if (r = s.cache, xa(t, Pa, r), r !== o.cache && wa(t, [Pa], n, !0), To(), r = s.element, o.isDehydrated) {
 						if (o = {
 							element: r,
 							isDehydrated: !1,
@@ -4818,12 +4860,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 							break e;
 						}
 						if (r !== a) {
-							a = Ji(Error(i(424)), t), ya(a), t = Zc(e, t, r, n);
+							a = Ki(Error(i(424)), t), _a(a), t = Zc(e, t, r, n);
 							break e;
 						}
-						for (e = t.stateNode.containerInfo, e = e.nodeType === 9 ? e.body : e.nodeName === "HTML" ? e.ownerDocument.body : e, P = lm(e.firstChild), la = t, F = !0, ua = null, da = !0, n = _o(t, null, r, n), t.child = n; n;) n.flags = n.flags & -3 | 0x8001000, n = n.sibling;
+						for (e = t.stateNode.containerInfo, e = e.nodeType === 9 ? e.body : e.nodeName === "HTML" ? e.ownerDocument.body : e, I = lm(e.firstChild), sa = t, L = !0, ca = null, la = !0, n = go(t, null, r, n), t.child = n; n;) n.flags = n.flags & -3 | 0x8001000, n = n.sibling;
 					} else {
-						if (_a(), r === a) {
+						if (ha(), r === a) {
 							t = fl(e, t, n);
 							break e;
 						}
@@ -4832,36 +4874,36 @@ var v = class extends foundry.abstract.TypeDataModel {
 					t = t.child;
 				}
 				return t;
-			case 26: return qc(e, t), e === null ? (n = Nm(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : F || (t.stateNode = fp(t.type, t.pendingProps, je.current, t)) : t.memoizedState = Nm(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
-			case 27: return Fe(t), e === null && F && (r = t.stateNode = hm(t.type, t.pendingProps, je.current), la = t, da = !0, a = P, Sp(t.type) ? (um = a, P = lm(r.firstChild)) : P = a), Lc(e, t, t.pendingProps.children, n), qc(e, t), e === null && (t.flags |= 4194304), t.child;
-			case 5: return e === null && F && ((a = r = P) && (r = rm(r, t.type, t.pendingProps, da), r === null ? a = !1 : (t.stateNode = r, la = t, P = lm(r.firstChild), da = !1, a = !0)), a || pa(t)), Fe(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, pp(a, o) ? r = null : s !== null && pp(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = ns(e, t, as, null, null, n), sh._currentValue = a), qc(e, t), Lc(e, t, r, n), t.child;
-			case 6: return e === null && F && ((e = n = P) && (n = im(n, t.pendingProps, da), n === null ? e = !1 : (t.stateNode = n, la = t, P = null, e = !0)), e || pa(t)), null;
+			case 26: return qc(e, t), e === null ? (n = Nm(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : L || (t.stateNode = fp(t.type, t.pendingProps, Oe.current, t)) : t.memoizedState = Nm(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
+			case 27: return Me(t), e === null && L && (r = t.stateNode = hm(t.type, t.pendingProps, Oe.current), sa = t, la = !0, a = I, Sp(t.type) ? (um = a, I = lm(r.firstChild)) : I = a), Lc(e, t, t.pendingProps.children, n), qc(e, t), e === null && (t.flags |= 4194304), t.child;
+			case 5: return e === null && L && ((a = r = I) && (r = rm(r, t.type, t.pendingProps, la), r === null ? a = !1 : (t.stateNode = r, sa = t, I = lm(r.firstChild), la = !1, a = !0)), a || da(t)), Me(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, pp(a, o) ? r = null : s !== null && pp(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = ts(e, t, is, null, null, n), sh._currentValue = a), qc(e, t), Lc(e, t, r, n), t.child;
+			case 6: return e === null && L && ((e = n = I) && (n = im(n, t.pendingProps, la), n === null ? e = !1 : (t.stateNode = n, sa = t, I = null, e = !0)), e || da(t)), null;
 			case 13: return tl(e, t, n);
-			case 4: return Ne(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = go(t, null, r, n) : Lc(e, t, r, n), t.child;
+			case 4: return Ae(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = ho(t, null, r, n) : Lc(e, t, r, n), t.child;
 			case 11: return Rc(e, t, t.type, t.pendingProps, n);
 			case 7: return r = t.pendingProps, qc(e, t), Lc(e, t, r, n), t.child;
 			case 8:
 			case 12: return Lc(e, t, t.pendingProps.children, n), t.child;
 			case 10: return dl(e, t, n);
-			case 9: return a = t.type._context, r = t.pendingProps.children, ka(t), a = Aa(a), r = r(a), t.flags |= 1, Lc(e, t, r, n), t.child;
+			case 9: return a = t.type._context, r = t.pendingProps.children, Da(t), a = Oa(a), r = r(a), t.flags |= 1, Lc(e, t, r, n), t.child;
 			case 14: return zc(e, t, t.type, t.pendingProps, n);
 			case 15: return Bc(e, t, t.type, t.pendingProps, n);
 			case 19: return ul(e, t, n);
 			case 31: return Kc(e, t, n);
 			case 22: return Vc(e, t, n, t.pendingProps);
-			case 24: return ka(t), r = Aa(I), e === null ? (a = Xa(), a === null && (a = G, o = Ia(), a.pooledCache = o, o.refCount++, o !== null && (a.pooledCacheLanes |= n), a = o), t.memoizedState = {
+			case 24: return Da(t), r = Oa(Pa), e === null ? (a = Ya(), a === null && (a = G, o = Fa(), a.pooledCache = o, o.refCount++, o !== null && (a.pooledCacheLanes |= n), a = o), t.memoizedState = {
 				parent: r,
 				cache: a
-			}, yo(t), Ca(t, I, a)) : ((e.lanes & n) !== 0 && (bo(e, t), Do(t, null, null, n), Eo()), a = e.memoizedState, o = t.memoizedState, a.parent === r ? (r = o.cache, Ca(t, I, r), r !== a.cache && Ea(t, [I], n, !0)) : (a = {
+			}, vo(t), xa(t, Pa, a)) : ((e.lanes & n) !== 0 && (yo(e, t), Eo(t, null, null, n), To()), a = e.memoizedState, o = t.memoizedState, a.parent === r ? (r = o.cache, xa(t, Pa, r), r !== a.cache && wa(t, [Pa], n, !0)) : (a = {
 				parent: r,
 				cache: r
-			}, t.memoizedState = a, t.lanes === 0 && (t.memoizedState = t.updateQueue.baseState = a), Ca(t, I, r))), Lc(e, t, t.pendingProps.children, n), t.child;
+			}, t.memoizedState = a, t.lanes === 0 && (t.memoizedState = t.updateQueue.baseState = a), xa(t, Pa, r))), Lc(e, t, t.pendingProps.children, n), t.child;
 			case 30: return t.stateNode === null && (t.stateNode = {
 				autoName: null,
 				paired: null,
 				clones: null,
 				ref: null
-			}), r = t.pendingProps, r.name != null && r.name !== "auto" ? t.flags |= e === null ? 18882560 : 18874368 : F && oa(t), e !== null && e.memoizedProps.name !== r.name ? t.flags |= 4194816 : qc(e, t), Lc(e, t, r.children, n), t.child;
+			}), r = t.pendingProps, r.name != null && r.name !== "auto" ? t.flags |= e === null ? 18882560 : 18874368 : L && ia(t), e !== null && e.memoizedProps.name !== r.name ? t.flags |= 4194816 : qc(e, t), Lc(e, t, r.children, n), t.child;
 			case 29: throw t.pendingProps;
 		}
 		throw Error(i(156, t.tag));
@@ -4875,7 +4917,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			if (e.flags |= 16777216, (i & 335544128) === i) {
 				if (e.stateNode.complete) e.flags |= 8192;
 				else if (Ud()) e.flags |= 8192;
-				else throw oo = no, eo;
+				else throw ao = to, $a;
 			}
 		} else e.flags &= -16777217;
 	}
@@ -4883,14 +4925,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (t.type !== "stylesheet" || t.state.loading & 4) e.flags &= -16777217;
 		else if (e.flags |= 16777216, !Ym(t)) {
 			if (Ud()) e.flags |= 8192;
-			else throw oo = no, eo;
+			else throw ao = to, $a;
 		}
 	}
 	function yl(e, t) {
-		t !== null && (e.flags |= 4), e.flags & 16384 && (t = e.tag === 22 ? 536870912 : j(), e.lanes |= t, dd |= t);
+		t !== null && (e.flags |= 4), e.flags & 16384 && (t = e.tag === 22 ? 536870912 : ht(), e.lanes |= t, dd |= t);
 	}
 	function bl(e, t) {
-		if (!F) switch (e.tailMode) {
+		if (!L) switch (e.tailMode) {
 			case "visible": break;
 			case "collapsed":
 				for (var n = e.tail, r = null; n !== null;) n.alternate !== null && (r = n), n = n.sibling;
@@ -4909,7 +4951,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function xl(e, t, n) {
 		var r = t.pendingProps;
-		switch (sa(t), t.tag) {
+		switch (aa(t), t.tag) {
 			case 16:
 			case 15:
 			case 0:
@@ -4920,30 +4962,30 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case 9:
 			case 14:
 			case 1: return V(t), null;
-			case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), wa(I), Pe(), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (ga(t) ? gl(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, va())), V(t), null;
+			case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), Sa(Pa), je(), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (ma(t) ? gl(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, ga())), V(t), null;
 			case 26:
 				var a = t.type, o = t.memoizedState;
 				return e === null ? (gl(t), o === null ? (V(t), _l(t, a, null, r, n)) : (V(t), vl(t, o))) : o ? o === e.memoizedState ? (V(t), t.flags &= -16777217) : (gl(t), V(t), vl(t, o)) : (e = e.memoizedProps, e !== r && gl(t), V(t), _l(t, a, e, r, n)), null;
 			case 27:
-				if (Ie(t), n = je.current, a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && gl(t);
+				if (Ne(t), n = Oe.current, a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && gl(t);
 				else {
 					if (!r) {
 						if (t.stateNode === null) throw Error(i(166));
 						return V(t), t.subtreeFlags &= -33554433, null;
 					}
-					e = ke.current, ga(t) ? ma(t, e) : (e = hm(a, r, n), t.stateNode = e, gl(t));
+					e = M.current, ma(t) ? fa(t, e) : (e = hm(a, r, n), t.stateNode = e, gl(t));
 				}
 				return V(t), t.subtreeFlags &= -33554433, null;
 			case 5:
-				if (Ie(t), a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && gl(t);
+				if (Ne(t), a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && gl(t);
 				else {
 					if (!r) {
 						if (t.stateNode === null) throw Error(i(166));
 						return V(t), t.subtreeFlags &= -33554433, null;
 					}
-					if (o = ke.current, ga(t)) ma(t, o);
+					if (o = M.current, ma(t)) fa(t, o);
 					else {
-						var s = lp(je.current);
+						var s = lp(Oe.current);
 						switch (o) {
 							case 1:
 								o = s.createElementNS("http://www.w3.org/2000/svg", a);
@@ -4967,7 +5009,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 								default: o = typeof r.is == "string" ? s.createElement(a, { is: r.is }) : s.createElement(a);
 							}
 						}
-						o[Ot] = t, o[kt] = r;
+						o[Dt] = t, o[P] = r;
 						e: for (s = t.child; s !== null;) {
 							if (s.tag === 5 || s.tag === 6) o.appendChild(s.stateNode);
 							else if (s.tag !== 4 && s.tag !== 27 && s.child !== null) {
@@ -5001,63 +5043,63 @@ var v = class extends foundry.abstract.TypeDataModel {
 				if (e && t.stateNode != null) e.memoizedProps !== r && gl(t);
 				else {
 					if (typeof r != "string" && t.stateNode === null) throw Error(i(166));
-					if (e = je.current, ga(t)) {
-						if (e = t.stateNode, n = t.memoizedProps, r = null, a = la, a !== null) switch (a.tag) {
+					if (e = Oe.current, ma(t)) {
+						if (e = t.stateNode, n = t.memoizedProps, r = null, a = sa, a !== null) switch (a.tag) {
 							case 27:
 							case 5: r = a.memoizedProps;
 						}
-						e[Ot] = t, e = !!(e.nodeValue === n || r !== null && !0 === r.suppressHydrationWarning || ep(e.nodeValue, n)), e || pa(t, !0);
-					} else e = lp(e).createTextNode(r), e[Ot] = t, t.stateNode = e;
+						e[Dt] = t, e = !!(e.nodeValue === n || r !== null && !0 === r.suppressHydrationWarning || ep(e.nodeValue, n)), e || da(t, !0);
+					} else e = lp(e).createTextNode(r), e[Dt] = t, t.stateNode = e;
 				}
 				return V(t), null;
 			case 31:
 				if (n = t.memoizedState, e === null || e.memoizedState !== null) {
-					if (r = ga(t), n !== null) {
+					if (r = ma(t), n !== null) {
 						if (e === null) {
 							if (!r) throw Error(i(318));
 							if (e = t.memoizedState, e = e === null ? null : e.dehydrated, !e) throw Error(i(557));
-							e[Ot] = t;
-						} else _a(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
+							e[Dt] = t;
+						} else ha(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
 						V(t), e = !1;
-					} else n = va(), e !== null && e.memoizedState !== null && (e.memoizedState.hydrationErrors = n), e = !0;
-					if (!e) return t.flags & 256 ? (Vo(t), t) : (Vo(t), null);
+					} else n = ga(), e !== null && e.memoizedState !== null && (e.memoizedState.hydrationErrors = n), e = !0;
+					if (!e) return t.flags & 256 ? (Bo(t), t) : (Bo(t), null);
 					if (t.flags & 128) throw Error(i(558));
 				}
 				return V(t), null;
 			case 13:
 				if (r = t.memoizedState, e === null || e.memoizedState !== null && e.memoizedState.dehydrated !== null) {
-					if (a = ga(t), r !== null && r.dehydrated !== null) {
+					if (a = ma(t), r !== null && r.dehydrated !== null) {
 						if (e === null) {
 							if (!a) throw Error(i(318));
 							if (a = t.memoizedState, a = a === null ? null : a.dehydrated, !a) throw Error(i(317));
-							a[Ot] = t;
-						} else _a(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
+							a[Dt] = t;
+						} else ha(), !(t.flags & 128) && (t.memoizedState = null), t.flags |= 4;
 						V(t), a = !1;
-					} else a = va(), e !== null && e.memoizedState !== null && (e.memoizedState.hydrationErrors = a), a = !0;
-					if (!a) return t.flags & 256 ? (Vo(t), t) : (Vo(t), null);
+					} else a = ga(), e !== null && e.memoizedState !== null && (e.memoizedState.hydrationErrors = a), a = !0;
+					if (!a) return t.flags & 256 ? (Bo(t), t) : (Bo(t), null);
 				}
-				return Vo(t), t.flags & 128 ? (t.lanes = n, t) : (n = r !== null, e = e !== null && e.memoizedState !== null, n && (r = t.child, a = null, r.alternate !== null && r.alternate.memoizedState !== null && r.alternate.memoizedState.cachePool !== null && (a = r.alternate.memoizedState.cachePool.pool), o = null, r.memoizedState !== null && r.memoizedState.cachePool !== null && (o = r.memoizedState.cachePool.pool), o !== a && (r.flags |= 2048)), n !== e && n && (t.child.flags |= 8192), yl(t, t.updateQueue), V(t), null);
-			case 4: return Pe(), e === null && Wf(t.stateNode.containerInfo), t.flags |= 67108864, V(t), null;
-			case 10: return wa(t.type), V(t), null;
+				return Bo(t), t.flags & 128 ? (t.lanes = n, t) : (n = r !== null, e = e !== null && e.memoizedState !== null, n && (r = t.child, a = null, r.alternate !== null && r.alternate.memoizedState !== null && r.alternate.memoizedState.cachePool !== null && (a = r.alternate.memoizedState.cachePool.pool), o = null, r.memoizedState !== null && r.memoizedState.cachePool !== null && (o = r.memoizedState.cachePool.pool), o !== a && (r.flags |= 2048)), n !== e && n && (t.child.flags |= 8192), yl(t, t.updateQueue), V(t), null);
+			case 4: return je(), e === null && Wf(t.stateNode.containerInfo), t.flags |= 67108864, V(t), null;
+			case 10: return Sa(t.type), V(t), null;
 			case 19:
-				if (Wo(t), r = t.memoizedState, r === null) return V(t), null;
+				if (Uo(t), r = t.memoizedState, r === null) return V(t), null;
 				if (a = !!(t.flags & 128), o = r.rendering, o === null) {
 					if (a) bl(r, !1);
 					else {
 						if (Y !== 0 || e !== null && e.flags & 128) for (e = t.child; e !== null;) {
-							if (o = Go(e), o !== null) {
-								for (t.flags |= 128, bl(r, !1), e = o.updateQueue, t.updateQueue = e, yl(t, e), t.subtreeFlags = 0, e = n, n = t.child; n !== null;) Vi(n, e), n = n.sibling;
-								return Uo(t, Ho.current & 1 | 2), F && ia(t, r.treeForkCount), t.child;
+							if (o = Wo(e), o !== null) {
+								for (t.flags |= 128, bl(r, !1), e = o.updateQueue, t.updateQueue = e, yl(t, e), t.subtreeFlags = 0, e = n, n = t.child; n !== null;) zi(n, e), n = n.sibling;
+								return Ho(t, Vo.current & 1 | 2), L && na(t, r.treeForkCount), t.child;
 							}
 							e = e.sibling;
 						}
-						r.tail !== null && Ye() > _d && (t.flags |= 128, a = !0, bl(r, !1), t.lanes = 4194304);
+						r.tail !== null && Ke() > _d && (t.flags |= 128, a = !0, bl(r, !1), t.lanes = 4194304);
 					}
 				} else {
 					if (!a) {
-						if (e = Go(o), e !== null) {
-							if (t.flags |= 128, a = !0, e = e.updateQueue, t.updateQueue = e, yl(t, e), bl(r, !0), r.tail === null && r.tailMode !== "collapsed" && r.tailMode !== "visible" && !o.alternate && !F) return V(t), null;
-						} else 2 * Ye() - r.renderingStartTime > _d && n !== 536870912 && (t.flags |= 128, a = !0, bl(r, !1), t.lanes = 4194304);
+						if (e = Wo(o), e !== null) {
+							if (t.flags |= 128, a = !0, e = e.updateQueue, t.updateQueue = e, yl(t, e), bl(r, !0), r.tail === null && r.tailMode !== "collapsed" && r.tailMode !== "visible" && !o.alternate && !L) return V(t), null;
+						} else 2 * Ke() - r.renderingStartTime > _d && n !== 536870912 && (t.flags |= 128, a = !0, bl(r, !1), t.lanes = 4194304);
 					}
 					r.isBackwards ? (o.sibling = t.child, t.child = o) : (e = r.last, e === null ? t.child = o : e.sibling = o, r.last = o);
 				}
@@ -5073,75 +5115,75 @@ var v = class extends foundry.abstract.TypeDataModel {
 						}
 						n = !0;
 					}
-					return r.rendering = e, r.tail = e.sibling, r.renderingStartTime = Ye(), e.sibling = null, o = Ho.current, o = a ? o & 1 | 2 : o & 1, r.tailMode === "visible" || r.tailMode === "collapsed" || !n || F ? Uo(t, o) : (n = o, k(Fo, t), k(Ho, n), Io === null && (Io = t)), F && ia(t, r.treeForkCount), e;
+					return r.rendering = e, r.tail = e.sibling, r.renderingStartTime = Ke(), e.sibling = null, o = Vo.current, o = a ? o & 1 | 2 : o & 1, r.tailMode === "visible" || r.tailMode === "collapsed" || !n || L ? Ho(t, o) : (n = o, j(Po, t), j(Vo, n), Fo === null && (Fo = t)), L && na(t, r.treeForkCount), e;
 				}
 				return V(t), null;
 			case 22:
-			case 23: return Vo(t), Po(), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (V(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : V(t), n = t.updateQueue, n !== null && yl(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && O(Ya), null;
-			case 24: return n = null, e !== null && (n = e.memoizedState.cache), t.memoizedState.cache !== n && (t.flags |= 2048), wa(I), V(t), null;
+			case 23: return Bo(t), No(), r = t.memoizedState !== null, e === null ? r && (t.flags |= 8192) : e.memoizedState !== null !== r && (t.flags |= 8192), r ? n & 536870912 && !(t.flags & 128) && (V(t), t.subtreeFlags & 6 && (t.flags |= 8192)) : V(t), n = t.updateQueue, n !== null && yl(t, n.retryQueue), n = null, e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), r = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool), r !== n && (t.flags |= 2048), e !== null && A(Ja), null;
+			case 24: return n = null, e !== null && (n = e.memoizedState.cache), t.memoizedState.cache !== n && (t.flags |= 2048), Sa(Pa), V(t), null;
 			case 25: return null;
 			case 30: return t.flags |= 33554432, V(t), null;
 		}
 		throw Error(i(156, t.tag));
 	}
 	function Sl(e, t) {
-		switch (sa(t), t.tag) {
+		switch (aa(t), t.tag) {
 			case 1: return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
-			case 3: return wa(I), Pe(), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
+			case 3: return Sa(Pa), je(), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
 			case 26:
 			case 27:
-			case 5: return Ie(t), null;
+			case 5: return Ne(t), null;
 			case 31:
 				if (t.memoizedState !== null) {
-					if (Vo(t), t.alternate === null) throw Error(i(340));
-					_a();
+					if (Bo(t), t.alternate === null) throw Error(i(340));
+					ha();
 				}
 				return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
 			case 13:
-				if (Vo(t), e = t.memoizedState, e !== null && e.dehydrated !== null) {
+				if (Bo(t), e = t.memoizedState, e !== null && e.dehydrated !== null) {
 					if (t.alternate === null) throw Error(i(340));
-					_a();
+					ha();
 				}
 				return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
-			case 19: return Wo(t), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, e = t.memoizedState, e !== null && (e.rendering = null, e.tail = null), t.flags |= 4, t) : null;
-			case 4: return Pe(), null;
-			case 10: return wa(t.type), null;
+			case 19: return Uo(t), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, e = t.memoizedState, e !== null && (e.rendering = null, e.tail = null), t.flags |= 4, t) : null;
+			case 4: return je(), null;
+			case 10: return Sa(t.type), null;
 			case 22:
-			case 23: return Vo(t), Po(), e !== null && O(Ya), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
-			case 24: return wa(I), null;
+			case 23: return Bo(t), No(), e !== null && A(Ja), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
+			case 24: return Sa(Pa), null;
 			default: return null;
 		}
 	}
 	function Cl(e, t) {
-		switch (sa(t), t.tag) {
+		switch (aa(t), t.tag) {
 			case 3:
-				wa(I), Pe();
+				Sa(Pa), je();
 				break;
 			case 26:
 			case 27:
 			case 5:
-				Ie(t);
+				Ne(t);
 				break;
 			case 4:
-				Pe();
+				je();
 				break;
 			case 31:
-				t.memoizedState !== null && Vo(t);
+				t.memoizedState !== null && Bo(t);
 				break;
 			case 13:
-				Vo(t);
+				Bo(t);
 				break;
 			case 19:
-				Wo(t);
+				Uo(t);
 				break;
 			case 10:
-				wa(t.type);
+				Sa(t.type);
 				break;
 			case 22:
 			case 23:
-				Vo(t), Po(), e !== null && O(Ya);
+				Bo(t), No(), e !== null && A(Ja);
 				break;
-			case 24: wa(I);
+			case 24: Sa(Pa);
 		}
 	}
 	function wl(e, t) {
@@ -5194,7 +5236,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (t !== null) {
 			var n = e.stateNode;
 			try {
-				ko(t, n);
+				Oo(t, n);
 			} catch (t) {
 				Z(e, e.return, t);
 			}
@@ -5219,7 +5261,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						var r = e.stateNode;
 						break;
 					case 30:
-						var i = e.stateNode, a = Ci(e.memoizedProps, i);
+						var i = e.stateNode, a = xi(e.memoizedProps, i);
 						(i.ref === null || i.ref.name !== a) && (i.ref = Pp(a)), r = i.ref;
 						break;
 					case 7:
@@ -5289,7 +5331,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function Il(e, t, n) {
 		try {
 			var r = e.stateNode;
-			ip(r, e.type, n, t), r[kt] = t;
+			ip(r, e.type, n, t), r[P] = t;
 		} catch (t) {
 			Z(e, e.return, t);
 		}
@@ -5312,19 +5354,19 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function zl(e, t, n, r) {
 		var i = e.tag;
-		if (i === 5 || i === 6) i = e.stateNode, t ? (n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n).insertBefore(i, t) : (t = n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n, t.appendChild(i), n = n._reactRootContainer, n != null || t.onclick !== null || (t.onclick = wn)), Al(e, r), N = !0;
+		if (i === 5 || i === 6) i = e.stateNode, t ? (n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n).insertBefore(i, t) : (t = n.nodeType === 9 ? n.body : n.nodeName === "HTML" ? n.ownerDocument.body : n, t.appendChild(i), n = n._reactRootContainer, n != null || t.onclick !== null || (t.onclick = Sn)), Al(e, r), F = !0;
 		else if (i !== 4 && (i === 27 && (Al(e, r), r = null, Sp(e.type) && (n = e.stateNode, t = null)), e = e.child, e !== null)) for (zl(e, t, n, r), e = e.sibling; e !== null;) zl(e, t, n, r), e = e.sibling;
 	}
 	function Bl(e, t, n, r) {
 		var i = e.tag;
-		if (i === 5 || i === 6) i = e.stateNode, t ? n.insertBefore(i, t) : n.appendChild(i), Al(e, r), N = !0;
+		if (i === 5 || i === 6) i = e.stateNode, t ? n.insertBefore(i, t) : n.appendChild(i), Al(e, r), F = !0;
 		else if (i !== 4 && (i === 27 && (Al(e, r), r = null, Sp(e.type) && (n = e.stateNode)), e = e.child, e !== null)) for (Bl(e, t, n, r), e = e.sibling; e !== null;) Bl(e, t, n, r), e = e.sibling;
 	}
 	function Vl(e) {
 		var t = e.stateNode, n = e.memoizedProps;
 		try {
 			for (var r = e.type, i = t.attributes; i.length;) t.removeAttributeNode(i[0]);
-			np(t, r, n), t[Ot] = e, t[kt] = n;
+			np(t, r, n), t[Dt] = e, t[P] = n;
 		} catch (t) {
 			Z(e, e.return, t);
 		}
@@ -5365,14 +5407,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 				var t = e.memoizedProps;
 				if (t.name == null || t.name === "auto") throw Error(i(544));
 				var n = t.name;
-				t = Ti(t.default, t.share), t !== "none" && (Jl(e, n, t, null, !1) || Xl(e.child, !1));
+				t = Ci(t.default, t.share), t !== "none" && (Jl(e, n, t, null, !1) || Xl(e.child, !1));
 			}
 			e = e.sibling;
 		}
 	}
 	function Ql(e, t) {
 		if (e.tag === 30) {
-			var n = e.stateNode, r = e.memoizedProps, i = Ci(r, n), a = Ti(r.default, n.paired ? r.share : r.enter);
+			var n = e.stateNode, r = e.memoizedProps, i = xi(r, n), a = Ci(r.default, n.paired ? r.share : r.enter);
 			a === "none" ? Zl(e) : Jl(e, i, a, null, !1) ? (Zl(e), n.paired || t || Nd(e, r.onEnter)) : Xl(e.child, !1);
 		} else if (e.subtreeFlags & 33554432) for (e = e.child; e !== null;) Ql(e, t), e = e.sibling;
 		else Zl(e);
@@ -5387,7 +5429,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						if (r != null && r !== "auto") {
 							var i = t.get(r);
 							if (i !== void 0) {
-								var a = Ti(n.default, n.share);
+								var a = Ci(n.default, n.share);
 								if (a !== "none" && (Jl(e, r, a, null, !1) ? (a = e.stateNode, i.paired = a, a.paired = i, Nd(e, n.onShare)) : Xl(e.child, !1)), t.delete(r), t.size === 0) break;
 							}
 						}
@@ -5400,7 +5442,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function eu(e) {
 		if (e.tag === 30) {
-			var t = e.memoizedProps, n = Ci(t, e.stateNode), r = Ul === null ? void 0 : Ul.get(n), i = Ti(t.default, r === void 0 ? t.exit : t.share);
+			var t = e.memoizedProps, n = xi(t, e.stateNode), r = Ul === null ? void 0 : Ul.get(n), i = Ci(t.default, r === void 0 ? t.exit : t.share);
 			i !== "none" && (Jl(e, n, i, null, !1) ? r === void 0 ? Nd(e, t.onExit) : (i = e.stateNode, r.paired = i, i.paired = r, Ul.delete(n), Nd(e, t.onShare)) : Xl(e.child, !1)), Ul !== null && $l(e);
 		} else if (e.subtreeFlags & 33554432) for (e = e.child; e !== null;) eu(e), e = e.sibling;
 		else Ul !== null && $l(e);
@@ -5408,8 +5450,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function tu(e) {
 		for (e = e.child; e !== null;) {
 			if (e.tag === 30) {
-				var t = e.memoizedProps, n = Ci(t, e.stateNode);
-				t = Ti(t.default, t.update), e.flags &= -5, t !== "none" && Jl(e, n, t, e.memoizedState = [], !1);
+				var t = e.memoizedProps, n = xi(t, e.stateNode);
+				t = Ci(t.default, t.update), e.flags &= -5, t !== "none" && Jl(e, n, t, e.memoizedState = [], !1);
 			} else e.subtreeFlags & 33554432 && tu(e);
 			e = e.sibling;
 		}
@@ -5461,7 +5503,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function ou(e, t) {
 		for (e = e.child; e !== null;) {
 			if (e.tag === 30) {
-				var n = e.memoizedProps, r = e.stateNode, i = Ci(n, r), a = Ti(n.default, n.update);
+				var n = e.memoizedProps, r = e.stateNode, i = xi(n, r), a = Ci(n.default, n.update);
 				if (t) {
 					r = r.clones;
 					var o = r === null ? null : r.map(kp);
@@ -5475,7 +5517,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	var su = !1, H = !1, cu = !1, lu = !1, uu = typeof WeakSet == "function" ? WeakSet : Set, du = null, fu = !1, pu = !1, mu = !1, hu = !1;
 	function gu(e, t, n) {
-		if (e = e.containerInfo, sp = gh, e = $r(e), ei(e)) {
+		if (e = e.containerInfo, sp = gh, e = Zr(e), Qr(e)) {
 			if ("selectionStart" in e) var r = {
 				start: e.selectionStart,
 				end: e.selectionEnd
@@ -5575,7 +5617,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				case 4:
 				case 17: break;
 				case 30:
-					n && r !== null && (n = Ci(r.memoizedProps, r.stateNode), a = t.memoizedProps, a = Ti(a.default, a.update), a !== "none" && Jl(r, n, a, r.memoizedState = [], !0));
+					n && r !== null && (n = xi(r.memoizedProps, r.stateNode), a = t.memoizedProps, a = Ci(a.default, a.update), a !== "none" && Jl(r, n, a, r.memoizedState = [], !0));
 					break;
 				default: if (a & 1024) throw Error(i(163));
 			}
@@ -5621,7 +5663,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						case 1: t = n.child.stateNode;
 					}
 					try {
-						ko(e, t);
+						Oo(e, t);
 					} catch (e) {
 						Z(n, n.return, e);
 					}
@@ -5677,7 +5719,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				break;
 			case 6:
 				try {
-					e.stateNode.nodeValue = t ? "" : e.memoizedProps, N = !0;
+					e.stateNode.nodeValue = t ? "" : e.memoizedProps, F = !0;
 				} catch (t) {
 					Z(e, e.return, t);
 				}
@@ -5716,15 +5758,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function Su(e) {
 		var t = e.alternate;
-		t !== null && (e.alternate = null, Su(t)), e.child = null, e.deletions = null, e.sibling = null, e.tag === 5 && (t = e.stateNode, t !== null && Lt(t)), e.stateNode = null, e.return = null, e.dependencies = null, e.memoizedProps = null, e.memoizedState = null, e.pendingProps = null, e.stateNode = null, e.updateQueue = null;
+		t !== null && (e.alternate = null, Su(t)), e.child = null, e.deletions = null, e.sibling = null, e.tag === 5 && (t = e.stateNode, t !== null && Ft(t)), e.stateNode = null, e.return = null, e.dependencies = null, e.memoizedProps = null, e.memoizedState = null, e.pendingProps = null, e.stateNode = null, e.updateQueue = null;
 	}
 	var U = null, Cu = !1;
 	function wu(e, t, n) {
 		for (n = n.child; n !== null;) Tu(e, t, n), n = n.sibling;
 	}
 	function Tu(e, t, n) {
-		if (at && typeof at.onCommitFiberUnmount == "function") try {
-			at.onCommitFiberUnmount(it, n);
+		if (nt && typeof nt.onCommitFiberUnmount == "function") try {
+			nt.onCommitFiberUnmount(tt, n);
 		} catch {}
 		switch (n.tag) {
 			case 26:
@@ -5739,12 +5781,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case 6:
 				if (n.tag === 6 && Ml(n), r = U, i = Cu, U = null, wu(e, t, n), U = r, Cu = i, U !== null) {
 					if (Cu) try {
-						(U.nodeType === 9 ? U.body : U.nodeName === "HTML" ? U.ownerDocument.body : U).removeChild(n.stateNode), N = !0;
+						(U.nodeType === 9 ? U.body : U.nodeName === "HTML" ? U.ownerDocument.body : U).removeChild(n.stateNode), F = !0;
 					} catch (e) {
 						Z(n, t, e);
 					}
 					else try {
-						U.removeChild(n.stateNode), N = !0;
+						U.removeChild(n.stateNode), F = !0;
 					} catch (e) {
 						Z(n, t, e);
 					}
@@ -5873,7 +5915,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 										t = e.type, n = e.memoizedProps, a = o.ownerDocument || o;
 										t: switch (t) {
 											case "title":
-												r = a.getElementsByTagName("title")[0], (!r || r[Ft] || r[Ot] || r.namespaceURI === "http://www.w3.org/2000/svg" || r.hasAttribute("itemprop")) && (r = a.createElement(t), a.head.insertBefore(r, a.querySelector("head > title"))), np(r, t, n), r[Ot] = e, Ht(r), t = r;
+												r = a.getElementsByTagName("title")[0], (!r || r[Nt] || r[Dt] || r.namespaceURI === "http://www.w3.org/2000/svg" || r.hasAttribute("itemprop")) && (r = a.createElement(t), a.head.insertBefore(r, a.querySelector("head > title"))), np(r, t, n), r[Dt] = e, Bt(r), t = r;
 												break e;
 											case "link":
 												if (o = Gm("link", "href", a).get(t + (n.href || ""))) {
@@ -5895,7 +5937,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 												break;
 											default: throw Error(i(468, t));
 										}
-										r[Ot] = e, Ht(r), t = r;
+										r[Dt] = e, Bt(r), t = r;
 									}
 									e.stateNode = t;
 								}
@@ -5911,7 +5953,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				if (o = cu, cu = !1, Au(t, e, n), cu = o, Nu(e), a & 512 && (H || r === null || kl(r, r.return)), e.flags & 32) {
 					t = e.stateNode;
 					try {
-						gn(t, ""), N = !0;
+						mn(t, ""), F = !0;
 					} catch (t) {
 						Z(e, e.return, t);
 					}
@@ -5923,22 +5965,22 @@ var v = class extends foundry.abstract.TypeDataModel {
 					if (e.stateNode === null) throw Error(i(162));
 					t = e.memoizedProps, n = e.stateNode;
 					try {
-						n.nodeValue = t, N = !0;
+						n.nodeValue = t, F = !0;
 					} catch (t) {
 						Z(e, e.return, t);
 					}
 				}
 				break;
 			case 3:
-				if (N = !1, Wm = null, o = ju, ju = bm(t.containerInfo), Au(t, e, n), ju = o, Nu(e), a & 4 && r !== null && r.memoizedState.isDehydrated) try {
+				if (F = !1, Wm = null, o = ju, ju = bm(t.containerInfo), Au(t, e, n), ju = o, Nu(e), a & 4 && r !== null && r.memoizedState.isDehydrated) try {
 					Hh(t.containerInfo);
 				} catch (t) {
 					Z(e, e.return, t);
 				}
-				lu && (lu = !1, Pu(e)), N = !1;
+				lu && (lu = !1, Pu(e)), F = !1;
 				break;
 			case 4:
-				a = cu, cu = su, r = Qt(), o = ju, ju = bm(e.stateNode.containerInfo), Au(t, e, n), Nu(e), ju = o, N && pu && (mu = !0), N = r, cu = a;
+				a = cu, cu = su, r = Xt(), o = ju, ju = bm(e.stateNode.containerInfo), Au(t, e, n), Nu(e), ju = o, F && pu && (mu = !0), F = r, cu = a;
 				break;
 			case 12:
 				Au(t, e, n), Nu(e);
@@ -5947,7 +5989,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				Au(t, e, n), Nu(e), a & 4 && (t = e.updateQueue, t !== null && (e.updateQueue = null, ku(e, t)));
 				break;
 			case 13:
-				Au(t, e, n), Nu(e), e.child.flags & 8192 && e.memoizedState !== null != (r !== null && r.memoizedState !== null) && (hd = Ye()), a & 4 && (t = e.updateQueue, t !== null && (e.updateQueue = null, ku(e, t)));
+				Au(t, e, n), Nu(e), e.child.flags & 8192 && e.memoizedState !== null != (r !== null && r.memoizedState !== null) && (hd = Ke()), a & 4 && (t = e.updateQueue, t !== null && (e.updateQueue = null, ku(e, t)));
 				break;
 			case 22:
 				o = e.memoizedState !== null, s = r !== null && r.memoizedState !== null;
@@ -5958,7 +6000,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				Au(t, e, n), Nu(e), a & 4 && (t = e.updateQueue, t !== null && (e.updateQueue = null, ku(e, t)));
 				break;
 			case 30:
-				a & 512 && (H || r === null || kl(r, r.return)), a = Qt(), o = pu, s = (n & 335544064) === n, c = e.memoizedProps, pu = s && Ti(c.default, c.update) !== "none", Au(t, e, n), Nu(e), s && r !== null && N && (e.flags |= 4), pu = o, N = a;
+				a & 512 && (H || r === null || kl(r, r.return)), a = Xt(), o = pu, s = (n & 335544064) === n, c = e.memoizedProps, pu = s && Ci(c.default, c.update) !== "none", Au(t, e, n), Nu(e), s && r !== null && F && (e.flags |= 4), pu = o, F = a;
 				break;
 			case 21: break;
 			case 7: a & 512 && (H || r === null || kl(r, r.return)), r && r.stateNode !== null && (r.stateNode._fragmentFiber = e);
@@ -5994,7 +6036,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						break;
 					case 5:
 						var l = n.stateNode;
-						n.flags & 32 && (gn(l, ""), n.flags &= -33), Bl(e, Rl(e), l, s);
+						n.flags & 32 && (mn(l, ""), n.flags &= -33), Bl(e, Rl(e), l, s);
 						break;
 					case 3:
 					case 4:
@@ -6068,8 +6110,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case 30:
 				r = fu, i = Kl(), fu = !1, Fu(t, e), fu && (e.flags |= 4);
 				var a = e.memoizedProps, o = e.stateNode;
-				t = Ci(a, o), o = Ci(n.memoizedProps, o);
-				var s = Ti(a.default, a.update);
+				t = xi(a, o), o = xi(n.memoizedProps, o);
+				var s = Ci(a.default, a.update);
 				s === "none" ? t = !1 : (a = n.memoizedState, n.memoizedState = null, n = e.child, ql = 0, t = au(e, n, t, o, s, a, !0), ql !== (a === null ? 0 : a.length) && (e.flags |= 32)), e.flags & 4 && t ? (Nd(e, e.memoizedProps.onUpdate), Gl = i) : i !== null && (i.push.apply(i, Gl), Gl = i), fu = e.flags & 32 ? !0 : r;
 				break;
 			default: Fu(t, e);
@@ -6134,7 +6176,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						var c = r.stateNode;
 						try {
 							var l = i.shared.hiddenCallbacks;
-							if (l !== null) for (i.shared.hiddenCallbacks = null, i = 0; i < l.length; i++) Oo(l[i], c);
+							if (l !== null) for (i.shared.hiddenCallbacks = null, i = 0; i < l.length; i++) Do(l[i], c);
 						} catch (e) {
 							Z(r, r.return, e);
 						}
@@ -6174,10 +6216,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function Bu(e, t) {
 		var n = null;
-		e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), e = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (e = t.memoizedState.cachePool.pool), e !== n && (e != null && e.refCount++, n != null && La(n));
+		e !== null && e.memoizedState !== null && e.memoizedState.cachePool !== null && (n = e.memoizedState.cachePool.pool), e = null, t.memoizedState !== null && t.memoizedState.cachePool !== null && (e = t.memoizedState.cachePool.pool), e !== n && (e != null && e.refCount++, n != null && Ia(n));
 	}
 	function Vu(e, t) {
-		e = null, t.alternate !== null && (e = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== e && (t.refCount++, e != null && La(e));
+		e = null, t.alternate !== null && (e = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== e && (t.refCount++, e != null && Ia(e));
 	}
 	function Hu(e, t, n, r) {
 		var i = (n & 335544064) === n;
@@ -6198,7 +6240,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				Hu(e, t, n, r);
 				break;
 			case 3:
-				Hu(e, t, n, r), i && hu && (e = e.containerInfo, e = e.nodeType === 9 ? e.body : e.nodeName === "HTML" ? e.ownerDocument.body : e, e.style.viewTransitionName === "root" && (e.style.viewTransitionName = ""), e = e.ownerDocument.documentElement, e !== null && e.style.viewTransitionName === "none" && (e.style.viewTransitionName = "")), a & 2048 && (a = null, t.alternate !== null && (a = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== a && (t.refCount++, a != null && La(a)));
+				Hu(e, t, n, r), i && hu && (e = e.containerInfo, e = e.nodeType === 9 ? e.body : e.nodeName === "HTML" ? e.ownerDocument.body : e, e.style.viewTransitionName === "root" && (e.style.viewTransitionName = ""), e = e.ownerDocument.documentElement, e !== null && e.style.viewTransitionName === "none" && (e.style.viewTransitionName = "")), a & 2048 && (a = null, t.alternate !== null && (a = t.alternate.memoizedState.cache), t = t.memoizedState.cache, t !== a && (t.refCount++, a != null && Ia(a)));
 				break;
 			case 12:
 				if (a & 2048) {
@@ -6373,7 +6415,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						r != null && r.refCount++;
 					}
 					break;
-				case 24: La(n.memoizedState.cache);
+				case 24: Ia(n.memoizedState.cache);
 			}
 			if (r = n.child, r !== null) r.return = n, du = r;
 			else for (n = e; du !== null;) {
@@ -6393,37 +6435,37 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	var ed = {
 		getCacheForType: function(e) {
-			var t = Aa(I), n = t.data.get(e);
+			var t = Oa(Pa), n = t.data.get(e);
 			return n === void 0 && (n = e(), t.data.set(e, n)), n;
 		},
 		cacheSignal: function() {
-			return Aa(I).controller.signal;
+			return Oa(Pa).controller.signal;
 		}
 	}, td = typeof WeakMap == "function" ? WeakMap : Map, W = 0, G = null, K = null, q = 0, J = 0, nd = null, rd = !1, id = !1, ad = !1, od = 0, Y = 0, sd = 0, cd = 0, ld = 0, ud = 0, dd = 0, fd = null, pd = null, md = !1, hd = 0, gd = 0, _d = 1e400, vd = null, yd = null, X = 0, bd = null, xd = null, Sd = 0, Cd = 0, wd = null, Td = null, Ed = null, Dd = null, Od = null, kd = 0, Ad = null;
 	function jd() {
-		return W & 2 && q !== 0 ? q & -q : T.T === null ? M() : Pf();
+		return W & 2 && q !== 0 ? q & -q : O.T === null ? wt() : Pf();
 	}
 	function Md() {
 		if (ud === 0) {
-			if (!(q & 536870912) || F) {
-				var e = A;
-				A <<= 1, !(A & 3932160) && (A = 262144), ud = e;
+			if (!(q & 536870912) || L) {
+				var e = lt;
+				lt <<= 1, !(lt & 3932160) && (lt = 262144), ud = e;
 			} else ud = 536870912;
 		}
-		return e = Fo.current, e !== null && (e.flags |= 32), ud;
+		return e = Po.current, e !== null && (e.flags |= 32), ud;
 	}
 	function Nd(e, t) {
 		if (t != null) {
 			var n = e.stateNode, r = n.ref;
-			r === null && (r = n.ref = Pp(Ci(e.memoizedProps, n))), Dd === null && (Dd = []), Dd.push(t.bind(null, r));
+			r === null && (r = n.ref = Pp(xi(e.memoizedProps, n))), Dd === null && (Dd = []), Dd.push(t.bind(null, r));
 		}
 	}
 	function Pd(e, t, n) {
-		(e === G && (J === 2 || J === 9) || e.cancelPendingCommit !== null) && (Vd(e, 0), Rd(e, q, ud, !1)), yt(e, n), W & 2 && e === G || (e === G && (!(W & 2) && (cd |= n), Y === 4 && Rd(e, q, ud, !1)), Ef(e));
+		(e === G && (J === 2 || J === 9) || e.cancelPendingCommit !== null) && (Vd(e, 0), Rd(e, q, ud, !1)), _t(e, n), W & 2 && e === G || (e === G && (!(W & 2) && (cd |= n), Y === 4 && Rd(e, q, ud, !1)), Ef(e));
 	}
 	function Fd(e, t, n) {
 		if (W & 6) throw Error(i(327));
-		var r = !n && !(t & 127) && (t & e.expiredLanes) === 0 || ht(e, t), a = r ? Yd(e, t) : qd(e, t, !0), o = r;
+		var r = !n && !(t & 127) && (t & e.expiredLanes) === 0 || ft(e, t), a = r ? Yd(e, t) : qd(e, t, !0), o = r;
 		do {
 			if (a === 0) {
 				id && !r && Rd(e, t, 0, !1);
@@ -6471,8 +6513,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 						case 5: break;
 						default: throw Error(i(329));
 					}
-					if ((t & 62914560) === t && (a = hd + 300 - Ye(), 10 < a)) {
-						if (Rd(r, t, ud, !rd), mt(r, 0, !0) !== 0) break e;
+					if ((t & 62914560) === t && (a = hd + 300 - Ke(), 10 < a)) {
+						if (Rd(r, t, ud, !rd), dt(r, 0, !0) !== 0) break e;
 						Sd = t, r.timeoutHandle = gp(Id.bind(null, r, n, pd, vd, md, t, ud, cd, dd, rd, o, "Throttled", -0, 0), a);
 						break e;
 					}
@@ -6494,8 +6536,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 			suspenseyImages: [],
 			waitingForImages: !0,
 			waitingForViewTransition: !1,
-			unsuspend: wn
-		}, Ul = null, Ju(t, a, d), h && (m = d, h = e.containerInfo, h = (h.nodeType === 9 ? h : h.ownerDocument).__reactViewTransition, h != null && (m.count++, m.waitingForViewTransition = !0, m = nh.bind(m), h.finished.then(m, m))), m = (a & 62914560) === a ? hd - Ye() : (a & 4194048) === a ? gd - Ye() : 0, m = eh(d, m), m !== null) ? (Sd = a, e.cancelPendingCommit = m(nf.bind(null, e, t, a, n, r, i, o, s, c, l, u, d, null, f, p)), Rd(e, a, o, !l)) : nf(e, t, a, n, r, i, o, s, c, l, u, d);
+			unsuspend: Sn
+		}, Ul = null, Ju(t, a, d), h && (m = d, h = e.containerInfo, h = (h.nodeType === 9 ? h : h.ownerDocument).__reactViewTransition, h != null && (m.count++, m.waitingForViewTransition = !0, m = nh.bind(m), h.finished.then(m, m))), m = (a & 62914560) === a ? hd - Ke() : (a & 4194048) === a ? gd - Ke() : 0, m = eh(d, m), m !== null) ? (Sd = a, e.cancelPendingCommit = m(nf.bind(null, e, t, a, n, r, i, o, s, c, l, u, d, null, f, p)), Rd(e, a, o, !l)) : nf(e, t, a, n, r, i, o, s, c, l, u, d);
 	}
 	function Ld(e) {
 		for (var t = e;;) {
@@ -6504,7 +6546,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				var i = n[r], a = i.getSnapshot;
 				i = i.value;
 				try {
-					if (!qr(a(), i)) return !1;
+					if (!Gr(a(), i)) return !1;
 				} catch {
 					return !1;
 				}
@@ -6522,12 +6564,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 		return !0;
 	}
 	function Rd(e, t, n, r) {
-		t = gt(e, t), t &= ~ld, t &= ~cd, e.suspendedLanes |= t, e.pingedLanes &= ~t, r && (e.warmLanes |= t), r = e.expirationTimes;
+		t = pt(e, t), t &= ~ld, t &= ~cd, e.suspendedLanes |= t, e.pingedLanes &= ~t, r && (e.warmLanes |= t), r = e.expirationTimes;
 		for (var i = t; 0 < i;) {
-			var a = 31 - st(i), o = 1 << a;
+			var a = 31 - it(i), o = 1 << a;
 			r[a] = -1, i &= ~o;
 		}
-		n !== 0 && xt(e, n, t);
+		n !== 0 && yt(e, n, t);
 	}
 	function zd() {
 		return W & 6 ? !0 : (Df(0, !1), !1);
@@ -6535,32 +6577,32 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function Bd() {
 		if (K !== null) {
 			if (J === 0) var e = K.return;
-			else e = K, Sa = xa = null, cs(e), lo = null, uo = 0, e = K;
+			else e = K, ba = ya = null, ss(e), co = null, lo = 0, e = K;
 			for (; e !== null;) Cl(e.alternate, e), e = e.return;
 			K = null;
 		}
 	}
 	function Vd(e, t) {
 		var n = e.timeoutHandle;
-		return n !== -1 && (e.timeoutHandle = -1, _p(n)), n = e.cancelPendingCommit, n !== null && (e.cancelPendingCommit = null, n()), Sd = 0, Bd(), G = e, K = n = Bi(e.current, null), q = t, J = 0, nd = null, rd = !1, id = ht(e, t), ad = !1, dd = ud = ld = cd = sd = Y = 0, pd = fd = null, md = !1, od = gt(e, t), Ai(), n;
+		return n !== -1 && (e.timeoutHandle = -1, _p(n)), n = e.cancelPendingCommit, n !== null && (e.cancelPendingCommit = null, n()), Sd = 0, Bd(), G = e, K = n = Ri(e.current, null), q = t, J = 0, nd = null, rd = !1, id = ft(e, t), ad = !1, dd = ud = ld = cd = sd = Y = 0, pd = fd = null, md = !1, od = pt(e, t), Oi(), n;
 	}
 	function Hd(e, t) {
-		L = null, T.H = _c, t === $a || t === to ? (t = so(), J = 3) : t === eo ? (t = so(), J = 4) : J = t === Fc ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, nd = t, K === null && (Y = 1, kc(e, Ji(t, e.current)));
+		R = null, O.H = _c, t === Qa || t === eo ? (t = oo(), J = 3) : t === $a ? (t = oo(), J = 4) : J = t === Fc ? 8 : typeof t == "object" && t && typeof t.then == "function" ? 6 : 1, nd = t, K === null && (Y = 1, kc(e, Ki(t, e.current)));
 	}
 	function Ud() {
-		var e = Fo.current;
-		return e === null ? !0 : (q & 4194048) === q ? Io === null : (q & 62914560) === q || q & 536870912 ? e === Io : !1;
+		var e = Po.current;
+		return e === null ? !0 : (q & 4194048) === q ? Fo === null : (q & 62914560) === q || q & 536870912 ? e === Fo : !1;
 	}
 	function Wd() {
-		var e = T.H;
-		return T.H = _c, e === null ? _c : e;
+		var e = O.H;
+		return O.H = _c, e === null ? _c : e;
 	}
 	function Gd() {
-		var e = T.A;
-		return T.A = ed, e;
+		var e = O.A;
+		return O.A = ed, e;
 	}
 	function Kd() {
-		Y = 4, rd || (q & 4194048) !== q && Fo.current !== null || (id = !0), !(sd & 0x7ffffff) && !(cd & 0x7ffffff) || G === null || Rd(G, q, ud, !1);
+		Y = 4, rd || (q & 4194048) !== q && Po.current !== null || (id = !0), !(sd & 0x7ffffff) && !(cd & 0x7ffffff) || G === null || Rd(G, q, ud, !1);
 	}
 	function qd(e, t, n) {
 		var r = W;
@@ -6580,7 +6622,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						case 2:
 						case 9:
 						case 6:
-							Fo.current === null && (t = !0);
+							Po.current === null && (t = !0);
 							var l = J;
 							if (J = 0, nd = null, $d(e, s, c, l), n && id) {
 								o = 0;
@@ -6596,7 +6638,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				Hd(e, t);
 			}
 		while (1);
-		return t && e.shellSuspendCounter++, Sa = xa = null, W = r, T.H = i, T.A = a, K === null && (G = null, q = 0, Ai()), o;
+		return t && e.shellSuspendCounter++, ba = ya = null, W = r, O.H = i, O.A = a, K === null && (G = null, q = 0, Oi()), o;
 	}
 	function Jd() {
 		for (; K !== null;) Zd(K);
@@ -6605,7 +6647,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		var n = W;
 		W |= 2;
 		var r = Wd(), a = Gd();
-		G !== e || q !== t ? (vd = null, _d = Ye() + 500, Vd(e, t)) : id = ht(e, t);
+		G !== e || q !== t ? (vd = null, _d = Ke() + 500, Vd(e, t)) : id = ft(e, t);
 		e: do
 			try {
 				if (J !== 0 && K !== null) {
@@ -6617,7 +6659,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 							break;
 						case 2:
 						case 9:
-							if (ro(o)) {
+							if (no(o)) {
 								J = 0, nd = null, Qd(t);
 								break;
 							}
@@ -6632,7 +6674,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 							J = 5;
 							break e;
 						case 7:
-							ro(o) ? (J = 0, nd = null, Qd(t)) : (J = 0, nd = null, $d(e, t, o, 7));
+							no(o) ? (J = 0, nd = null, Qd(t)) : (J = 0, nd = null, $d(e, t, o, 7));
 							break;
 						case 5:
 							var s = null;
@@ -6669,10 +6711,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 				Hd(e, t);
 			}
 		while (1);
-		return Sa = xa = null, T.H = r, T.A = a, W = n, K === null ? (G = null, q = 0, Ai(), Y) : 0;
+		return ba = ya = null, O.H = r, O.A = a, W = n, K === null ? (G = null, q = 0, Oi(), Y) : 0;
 	}
 	function Xd() {
-		for (; K !== null && !qe();) Zd(K);
+		for (; K !== null && !We();) Zd(K);
 	}
 	function Zd(e) {
 		var t = hl(e.alternate, e, od);
@@ -6689,27 +6731,27 @@ var v = class extends foundry.abstract.TypeDataModel {
 				t = Yc(n, t, t.pendingProps, t.type.render, t.ref, q);
 				break;
 			case 5:
-				cs(t);
+				ss(t);
 				var r = t;
-				r === la && (F ? (ha(r), r.tag === 5 && r.stateNode != null && (P = r.stateNode)) : (ha(r), F = !0));
-			default: Cl(n, t), t = K = Vi(t, od), t = hl(n, t, od);
+				r === sa && (L ? (pa(r), r.tag === 5 && r.stateNode != null && (I = r.stateNode)) : (pa(r), L = !0));
+			default: Cl(n, t), t = K = zi(t, od), t = hl(n, t, od);
 		}
 		e.memoizedProps = e.pendingProps, t === null ? ef(e) : K = t;
 	}
 	function $d(e, t, n, r) {
-		Sa = xa = null, cs(t), lo = null, uo = 0;
+		ba = ya = null, ss(t), co = null, lo = 0;
 		var i = t.return;
 		try {
 			if (Pc(e, i, t, n, q)) {
-				Y = 1, kc(e, Ji(n, e.current)), K = null;
+				Y = 1, kc(e, Ki(n, e.current)), K = null;
 				return;
 			}
 		} catch (t) {
 			if (i !== null) throw K = i, t;
-			Y = 1, kc(e, Ji(n, e.current)), K = null;
+			Y = 1, kc(e, Ki(n, e.current)), K = null;
 			return;
 		}
-		t.flags & 32768 ? (F || r === 1 ? e = !0 : id || q & 536870912 ? e = !1 : (rd = e = !0, (r === 2 || r === 9 || r === 3 || r === 6) && (r = Fo.current, r !== null && r.tag === 13 && (r.flags |= 16384))), tf(t, e)) : ef(t);
+		t.flags & 32768 ? (L || r === 1 ? e = !0 : id || q & 536870912 ? e = !1 : (rd = e = !0, (r === 2 || r === 9 || r === 3 || r === 6) && (r = Po.current, r !== null && r.tag === 13 && (r.flags |= 16384))), tf(t, e)) : ef(t);
 	}
 	function ef(e) {
 		var t = e;
@@ -6760,14 +6802,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function rf(e, t, n, r, i, a, o) {
 		var s = t.lanes | t.childLanes;
-		if (Cd = s, s |= ki, bt(e, n, s, r, i, a), Dd = null, (n & 335544064) === n ? (Od = Ba(e), r = 10262) : (Od = null, r = 10256), (t.subtreeFlags & r) !== 0 || (t.flags & r) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, yf($e, function() {
+		if (Cd = s, s |= Di, vt(e, n, s, r, i, a), Dd = null, (n & 335544064) === n ? (Od = za(e), r = 10262) : (Od = null, r = 10256), (t.subtreeFlags & r) !== 0 || (t.flags & r) !== 0 ? (e.callbackNode = null, e.callbackPriority = 0, yf(Xe, function() {
 			return ff(), null;
 		})) : (e.callbackNode = null, e.callbackPriority = 0), Hl = !1, r = !!(t.flags & 13878), t.subtreeFlags & 13878 || r) {
-			r = T.T, T.T = null, i = E.p, E.p = 2, a = W, W |= 4;
+			r = O.T, O.T = null, i = k.p, k.p = 2, a = W, W |= 4;
 			try {
 				gu(e, t, n);
 			} finally {
-				W = a, E.p = i, T.T = r;
+				W = a, k.p = i, O.T = r;
 			}
 		}
 		X = 1, Hl ? Ed = Mp(o, e.containerInfo, Od, sf, cf, of, lf, ff, af, null, null) : (sf(), cf(), lf());
@@ -6783,16 +6825,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 			X = 0;
 			var e = bd, t = xd, n = Sd, r = !!(t.flags & 13878);
 			if (t.subtreeFlags & 13878 || r) {
-				r = T.T, T.T = null;
-				var i = E.p;
-				E.p = 2;
+				r = O.T, O.T = null;
+				var i = k.p;
+				k.p = 2;
 				var a = W;
 				W |= 4;
 				try {
 					pu = mu = !1, Mu(t, e, n), n = cp;
-					var o = $r(e.containerInfo), s = n.focusedElem, c = n.selectionRange;
-					if (o !== s && s && s.ownerDocument && Qr(s.ownerDocument.documentElement, s)) {
-						if (c !== null && ei(s)) {
+					var o = Zr(e.containerInfo), s = n.focusedElem, c = n.selectionRange;
+					if (o !== s && s && s.ownerDocument && Xr(s.ownerDocument.documentElement, s)) {
+						if (c !== null && Qr(s)) {
 							var l = c.start, u = c.end;
 							if (u === void 0 && (u = l), "selectionStart" in s) s.selectionStart = l, s.selectionEnd = Math.min(u, s.value.length);
 							else {
@@ -6800,7 +6842,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 								if (f.getSelection) {
 									var p = f.getSelection(), m = s.textContent.length, h = Math.min(c.start, m), g = c.end === void 0 ? h : Math.min(c.end, m);
 									!p.extend && h > g && (o = g, g = h, h = o);
-									var _ = Zr(s, h), v = Zr(s, g);
+									var _ = Yr(s, h), v = Yr(s, g);
 									if (_ && v && (p.rangeCount !== 1 || p.anchorNode !== _.node || p.anchorOffset !== _.offset || p.focusNode !== v.node || p.focusOffset !== v.offset)) {
 										var y = d.createRange();
 										y.setStart(_.node, _.offset), p.removeAllRanges(), h > g ? (p.addRange(y), p.extend(v.node, v.offset)) : (y.setEnd(v.node, v.offset), p.addRange(y));
@@ -6820,7 +6862,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					}
 					gh = !!sp, cp = sp = null;
 				} finally {
-					W = a, E.p = i, T.T = r;
+					W = a, k.p = i, O.T = r;
 				}
 			}
 			e.current = t, X = 2;
@@ -6831,15 +6873,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 			X = 0;
 			var e = bd, t = xd, n = !!(t.flags & 8772);
 			if (t.subtreeFlags & 8772 || n) {
-				n = T.T, T.T = null;
-				var r = E.p;
-				E.p = 2;
+				n = O.T, O.T = null;
+				var r = k.p;
+				k.p = 2;
 				var i = W;
 				W |= 4;
 				try {
 					vu(e, t.alternate, t);
 				} finally {
-					W = i, E.p = r, T.T = n;
+					W = i, k.p = r, O.T = n;
 				}
 			}
 			X = 3;
@@ -6849,20 +6891,20 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (X === 4 || X === 3) {
 			X = 0;
 			var e = Ed;
-			Ed = null, Je();
+			Ed = null, Ge();
 			var t = bd, n = xd, r = Sd, i = Td, a = (r & 335544064) === r ? 10262 : 10256;
-			if ((n.subtreeFlags & a) !== 0 || (n.flags & a) !== 0 ? X = 5 : (X = 0, xd = bd = null, uf(t, t.pendingLanes)), a = t.pendingLanes, a === 0 && (yd = null), Tt(r), n = n.stateNode, at && typeof at.onCommitFiberRoot == "function") try {
-				at.onCommitFiberRoot(it, n, void 0, (n.current.flags & 128) == 128);
+			if ((n.subtreeFlags & a) !== 0 || (n.flags & a) !== 0 ? X = 5 : (X = 0, xd = bd = null, uf(t, t.pendingLanes)), a = t.pendingLanes, a === 0 && (yd = null), Ct(r), n = n.stateNode, nt && typeof nt.onCommitFiberRoot == "function") try {
+				nt.onCommitFiberRoot(tt, n, void 0, (n.current.flags & 128) == 128);
 			} catch {}
 			if (i !== null) {
-				n = T.T, a = E.p, E.p = 2, T.T = null;
+				n = O.T, a = k.p, k.p = 2, O.T = null;
 				try {
 					for (var o = t.onRecoverableError, s = 0; s < i.length; s++) {
 						var c = i[s];
 						o(c.value, { componentStack: c.stack });
 					}
 				} finally {
-					T.T = n, E.p = a;
+					O.T = n, k.p = a;
 				}
 			}
 			if (i = Dd, o = Od, Od = null, i !== null && (Dd = null, o === null && (o = []), e !== null)) for (c = 0; c < i.length; c++) n = (0, i[c])(o), n !== void 0 && e.finished.finally(n);
@@ -6870,7 +6912,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function uf(e, t) {
-		(e.pooledCacheLanes &= t) === 0 && (t = e.pooledCache, t != null && (e.pooledCache = null, La(t)));
+		(e.pooledCacheLanes &= t) === 0 && (t = e.pooledCache, t != null && (e.pooledCache = null, Ia(t)));
 	}
 	function df() {
 		return Ed !== null && (Ed.skipTransition(), Ed = null), sf(), cf(), lf(), ff();
@@ -6879,22 +6921,22 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (X !== 5) return !1;
 		var e = bd, t = Cd;
 		Cd = 0;
-		var n = Tt(Sd), r = T.T, a = E.p;
+		var n = Ct(Sd), r = O.T, a = k.p;
 		try {
-			E.p = 32 > n ? 32 : n, T.T = null, n = wd, wd = null;
+			k.p = 32 > n ? 32 : n, O.T = null, n = wd, wd = null;
 			var o = bd, s = Sd;
 			if (X = 0, xd = bd = null, Sd = 0, W & 6) throw Error(i(331));
 			var c = W;
-			if (W |= 4, Zu(o.current), Uu(o, o.current, s, n), W = c, Df(0, !1), at && typeof at.onPostCommitFiberRoot == "function") try {
-				at.onPostCommitFiberRoot(it, o);
+			if (W |= 4, Zu(o.current), Uu(o, o.current, s, n), W = c, Df(0, !1), nt && typeof nt.onPostCommitFiberRoot == "function") try {
+				nt.onPostCommitFiberRoot(tt, o);
 			} catch {}
 			return !0;
 		} finally {
-			E.p = a, T.T = r, uf(e, t);
+			k.p = a, O.T = r, uf(e, t);
 		}
 	}
 	function pf(e, t, n) {
-		t = Ji(n, t), t = jc(e.stateNode, t, 2), e = So(e, t, 2), e !== null && (yt(e, 2), Ef(e));
+		t = Ki(n, t), t = jc(e.stateNode, t, 2), e = xo(e, t, 2), e !== null && (_t(e, 2), Ef(e));
 	}
 	function Z(e, t, n) {
 		if (e.tag === 3) pf(e, e, n);
@@ -6906,7 +6948,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			if (t.tag === 1) {
 				var r = t.stateNode;
 				if (typeof t.type.getDerivedStateFromError == "function" || typeof r.componentDidCatch == "function" && (yd === null || !yd.has(r))) {
-					e = Ji(n, e), n = Mc(2), r = So(t, n, 2), r !== null && (Nc(n, r, t, e), yt(r, 2), Ef(r));
+					e = Ki(n, e), n = Mc(2), r = xo(t, n, 2), r !== null && (Nc(n, r, t, e), _t(r, 2), Ef(r));
 					break;
 				}
 			}
@@ -6924,10 +6966,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function hf(e, t, n) {
 		var r = e.pingCache;
-		r !== null && r.delete(t), e.pingedLanes |= e.suspendedLanes & n, e.warmLanes &= ~n, G === e && (q & n) === n && (Y === 4 || Y === 3 && (q & 62914560) === q && 300 > Ye() - hd ? W & 2 ? ld |= n : Vd(e, 0) : ld |= n, dd === q && (dd = 0)), Ef(e);
+		r !== null && r.delete(t), e.pingedLanes |= e.suspendedLanes & n, e.warmLanes &= ~n, G === e && (q & n) === n && (Y === 4 || Y === 3 && (q & 62914560) === q && 300 > Ke() - hd ? W & 2 ? ld |= n : Vd(e, 0) : ld |= n, dd === q && (dd = 0)), Ef(e);
 	}
 	function gf(e, t) {
-		t === 0 && (t = j()), e = Ni(e, t), e !== null && (yt(e, t), Ef(e));
+		t === 0 && (t = ht()), e = ji(e, t), e !== null && (_t(e, t), Ef(e));
 	}
 	function _f(e) {
 		var t = e.memoizedState, n = 0;
@@ -6952,7 +6994,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		r !== null && r.delete(t), gf(e, n);
 	}
 	function yf(e, t) {
-		return Ge(e, t);
+		return He(e, t);
 	}
 	var bf = null, xf = null, Sf = !1, Cf = !1, wf = !1, Tf = 0;
 	function Ef(e) {
@@ -6969,10 +7011,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 							if (i === 0) var a = 0;
 							else {
 								var o = r.suspendedLanes, s = r.pingedLanes;
-								a = (1 << 31 - st(42 | e) + 1) - 1, a &= i & ~(o & ~s), a = a & 0xc000095 ? a & 0xc000095 | 1 : a ? a | 2 : 0;
+								a = (1 << 31 - it(42 | e) + 1) - 1, a &= i & ~(o & ~s), a = a & 0xc000095 ? a & 0xc000095 | 1 : a ? a | 2 : 0;
 							}
 							a !== 0 && (n = !0, Mf(r, a));
-						} else a = q, a = mt(r, r === G ? a : 0, r.cancelPendingCommit !== null || r.timeoutHandle !== -1), !(a & 3) || ht(r, a) || (n = !0, Mf(r, a));
+						} else a = q, a = dt(r, r === G ? a : 0, r.cancelPendingCommit !== null || r.timeoutHandle !== -1), !(a & 3) || ft(r, a) || (n = !0, Mf(r, a));
 					}
 					r = r.next;
 				}
@@ -6987,7 +7029,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		Cf = Sf = !1;
 		var e = 0;
 		Tf !== 0 && hp() && (e = Tf);
-		for (var t = Ye(), n = null, r = bf; r !== null;) {
+		for (var t = Ke(), n = null, r = bf; r !== null;) {
 			var i = r.next, a = Af(r, t);
 			a === 0 ? (r.next = null, n === null ? bf = i : n.next = i, i === null && (xf = n)) : (n = r, (e !== 0 || a & 3) && (Cf = !0)), r = i;
 		}
@@ -6995,35 +7037,35 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function Af(e, t) {
 		for (var n = e.suspendedLanes, r = e.pingedLanes, i = e.expirationTimes, a = e.pendingLanes & -62914561; 0 < a;) {
-			var o = 31 - st(a), s = 1 << o, c = i[o];
-			c === -1 ? ((s & n) === 0 || (s & r) !== 0) && (i[o] = _t(s, t)) : c <= t && (e.expiredLanes |= s), a &= ~s;
+			var o = 31 - it(a), s = 1 << o, c = i[o];
+			c === -1 ? ((s & n) === 0 || (s & r) !== 0) && (i[o] = mt(s, t)) : c <= t && (e.expiredLanes |= s), a &= ~s;
 		}
-		if (t = G, n = q, n = mt(e, e === t ? n : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1), r = e.callbackNode, n === 0 || e === t && (J === 2 || J === 9) || e.cancelPendingCommit !== null) return r !== null && r !== null && Ke(r), e.callbackNode = null, e.callbackPriority = 0;
-		if (!(n & 3) || ht(e, n)) {
+		if (t = G, n = q, n = dt(e, e === t ? n : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1), r = e.callbackNode, n === 0 || e === t && (J === 2 || J === 9) || e.cancelPendingCommit !== null) return r !== null && r !== null && Ue(r), e.callbackNode = null, e.callbackPriority = 0;
+		if (!(n & 3) || ft(e, n)) {
 			if (t = n & -n, t === e.callbackPriority) return t;
-			switch (r !== null && Ke(r), Tt(n)) {
+			switch (r !== null && Ue(r), Ct(n)) {
 				case 2:
 				case 8:
-					n = Qe;
+					n = Ye;
 					break;
 				case 32:
-					n = $e;
+					n = Xe;
 					break;
 				case 268435456:
-					n = tt;
+					n = Qe;
 					break;
-				default: n = $e;
+				default: n = Xe;
 			}
-			return r = jf.bind(null, e), n = Ge(n, r), e.callbackPriority = t, e.callbackNode = n, t;
+			return r = jf.bind(null, e), n = He(n, r), e.callbackPriority = t, e.callbackNode = n, t;
 		}
-		return r !== null && r !== null && Ke(r), e.callbackPriority = 2, e.callbackNode = null, 2;
+		return r !== null && r !== null && Ue(r), e.callbackPriority = 2, e.callbackNode = null, 2;
 	}
 	function jf(e, t) {
 		if (X !== 0 && X !== 5) return e.callbackNode = null, e.callbackPriority = 0, null;
 		var n = e.callbackNode;
 		if (df() && e.callbackNode !== n) return null;
 		var r = q;
-		return r = mt(e, e === G ? r : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1), r === 0 ? null : (Fd(e, r, t), Af(e, Ye()), e.callbackNode != null && e.callbackNode === n ? jf.bind(null, e) : null);
+		return r = dt(e, e === G ? r : 0, e.cancelPendingCommit !== null || e.timeoutHandle !== -1), r === 0 ? null : (Fd(e, r, t), Af(e, Ke()), e.callbackNode != null && e.callbackNode === n ? jf.bind(null, e) : null);
 	}
 	function Mf(e, t) {
 		if (df()) return null;
@@ -7031,24 +7073,24 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function Nf() {
 		bp(function() {
-			W & 6 ? Ge(Ze, Of) : kf();
+			W & 6 ? He(Je, Of) : kf();
 		});
 	}
 	function Pf() {
 		if (Tf === 0) {
-			var e = Ua;
-			e === 0 && (e = dt, dt <<= 1, !(dt & 261888) && (dt = 256)), Tf = e;
+			var e = Ha;
+			e === 0 && (e = ct, ct <<= 1, !(ct & 261888) && (ct = 256)), Tf = e;
 		}
 		return Tf;
 	}
 	function Ff(e) {
-		return e == null || typeof e == "symbol" || typeof e == "boolean" ? null : typeof e == "function" ? e : Cn(e);
+		return e == null || typeof e == "symbol" || typeof e == "boolean" ? null : typeof e == "function" ? e : xn(e);
 	}
 	function If(e, t, n, r, i) {
 		if (t === "submit" && n && n.stateNode === i) {
-			var a = Ff((i[kt] || null).action), o = r.submitter;
-			o && (t = (t = o[kt] || null) ? Ff(t.formAction) : o.getAttribute("formAction"), t !== null && (a = t, o = null));
-			var s = new Gn("action", "action", null, r, i);
+			var a = Ff((i[P] || null).action), o = r.submitter;
+			o && (t = (t = o[P] || null) ? Ff(t.formAction) : o.getAttribute("formAction"), t !== null && (a = t, o = null));
+			var s = new Un("action", "action", null, r, i);
 			e.push({
 				event: s,
 				listeners: [{
@@ -7076,16 +7118,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 			});
 		}
 	}
-	for (var Lf = 0; Lf < bi.length; Lf++) {
-		var Rf = bi[Lf];
-		xi(Rf.toLowerCase(), "on" + (Rf[0].toUpperCase() + Rf.slice(1)));
+	for (var Lf = 0; Lf < vi.length; Lf++) {
+		var Rf = vi[Lf];
+		yi(Rf.toLowerCase(), "on" + (Rf[0].toUpperCase() + Rf.slice(1)));
 	}
-	xi(fi, "onAnimationEnd"), xi(pi, "onAnimationIteration"), xi(mi, "onAnimationStart"), xi("dblclick", "onDoubleClick"), xi("focusin", "onFocus"), xi("focusout", "onBlur"), xi(hi, "onTransitionRun"), xi(gi, "onTransitionStart"), xi(_i, "onTransitionCancel"), xi(vi, "onTransitionEnd"), qt("onMouseEnter", ["mouseout", "mouseover"]), qt("onMouseLeave", ["mouseout", "mouseover"]), qt("onPointerEnter", ["pointerout", "pointerover"]), qt("onPointerLeave", ["pointerout", "pointerover"]), Kt("onChange", "change click focusin focusout input keydown keyup selectionchange".split(" ")), Kt("onSelect", "focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" ")), Kt("onBeforeInput", [
+	yi(ui, "onAnimationEnd"), yi(di, "onAnimationIteration"), yi(fi, "onAnimationStart"), yi("dblclick", "onDoubleClick"), yi("focusin", "onFocus"), yi("focusout", "onBlur"), yi(pi, "onTransitionRun"), yi(mi, "onTransitionStart"), yi(hi, "onTransitionCancel"), yi(gi, "onTransitionEnd"), Gt("onMouseEnter", ["mouseout", "mouseover"]), Gt("onMouseLeave", ["mouseout", "mouseover"]), Gt("onPointerEnter", ["pointerout", "pointerover"]), Gt("onPointerLeave", ["pointerout", "pointerover"]), Wt("onChange", "change click focusin focusout input keydown keyup selectionchange".split(" ")), Wt("onSelect", "focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" ")), Wt("onBeforeInput", [
 		"compositionend",
 		"keypress",
 		"textInput",
 		"paste"
-	]), Kt("onCompositionEnd", "compositionend focusout keydown keypress keyup mousedown".split(" ")), Kt("onCompositionStart", "compositionstart focusout keydown keypress keyup mousedown".split(" ")), Kt("onCompositionUpdate", "compositionupdate focusout keydown keypress keyup mousedown".split(" "));
+	]), Wt("onCompositionEnd", "compositionend focusout keydown keypress keyup mousedown".split(" ")), Wt("onCompositionStart", "compositionstart focusout keydown keypress keyup mousedown".split(" ")), Wt("onCompositionUpdate", "compositionupdate focusout keydown keypress keyup mousedown".split(" "));
 	var zf = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "), Bf = new Set("beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(zf));
 	function Vf(e, t) {
 		t = !!(t & 4);
@@ -7101,7 +7143,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					try {
 						a(i);
 					} catch (e) {
-						Ei(e);
+						wi(e);
 					}
 					i.currentTarget = null, a = c;
 				}
@@ -7111,7 +7153,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					try {
 						a(i);
 					} catch (e) {
-						Ei(e);
+						wi(e);
 					}
 					i.currentTarget = null, a = c;
 				}
@@ -7119,8 +7161,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function Q(e, t) {
-		var n = t[jt];
-		n === void 0 && (n = t[jt] = /* @__PURE__ */ new Set());
+		var n = t[kt];
+		n === void 0 && (n = t[kt] = /* @__PURE__ */ new Set());
 		var r = e + "__bubble";
 		n.has(r) || (Gf(t, e, 2, !1), n.add(r));
 	}
@@ -7131,7 +7173,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	var Uf = "_reactListening" + Math.random().toString(36).slice(2);
 	function Wf(e) {
 		if (!e[Uf]) {
-			e[Uf] = !0, Wt.forEach(function(t) {
+			e[Uf] = !0, Ht.forEach(function(t) {
 				t !== "selectionchange" && (Bf.has(t) || Hf(t, !1, e), Hf(t, !0, e));
 			});
 			var t = e.nodeType === 9 ? e : e.ownerDocument;
@@ -7148,7 +7190,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				break;
 			default: i = yh;
 		}
-		n = i.bind(null, t, n, e), i = void 0, !Pn || t !== "touchstart" && t !== "touchmove" && t !== "wheel" || (i = !0), r ? i === void 0 ? e.addEventListener(t, n, !0) : e.addEventListener(t, n, {
+		n = i.bind(null, t, n, e), i = void 0, !Mn || t !== "touchstart" && t !== "touchmove" && t !== "wheel" || (i = !0), r ? i === void 0 ? e.addEventListener(t, n, !0) : e.addEventListener(t, n, {
 			capture: !0,
 			passive: i
 		}) : i === void 0 ? e.addEventListener(t, n, !1) : e.addEventListener(t, n, { passive: i });
@@ -7167,7 +7209,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					s = s.return;
 				}
 				for (; c !== null;) {
-					if (s = Rt(c), s === null) return;
+					if (s = It(c), s === null) return;
 					if (l = s.tag, l === 5 || l === 6 || l === 26 || l === 27) {
 						r = a = s;
 						continue e;
@@ -7177,27 +7219,27 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 			r = r.return;
 		}
-		jn(function() {
-			var r = a, i = En(n), s = [];
+		kn(function() {
+			var r = a, i = wn(n), s = [];
 			e: {
-				var c = yi.get(e);
+				var c = _i.get(e);
 				if (c !== void 0) {
-					var l = Gn, u = e;
+					var l = Un, u = e;
 					switch (e) {
-						case "keypress": if (Bn(n) === 0) break e;
+						case "keypress": if (Rn(n) === 0) break e;
 						case "keydown":
 						case "keyup":
-							l = lr;
+							l = sr;
 							break;
 						case "focusin":
-							u = "focus", l = er;
+							u = "focus", l = Qn;
 							break;
 						case "focusout":
-							u = "blur", l = er;
+							u = "blur", l = Qn;
 							break;
 						case "beforeblur":
 						case "afterblur":
-							l = er;
+							l = Qn;
 							break;
 						case "click": if (n.button === 2) break e;
 						case "auxclick":
@@ -7208,7 +7250,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						case "mouseout":
 						case "mouseover":
 						case "contextmenu":
-							l = Qn;
+							l = Xn;
 							break;
 						case "drag":
 						case "dragend":
@@ -7218,33 +7260,33 @@ var v = class extends foundry.abstract.TypeDataModel {
 						case "dragover":
 						case "dragstart":
 						case "drop":
-							l = $n;
+							l = Zn;
 							break;
 						case "touchcancel":
 						case "touchend":
 						case "touchmove":
 						case "touchstart":
-							l = fr;
+							l = ur;
 							break;
+						case ui:
+						case di:
 						case fi:
-						case pi:
-						case mi:
-							l = tr;
+							l = $n;
 							break;
-						case vi:
-							l = pr;
+						case gi:
+							l = dr;
 							break;
 						case "scroll":
 						case "scrollend":
-							l = qn;
+							l = Gn;
 							break;
 						case "wheel":
-							l = mr;
+							l = fr;
 							break;
 						case "copy":
 						case "cut":
 						case "paste":
-							l = nr;
+							l = er;
 							break;
 						case "gotpointercapture":
 						case "lostpointercapture":
@@ -7254,19 +7296,19 @@ var v = class extends foundry.abstract.TypeDataModel {
 						case "pointerout":
 						case "pointerover":
 						case "pointerup":
-							l = ur;
+							l = cr;
 							break;
 						case "submit":
-							l = dr;
+							l = lr;
 							break;
 						case "toggle":
-						case "beforetoggle": l = hr;
+						case "beforetoggle": l = pr;
 					}
 					var d = !!(t & 4), f = !d && (e === "scroll" || e === "scrollend"), p = d ? c === null ? null : c + "Capture" : c;
 					d = [];
 					for (var m = r, h; m !== null;) {
 						var g = m;
-						if (h = g.stateNode, g = g.tag, g !== 5 && g !== 26 && g !== 27 || h === null || p === null || (g = Mn(m, p), g != null && d.push(qf(m, g, h))), f) break;
+						if (h = g.stateNode, g = g.tag, g !== 5 && g !== 26 && g !== 27 || h === null || p === null || (g = An(m, p), g != null && d.push(qf(m, g, h))), f) break;
 						m = m.return;
 					}
 					0 < d.length && (c = new l(c, u, null, n, i), s.push({
@@ -7277,45 +7319,45 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 			if (!(t & 7)) {
 				e: {
-					if (l = e === "mouseover" || e === "pointerover", c = e === "mouseout" || e === "pointerout", l && n !== Tn && (u = n.relatedTarget || n.fromElement) && (Rt(u) || u[At])) break e;
-					(c || l) && (u = i.window === i ? i : (l = i.ownerDocument) ? l.defaultView || l.parentWindow : window, c ? (l = n.relatedTarget || n.toElement, c = r, l = l ? Rt(l) : null, l !== null && (f = o(l), d = l.tag, l !== f || d !== 5 && d !== 27 && d !== 6) && (l = null)) : (c = null, l = r), c !== l && (d = Qn, g = "onMouseLeave", p = "onMouseEnter", m = "mouse", (e === "pointerout" || e === "pointerover") && (d = ur, g = "onPointerLeave", p = "onPointerEnter", m = "pointer"), f = c == null ? u : Bt(c), h = l == null ? u : Bt(l), u = new d(g, m + "leave", c, n, i), u.target = f, u.relatedTarget = h, g = null, Rt(i) === r && (d = new d(p, m + "enter", l, n, i), d.target = h, d.relatedTarget = f, g = d), f = g, d = c && l ? ie(c, l, Yf) : null, c !== null && Xf(s, u, c, d, !1), l !== null && f !== null && Xf(s, f, l, d, !0)));
+					if (l = e === "mouseover" || e === "pointerover", c = e === "mouseout" || e === "pointerout", l && n !== Cn && (u = n.relatedTarget || n.fromElement) && (It(u) || u[Ot])) break e;
+					(c || l) && (u = i.window === i ? i : (l = i.ownerDocument) ? l.defaultView || l.parentWindow : window, c ? (l = n.relatedTarget || n.toElement, c = r, l = l ? It(l) : null, l !== null && (f = o(l), d = l.tag, l !== f || d !== 5 && d !== 27 && d !== 6) && (l = null)) : (c = null, l = r), c !== l && (d = Xn, g = "onMouseLeave", p = "onMouseEnter", m = "mouse", (e === "pointerout" || e === "pointerover") && (d = cr, g = "onPointerLeave", p = "onPointerEnter", m = "pointer"), f = c == null ? u : Rt(c), h = l == null ? u : Rt(l), u = new d(g, m + "leave", c, n, i), u.target = f, u.relatedTarget = h, g = null, It(i) === r && (d = new d(p, m + "enter", l, n, i), d.target = h, d.relatedTarget = f, g = d), f = g, d = c && l ? ie(c, l, Yf) : null, c !== null && Xf(s, u, c, d, !1), l !== null && f !== null && Xf(s, f, l, d, !0)));
 				}
 				e: {
-					if (c = r ? Bt(r) : window, l = c.nodeName && c.nodeName.toLowerCase(), l === "select" || l === "input" && c.type === "file") var _ = Fr;
-					else if (kr(c)) {
-						if (Ir) _ = Gr;
+					if (c = r ? Rt(r) : window, l = c.nodeName && c.nodeName.toLowerCase(), l === "select" || l === "input" && c.type === "file") var _ = Nr;
+					else if (Dr(c)) {
+						if (Pr) _ = Ur;
 						else {
-							_ = Ur;
-							var v = Hr;
+							_ = Vr;
+							var v = Br;
 						}
-					} else l = c.nodeName, !l || l.toLowerCase() !== "input" || c.type !== "checkbox" && c.type !== "radio" ? r && bn(r.elementType) && (_ = Fr) : _ = Wr;
+					} else l = c.nodeName, !l || l.toLowerCase() !== "input" || c.type !== "checkbox" && c.type !== "radio" ? r && vn(r.elementType) && (_ = Nr) : _ = Hr;
 					if (_ &&= _(e, r)) {
-						Ar(s, _, n, i);
+						Or(s, _, n, i);
 						break e;
 					}
 					v && v(e, c, r);
 				}
-				switch (v = r ? Bt(r) : window, e) {
+				switch (v = r ? Rt(r) : window, e) {
 					case "focusin":
-						(kr(v) || v.contentEditable === "true") && (ni = v, ri = r, ii = null);
+						(Dr(v) || v.contentEditable === "true") && (ei = v, ti = r, ni = null);
 						break;
 					case "focusout":
-						ii = ri = ni = null;
+						ni = ti = ei = null;
 						break;
 					case "mousedown":
-						ai = !0;
+						ri = !0;
 						break;
 					case "contextmenu":
 					case "mouseup":
 					case "dragend":
-						ai = !1, oi(s, n, i);
+						ri = !1, ii(s, n, i);
 						break;
-					case "selectionchange": if (ti) break;
+					case "selectionchange": if ($r) break;
 					case "keydown":
-					case "keyup": oi(s, n, i);
+					case "keyup": ii(s, n, i);
 				}
 				var y;
-				if (_r) e: {
+				if (hr) e: {
 					switch (e) {
 						case "compositionstart":
 							var b = "onCompositionStart";
@@ -7329,11 +7371,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 					}
 					b = void 0;
 				}
-				else Tr ? Cr(e, n) && (b = "onCompositionEnd") : e === "keydown" && n.keyCode === 229 && (b = "onCompositionStart");
-				b && (br && n.locale !== "ko" && (Tr || b !== "onCompositionStart" ? b === "onCompositionEnd" && Tr && (y = zn()) : (In = i, Ln = "value" in In ? In.value : In.textContent, Tr = !0)), v = Jf(r, b), 0 < v.length && (b = new rr(b, e, null, n, i), s.push({
+				else Cr ? xr(e, n) && (b = "onCompositionEnd") : e === "keydown" && n.keyCode === 229 && (b = "onCompositionStart");
+				b && (vr && n.locale !== "ko" && (Cr || b !== "onCompositionStart" ? b === "onCompositionEnd" && Cr && (y = Ln()) : (Pn = i, Fn = "value" in Pn ? Pn.value : Pn.textContent, Cr = !0)), v = Jf(r, b), 0 < v.length && (b = new tr(b, e, null, n, i), s.push({
 					event: b,
 					listeners: v
-				}), y ? b.data = y : (y = wr(n), y !== null && (b.data = y)))), (y = yr ? Er(e, n) : Dr(e, n)) && (b = Jf(r, "onBeforeInput"), 0 < b.length && (v = new rr("onBeforeInput", "beforeinput", null, n, i), s.push({
+				}), y ? b.data = y : (y = Sr(n), y !== null && (b.data = y)))), (y = _r ? wr(e, n) : Tr(e, n)) && (b = Jf(r, "onBeforeInput"), 0 < b.length && (v = new tr("onBeforeInput", "beforeinput", null, n, i), s.push({
 					event: v,
 					listeners: b
 				}), v.data = y)), If(s, e, r, n, i);
@@ -7351,7 +7393,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function Jf(e, t) {
 		for (var n = t + "Capture", r = []; e !== null;) {
 			var i = e, a = i.stateNode;
-			if (i = i.tag, i !== 5 && i !== 26 && i !== 27 || a === null || (i = Mn(e, n), i != null && r.unshift(qf(e, i, a)), i = Mn(e, t), i != null && r.push(qf(e, i, a))), e.tag === 3) return r;
+			if (i = i.tag, i !== 5 && i !== 26 && i !== 27 || a === null || (i = An(e, n), i != null && r.unshift(qf(e, i, a)), i = An(e, t), i != null && r.push(qf(e, i, a))), e.tag === 3) return r;
 			e = e.return;
 		}
 		return [];
@@ -7367,7 +7409,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		for (var a = t._reactName, o = []; n !== null && n !== r;) {
 			var s = n, c = s.alternate, l = s.stateNode;
 			if (s = s.tag, c !== null && c === r) break;
-			s !== 5 && s !== 26 && s !== 27 || l === null || (c = l, i ? (l = Mn(n, a), l != null && o.unshift(qf(n, l, c))) : i || (l = Mn(n, a), l != null && o.push(qf(n, l, c)))), n = n.return;
+			s !== 5 && s !== 26 && s !== 27 || l === null || (c = l, i ? (l = An(n, a), l != null && o.unshift(qf(n, l, c))) : i || (l = An(n, a), l != null && o.push(qf(n, l, c)))), n = n.return;
 		}
 		o.length !== 0 && e.push({
 			event: t,
@@ -7384,28 +7426,28 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function $(e, t, n, r, a, o) {
 		switch (n) {
 			case "children":
-				if (typeof r == "string") t === "body" || t === "textarea" && r === "" || gn(e, r);
-				else if (typeof r == "number" || typeof r == "bigint") t !== "body" && gn(e, "" + r);
+				if (typeof r == "string") t === "body" || t === "textarea" && r === "" || mn(e, r);
+				else if (typeof r == "number" || typeof r == "bigint") t !== "body" && mn(e, "" + r);
 				else return;
 				break;
 			case "className":
-				en(e, "class", r);
+				Qt(e, "class", r);
 				break;
 			case "tabIndex":
-				en(e, "tabindex", r);
+				Qt(e, "tabindex", r);
 				break;
 			case "dir":
 			case "role":
 			case "viewBox":
 			case "width":
 			case "height":
-				en(e, n, r);
+				Qt(e, n, r);
 				break;
 			case "style":
-				yn(e, r, o);
+				_n(e, r, o);
 				return;
 			case "data": if (t !== "object") {
-				en(e, "data", r);
+				Qt(e, "data", r);
 				break;
 			}
 			case "src":
@@ -7414,7 +7456,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					e.removeAttribute(n);
 					break;
 				}
-				r = Cn(r), e.setAttribute(n, r);
+				r = xn(r), e.setAttribute(n, r);
 				break;
 			case "action":
 			case "formAction":
@@ -7426,10 +7468,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 					e.removeAttribute(n);
 					break;
 				}
-				r = Cn(r), e.setAttribute(n, r);
+				r = xn(r), e.setAttribute(n, r);
 				break;
 			case "onClick":
-				r != null && (e.onclick = wn);
+				r != null && (e.onclick = Sn);
 				return;
 			case "onScroll":
 				r != null && Q("scroll", e);
@@ -7464,7 +7506,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					e.removeAttribute("xlink:href");
 					break;
 				}
-				n = Cn(r), e.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", n);
+				n = xn(r), e.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", n);
 				break;
 			case "contentEditable":
 			case "spellCheck":
@@ -7517,49 +7559,49 @@ var v = class extends foundry.abstract.TypeDataModel {
 				r == null || typeof r == "function" || typeof r == "symbol" || isNaN(r) ? e.removeAttribute(n) : e.setAttribute(n, r);
 				break;
 			case "popover":
-				Q("beforetoggle", e), Q("toggle", e), $t(e, "popover", r);
+				Q("beforetoggle", e), Q("toggle", e), Zt(e, "popover", r);
 				break;
 			case "xlinkActuate":
-				tn(e, "http://www.w3.org/1999/xlink", "xlink:actuate", r);
+				$t(e, "http://www.w3.org/1999/xlink", "xlink:actuate", r);
 				break;
 			case "xlinkArcrole":
-				tn(e, "http://www.w3.org/1999/xlink", "xlink:arcrole", r);
+				$t(e, "http://www.w3.org/1999/xlink", "xlink:arcrole", r);
 				break;
 			case "xlinkRole":
-				tn(e, "http://www.w3.org/1999/xlink", "xlink:role", r);
+				$t(e, "http://www.w3.org/1999/xlink", "xlink:role", r);
 				break;
 			case "xlinkShow":
-				tn(e, "http://www.w3.org/1999/xlink", "xlink:show", r);
+				$t(e, "http://www.w3.org/1999/xlink", "xlink:show", r);
 				break;
 			case "xlinkTitle":
-				tn(e, "http://www.w3.org/1999/xlink", "xlink:title", r);
+				$t(e, "http://www.w3.org/1999/xlink", "xlink:title", r);
 				break;
 			case "xlinkType":
-				tn(e, "http://www.w3.org/1999/xlink", "xlink:type", r);
+				$t(e, "http://www.w3.org/1999/xlink", "xlink:type", r);
 				break;
 			case "xmlBase":
-				tn(e, "http://www.w3.org/XML/1998/namespace", "xml:base", r);
+				$t(e, "http://www.w3.org/XML/1998/namespace", "xml:base", r);
 				break;
 			case "xmlLang":
-				tn(e, "http://www.w3.org/XML/1998/namespace", "xml:lang", r);
+				$t(e, "http://www.w3.org/XML/1998/namespace", "xml:lang", r);
 				break;
 			case "xmlSpace":
-				tn(e, "http://www.w3.org/XML/1998/namespace", "xml:space", r);
+				$t(e, "http://www.w3.org/XML/1998/namespace", "xml:space", r);
 				break;
 			case "is":
-				$t(e, "is", r);
+				Zt(e, "is", r);
 				break;
 			case "innerText":
 			case "textContent": return;
-			default: if (!(2 < n.length) || n[0] !== "o" && n[0] !== "O" || n[1] !== "n" && n[1] !== "N") n = xn.get(n) || n, $t(e, n, r);
+			default: if (!(2 < n.length) || n[0] !== "o" && n[0] !== "O" || n[1] !== "n" && n[1] !== "N") n = yn.get(n) || n, Zt(e, n, r);
 			else return;
 		}
-		N = !0;
+		F = !0;
 	}
 	function tp(e, t, n, r, a, o) {
 		switch (n) {
 			case "style":
-				yn(e, r, o);
+				_n(e, r, o);
 				return;
 			case "dangerouslySetInnerHTML":
 				if (r != null) {
@@ -7571,8 +7613,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				break;
 			case "children":
-				if (typeof r == "string") gn(e, r);
-				else if (typeof r == "number" || typeof r == "bigint") gn(e, "" + r);
+				if (typeof r == "string") mn(e, r);
+				else if (typeof r == "number" || typeof r == "bigint") mn(e, "" + r);
 				else return;
 				break;
 			case "onScroll":
@@ -7582,7 +7624,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				r != null && Q("scrollend", e);
 				return;
 			case "onClick":
-				r != null && (e.onclick = wn);
+				r != null && (e.onclick = Sn);
 				return;
 			case "suppressContentEditableWarning":
 			case "suppressHydrationWarning":
@@ -7591,16 +7633,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case "innerText":
 			case "textContent": return;
 			default:
-				if (!Gt.hasOwnProperty(n)) e: {
-					if (n[0] === "o" && n[1] === "n" && (a = n.endsWith("Capture"), o = n.slice(2, a ? n.length - 7 : void 0), t = e[kt] || null, t = t == null ? null : t[n], typeof t == "function" && e.removeEventListener(o, t, a), typeof r == "function")) {
+				if (!Ut.hasOwnProperty(n)) e: {
+					if (n[0] === "o" && n[1] === "n" && (a = n.endsWith("Capture"), o = n.slice(2, a ? n.length - 7 : void 0), t = e[P] || null, t = t == null ? null : t[n], typeof t == "function" && e.removeEventListener(o, t, a), typeof r == "function")) {
 						typeof t != "function" && t !== null && (n in e ? e[n] = null : e.hasAttribute(n) && e.removeAttribute(n)), e.addEventListener(o, r, a);
 						break e;
 					}
-					N = !0, n in e ? e[n] = r : !0 === r ? e.setAttribute(n, "") : $t(e, n, r);
+					F = !0, n in e ? e[n] = r : !0 === r ? e.setAttribute(n, "") : Zt(e, n, r);
 				}
 				return;
 		}
-		N = !0;
+		F = !0;
 	}
 	function np(e, t, n) {
 		switch (t) {
@@ -7662,7 +7704,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						default: $(e, t, r, d, n, null);
 					}
 				}
-				dn(e, o, c, l, u, s, a, !1);
+				ln(e, o, c, l, u, s, a, !1);
 				return;
 			case "select":
 				for (a in Q("invalid", e), r = s = o = null, n) if (n.hasOwnProperty(a) && (c = n[a], c != null)) switch (a) {
@@ -7675,7 +7717,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					case "multiple": r = c;
 					default: $(e, t, a, c, n, null);
 				}
-				t = o, n = s, e.multiple = !!r, t == null ? n != null && pn(e, !!r, n, !0) : pn(e, !!r, t, !1);
+				t = o, n = s, e.multiple = !!r, t == null ? n != null && dn(e, !!r, n, !0) : dn(e, !!r, t, !1);
 				return;
 			case "textarea":
 				for (s in Q("invalid", e), o = a = r = null, n) if (n.hasOwnProperty(s) && (c = n[s], c != null)) switch (s) {
@@ -7693,7 +7735,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						break;
 					default: $(e, t, s, c, n, null);
 				}
-				hn(e, r, a, o);
+				pn(e, r, a, o);
 				return;
 			case "option":
 				for (l in n) n.hasOwnProperty(l) && (r = n[l], r != null) && (l === "selected" ? e.selected = r && typeof r != "function" && typeof r != "symbol" : $(e, t, l, r, n, null));
@@ -7735,7 +7777,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					default: $(e, t, u, r, n, null);
 				}
 				return;
-			default: if (bn(t)) {
+			default: if (vn(t)) {
 				for (d in n) n.hasOwnProperty(d) && (r = n[d], r !== void 0 && tp(e, t, d, r, n, void 0));
 				return;
 			}
@@ -7768,22 +7810,22 @@ var v = class extends foundry.abstract.TypeDataModel {
 					var m = r[p];
 					if (f = n[p], r.hasOwnProperty(p) && (m != null || f != null)) switch (p) {
 						case "type":
-							m !== f && (N = !0), o = m;
+							m !== f && (F = !0), o = m;
 							break;
 						case "name":
-							m !== f && (N = !0), a = m;
+							m !== f && (F = !0), a = m;
 							break;
 						case "checked":
-							m !== f && (N = !0), u = m;
+							m !== f && (F = !0), u = m;
 							break;
 						case "defaultChecked":
-							m !== f && (N = !0), d = m;
+							m !== f && (F = !0), d = m;
 							break;
 						case "value":
-							m !== f && (N = !0), s = m;
+							m !== f && (F = !0), s = m;
 							break;
 						case "defaultValue":
-							m !== f && (N = !0), c = m;
+							m !== f && (F = !0), c = m;
 							break;
 						case "children":
 						case "dangerouslySetInnerHTML":
@@ -7792,7 +7834,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						default: m !== f && $(e, t, p, m, r, f);
 					}
 				}
-				un(e, s, c, l, u, d, o, a);
+				cn(e, s, c, l, u, d, o, a);
 				return;
 			case "select":
 				for (o in m = s = c = p = null, n) if (l = n[o], n.hasOwnProperty(o) && l != null) switch (o) {
@@ -7802,15 +7844,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				for (a in r) if (o = r[a], l = n[a], r.hasOwnProperty(a) && (o != null || l != null)) switch (a) {
 					case "value":
-						o !== l && (N = !0), p = o;
+						o !== l && (F = !0), p = o;
 						break;
 					case "defaultValue":
-						o !== l && (N = !0), c = o;
+						o !== l && (F = !0), c = o;
 						break;
-					case "multiple": o !== l && (N = !0), s = o;
+					case "multiple": o !== l && (F = !0), s = o;
 					default: o !== l && $(e, t, a, o, r, l);
 				}
-				t = c, n = s, r = m, p == null ? !!r != !!n && (t == null ? pn(e, !!n, n ? [] : "", !1) : pn(e, !!n, t, !0)) : pn(e, !!n, p, !1);
+				t = c, n = s, r = m, p == null ? !!r != !!n && (t == null ? dn(e, !!n, n ? [] : "", !1) : dn(e, !!n, t, !0)) : dn(e, !!n, p, !1);
 				return;
 			case "textarea":
 				for (c in m = p = null, n) if (a = n[c], n.hasOwnProperty(c) && a != null && !r.hasOwnProperty(c)) switch (c) {
@@ -7820,10 +7862,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				for (s in r) if (a = r[s], o = n[s], r.hasOwnProperty(s) && (a != null || o != null)) switch (s) {
 					case "value":
-						a !== o && (N = !0), p = a;
+						a !== o && (F = !0), p = a;
 						break;
 					case "defaultValue":
-						a !== o && (N = !0), m = a;
+						a !== o && (F = !0), m = a;
 						break;
 					case "children": break;
 					case "dangerouslySetInnerHTML":
@@ -7831,11 +7873,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 						break;
 					default: a !== o && $(e, t, s, a, r, o);
 				}
-				mn(e, p, m);
+				fn(e, p, m);
 				return;
 			case "option":
 				for (var h in n) p = n[h], n.hasOwnProperty(h) && p != null && !r.hasOwnProperty(h) && (h === "selected" ? e.selected = !1 : $(e, t, h, null, r, p));
-				for (l in r) p = r[l], m = n[l], r.hasOwnProperty(l) && p !== m && (p != null || m != null) && (l === "selected" ? (p !== m && (N = !0), e.selected = p && typeof p != "function" && typeof p != "symbol") : $(e, t, l, p, r, m));
+				for (l in r) p = r[l], m = n[l], r.hasOwnProperty(l) && p !== m && (p != null || m != null) && (l === "selected" ? (p !== m && (F = !0), e.selected = p && typeof p != "function" && typeof p != "symbol") : $(e, t, l, p, r, m));
 				return;
 			case "img":
 			case "link":
@@ -7861,7 +7903,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					default: $(e, t, u, p, r, m);
 				}
 				return;
-			default: if (bn(t)) {
+			default: if (vn(t)) {
 				for (var _ in n) p = n[_], n.hasOwnProperty(_) && p !== void 0 && !r.hasOwnProperty(_) && tp(e, t, _, void 0, r, p);
 				for (d in r) p = r[d], m = n[d], !r.hasOwnProperty(d) || p === m || p === void 0 && m === void 0 || tp(e, t, d, p, r, m);
 				return;
@@ -7920,7 +7962,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		return e === 1 && t === "foreignObject" ? 0 : e;
 	}
 	function fp(e, t, n, r) {
-		return n = lp(n).createElement(e), n[Ot] = r, n[kt] = t, np(n, e, t), Ht(n), n;
+		return n = lp(n).createElement(e), n[Dt] = r, n[P] = t, np(n, e, t), Bt(n), n;
 	}
 	function pp(e, t) {
 		return e === "textarea" || e === "noscript" || typeof t.children == "string" || typeof t.children == "number" || typeof t.children == "bigint" || typeof t.dangerouslySetInnerHTML == "object" && t.dangerouslySetInnerHTML !== null && t.dangerouslySetInnerHTML.__html != null;
@@ -7958,7 +8000,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					n = e.ownerDocument.head, _m(n);
 					for (var a = n.firstChild; a;) {
 						var o = a.nextSibling, s = a.nodeName;
-						a[Ft] || s === "SCRIPT" || s === "STYLE" || s === "LINK" && a.rel.toLowerCase() === "stylesheet" || n.removeChild(a), a = o;
+						a[Nt] || s === "SCRIPT" || s === "STYLE" || s === "LINK" && a.rel.toLowerCase() === "stylesheet" || n.removeChild(a), a = o;
 					}
 				} else n === "body" && _m(e.ownerDocument.body);
 			}
@@ -8289,7 +8331,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		return s = r && a && o & Node.DOCUMENT_POSITION_FOLLOWING && s & Node.DOCUMENT_POSITION_PRECEDING, t = r && t === e || a && i === e || c || s ? Node.DOCUMENT_POSITION_CONTAINED_BY : !r && t === e || !a && i === e ? Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC : o, t & Node.DOCUMENT_POSITION_DISCONNECTED || t & Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC || Xp(t, this._fragmentFiber, n[0], n[n.length - 1], e) ? t : Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC;
 	};
 	function Xp(e, t, n, r, i) {
-		var a = Rt(i);
+		var a = It(i);
 		if (e & Node.DOCUMENT_POSITION_CONTAINED_BY) {
 			if (n = !!a) e: {
 				for (; a !== null;) {
@@ -8317,7 +8359,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			}
 			return a;
 		}
-		return e & Node.DOCUMENT_POSITION_PRECEDING ? ((t = !!a) && !(t = a === n) && (t = ie(n, a, x), t === null ? t = !1 : (f(t, !0, ee, a, n), a = v, v = null, t = a !== null)), t) : e & Node.DOCUMENT_POSITION_FOLLOWING ? ((t = !!a) && !(t = a === r) && (t = ie(r, a, x), t === null ? t = !1 : (f(t, !0, ne, a, r), a = v, y = v = null, t = a !== null)), t) : !1;
+		return e & Node.DOCUMENT_POSITION_PRECEDING ? ((t = !!a) && !(t = a === n) && (t = ie(n, a, re), t === null ? t = !1 : (f(t, !0, b, a, n), a = v, v = null, t = a !== null)), t) : e & Node.DOCUMENT_POSITION_FOLLOWING ? ((t = !!a) && !(t = a === r) && (t = ie(r, a, re), t === null ? t = !1 : (f(t, !0, te, a, r), a = v, y = v = null, t = a !== null)), t) : !1;
 	}
 	function Zp(e, t) {
 		var n = e.ownerDocument.createRange();
@@ -8386,7 +8428,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				case "HTML":
 				case "HEAD":
 				case "BODY":
-					nm(n), Lt(n);
+					nm(n), Ft(n);
 					continue;
 				case "SCRIPT":
 				case "STYLE": continue;
@@ -8405,7 +8447,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					var a = i.name == null ? null : "" + i.name;
 					if (i.type === "hidden" && e.getAttribute("name") === a) return e;
 				} else return e;
-			} else if (!e[Ft]) switch (t) {
+			} else if (!e[Nt]) switch (t) {
 				case "meta":
 					if (!e.hasAttribute("itemprop")) break;
 					return e;
@@ -8529,11 +8571,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 			var i = n[r];
 			n.hasOwnProperty(r) && i != null && $(e, t, r, null, rp, i);
 		}
-		n.dangerouslySetInnerHTML != null && (e.textContent = ""), e.onclick === wn && (e.onclick = null), Lt(e);
+		n.dangerouslySetInnerHTML != null && (e.textContent = ""), e.onclick === Sn && (e.onclick = null), Ft(e);
 	}
 	function _m(e) {
 		for (var t = e.attributes; t.length;) e.removeAttributeNode(t[0]);
-		Lt(e);
+		Ft(e);
 	}
 	var vm = /* @__PURE__ */ new Map(), ym = /* @__PURE__ */ new Set();
 	function bm(e) {
@@ -8543,8 +8585,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		return e.nodeType === 9 ? e : e.ownerDocument;
 	}
-	var xm = E.d;
-	E.d = {
+	var xm = k.d;
+	k.d = {
 		f: Sm,
 		r: Cm,
 		D: Em,
@@ -8560,19 +8602,19 @@ var v = class extends foundry.abstract.TypeDataModel {
 		return e || t;
 	}
 	function Cm(e) {
-		var t = zt(e);
+		var t = Lt(e);
 		t !== null && t.tag === 5 && t.type === "form" ? ac(t) : xm.r(e);
 	}
 	var wm = typeof document > "u" ? null : document;
 	function Tm(e, t, n) {
 		var r = wm;
 		if (r && typeof t == "string" && t) {
-			var i = ln(t);
+			var i = sn(t);
 			i = "link[rel=\"" + e + "\"][href=\"" + i + "\"]", typeof n == "string" && (i += "[crossorigin=\"" + n + "\"]"), ym.has(i) || (ym.add(i), e = {
 				rel: e,
 				crossOrigin: n,
 				href: t
-			}, r.querySelector(i) === null && (t = r.createElement("link"), np(t, "link", e), Ht(t), r.head.appendChild(t)));
+			}, r.querySelector(i) === null && (t = r.createElement("link"), np(t, "link", e), Bt(t), r.head.appendChild(t)));
 		}
 	}
 	function Em(e) {
@@ -8585,8 +8627,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 		xm.L(e, t, n);
 		var r = wm;
 		if (r && e && t) {
-			var i = "link[rel=\"preload\"][as=\"" + ln(t) + "\"]";
-			t === "image" && n && n.imageSrcSet ? (i += "[imagesrcset=\"" + ln(n.imageSrcSet) + "\"]", typeof n.imageSizes == "string" && (i += "[imagesizes=\"" + ln(n.imageSizes) + "\"]")) : i += "[href=\"" + ln(e) + "\"]";
+			var i = "link[rel=\"preload\"][as=\"" + sn(t) + "\"]";
+			t === "image" && n && n.imageSrcSet ? (i += "[imagesrcset=\"" + sn(n.imageSrcSet) + "\"]", typeof n.imageSizes == "string" && (i += "[imagesizes=\"" + sn(n.imageSizes) + "\"]")) : i += "[href=\"" + sn(e) + "\"]";
 			var a = i;
 			switch (t) {
 				case "style":
@@ -8600,9 +8642,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 				as: t
 			}, n), vm.set(a, e), r.querySelector(i) !== null || t === "style" && r.querySelector(Fm(a)) || t === "script" && r.querySelector(zm(a))))) {
 				var o = r.createElement("link");
-				np(o, "link", e), t === "style" && (o[It] = !0, o.onload = o.onerror = function() {
-					Ut(o);
-				}), Ht(o), r.head.appendChild(o);
+				np(o, "link", e), t === "style" && (o[Pt] = !0, o.onload = o.onerror = function() {
+					Vt(o);
+				}), Bt(o), r.head.appendChild(o);
 			}
 		}
 	}
@@ -8610,7 +8652,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		xm.m(e, t);
 		var n = wm;
 		if (n && e) {
-			var r = t && typeof t.as == "string" ? t.as : "script", i = "link[rel=\"modulepreload\"][as=\"" + ln(r) + "\"][href=\"" + ln(e) + "\"]", a = i;
+			var r = t && typeof t.as == "string" ? t.as : "script", i = "link[rel=\"modulepreload\"][as=\"" + sn(r) + "\"][href=\"" + sn(e) + "\"]", a = i;
 			switch (r) {
 				case "audioworklet":
 				case "paintworklet":
@@ -8631,7 +8673,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					case "worker":
 					case "script": if (n.querySelector(zm(a))) return;
 				}
-				r = n.createElement("link"), np(r, "link", e), Ht(r), n.head.appendChild(r);
+				r = n.createElement("link"), np(r, "link", e), Bt(r), n.head.appendChild(r);
 			}
 		}
 	}
@@ -8639,7 +8681,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		xm.S(e, t, n);
 		var r = wm;
 		if (r && e) {
-			var i = Vt(r).hoistableStyles, a = Pm(e);
+			var i = zt(r).hoistableStyles, a = Pm(e);
 			t ||= "default";
 			var o = i.get(a);
 			if (!o) {
@@ -8655,7 +8697,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						"data-precedence": t
 					}, n), (n = vm.get(a)) && Hm(e, n);
 					var c = o = r.createElement("link");
-					Ht(c), np(c, "link", e), c._p = new Promise(function(e, t) {
+					Bt(c), np(c, "link", e), c._p = new Promise(function(e, t) {
 						c.onload = e, c.onerror = t;
 					}), c.addEventListener("load", function() {
 						s.loading |= 1;
@@ -8676,11 +8718,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 		xm.X(e, t);
 		var n = wm;
 		if (n && e) {
-			var r = Vt(n).hoistableScripts, i = Rm(e), a = r.get(i);
+			var r = zt(n).hoistableScripts, i = Rm(e), a = r.get(i);
 			a || (a = n.querySelector(zm(i)), a || (e = S({
 				src: e,
 				async: !0
-			}, t), (t = vm.get(i)) && Um(e, t), a = n.createElement("script"), Ht(a), np(a, "link", e), n.head.appendChild(a)), a = {
+			}, t), (t = vm.get(i)) && Um(e, t), a = n.createElement("script"), Bt(a), np(a, "link", e), n.head.appendChild(a)), a = {
 				type: "script",
 				instance: a,
 				count: 1,
@@ -8692,12 +8734,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 		xm.M(e, t);
 		var n = wm;
 		if (n && e) {
-			var r = Vt(n).hoistableScripts, i = Rm(e), a = r.get(i);
+			var r = zt(n).hoistableScripts, i = Rm(e), a = r.get(i);
 			a || (a = n.querySelector(zm(i)), a || (e = S({
 				src: e,
 				async: !0,
 				type: "module"
-			}, t), (t = vm.get(i)) && Um(e, t), a = n.createElement("script"), Ht(a), np(a, "link", e), n.head.appendChild(a)), a = {
+			}, t), (t = vm.get(i)) && Um(e, t), a = n.createElement("script"), Bt(a), np(a, "link", e), n.head.appendChild(a)), a = {
 				type: "script",
 				instance: a,
 				count: 1,
@@ -8706,12 +8748,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function Nm(e, t, n, r) {
-		var a = (a = je.current) ? bm(a) : null;
+		var a = (a = Oe.current) ? bm(a) : null;
 		if (!a) throw Error(i(446));
 		switch (e) {
 			case "meta":
 			case "title": return null;
-			case "style": return typeof n.precedence == "string" && typeof n.href == "string" ? (n = Pm(n.href), t = Vt(a).hoistableStyles, r = t.get(n), r || (r = {
+			case "style": return typeof n.precedence == "string" && typeof n.href == "string" ? (n = Pm(n.href), t = zt(a).hoistableStyles, r = t.get(n), r || (r = {
 				type: "style",
 				instance: null,
 				count: 0,
@@ -8725,7 +8767,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case "link":
 				if (n.rel === "stylesheet" && typeof n.href == "string" && typeof n.precedence == "string") {
 					e = Pm(n.href);
-					var o = Vt(a).hoistableStyles, s = o.get(e);
+					var o = zt(a).hoistableStyles, s = o.get(e);
 					if (s || (a = a.ownerDocument || a, s = {
 						type: "stylesheet",
 						instance: null,
@@ -8748,7 +8790,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				if (t && r !== null) throw Error(i(529, ""));
 				return null;
-			case "script": return t = n.async, n = n.src, typeof n == "string" && t && typeof t != "function" && typeof t != "symbol" ? (n = Rm(n), t = Vt(a).hoistableScripts, r = t.get(n), r || (r = {
+			case "script": return t = n.async, n = n.src, typeof n == "string" && t && typeof t != "function" && typeof t != "symbol" ? (n = Rm(n), t = zt(a).hoistableScripts, r = t.get(n), r || (r = {
 				type: "script",
 				instance: null,
 				count: 0,
@@ -8763,7 +8805,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function Pm(e) {
-		return "href=\"" + ln(e) + "\"";
+		return "href=\"" + sn(e) + "\"";
 	}
 	function Fm(e) {
 		return "link[rel=\"stylesheet\"][" + e + "]";
@@ -8776,11 +8818,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function Lm(e, t, n, r) {
 		if (t = e.querySelector("link[rel=\"preload\"][as=\"style\"][" + t + "]")) {
-			if (!0 !== t[It]) {
+			if (!0 !== t[Pt]) {
 				r.loading = 1;
 				return;
 			}
-		} else t = e.createElement("link"), t[It] = !0, t.onload = t.onerror = Ut.bind(null, t), np(t, "link", n), Ht(t), e.head.appendChild(t);
+		} else t = e.createElement("link"), t[Pt] = !0, t.onload = t.onerror = Vt.bind(null, t), np(t, "link", n), Bt(t), e.head.appendChild(t);
 		r.preload = t, t.addEventListener("load", function() {
 			return r.loading |= 1;
 		}), t.addEventListener("error", function() {
@@ -8788,7 +8830,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		});
 	}
 	function Rm(e) {
-		return "[src=\"" + ln(e) + "\"]";
+		return "[src=\"" + sn(e) + "\"]";
 	}
 	function zm(e) {
 		return "script[async]" + e;
@@ -8796,25 +8838,25 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function Bm(e, t, n) {
 		if (t.count++, t.instance === null) switch (t.type) {
 			case "style":
-				var r = e.querySelector("style[data-href~=\"" + ln(n.href) + "\"]");
-				if (r) return t.instance = r, Ht(r), r;
+				var r = e.querySelector("style[data-href~=\"" + sn(n.href) + "\"]");
+				if (r) return t.instance = r, Bt(r), r;
 				var a = S({}, n, {
 					"data-href": n.href,
 					"data-precedence": n.precedence,
 					href: null,
 					precedence: null
 				});
-				return r = (e.ownerDocument || e).createElement("style"), Ht(r), np(r, "style", a), Vm(r, n.precedence, e), t.instance = r;
+				return r = (e.ownerDocument || e).createElement("style"), Bt(r), np(r, "style", a), Vm(r, n.precedence, e), t.instance = r;
 			case "stylesheet":
 				a = Pm(n.href);
 				var o = e.querySelector(Fm(a));
-				if (o) return t.state.loading |= 4, t.instance = o, Ht(o), o;
-				r = Im(n), (a = vm.get(a)) && Hm(r, a), o = (e.ownerDocument || e).createElement("link"), Ht(o);
+				if (o) return t.state.loading |= 4, t.instance = o, Bt(o), o;
+				r = Im(n), (a = vm.get(a)) && Hm(r, a), o = (e.ownerDocument || e).createElement("link"), Bt(o);
 				var s = o;
 				return s._p = new Promise(function(e, t) {
 					s.onload = e, s.onerror = t;
 				}), np(o, "link", r), t.state.loading |= 4, Vm(o, n.precedence, e), t.instance = o;
-			case "script": return o = Rm(n.src), (a = e.querySelector(zm(o))) ? (t.instance = a, Ht(a), a) : (r = n, (a = vm.get(o)) && (r = S({}, n), Um(r, a)), e = e.ownerDocument || e, a = e.createElement("script"), Ht(a), np(a, "link", r), e.head.appendChild(a), t.instance = a);
+			case "script": return o = Rm(n.src), (a = e.querySelector(zm(o))) ? (t.instance = a, Bt(a), a) : (r = n, (a = vm.get(o)) && (r = S({}, n), Um(r, a)), e = e.ownerDocument || e, a = e.createElement("script"), Bt(a), np(a, "link", r), e.head.appendChild(a), t.instance = a);
 			case "void": return null;
 			default: throw Error(i(443, t.type));
 		}
@@ -8844,7 +8886,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (r.has(e)) return r;
 		for (r.set(e, null), n = n.getElementsByTagName(e), i = 0; i < n.length; i++) {
 			var a = n[i];
-			if (!(a[Ft] || a[Ot] || e === "link" && a.getAttribute("rel") === "stylesheet") && a.namespaceURI !== "http://www.w3.org/2000/svg") {
+			if (!(a[Nt] || a[Dt] || e === "link" && a.getAttribute("rel") === "stylesheet") && a.namespaceURI !== "http://www.w3.org/2000/svg") {
 				var o = a.getAttribute(t) || "";
 				o = e + o;
 				var s = r.get(o);
@@ -8888,10 +8930,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 			if (n.instance === null) {
 				var i = Pm(r.href), a = t.querySelector(Fm(i));
 				if (a) {
-					t = a._p, typeof t == "object" && t && typeof t.then == "function" && (e.count++, e = nh.bind(e), t.then(e, e)), n.state.loading |= 4, n.instance = a, Ht(a);
+					t = a._p, typeof t == "object" && t && typeof t.then == "function" && (e.count++, e = nh.bind(e), t.then(e, e)), n.state.loading |= 4, n.instance = a, Bt(a);
 					return;
 				}
-				a = t.ownerDocument || t, r = Im(r), (i = vm.get(i)) && Hm(r, i), a = a.createElement("link"), Ht(a);
+				a = t.ownerDocument || t, r = Im(r), (i = vm.get(i)) && Hm(r, i), a = a.createElement("link"), Bt(a);
 				var o = a;
 				o._p = new Promise(function(e, t) {
 					o.onload = e, o.onerror = t;
@@ -8956,28 +8998,28 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	var sh = {
-		$$typeof: fe,
+		$$typeof: T,
 		Provider: null,
 		Consumer: null,
-		_currentValue: Ee,
-		_currentValue2: Ee,
+		_currentValue: Ce,
+		_currentValue2: Ce,
 		_threadCount: 0
 	};
 	function ch(e, t, n, r, i, a, o, s, c) {
-		this.tag = 1, this.containerInfo = e, this.pingCache = this.current = this.pendingChildren = null, this.timeoutHandle = -1, this.callbackNode = this.next = this.pendingContext = this.context = this.cancelPendingCommit = null, this.callbackPriority = 0, this.expirationTimes = vt(-1), this.entangledLanes = this.shellSuspendCounter = this.errorRecoveryDisabledLanes = this.expiredLanes = this.warmLanes = this.pingedLanes = this.suspendedLanes = this.pendingLanes = 0, this.entanglements = vt(0), this.hiddenUpdates = vt(null), this.identifierPrefix = r, this.onUncaughtError = i, this.onCaughtError = a, this.onRecoverableError = o, this.pooledCache = null, this.pooledCacheLanes = 0, this.formState = c, this.transitionTypes = null, this.incompleteTransitions = /* @__PURE__ */ new Map();
+		this.tag = 1, this.containerInfo = e, this.pingCache = this.current = this.pendingChildren = null, this.timeoutHandle = -1, this.callbackNode = this.next = this.pendingContext = this.context = this.cancelPendingCommit = null, this.callbackPriority = 0, this.expirationTimes = gt(-1), this.entangledLanes = this.shellSuspendCounter = this.errorRecoveryDisabledLanes = this.expiredLanes = this.warmLanes = this.pingedLanes = this.suspendedLanes = this.pendingLanes = 0, this.entanglements = gt(0), this.hiddenUpdates = gt(null), this.identifierPrefix = r, this.onUncaughtError = i, this.onCaughtError = a, this.onRecoverableError = o, this.pooledCache = null, this.pooledCacheLanes = 0, this.formState = c, this.transitionTypes = null, this.incompleteTransitions = /* @__PURE__ */ new Map();
 	}
 	function lh(e, t, n, r, i, a, o, s, c, l, u, d) {
-		return e = new ch(e, t, n, o, c, l, u, d, s), t = 1, !0 === a && (t |= 24), a = Ri(3, null, null, t), e.current = a, a.stateNode = e, t = Ia(), t.refCount++, e.pooledCache = t, t.refCount++, a.memoizedState = {
+		return e = new ch(e, t, n, o, c, l, u, d, s), t = 1, !0 === a && (t |= 24), a = Ii(3, null, null, t), e.current = a, a.stateNode = e, t = Fa(), t.refCount++, e.pooledCache = t, t.refCount++, a.memoizedState = {
 			element: r,
 			isDehydrated: n,
 			cache: t
-		}, yo(a), e;
+		}, vo(a), e;
 	}
 	function uh(e) {
-		return e ? (e = Ii, e) : Ii;
+		return e ? (e = Pi, e) : Pi;
 	}
 	function dh(e, t, n, r, i, a) {
-		i = uh(i), r.context === null ? r.context = i : r.pendingContext = i, r = xo(t), r.payload = { element: n }, a = a === void 0 ? null : a, a !== null && (r.callback = a), n = So(e, r, t), n !== null && (Pd(n, e, t), Co(n, e, t));
+		i = uh(i), r.context === null ? r.context = i : r.pendingContext = i, r = bo(t), r.payload = { element: n }, a = a === void 0 ? null : a, a !== null && (r.callback = a), n = xo(e, r, t), n !== null && (Pd(n, e, t), So(n, e, t));
 	}
 	function fh(e, t) {
 		if (e = e.memoizedState, e !== null && e.dehydrated !== null) {
@@ -8990,37 +9032,37 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	function mh(e) {
 		if (e.tag === 13 || e.tag === 31) {
-			var t = Ni(e, 67108864);
+			var t = ji(e, 67108864);
 			t !== null && Pd(t, e, 67108864), ph(e, 67108864);
 		}
 	}
 	function hh(e) {
 		if (e.tag === 13 || e.tag === 31) {
 			var t = jd();
-			t = wt(t);
-			var n = Ni(e, t);
+			t = St(t);
+			var n = ji(e, t);
 			n !== null && Pd(n, e, t), ph(e, t);
 		}
 	}
 	var gh = !0;
 	function _h(e, t, n, r) {
-		var i = T.T;
-		T.T = null;
-		var a = E.p;
+		var i = O.T;
+		O.T = null;
+		var a = k.p;
 		try {
-			E.p = 2, yh(e, t, n, r);
+			k.p = 2, yh(e, t, n, r);
 		} finally {
-			E.p = a, T.T = i;
+			k.p = a, O.T = i;
 		}
 	}
 	function vh(e, t, n, r) {
-		var i = T.T;
-		T.T = null;
-		var a = E.p;
+		var i = O.T;
+		O.T = null;
+		var a = k.p;
 		try {
-			E.p = 8, yh(e, t, n, r);
+			k.p = 8, yh(e, t, n, r);
 		} finally {
-			E.p = a, T.T = i;
+			k.p = a, O.T = i;
 		}
 	}
 	function yh(e, t, n, r) {
@@ -9030,23 +9072,23 @@ var v = class extends foundry.abstract.TypeDataModel {
 			else if (Ph(i, e, t, n, r)) r.stopPropagation();
 			else if (Mh(e, r), t & 4 && -1 < jh.indexOf(e)) {
 				for (; i !== null;) {
-					var a = zt(i);
+					var a = Lt(i);
 					if (a !== null) switch (a.tag) {
 						case 3:
 							if (a = a.stateNode, a.current.memoizedState.isDehydrated) {
-								var o = pt(a.pendingLanes);
+								var o = ut(a.pendingLanes);
 								if (o !== 0) {
 									var s = a;
 									for (s.pendingLanes |= 2, s.entangledLanes |= 2; o;) {
-										var c = 1 << 31 - st(o);
+										var c = 1 << 31 - it(o);
 										s.entanglements[1] |= c, o &= ~c;
 									}
-									Ef(a), !(W & 6) && (_d = Ye() + 500, Df(0, !1));
+									Ef(a), !(W & 6) && (_d = Ke() + 500, Df(0, !1));
 								}
 							}
 							break;
 						case 31:
-						case 13: s = Ni(a, 2), s !== null && Pd(s, a, 2), zd(), ph(a, 2);
+						case 13: s = ji(a, 2), s !== null && Pd(s, a, 2), zd(), ph(a, 2);
 					}
 					if (a = bh(r), a === null && Kf(e, t, r, xh, n), a === i) break;
 					i = a;
@@ -9056,11 +9098,11 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function bh(e) {
-		return e = En(e), Sh(e);
+		return e = wn(e), Sh(e);
 	}
 	var xh = null;
 	function Sh(e) {
-		if (xh = null, e = Rt(e), e !== null) {
+		if (xh = null, e = It(e), e !== null) {
 			var t = o(e);
 			if (t === null) e = null;
 			else {
@@ -9153,12 +9195,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case "mouseleave":
 			case "pointerenter":
 			case "pointerleave": return 8;
-			case "message": switch (Xe()) {
-				case Ze: return 2;
-				case Qe: return 8;
-				case $e:
-				case et: return 32;
-				case tt: return 268435456;
+			case "message": switch (qe()) {
+				case Je: return 2;
+				case Ye: return 8;
+				case Xe:
+				case Ze: return 32;
+				case Qe: return 268435456;
 				default: return 32;
 			}
 			default: return 32;
@@ -9194,7 +9236,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			eventSystemFlags: r,
 			nativeEvent: a,
 			targetContainers: [i]
-		}, t !== null && (t = zt(t), t !== null && mh(t)), e) : (e.eventSystemFlags |= r, t = e.targetContainers, i !== null && t.indexOf(i) === -1 && t.push(i), e);
+		}, t !== null && (t = Lt(t), t !== null && mh(t)), e) : (e.eventSystemFlags |= r, t = e.targetContainers, i !== null && t.indexOf(i) === -1 && t.push(i), e);
 	}
 	function Ph(e, t, n, r, i) {
 		switch (t) {
@@ -9209,20 +9251,20 @@ var v = class extends foundry.abstract.TypeDataModel {
 		return !1;
 	}
 	function Fh(e) {
-		var t = Rt(e.target);
+		var t = It(e.target);
 		if (t !== null) {
 			var n = o(t);
 			if (n !== null) {
 				if (t = n.tag, t === 13) {
 					if (t = s(n), t !== null) {
-						e.blockedOn = t, Et(e.priority, function() {
+						e.blockedOn = t, Tt(e.priority, function() {
 							hh(n);
 						});
 						return;
 					}
 				} else if (t === 31) {
 					if (t = c(n), t !== null) {
-						e.blockedOn = t, Et(e.priority, function() {
+						e.blockedOn = t, Tt(e.priority, function() {
 							hh(n);
 						});
 						return;
@@ -9242,8 +9284,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 			if (n === null) {
 				n = e.nativeEvent;
 				var r = new n.constructor(n.type, n);
-				Tn = r, n.target.dispatchEvent(r), Tn = null;
-			} else return t = zt(n), t !== null && mh(t), e.blockedOn = n, !1;
+				Cn = r, n.target.dispatchEvent(r), Cn = null;
+			} else return t = Lt(n), t !== null && mh(t), e.blockedOn = n, !1;
 			t.shift();
 		}
 		return !0;
@@ -9267,7 +9309,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					if (Sh(r || n) === null) continue;
 					break;
 				}
-				var a = zt(n);
+				var a = Lt(n);
 				a !== null && (e.splice(t, 3), t -= 3, rc(a, {
 					pending: !0,
 					data: i,
@@ -9288,12 +9330,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		for (; 0 < Ah.length && (n = Ah[0], n.blockedOn === null);) Fh(n), n.blockedOn === null && Ah.shift();
 		if (n = (e.ownerDocument || e).$$reactFormReplay, n != null) for (r = 0; r < n.length; r += 3) {
-			var i = n[r], a = n[r + 1], o = i[kt] || null;
+			var i = n[r], a = n[r + 1], o = i[P] || null;
 			if (typeof a == "function") o || Vh(n);
 			else if (o) {
 				var s = null;
 				if (a && a.hasAttribute("formAction")) {
-					if (i = a, o = a[kt] || null) s = o.formAction;
+					if (i = a, o = a[P] || null) s = o.formAction;
 					else if (Sh(i) !== null) continue;
 				} else s = o.action;
 				typeof s == "function" ? n[r + 1] = s : (n.splice(r, 3), r -= 3), Vh(n);
@@ -9344,7 +9386,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		if (e !== null) {
 			this._internalRoot = null;
 			var t = e.containerInfo;
-			dh(e.current, 2, null, e, null, null), zd(), t[At] = null;
+			dh(e.current, 2, null, e, null, null), zd(), t[Ot] = null;
 		}
 	};
 	function Gh(e) {
@@ -9352,7 +9394,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	Gh.prototype.unstable_scheduleHydration = function(e) {
 		if (e) {
-			var t = M();
+			var t = wt();
 			e = {
 				blockedOn: null,
 				target: e,
@@ -9364,7 +9406,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	};
 	var Kh = n.version;
 	if (Kh !== "19.3.1") throw Error(i(527, Kh, "19.3.1"));
-	E.findDOMNode = function(e) {
+	k.findDOMNode = function(e) {
 		var t = e._reactInternals;
 		if (t === void 0) throw typeof e.render == "function" ? Error(i(188)) : (e = Object.keys(e).join(","), Error(i(268, e)));
 		return e = u(t), e = e === null ? null : d(e), e = e === null ? null : e.stateNode, e;
@@ -9373,21 +9415,21 @@ var v = class extends foundry.abstract.TypeDataModel {
 		bundleType: 0,
 		version: "19.3.1",
 		rendererPackageName: "react-dom",
-		currentDispatcherRef: T,
+		currentDispatcherRef: O,
 		reconcilerVersion: "19.3.1"
 	};
 	if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u") {
 		var Jh = __REACT_DEVTOOLS_GLOBAL_HOOK__;
 		if (!Jh.isDisabled && Jh.supportsFiber) try {
-			it = Jh.inject(qh), at = Jh;
+			tt = Jh.inject(qh), nt = Jh;
 		} catch {}
 	}
 	e.createRoot = function(e, t) {
 		if (!a(e)) throw Error(i(299));
 		var n = !1, r = "", o = Ec, s = Dc, c = Oc;
-		return t != null && (!0 === t.unstable_strictMode && (n = !0), t.identifierPrefix !== void 0 && (r = t.identifierPrefix), t.onUncaughtError !== void 0 && (o = t.onUncaughtError), t.onCaughtError !== void 0 && (s = t.onCaughtError), t.onRecoverableError !== void 0 && (c = t.onRecoverableError)), t = lh(e, 1, !1, null, null, n, r, null, o, s, c, Uh), e[At] = t.current, Wf(e), new Wh(t);
+		return t != null && (!0 === t.unstable_strictMode && (n = !0), t.identifierPrefix !== void 0 && (r = t.identifierPrefix), t.onUncaughtError !== void 0 && (o = t.onUncaughtError), t.onCaughtError !== void 0 && (s = t.onCaughtError), t.onRecoverableError !== void 0 && (c = t.onRecoverableError)), t = lh(e, 1, !1, null, null, n, r, null, o, s, c, Uh), e[Ot] = t.current, Wf(e), new Wh(t);
 	};
-})), ie = /* @__PURE__ */ o(((e, t) => {
+})), S = /* @__PURE__ */ o(((e, t) => {
 	function n() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < "u" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE == "function") try {
 			__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(n);
@@ -9395,8 +9437,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 			console.error(e);
 		}
 	}
-	n(), t.exports = x();
-})), S = /* @__PURE__ */ c(te(), 1), ae = re(), oe = ie(), se = {
+	n(), t.exports = ie();
+})), C = /* @__PURE__ */ c(ne(), 1), ae = x(), oe = S(), se = {
 	BOOST: "boost",
 	SETBACK: "setback",
 	ABILITY: "ability",
@@ -9594,7 +9636,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			despair: "d"
 		};
 	}
-}, ue = /* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
+}, w = /* @__PURE__ */ c((/* @__PURE__ */ o(((e, t) => {
 	var n;
 	(function() {
 		var e = {}.hasOwnProperty;
@@ -9621,7 +9663,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			return r;
 		}) : window.classNames = r;
 	})();
-})))(), 1), de = {
+})))(), 1), T = {
 	baseDice: "_baseDice_yvlto_3",
 	diceRow: "_diceRow_yvlto_19",
 	diceGroup: "_diceGroup_yvlto_41",
@@ -9629,7 +9671,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	dieIcon: "_dieIcon_yvlto_99",
 	dieProficiency: "_dieProficiency_yvlto_117",
 	dieAbility: "_dieAbility_yvlto_125"
-}, fe = /* @__PURE__ */ o(((e) => {
+}, ue = /* @__PURE__ */ o(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
 	function r(e, n, r) {
 		var i = null;
@@ -9644,29 +9686,29 @@ var v = class extends foundry.abstract.TypeDataModel {
 		};
 	}
 	e.Fragment = n, e.jsx = r, e.jsxs = r;
-})), C = (/* @__PURE__ */ o(((e, t) => {
-	t.exports = fe();
+})), E = (/* @__PURE__ */ o(((e, t) => {
+	t.exports = ue();
 })))();
-function pe({ proficiencyDice: e, abilityDice: t }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: de.baseDice,
-		children: [/* @__PURE__ */ (0, C.jsx)("h3", { children: "Base Dice Pool" }), /* @__PURE__ */ (0, C.jsxs)("div", {
-			className: de.diceRow,
-			children: [/* @__PURE__ */ (0, C.jsxs)("div", {
-				className: de.diceGroup,
-				children: [/* @__PURE__ */ (0, C.jsx)("label", { children: "Proficiency Dice" }), /* @__PURE__ */ (0, C.jsx)("div", {
-					className: de.diceDisplay,
-					children: Array.from({ length: e }).map((e, t) => /* @__PURE__ */ (0, C.jsx)("div", {
-						className: (0, ue.default)(de.dieIcon, de.dieProficiency),
+function de({ proficiencyDice: e, abilityDice: t }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: T.baseDice,
+		children: [/* @__PURE__ */ (0, E.jsx)("h3", { children: "Base Dice Pool" }), /* @__PURE__ */ (0, E.jsxs)("div", {
+			className: T.diceRow,
+			children: [/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: T.diceGroup,
+				children: [/* @__PURE__ */ (0, E.jsx)("label", { children: "Proficiency Dice" }), /* @__PURE__ */ (0, E.jsx)("div", {
+					className: T.diceDisplay,
+					children: Array.from({ length: e }).map((e, t) => /* @__PURE__ */ (0, E.jsx)("div", {
+						className: (0, w.default)(T.dieIcon, T.dieProficiency),
 						children: "l"
 					}, `prof-${t}`))
 				})]
-			}), /* @__PURE__ */ (0, C.jsxs)("div", {
-				className: de.diceGroup,
-				children: [/* @__PURE__ */ (0, C.jsx)("label", { children: "Ability Dice" }), /* @__PURE__ */ (0, C.jsx)("div", {
-					className: de.diceDisplay,
-					children: Array.from({ length: t }).map((e, t) => /* @__PURE__ */ (0, C.jsx)("div", {
-						className: (0, ue.default)(de.dieIcon, de.dieAbility),
+			}), /* @__PURE__ */ (0, E.jsxs)("div", {
+				className: T.diceGroup,
+				children: [/* @__PURE__ */ (0, E.jsx)("label", { children: "Ability Dice" }), /* @__PURE__ */ (0, E.jsx)("div", {
+					className: T.diceDisplay,
+					children: Array.from({ length: t }).map((e, t) => /* @__PURE__ */ (0, E.jsx)("div", {
+						className: (0, w.default)(T.dieIcon, T.dieAbility),
 						children: "k"
 					}, `abil-${t}`))
 				})]
@@ -9674,7 +9716,7 @@ function pe({ proficiencyDice: e, abilityDice: t }) {
 		})]
 	});
 }
-var me = {
+var fe = {
 	additionalDice: "_additionalDice_e5rvy_2",
 	diceModifier: "_diceModifier_e5rvy_9",
 	diceInputGroup: "_diceInputGroup_e5rvy_28",
@@ -9684,7 +9726,7 @@ var me = {
 	setback: "_setback_e5rvy_51",
 	difficulty: "_difficulty_e5rvy_54",
 	challenge: "_challenge_e5rvy_57"
-}, he = {
+}, pe = {
 	button: "_button_956bb_10",
 	sm: "_sm_956bb_52",
 	md: "_md_956bb_58",
@@ -9695,37 +9737,37 @@ var me = {
 	ghost: "_ghost_956bb_124"
 };
 // src/elements/Button/Button.tsx
-function w({ variant: e = "secondary", size: t = "md", square: n = !1, className: r, children: i, ...a }) {
-	return /* @__PURE__ */ (0, C.jsx)("button", {
+function D({ variant: e = "secondary", size: t = "md", square: n = !1, className: r, children: i, ...a }) {
+	return /* @__PURE__ */ (0, E.jsx)("button", {
 		...a,
 		type: "button",
-		className: (0, ue.default)(he.button, he[e], he[t], { [he.square]: n }, r),
+		className: (0, w.default)(pe.button, pe[e], pe[t], { [pe.square]: n }, r),
 		children: i
 	});
 }
 // src/components/dice/AdditionalDiceModifier.tsx
-function ge({ label: e, diceType: t, value: n, displayValue: r, onIncrement: i, onDecrement: a }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: me.diceModifier,
+function me({ label: e, diceType: t, value: n, displayValue: r, onIncrement: i, onDecrement: a }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: fe.diceModifier,
 		children: [
-			/* @__PURE__ */ (0, C.jsx)("label", { children: e }),
-			/* @__PURE__ */ (0, C.jsxs)("div", {
-				className: me.diceInputGroup,
+			/* @__PURE__ */ (0, E.jsx)("label", { children: e }),
+			/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: fe.diceInputGroup,
 				children: [
-					/* @__PURE__ */ (0, C.jsx)(w, {
+					/* @__PURE__ */ (0, E.jsx)(D, {
 						square: !0,
 						size: "sm",
 						onClick: () => a(t),
 						children: "−"
 					}),
-					/* @__PURE__ */ (0, C.jsx)("input", {
+					/* @__PURE__ */ (0, E.jsx)("input", {
 						type: "number",
-						className: me.diceInput,
+						className: fe.diceInput,
 						value: n,
 						min: "0",
 						readOnly: !0
 					}),
-					/* @__PURE__ */ (0, C.jsx)(w, {
+					/* @__PURE__ */ (0, E.jsx)(D, {
 						square: !0,
 						size: "sm",
 						onClick: () => i(t),
@@ -9733,14 +9775,14 @@ function ge({ label: e, diceType: t, value: n, displayValue: r, onIncrement: i, 
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, C.jsx)("span", {
-				className: (0, ue.default)(me.diceInfo, me[t]),
+			/* @__PURE__ */ (0, E.jsx)("span", {
+				className: (0, w.default)(fe.diceInfo, fe[t]),
 				children: r
 			})
 		]
 	});
 }
-var _e = {
+var he = {
 	diceRollerDialog: "_diceRollerDialog_1g848_3",
 	diceRow: "_diceRow_1g848_61",
 	diceConfiguration: "_diceConfiguration_1g848_83",
@@ -9764,8 +9806,8 @@ var _e = {
 	despair: "_despair_1g848_351"
 };
 // src/components/dice/DiceRollerDialog.tsx
-function ve({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
-	let [i, a] = (0, S.useState)({
+function ge({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
+	let [i, a] = (0, C.useState)({
 		boost: 0,
 		setback: 0,
 		difficulty: 0,
@@ -9782,30 +9824,30 @@ function ve({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
 		}));
 	}, c = () => {
 		r && r({ additionalDice: i });
-	}, l = (0, S.useMemo)(() => " j ".repeat(i.boost), [i.boost]), u = (0, S.useMemo)(() => " j ".repeat(i.setback), [i.setback]), d = (0, S.useMemo)(() => " k ".repeat(i.challenge), [i.challenge]), f = (0, S.useMemo)(() => " l ".repeat(i.difficulty), [i.difficulty]);
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: _e.diceRollerDialog,
+	}, l = (0, C.useMemo)(() => " j ".repeat(i.boost), [i.boost]), u = (0, C.useMemo)(() => " j ".repeat(i.setback), [i.setback]), d = (0, C.useMemo)(() => " k ".repeat(i.challenge), [i.challenge]), f = (0, C.useMemo)(() => " l ".repeat(i.difficulty), [i.difficulty]);
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: he.diceRollerDialog,
 		children: [
-			/* @__PURE__ */ (0, C.jsx)("h2", { children: e }),
-			/* @__PURE__ */ (0, C.jsxs)("div", {
-				className: _e.diceConfiguration,
-				children: [/* @__PURE__ */ (0, C.jsx)(pe, {
+			/* @__PURE__ */ (0, E.jsx)("h2", { children: e }),
+			/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: he.diceConfiguration,
+				children: [/* @__PURE__ */ (0, E.jsx)(de, {
 					proficiencyDice: t,
 					abilityDice: n
-				}), /* @__PURE__ */ (0, C.jsxs)("div", {
-					className: _e.additionalDice,
+				}), /* @__PURE__ */ (0, E.jsxs)("div", {
+					className: he.additionalDice,
 					children: [
-						/* @__PURE__ */ (0, C.jsx)("h3", { children: "Additional Dice" }),
-						/* @__PURE__ */ (0, C.jsxs)("div", {
-							className: _e.diceRow,
-							children: [/* @__PURE__ */ (0, C.jsx)(ge, {
+						/* @__PURE__ */ (0, E.jsx)("h3", { children: "Additional Dice" }),
+						/* @__PURE__ */ (0, E.jsxs)("div", {
+							className: he.diceRow,
+							children: [/* @__PURE__ */ (0, E.jsx)(me, {
 								label: "Boost Dice",
 								diceType: "boost",
 								value: i.boost,
 								displayValue: l,
 								onIncrement: o,
 								onDecrement: s
-							}), /* @__PURE__ */ (0, C.jsx)(ge, {
+							}), /* @__PURE__ */ (0, E.jsx)(me, {
 								label: "Setback Dice",
 								diceType: "setback",
 								value: i.setback,
@@ -9814,16 +9856,16 @@ function ve({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
 								onDecrement: s
 							})]
 						}),
-						/* @__PURE__ */ (0, C.jsxs)("div", {
-							className: _e.diceRow,
-							children: [/* @__PURE__ */ (0, C.jsx)(ge, {
+						/* @__PURE__ */ (0, E.jsxs)("div", {
+							className: he.diceRow,
+							children: [/* @__PURE__ */ (0, E.jsx)(me, {
 								label: "Difficulty Dice",
 								diceType: "difficulty",
 								value: i.difficulty,
 								displayValue: f,
 								onIncrement: o,
 								onDecrement: s
-							}), /* @__PURE__ */ (0, C.jsx)(ge, {
+							}), /* @__PURE__ */ (0, E.jsx)(me, {
 								label: "Challenge Dice",
 								diceType: "challenge",
 								value: i.challenge,
@@ -9835,9 +9877,9 @@ function ve({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
 					]
 				})]
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: _e.diceActions,
-				children: /* @__PURE__ */ (0, C.jsx)(w, {
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: he.diceActions,
+				children: /* @__PURE__ */ (0, E.jsx)(D, {
 					variant: "primary",
 					size: "lg",
 					onClick: c,
@@ -9848,7 +9890,7 @@ function ve({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
 	});
 }
 // src/js/dialogs/dice-roller.ts
-var ye = class extends foundry.applications.api.ApplicationV2 {
+var _e = class extends foundry.applications.api.ApplicationV2 {
 	static DEFAULT_OPTIONS = {
 		classes: ["genesys", "dice-roller-dialog"],
 		position: {
@@ -9868,7 +9910,7 @@ var ye = class extends foundry.applications.api.ApplicationV2 {
 		this.reactRoot ??= (0, oe.createRoot)(t);
 		let n = this.diceRoller;
 		(0, ae.flushSync)(() => {
-			this.reactRoot.render(S.createElement(ve, {
+			this.reactRoot.render(C.createElement(ge, {
 				skillName: n.skillName,
 				proficiencyDice: n.baseDice.proficiency,
 				abilityDice: n.baseDice.ability,
@@ -9949,8 +9991,8 @@ var ye = class extends foundry.applications.api.ApplicationV2 {
 	}
 };
 // src/components/dice/WeaponRollerDialog.tsx
-function be({ weaponName: e, skillName: t, proficiencyDice: n, abilityDice: r, damageFormula: i, brawn: a, critThreshold: o, onRoll: s }) {
-	let [c, l] = (0, S.useState)({
+function ve({ weaponName: e, skillName: t, proficiencyDice: n, abilityDice: r, damageFormula: i, brawn: a, critThreshold: o, onRoll: s }) {
+	let [c, l] = (0, C.useState)({
 		boost: 0,
 		setback: 0,
 		difficulty: 0,
@@ -9967,7 +10009,7 @@ function be({ weaponName: e, skillName: t, proficiencyDice: n, abilityDice: r, d
 		}));
 	}, f = () => {
 		s && s({ additionalDice: c });
-	}, p = (0, S.useMemo)(() => " j ".repeat(c.boost), [c.boost]), m = (0, S.useMemo)(() => " j ".repeat(c.setback), [c.setback]), h = (0, S.useMemo)(() => " k ".repeat(c.challenge), [c.challenge]), g = (0, S.useMemo)(() => " l ".repeat(c.difficulty), [c.difficulty]), _ = (0, S.useMemo)(() => {
+	}, p = (0, C.useMemo)(() => " j ".repeat(c.boost), [c.boost]), m = (0, C.useMemo)(() => " j ".repeat(c.setback), [c.setback]), h = (0, C.useMemo)(() => " k ".repeat(c.challenge), [c.challenge]), g = (0, C.useMemo)(() => " l ".repeat(c.difficulty), [c.difficulty]), _ = (0, C.useMemo)(() => {
 		let e = i.trim();
 		if (!e || e === "+") return 0;
 		if (e.startsWith("+")) {
@@ -9977,59 +10019,59 @@ function be({ weaponName: e, skillName: t, proficiencyDice: n, abilityDice: r, d
 		let t = parseInt(e);
 		return isNaN(t) ? 0 : t;
 	}, [i, a]);
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: _e.diceRollerDialog,
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: he.diceRollerDialog,
 		children: [
-			/* @__PURE__ */ (0, C.jsx)("h2", { children: e }),
-			/* @__PURE__ */ (0, C.jsxs)("div", {
-				className: _e.diceConfiguration,
+			/* @__PURE__ */ (0, E.jsx)("h2", { children: e }),
+			/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: he.diceConfiguration,
 				children: [
-					/* @__PURE__ */ (0, C.jsxs)("div", { children: [/* @__PURE__ */ (0, C.jsxs)("h4", { children: [t, " Roll"] }), /* @__PURE__ */ (0, C.jsx)(pe, {
+					/* @__PURE__ */ (0, E.jsxs)("div", { children: [/* @__PURE__ */ (0, E.jsxs)("h4", { children: [t, " Roll"] }), /* @__PURE__ */ (0, E.jsx)(de, {
 						proficiencyDice: n,
 						abilityDice: r
 					})] }),
-					/* @__PURE__ */ (0, C.jsxs)("div", {
+					/* @__PURE__ */ (0, E.jsxs)("div", {
 						style: {
 							margin: "12px 0",
 							padding: "12px",
 							background: "#3a3a3a",
 							borderRadius: "3px"
 						},
-						children: [/* @__PURE__ */ (0, C.jsxs)("div", {
+						children: [/* @__PURE__ */ (0, E.jsxs)("div", {
 							style: {
 								display: "flex",
 								justifyContent: "space-between",
 								marginBottom: "8px"
 							},
-							children: [/* @__PURE__ */ (0, C.jsx)("span", { children: "Base Damage:" }), /* @__PURE__ */ (0, C.jsx)("span", {
+							children: [/* @__PURE__ */ (0, E.jsx)("span", { children: "Base Damage:" }), /* @__PURE__ */ (0, E.jsx)("span", {
 								style: { color: "#d4af37" },
 								children: i.startsWith("+") ? `Brawn ${i} = ${_}` : _
 							})]
-						}), /* @__PURE__ */ (0, C.jsxs)("div", {
+						}), /* @__PURE__ */ (0, E.jsxs)("div", {
 							style: {
 								display: "flex",
 								justifyContent: "space-between"
 							},
-							children: [/* @__PURE__ */ (0, C.jsx)("span", { children: "Crit Threshold:" }), /* @__PURE__ */ (0, C.jsxs)("span", {
+							children: [/* @__PURE__ */ (0, E.jsx)("span", { children: "Crit Threshold:" }), /* @__PURE__ */ (0, E.jsxs)("span", {
 								style: { color: "#d4af37" },
 								children: [o, " Advantages"]
 							})]
 						})]
 					}),
-					/* @__PURE__ */ (0, C.jsxs)("div", {
-						className: _e.additionalDice,
+					/* @__PURE__ */ (0, E.jsxs)("div", {
+						className: he.additionalDice,
 						children: [
-							/* @__PURE__ */ (0, C.jsx)("h3", { children: "Additional Dice" }),
-							/* @__PURE__ */ (0, C.jsxs)("div", {
-								className: _e.diceRow,
-								children: [/* @__PURE__ */ (0, C.jsx)(ge, {
+							/* @__PURE__ */ (0, E.jsx)("h3", { children: "Additional Dice" }),
+							/* @__PURE__ */ (0, E.jsxs)("div", {
+								className: he.diceRow,
+								children: [/* @__PURE__ */ (0, E.jsx)(me, {
 									label: "Boost Dice",
 									diceType: "boost",
 									value: c.boost,
 									displayValue: p,
 									onIncrement: u,
 									onDecrement: d
-								}), /* @__PURE__ */ (0, C.jsx)(ge, {
+								}), /* @__PURE__ */ (0, E.jsx)(me, {
 									label: "Setback Dice",
 									diceType: "setback",
 									value: c.setback,
@@ -10038,16 +10080,16 @@ function be({ weaponName: e, skillName: t, proficiencyDice: n, abilityDice: r, d
 									onDecrement: d
 								})]
 							}),
-							/* @__PURE__ */ (0, C.jsxs)("div", {
-								className: _e.diceRow,
-								children: [/* @__PURE__ */ (0, C.jsx)(ge, {
+							/* @__PURE__ */ (0, E.jsxs)("div", {
+								className: he.diceRow,
+								children: [/* @__PURE__ */ (0, E.jsx)(me, {
 									label: "Difficulty Dice",
 									diceType: "difficulty",
 									value: c.difficulty,
 									displayValue: g,
 									onIncrement: u,
 									onDecrement: d
-								}), /* @__PURE__ */ (0, C.jsx)(ge, {
+								}), /* @__PURE__ */ (0, E.jsx)(me, {
 									label: "Challenge Dice",
 									diceType: "challenge",
 									value: c.challenge,
@@ -10060,9 +10102,9 @@ function be({ weaponName: e, skillName: t, proficiencyDice: n, abilityDice: r, d
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: _e.diceActions,
-				children: /* @__PURE__ */ (0, C.jsx)(w, {
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: he.diceActions,
+				children: /* @__PURE__ */ (0, E.jsx)(D, {
 					variant: "primary",
 					size: "lg",
 					onClick: f,
@@ -10073,7 +10115,7 @@ function be({ weaponName: e, skillName: t, proficiencyDice: n, abilityDice: r, d
 	});
 }
 // src/js/dialogs/weapon-roller.ts
-var xe = class extends foundry.applications.api.ApplicationV2 {
+var ye = class extends foundry.applications.api.ApplicationV2 {
 	static DEFAULT_OPTIONS = {
 		classes: ["genesys", "weapon-roller-dialog"],
 		position: {
@@ -10108,7 +10150,7 @@ var xe = class extends foundry.applications.api.ApplicationV2 {
 		this.reactRoot ??= (0, oe.createRoot)(t);
 		let n = this.diceRoller;
 		(0, ae.flushSync)(() => {
-			this.reactRoot.render(S.createElement(be, {
+			this.reactRoot.render(C.createElement(ve, {
 				weaponName: this.weaponName,
 				skillName: this.skillName,
 				proficiencyDice: n.baseDice.proficiency,
@@ -10176,10 +10218,10 @@ var xe = class extends foundry.applications.api.ApplicationV2 {
 	}
 };
 // src/components/talents/talentUtils.ts
-function Se(e, t) {
+function be(e, t) {
 	return Math.min(5, e.tier + (e.ranked ? t - 1 : 0));
 }
-function Ce(e) {
+function xe(e) {
 	let t = [
 		0,
 		0,
@@ -10191,14 +10233,14 @@ function Ce(e) {
 	if (!e || !Array.isArray(e)) return t;
 	for (let n of e) if (n) {
 		if (n.ranked) for (let e = 1; e <= n.ranks; e++) {
-			let r = Se(n, e);
+			let r = be(n, e);
 			r >= 0 && r < t.length && t[r]++;
 		}
 		else n.tier >= 1 && n.tier <= 5 && t[n.tier]++;
 	}
 	return t;
 }
-function we(e) {
+function Se(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let e = 1; e <= 5; e++) t.set(e, []);
 	for (let n of e) {
@@ -10207,7 +10249,7 @@ function we(e) {
 	}
 	return t;
 }
-function Te(e, t, n) {
+function O(e, t, n) {
 	let r = 5 * e;
 	if (n < r) return `Need ${r - n} more XP (cost: ${r} XP)`;
 	if (e >= 2) {
@@ -10217,21 +10259,21 @@ function Te(e, t, n) {
 	return null;
 }
 // src/utils/xpCalculator.ts
-function T(e) {
+function k(e) {
 	return 10 * e;
 }
-function E(e, t) {
+function Ce(e, t) {
 	return t ? 5 * e : 5 * e + 5;
 }
-function Ee(e, t, n) {
+function we(e, t, n) {
 	let r = 0;
-	for (let i = e + 1; i <= t; i++) r += E(i, n);
+	for (let i = e + 1; i <= t; i++) r += Ce(i, n);
 	return r;
 }
-function De(e) {
+function Te(e) {
 	return e.ranked ? 5 * e.tier * e.ranks : 5 * e.tier;
 }
-function Oe(e, t, n) {
+function Ee(e, t, n) {
 	let r = 0;
 	if (e) {
 		for (let [, t] of Object.entries(e)) if (typeof t == "number" && t > 2) for (let e = 3; e <= t; e++) r += 10 * e;
@@ -10240,14 +10282,14 @@ function Oe(e, t, n) {
 		for (let e of Object.values(t)) if (typeof e == "object" && e) {
 			for (let t of Object.values(e)) if (typeof t == "object" && t && "rank" in t && "career" in t) {
 				let e = t, n = e.rank || 0, i = e.career || !1;
-				for (let e = 1; e <= n; e++) r += E(e, i);
+				for (let e = 1; e <= n; e++) r += Ce(e, i);
 			}
 		}
 	}
-	if (n && Array.isArray(n)) for (let e of n) e && (r += De(e));
+	if (n && Array.isArray(n)) for (let e of n) e && (r += Te(e));
 	return r;
 }
-var D = {
+var A = {
 	talentTab: "_talentTab_1r6kl_1",
 	pyramidCounts: "_pyramidCounts_1r6kl_7",
 	countsRow: "_countsRow_1r6kl_14",
@@ -10283,72 +10325,72 @@ var D = {
 	formTextarea: "_formTextarea_1r6kl_237",
 	dialogActions: "_dialogActions_1r6kl_241",
 	dialogButton: "_dialogButton_1r6kl_249"
-}, O = {
+}, j = {
 	field: "_field_18ehf_8",
 	label: "_label_18ehf_15",
 	hint: "_hint_18ehf_28",
 	inline: "_inline_18ehf_36"
 };
 // src/elements/Field/Field.tsx
-function k({ label: e, children: t, hint: n, inline: r = !1, className: i }) {
-	let a = (0, S.useId)(), o = t.props.id ?? a, s = n ? `${o}-hint` : void 0, c = [t.props["aria-describedby"], s].filter(Boolean).join(" ") || void 0, l = (0, S.cloneElement)(t, {
+function M({ label: e, children: t, hint: n, inline: r = !1, className: i }) {
+	let a = (0, C.useId)(), o = t.props.id ?? a, s = n ? `${o}-hint` : void 0, c = [t.props["aria-describedby"], s].filter(Boolean).join(" ") || void 0, l = (0, C.cloneElement)(t, {
 		id: o,
 		"aria-describedby": c
-	}), u = /* @__PURE__ */ (0, C.jsx)("label", {
+	}), u = /* @__PURE__ */ (0, E.jsx)("label", {
 		htmlFor: o,
-		className: O.label,
+		className: j.label,
 		children: e
 	});
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: (0, ue.default)(O.field, { [O.inline]: r }, i),
-		children: [r ? /* @__PURE__ */ (0, C.jsxs)(C.Fragment, { children: [l, u] }) : /* @__PURE__ */ (0, C.jsxs)(C.Fragment, { children: [u, l] }), n && /* @__PURE__ */ (0, C.jsx)("p", {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: (0, w.default)(j.field, { [j.inline]: r }, i),
+		children: [r ? /* @__PURE__ */ (0, E.jsxs)(E.Fragment, { children: [l, u] }) : /* @__PURE__ */ (0, E.jsxs)(E.Fragment, { children: [u, l] }), n && /* @__PURE__ */ (0, E.jsx)("p", {
 			id: s,
-			className: O.hint,
+			className: j.hint,
 			children: n
 		})]
 	});
 }
 // src/components/talents/TalentEditDialog.tsx
-function ke({ talent: e, onSave: t, onCancel: n }) {
-	let [r, i] = (0, S.useState)(e), a = (e, t) => {
+function De({ talent: e, onSave: t, onCancel: n }) {
+	let [r, i] = (0, C.useState)(e), a = (e, t) => {
 		i((n) => ({
 			...n,
 			[e]: t
 		}));
 	};
-	return /* @__PURE__ */ (0, C.jsx)("div", {
-		className: D.dialogOverlay,
+	return /* @__PURE__ */ (0, E.jsx)("div", {
+		className: A.dialogOverlay,
 		onClick: n,
-		children: /* @__PURE__ */ (0, C.jsxs)("div", {
-			className: D.dialogContent,
+		children: /* @__PURE__ */ (0, E.jsxs)("div", {
+			className: A.dialogContent,
 			onClick: (e) => e.stopPropagation(),
 			children: [
-				/* @__PURE__ */ (0, C.jsx)("h2", {
-					className: D.dialogTitle,
+				/* @__PURE__ */ (0, E.jsx)("h2", {
+					className: A.dialogTitle,
 					children: "Edit Talent"
 				}),
-				/* @__PURE__ */ (0, C.jsxs)("div", {
-					className: D.formFields,
+				/* @__PURE__ */ (0, E.jsxs)("div", {
+					className: A.formFields,
 					children: [
-						/* @__PURE__ */ (0, C.jsx)(k, {
+						/* @__PURE__ */ (0, E.jsx)(M, {
 							label: "Name",
-							children: /* @__PURE__ */ (0, C.jsx)("input", {
+							children: /* @__PURE__ */ (0, E.jsx)("input", {
 								id: "talent-name",
 								type: "text",
 								value: r.name,
 								onChange: (e) => a("name", e.target.value),
-								className: D.formInput,
+								className: A.formInput,
 								placeholder: "Talent name"
 							})
 						}),
-						/* @__PURE__ */ (0, C.jsx)(k, {
+						/* @__PURE__ */ (0, E.jsx)(M, {
 							label: "Tier",
 							hint: "Tier cannot be changed after creation",
-							children: /* @__PURE__ */ (0, C.jsx)("select", {
+							children: /* @__PURE__ */ (0, E.jsx)("select", {
 								id: "talent-tier",
 								value: r.tier,
 								onChange: (e) => a("tier", parseInt(e.target.value)),
-								className: D.formInput,
+								className: A.formInput,
 								disabled: !0,
 								children: [
 									1,
@@ -10356,70 +10398,70 @@ function ke({ talent: e, onSave: t, onCancel: n }) {
 									3,
 									4,
 									5
-								].map((e) => /* @__PURE__ */ (0, C.jsxs)("option", {
+								].map((e) => /* @__PURE__ */ (0, E.jsxs)("option", {
 									value: e,
 									children: ["Tier ", e]
 								}, e))
 							})
 						}),
-						/* @__PURE__ */ (0, C.jsx)(k, {
+						/* @__PURE__ */ (0, E.jsx)(M, {
 							label: "Ranked",
 							hint: "If checked, this talent can be purchased multiple times",
 							inline: !0,
-							children: /* @__PURE__ */ (0, C.jsx)("input", {
+							children: /* @__PURE__ */ (0, E.jsx)("input", {
 								type: "checkbox",
 								checked: r.ranked,
 								onChange: (e) => a("ranked", e.target.checked)
 							})
 						}),
-						r.ranked && /* @__PURE__ */ (0, C.jsx)(k, {
+						r.ranked && /* @__PURE__ */ (0, E.jsx)(M, {
 							label: "Number of Ranks",
-							children: /* @__PURE__ */ (0, C.jsx)("input", {
+							children: /* @__PURE__ */ (0, E.jsx)("input", {
 								id: "talent-ranks",
 								type: "number",
 								min: "1",
 								max: "5",
 								value: r.ranks,
 								onChange: (e) => a("ranks", parseInt(e.target.value)),
-								className: D.formInput
+								className: A.formInput
 							})
 						}),
-						/* @__PURE__ */ (0, C.jsx)(k, {
+						/* @__PURE__ */ (0, E.jsx)(M, {
 							label: "Active (Requires Activation)",
 							inline: !0,
-							children: /* @__PURE__ */ (0, C.jsx)("input", {
+							children: /* @__PURE__ */ (0, E.jsx)("input", {
 								type: "checkbox",
 								checked: r.activation,
 								onChange: (e) => a("activation", e.target.checked)
 							})
 						}),
-						/* @__PURE__ */ (0, C.jsx)(k, {
+						/* @__PURE__ */ (0, E.jsx)(M, {
 							label: "Rules / Description",
-							children: /* @__PURE__ */ (0, C.jsx)("textarea", {
+							children: /* @__PURE__ */ (0, E.jsx)("textarea", {
 								id: "talent-rules",
 								value: r.rules,
 								onChange: (e) => a("rules", e.target.value),
-								className: D.formTextarea,
+								className: A.formTextarea,
 								placeholder: "Describe what this talent does...",
 								rows: 4
 							})
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, C.jsxs)("div", {
-					className: D.dialogActions,
-					children: [/* @__PURE__ */ (0, C.jsx)(w, {
+				/* @__PURE__ */ (0, E.jsxs)("div", {
+					className: A.dialogActions,
+					children: [/* @__PURE__ */ (0, E.jsx)(D, {
 						variant: "primary",
 						size: "lg",
 						onClick: () => {
 							r.name.trim() ? t(r) : alert("Talent name cannot be empty");
 						},
-						className: D.dialogButton,
+						className: A.dialogButton,
 						children: "Save Changes"
-					}), /* @__PURE__ */ (0, C.jsx)(w, {
+					}), /* @__PURE__ */ (0, E.jsx)(D, {
 						size: "lg",
 						onClick: n,
-						className: D.dialogButton,
+						className: A.dialogButton,
 						children: "Cancel"
 					})]
 				})
@@ -10428,34 +10470,34 @@ function ke({ talent: e, onSave: t, onCancel: n }) {
 	});
 }
 // src/components/talents/TalentItem.tsx
-function Ae({ talent: e, talentIndex: t, onUpdateField: n, onDeleteTalent: r }) {
-	let [i, a] = (0, S.useState)(!1);
-	return /* @__PURE__ */ (0, C.jsxs)(C.Fragment, { children: [/* @__PURE__ */ (0, C.jsxs)("div", {
-		className: D.talentItem,
-		children: [/* @__PURE__ */ (0, C.jsxs)("div", {
-			className: D.talentHeader,
+function Oe({ talent: e, talentIndex: t, onUpdateField: n, onDeleteTalent: r }) {
+	let [i, a] = (0, C.useState)(!1);
+	return /* @__PURE__ */ (0, E.jsxs)(E.Fragment, { children: [/* @__PURE__ */ (0, E.jsxs)("div", {
+		className: A.talentItem,
+		children: [/* @__PURE__ */ (0, E.jsxs)("div", {
+			className: A.talentHeader,
 			children: [
-				/* @__PURE__ */ (0, C.jsx)("span", {
-					className: D.talentName,
+				/* @__PURE__ */ (0, E.jsx)("span", {
+					className: A.talentName,
 					children: e.name
 				}),
-				e.ranked && /* @__PURE__ */ (0, C.jsxs)("span", {
-					className: D.talentRanked,
+				e.ranked && /* @__PURE__ */ (0, E.jsxs)("span", {
+					className: A.talentRanked,
 					children: ["Ranked x", e.ranks]
 				}),
-				e.activation && /* @__PURE__ */ (0, C.jsx)("span", {
-					className: D.talentActivation,
+				e.activation && /* @__PURE__ */ (0, E.jsx)("span", {
+					className: A.talentActivation,
 					children: "Active"
 				}),
-				/* @__PURE__ */ (0, C.jsxs)("div", {
-					className: D.talentActions,
-					children: [/* @__PURE__ */ (0, C.jsx)(w, {
+				/* @__PURE__ */ (0, E.jsxs)("div", {
+					className: A.talentActions,
+					children: [/* @__PURE__ */ (0, E.jsx)(D, {
 						square: !0,
 						size: "sm",
 						onClick: () => a(!0),
 						title: "Edit talent",
 						children: "✎"
-					}), /* @__PURE__ */ (0, C.jsx)(w, {
+					}), /* @__PURE__ */ (0, E.jsx)(D, {
 						square: !0,
 						size: "sm",
 						onClick: () => {
@@ -10466,11 +10508,11 @@ function Ae({ talent: e, talentIndex: t, onUpdateField: n, onDeleteTalent: r }) 
 					})]
 				})
 			]
-		}), e.rules && /* @__PURE__ */ (0, C.jsx)("p", {
-			className: D.talentRules,
+		}), e.rules && /* @__PURE__ */ (0, E.jsx)("p", {
+			className: A.talentRules,
 			children: e.rules
 		})]
-	}), i && /* @__PURE__ */ (0, C.jsx)(ke, {
+	}), i && /* @__PURE__ */ (0, E.jsx)(De, {
 		talent: e,
 		onSave: (e) => {
 			n({
@@ -10482,14 +10524,14 @@ function Ae({ talent: e, talentIndex: t, onUpdateField: n, onDeleteTalent: r }) 
 	})] });
 }
 // src/components/talents/TalentsList.tsx
-function je({ talents: e, availableXp: t, onUpdateField: n, startingIndex: r = 0 }) {
+function ke({ talents: e, availableXp: t, onUpdateField: n, startingIndex: r = 0 }) {
 	let i = (r) => () => {
 		let i = e[r];
 		if (!i) {
 			console.error("Cannot delete talent: talent not found at index", r);
 			return;
 		}
-		let a = De(i);
+		let a = Te(i);
 		n({
 			fieldPath: "talents",
 			value: e.filter((e, t) => t !== r)
@@ -10498,12 +10540,12 @@ function je({ talents: e, availableXp: t, onUpdateField: n, startingIndex: r = 0
 			value: t + a
 		});
 	};
-	return e.length === 0 ? /* @__PURE__ */ (0, C.jsx)("p", {
-		className: D.noTalents,
+	return e.length === 0 ? /* @__PURE__ */ (0, E.jsx)("p", {
+		className: A.noTalents,
 		children: "No talents acquired"
-	}) : /* @__PURE__ */ (0, C.jsx)("div", {
-		className: D.talentsList,
-		children: e.map((e, t) => /* @__PURE__ */ (0, C.jsx)(Ae, {
+	}) : /* @__PURE__ */ (0, E.jsx)("div", {
+		className: A.talentsList,
+		children: e.map((e, t) => /* @__PURE__ */ (0, E.jsx)(Oe, {
 			talent: e,
 			talentIndex: r + t,
 			onUpdateField: n,
@@ -10512,10 +10554,10 @@ function je({ talents: e, availableXp: t, onUpdateField: n, startingIndex: r = 0
 	});
 }
 // src/components/talents/AddTalentSection.tsx
-function Me({ tier: e, canPurchase: t, disabledReason: n, onAddTalent: r, totalTalents: i }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: D.addTalentContainer,
-		children: [/* @__PURE__ */ (0, C.jsxs)(w, {
+function Ae({ tier: e, canPurchase: t, disabledReason: n, onAddTalent: r, totalTalents: i }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: A.addTalentContainer,
+		children: [/* @__PURE__ */ (0, E.jsxs)(D, {
 			variant: "primary",
 			size: "lg",
 			onClick: r,
@@ -10528,24 +10570,24 @@ function Me({ tier: e, canPurchase: t, disabledReason: n, onAddTalent: r, totalT
 				5 * e,
 				" XP)"
 			]
-		}), n && /* @__PURE__ */ (0, C.jsx)("p", {
-			className: D.disabledReason,
+		}), n && /* @__PURE__ */ (0, E.jsx)("p", {
+			className: A.disabledReason,
 			children: n
 		})]
 	});
 }
 // src/components/talents/TalentTierAccordion.tsx
-function Ne({ tier: e, talents: t, isExpanded: n, canPurchase: r, disabledReason: i, onToggleTier: a, onAddTalent: o, onUpdateField: s, totalTalents: c, talentStartIndex: l, availableXp: u }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: D.accordionItem,
-		children: [/* @__PURE__ */ (0, C.jsxs)("div", {
-			className: D.accordionHeader,
+function je({ tier: e, talents: t, isExpanded: n, canPurchase: r, disabledReason: i, onToggleTier: a, onAddTalent: o, onUpdateField: s, totalTalents: c, talentStartIndex: l, availableXp: u }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: A.accordionItem,
+		children: [/* @__PURE__ */ (0, E.jsxs)("div", {
+			className: A.accordionHeader,
 			onClick: () => a(e),
-			children: [/* @__PURE__ */ (0, C.jsx)("span", {
-				className: D.accordionToggle,
+			children: [/* @__PURE__ */ (0, E.jsx)("span", {
+				className: A.accordionToggle,
 				children: n ? "▼" : "▶"
-			}), /* @__PURE__ */ (0, C.jsxs)("span", {
-				className: D.accordionTitle,
+			}), /* @__PURE__ */ (0, E.jsxs)("span", {
+				className: A.accordionTitle,
 				children: [
 					"Tier ",
 					e,
@@ -10554,14 +10596,14 @@ function Ne({ tier: e, talents: t, isExpanded: n, canPurchase: r, disabledReason
 					")"
 				]
 			})]
-		}), n && /* @__PURE__ */ (0, C.jsxs)("div", {
-			className: D.accordionContent,
-			children: [/* @__PURE__ */ (0, C.jsx)(je, {
+		}), n && /* @__PURE__ */ (0, E.jsxs)("div", {
+			className: A.accordionContent,
+			children: [/* @__PURE__ */ (0, E.jsx)(ke, {
 				talents: t,
 				availableXp: u,
 				onUpdateField: s,
 				startingIndex: l
-			}), /* @__PURE__ */ (0, C.jsx)(Me, {
+			}), /* @__PURE__ */ (0, E.jsx)(Ae, {
 				tier: e,
 				canPurchase: r,
 				disabledReason: i,
@@ -10572,8 +10614,8 @@ function Ne({ tier: e, talents: t, isExpanded: n, canPurchase: r, disabledReason
 	});
 }
 // src/components/talents/TalentTab.tsx
-function Pe({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
-	let [r, i] = (0, S.useState)(/* @__PURE__ */ new Set([1])), a = (0, S.useMemo)(() => Ce(e), [e]), o = (0, S.useMemo)(() => we(e), [e]), s = (e) => {
+function Me({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
+	let [r, i] = (0, C.useState)(/* @__PURE__ */ new Set([1])), a = (0, C.useMemo)(() => xe(e), [e]), o = (0, C.useMemo)(() => Se(e), [e]), s = (e) => {
 		let t = 0;
 		for (let n = 1; n < e; n++) t += (o.get(n) || []).length;
 		return t;
@@ -10593,10 +10635,10 @@ function Pe({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
 			}
 		});
 	};
-	return /* @__PURE__ */ (0, C.jsx)("div", {
-		className: D.talentTab,
-		children: /* @__PURE__ */ (0, C.jsx)("div", {
-			className: D.talentsAccordion,
+	return /* @__PURE__ */ (0, E.jsx)("div", {
+		className: A.talentTab,
+		children: /* @__PURE__ */ (0, E.jsx)("div", {
+			className: A.talentsAccordion,
 			children: [
 				1,
 				2,
@@ -10604,8 +10646,8 @@ function Pe({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
 				4,
 				5
 			].map((i) => {
-				let u = o.get(i) || [], d = r.has(i), f = Te(i, a, t), p = !f, m = s(i);
-				return /* @__PURE__ */ (0, C.jsx)(Ne, {
+				let u = o.get(i) || [], d = r.has(i), f = O(i, a, t), p = !f, m = s(i);
+				return /* @__PURE__ */ (0, E.jsx)(je, {
 					tier: i,
 					talents: u,
 					isExpanded: d,
@@ -10623,22 +10665,22 @@ function Pe({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
 	});
 }
 // src/hooks/useDraftValue.ts
-function Fe({ value: e, onCommit: t, normalize: n, commitOnEnter: r = !0 }) {
-	let [i, a] = (0, S.useState)(e), [o, s] = (0, S.useState)(!1), [c, l] = (0, S.useState)(e);
+function Ne({ value: e, onCommit: t, normalize: n, commitOnEnter: r = !0 }) {
+	let [i, a] = (0, C.useState)(e), [o, s] = (0, C.useState)(!1), [c, l] = (0, C.useState)(e);
 	e !== c && (l(e), o || a(e));
 	let u = () => {
 		let r = n ? n(i) : i;
 		r === null ? a(e) : (r !== i && a(r), r !== e && t(r));
-	}, d = (0, S.useRef)({
+	}, d = (0, C.useRef)({
 		editing: o,
 		commit: u
 	});
-	return (0, S.useLayoutEffect)(() => {
+	return (0, C.useLayoutEffect)(() => {
 		d.current = {
 			editing: o,
 			commit: u
 		};
-	}), (0, S.useLayoutEffect)(() => () => {
+	}), (0, C.useLayoutEffect)(() => () => {
 		d.current.editing && d.current.commit();
 	}, []), {
 		value: i,
@@ -10653,13 +10695,13 @@ function Fe({ value: e, onCommit: t, normalize: n, commitOnEnter: r = !0 }) {
 	};
 }
 // src/elements/TextInput/TextInput.tsx
-function Ie({ value: e, onCommit: t, normalize: n, onFocus: r, onBlur: i, onKeyDown: a, ...o }) {
-	let s = Fe({
+function Pe({ value: e, onCommit: t, normalize: n, onFocus: r, onBlur: i, onKeyDown: a, ...o }) {
+	let s = Ne({
 		value: e ?? "",
 		onCommit: t,
 		normalize: n
 	});
-	return /* @__PURE__ */ (0, C.jsx)("input", {
+	return /* @__PURE__ */ (0, E.jsx)("input", {
 		...o,
 		type: "text",
 		value: s.value,
@@ -10675,7 +10717,7 @@ function Ie({ value: e, onCommit: t, normalize: n, onFocus: r, onBlur: i, onKeyD
 		}
 	});
 }
-var Le = {
+var Fe = {
 	genesysCharacterSheet: "_genesysCharacterSheet_1yi1x_5",
 	sheetHeader: "_sheetHeader_1yi1x_25",
 	headerRow: "_headerRow_1yi1x_37",
@@ -10684,7 +10726,7 @@ var Le = {
 	tabButton: "_tabButton_1yi1x_79",
 	active: "_active_1yi1x_103",
 	sheetBody: "_sheetBody_1yi1x_117"
-}, Re = [
+}, Ie = [
 	{
 		id: "charName",
 		label: "Character Name",
@@ -10706,21 +10748,21 @@ var Le = {
 		fieldPath: "system.player"
 	}
 ];
-function ze({ actor: e, system: t, onUpdateField: n }) {
+function Le({ actor: e, system: t, onUpdateField: n }) {
 	let r = {
 		charName: e.name,
 		species: t.species ?? "",
 		career: t.career ?? "",
 		player: t.player ?? ""
 	};
-	return /* @__PURE__ */ (0, C.jsx)("div", {
-		className: Le.sheetHeader,
-		children: /* @__PURE__ */ (0, C.jsx)("div", {
-			className: Le.headerRow,
-			children: Re.map(({ id: e, label: t, fieldPath: i }) => /* @__PURE__ */ (0, C.jsx)(k, {
+	return /* @__PURE__ */ (0, E.jsx)("div", {
+		className: Fe.sheetHeader,
+		children: /* @__PURE__ */ (0, E.jsx)("div", {
+			className: Fe.headerRow,
+			children: Ie.map(({ id: e, label: t, fieldPath: i }) => /* @__PURE__ */ (0, E.jsx)(M, {
 				label: t,
-				className: Le.headerField,
-				children: /* @__PURE__ */ (0, C.jsx)(Ie, {
+				className: Fe.headerField,
+				children: /* @__PURE__ */ (0, E.jsx)(Pe, {
 					id: e,
 					value: r[e],
 					onCommit: (e) => n({
@@ -10733,7 +10775,7 @@ function ze({ actor: e, system: t, onUpdateField: n }) {
 	});
 }
 // src/elements/NumberInput/NumberInput.tsx
-function Be(e, { min: t, max: n, allowEmpty: r = !1 }) {
+function Re(e, { min: t, max: n, allowEmpty: r = !1 }) {
 	let i = e.trim();
 	if (i === "") return r ? "empty" : null;
 	let a = Number(i);
@@ -10741,12 +10783,12 @@ function Be(e, { min: t, max: n, allowEmpty: r = !1 }) {
 	let o = Math.trunc(a);
 	return t !== void 0 && (o = Math.max(t, o)), n !== void 0 && (o = Math.min(n, o)), o;
 }
-function Ve({ value: e, onCommit: t, min: n, max: r, allowEmpty: i = !1, onFocus: a, onBlur: o, onKeyDown: s, ...c }) {
-	let l = Fe({
+function ze({ value: e, onCommit: t, min: n, max: r, allowEmpty: i = !1, onFocus: a, onBlur: o, onKeyDown: s, ...c }) {
+	let l = Ne({
 		value: e == null ? "" : String(e),
 		onCommit: (e) => t(e === "" ? null : Number(e)),
 		normalize: (e) => {
-			let t = Be(e, {
+			let t = Re(e, {
 				min: n,
 				max: r,
 				allowEmpty: i
@@ -10754,7 +10796,7 @@ function Ve({ value: e, onCommit: t, min: n, max: r, allowEmpty: i = !1, onFocus
 			return t === "empty" ? "" : t === null ? null : String(t);
 		}
 	});
-	return /* @__PURE__ */ (0, C.jsx)("input", {
+	return /* @__PURE__ */ (0, E.jsx)("input", {
 		...c,
 		type: "number",
 		inputMode: "numeric",
@@ -10773,7 +10815,7 @@ function Ve({ value: e, onCommit: t, min: n, max: r, allowEmpty: i = !1, onFocus
 		}
 	});
 }
-var He = {
+var Be = {
 	panel: "_panel_1unzc_8",
 	default: "_default_1unzc_17",
 	inset: "_inset_1unzc_23",
@@ -10785,43 +10827,43 @@ var He = {
 	level3: "_level3_1unzc_73"
 };
 // src/elements/Panel/Panel.tsx
-function Ue({ title: e, level: t = 2, actions: n, variant: r = "default", className: i, bodyClassName: a, children: o, ...s }) {
-	let c = (0, S.useId)(), l = t === 2 ? "h2" : "h3", u = e !== void 0 || n !== void 0;
-	return /* @__PURE__ */ (0, C.jsxs)("section", {
+function Ve({ title: e, level: t = 2, actions: n, variant: r = "default", className: i, bodyClassName: a, children: o, ...s }) {
+	let c = (0, C.useId)(), l = t === 2 ? "h2" : "h3", u = e !== void 0 || n !== void 0;
+	return /* @__PURE__ */ (0, E.jsxs)("section", {
 		"aria-labelledby": e === void 0 ? void 0 : c,
 		...s,
-		className: (0, ue.default)(He.panel, He[r], i),
-		children: [u && /* @__PURE__ */ (0, C.jsxs)("div", {
-			className: (0, ue.default)(He.header, He[`level${t}`]),
-			children: [e !== void 0 && /* @__PURE__ */ (0, C.jsx)(l, {
+		className: (0, w.default)(Be.panel, Be[r], i),
+		children: [u && /* @__PURE__ */ (0, E.jsxs)("div", {
+			className: (0, w.default)(Be.header, Be[`level${t}`]),
+			children: [e !== void 0 && /* @__PURE__ */ (0, E.jsx)(l, {
 				id: c,
-				className: He.title,
+				className: Be.title,
 				children: e
-			}), n && /* @__PURE__ */ (0, C.jsx)("div", {
-				className: He.actions,
+			}), n && /* @__PURE__ */ (0, E.jsx)("div", {
+				className: Be.actions,
 				children: n
 			})]
-		}), /* @__PURE__ */ (0, C.jsx)("div", {
-			className: (0, ue.default)(He.body, a),
+		}), /* @__PURE__ */ (0, E.jsx)("div", {
+			className: (0, w.default)(Be.body, a),
 			children: o
 		})]
 	});
 }
-var We = {
+var He = {
 	statsRow: "_statsRow_19nkv_2",
 	statBox: "_statBox_19nkv_10",
 	statPair: "_statPair_19nkv_22"
 };
 // src/components/character/CharacterStats.tsx
-function Ge({ title: e, fields: t, onUpdateField: n }) {
-	return /* @__PURE__ */ (0, C.jsx)(Ue, {
+function Ue({ title: e, fields: t, onUpdateField: n }) {
+	return /* @__PURE__ */ (0, E.jsx)(Ve, {
 		title: e,
 		level: 3,
-		className: We.statBox,
-		bodyClassName: We.statPair,
-		children: t.map(({ id: e, label: t, value: r, fieldPath: i }) => /* @__PURE__ */ (0, C.jsx)(k, {
+		className: He.statBox,
+		bodyClassName: He.statPair,
+		children: t.map(({ id: e, label: t, value: r, fieldPath: i }) => /* @__PURE__ */ (0, E.jsx)(M, {
 			label: t,
-			children: /* @__PURE__ */ (0, C.jsx)(Ve, {
+			children: /* @__PURE__ */ (0, E.jsx)(ze, {
 				id: e,
 				value: r,
 				min: 0,
@@ -10833,15 +10875,15 @@ function Ge({ title: e, fields: t, onUpdateField: n }) {
 		}, e))
 	});
 }
-function Ke({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: We.statsRow,
+function We({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: He.statsRow,
 		children: [
-			/* @__PURE__ */ (0, C.jsx)(Ue, {
+			/* @__PURE__ */ (0, E.jsx)(Ve, {
 				title: "Soak Value",
 				level: 3,
-				className: We.statBox,
-				children: /* @__PURE__ */ (0, C.jsx)(Ve, {
+				className: He.statBox,
+				children: /* @__PURE__ */ (0, E.jsx)(ze, {
 					"aria-label": "Soak Value",
 					value: e,
 					min: 0,
@@ -10851,7 +10893,7 @@ function Ke({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }
 					})
 				})
 			}),
-			/* @__PURE__ */ (0, C.jsx)(Ge, {
+			/* @__PURE__ */ (0, E.jsx)(Ue, {
 				title: "Wounds",
 				onUpdateField: i,
 				fields: [{
@@ -10866,7 +10908,7 @@ function Ke({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }
 					fieldPath: "system.wounds.current"
 				}]
 			}),
-			/* @__PURE__ */ (0, C.jsx)(Ge, {
+			/* @__PURE__ */ (0, E.jsx)(Ue, {
 				title: "Strain",
 				onUpdateField: i,
 				fields: [{
@@ -10881,7 +10923,7 @@ function Ke({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }
 					fieldPath: "system.strain.current"
 				}]
 			}),
-			/* @__PURE__ */ (0, C.jsx)(Ge, {
+			/* @__PURE__ */ (0, E.jsx)(Ue, {
 				title: "Defense",
 				onUpdateField: i,
 				fields: [{
@@ -10900,20 +10942,20 @@ function Ke({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }
 	});
 }
 // src/utils/stringUtils.ts
-function qe(e) {
+function Ge(e) {
 	return e.charAt(0).toUpperCase() + e.slice(1);
 }
-var Je = {
+var Ke = {
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;"
 };
-function Ye(e) {
-	return e.replace(/[&<>"']/g, (e) => Je[e]);
+function qe(e) {
+	return e.replace(/[&<>"']/g, (e) => Ke[e]);
 }
-var Xe = {
+var Je = {
 	characteristicsSection: "_characteristicsSection_90w10_2",
 	characteristicsGrid: "_characteristicsGrid_90w10_6",
 	characteristic: "_characteristic_90w10_2",
@@ -10921,7 +10963,7 @@ var Xe = {
 	ratingDisplay: "_ratingDisplay_90w10_44"
 };
 // src/components/character/CharacterCharacteristics.tsx
-function Ze({ characteristics: e, characteristicNames: t, onUpdateField: n, availableXp: r }) {
+function Ye({ characteristics: e, characteristicNames: t, onUpdateField: n, availableXp: r }) {
 	let i = (t) => {
 		let r = (e[t] || 0) + 1;
 		n({
@@ -10931,7 +10973,7 @@ function Ze({ characteristics: e, characteristicNames: t, onUpdateField: n, avai
 	}, a = (t) => {
 		let i = e[t] || 0;
 		if (i > 0) {
-			let e = i - 1, a = T(i);
+			let e = i - 1, a = k(i);
 			n({
 				fieldPath: `system.characteristics.${t}`,
 				value: e
@@ -10942,7 +10984,7 @@ function Ze({ characteristics: e, characteristicNames: t, onUpdateField: n, avai
 		}
 	}, o = (t) => {
 		let n = e[t] || 0;
-		return n >= 5 ? 0 : T(n + 1);
+		return n >= 5 ? 0 : k(n + 1);
 	}, s = (t) => (e[t] || 0) >= 5 ? !1 : o(t) <= r, c = (t) => {
 		let n = e[t] || 0;
 		if (n >= 5) return "Max rating reached";
@@ -10951,30 +10993,30 @@ function Ze({ characteristics: e, characteristicNames: t, onUpdateField: n, avai
 	}, l = (t) => {
 		let n = e[t] || 0;
 		if (n <= 0) return "Already at minimum";
-		let r = T(n);
+		let r = k(n);
 		return `Decrease to ${n - 1}: refund ${r} XP`;
 	};
-	return /* @__PURE__ */ (0, C.jsx)(Ue, {
+	return /* @__PURE__ */ (0, E.jsx)(Ve, {
 		title: "Characteristics",
-		className: Xe.characteristicsSection,
-		bodyClassName: Xe.characteristicsGrid,
-		children: t.map((t) => /* @__PURE__ */ (0, C.jsxs)("div", {
-			className: Xe.characteristic,
-			children: [/* @__PURE__ */ (0, C.jsx)("label", { children: qe(t) }), /* @__PURE__ */ (0, C.jsxs)("div", {
-				className: Xe.characteristicControls,
+		className: Je.characteristicsSection,
+		bodyClassName: Je.characteristicsGrid,
+		children: t.map((t) => /* @__PURE__ */ (0, E.jsxs)("div", {
+			className: Je.characteristic,
+			children: [/* @__PURE__ */ (0, E.jsx)("label", { children: Ge(t) }), /* @__PURE__ */ (0, E.jsxs)("div", {
+				className: Je.characteristicControls,
 				children: [
-					/* @__PURE__ */ (0, C.jsx)(w, {
+					/* @__PURE__ */ (0, E.jsx)(D, {
 						square: !0,
 						onClick: () => a(t),
 						disabled: !e[t] || e[t] <= 0,
 						title: l(t),
 						children: "▼"
 					}),
-					/* @__PURE__ */ (0, C.jsx)("span", {
-						className: Xe.ratingDisplay,
+					/* @__PURE__ */ (0, E.jsx)("span", {
+						className: Je.ratingDisplay,
 						children: e[t] || 0
 					}),
-					/* @__PURE__ */ (0, C.jsx)(w, {
+					/* @__PURE__ */ (0, E.jsx)(D, {
 						square: !0,
 						onClick: () => i(t),
 						disabled: !s(t),
@@ -10986,7 +11028,7 @@ function Ze({ characteristics: e, characteristicNames: t, onUpdateField: n, avai
 		}, t))
 	});
 }
-var Qe = {
+var Xe = {
 	skillTable: "_skillTable_1sqir_2",
 	skillTableHeader: "_skillTableHeader_1sqir_9",
 	skillName: "_skillName_1sqir_31",
@@ -10997,55 +11039,55 @@ var Qe = {
 	skillRow: "_skillRow_1sqir_74"
 };
 // src/components/skills/SkillTableHeader.tsx
-function $e({ isCustomKnowledge: e = !1 }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: Qe.skillTableHeader,
+function Ze({ isCustomKnowledge: e = !1 }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: Xe.skillTableHeader,
 		children: [
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: Qe.skillName,
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: Xe.skillName,
 				children: e ? "Skill Name" : "Skill"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: Qe.skillChar,
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: Xe.skillChar,
 				children: "Char"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: Qe.skillDice,
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: Xe.skillDice,
 				children: "Dice Pool"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: Qe.skillCareer,
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: Xe.skillCareer,
 				children: "Career?"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: Qe.skillRank,
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: Xe.skillRank,
 				children: "Rank"
 			})
 		]
 	});
 }
-var et = {
+var Qe = {
 	dicePool: "_dicePool_1hva4_2",
 	die: "_die_1hva4_11",
 	proficiencyDie: "_proficiencyDie_1hva4_21",
 	abilityDie: "_abilityDie_1hva4_28"
 };
 // src/components/dice/DicePool.tsx
-function tt({ proficiencyDice: e, abilityDice: t }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: et.dicePool,
-		children: [Array.from({ length: e }).map((e, t) => /* @__PURE__ */ (0, C.jsx)("div", {
-			className: (0, ue.default)(et.die, et.proficiencyDie),
+function $e({ proficiencyDice: e, abilityDice: t }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: Qe.dicePool,
+		children: [Array.from({ length: e }).map((e, t) => /* @__PURE__ */ (0, E.jsx)("div", {
+			className: (0, w.default)(Qe.die, Qe.proficiencyDie),
 			title: "Proficiency",
 			children: "⬢"
-		}, `prof-${t}`)), Array.from({ length: t }).map((e, t) => /* @__PURE__ */ (0, C.jsx)("div", {
-			className: (0, ue.default)(et.die, et.abilityDie),
+		}, `prof-${t}`)), Array.from({ length: t }).map((e, t) => /* @__PURE__ */ (0, E.jsx)("div", {
+			className: (0, w.default)(Qe.die, Qe.abilityDie),
 			title: "Ability",
 			children: "◆"
 		}, `abil-${t}`))]
 	});
 }
-var nt = {
+var et = {
 	skillRow: "_skillRow_12myy_2",
 	skillName: "_skillName_12myy_25",
 	skillChar: "_skillChar_12myy_30",
@@ -11058,36 +11100,36 @@ var nt = {
 	marked: "_marked_12myy_78"
 };
 // src/components/skills/RankSelector.tsx
-function rt({ rank: e, skillKey: t, category: n, isCareer: r, onRankToggle: i }) {
+function tt({ rank: e, skillKey: t, category: n, isCareer: r, onRankToggle: i }) {
 	let a = (t) => {
 		let n = t + 1;
-		return `Rank ${n}: ${Ee(e, n, r)} XP`;
+		return `Rank ${n}: ${we(e, n, r)} XP`;
 	};
-	return /* @__PURE__ */ (0, C.jsx)("div", {
-		className: nt.skillRank,
-		children: Array.from({ length: 5 }).map((r, o) => /* @__PURE__ */ (0, C.jsx)("div", {
-			className: `${nt.skillRankBox} ${o < e ? nt.marked : ""}`,
+	return /* @__PURE__ */ (0, E.jsx)("div", {
+		className: et.skillRank,
+		children: Array.from({ length: 5 }).map((r, o) => /* @__PURE__ */ (0, E.jsx)("div", {
+			className: `${et.skillRankBox} ${o < e ? et.marked : ""}`,
 			onClick: () => i(t, o, n),
 			title: a(o)
 		}, o))
 	});
 }
 // src/elements/Select/Select.tsx
-function it({ value: e, onCommit: t, options: n, ...r }) {
-	return /* @__PURE__ */ (0, C.jsx)("select", {
+function nt({ value: e, onCommit: t, options: n, ...r }) {
+	return /* @__PURE__ */ (0, E.jsx)("select", {
 		...r,
 		value: e,
 		onChange: (n) => {
 			n.target.value !== e && t(n.target.value);
 		},
-		children: n.map((e) => /* @__PURE__ */ (0, C.jsx)("option", {
+		children: n.map((e) => /* @__PURE__ */ (0, E.jsx)("option", {
 			value: e.value,
 			children: e.label
 		}, e.value))
 	});
 }
 // src/components/skills/CharacteristicSelect.tsx
-var at = {
+var rt = {
 	brawn: "Brawn",
 	agility: "Agility",
 	intellect: "Intellect",
@@ -11095,38 +11137,38 @@ var at = {
 	willpower: "Willpower",
 	presence: "Presence"
 };
-function ot({ characteristic: e, characteristics: t, isEditable: n = !1, onChange: r, fieldPath: i }) {
-	return n && r && i ? /* @__PURE__ */ (0, C.jsx)(it, {
+function it({ characteristic: e, characteristics: t, isEditable: n = !1, onChange: r, fieldPath: i }) {
+	return n && r && i ? /* @__PURE__ */ (0, E.jsx)(nt, {
 		"aria-label": "Characteristic",
-		className: nt.skillCharacteristicSelect,
+		className: et.skillCharacteristicSelect,
 		value: e,
 		options: t.map((e) => ({
 			value: e,
-			label: at[e] || e.substring(0, 3)
+			label: rt[e] || e.substring(0, 3)
 		})),
 		onCommit: (e) => r(i, e)
-	}) : /* @__PURE__ */ (0, C.jsx)("span", {
+	}) : /* @__PURE__ */ (0, E.jsx)("span", {
 		title: e,
-		children: at[e] || e.substring(0, 3)
+		children: rt[e] || e.substring(0, 3)
 	});
 }
 // src/components/skills/SkillRow.tsx
-function st({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: i = !1, isCustomKnowledge: a = !1, customCategory: o = null, onUpdateField: s, onRankToggle: c, onOpenRoller: l }) {
+function at({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: i = !1, isCustomKnowledge: a = !1, customCategory: o = null, onUpdateField: s, onRankToggle: c, onOpenRoller: l }) {
 	let u = o || n, d = e.proficiencyDice || 0, f = e.abilityDice || 0;
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: nt.skillRow,
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: et.skillRow,
 		children: [
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: nt.skillName,
-				children: /* @__PURE__ */ (0, C.jsx)("span", {
-					className: nt.skillNameClickable,
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: et.skillName,
+				children: /* @__PURE__ */ (0, E.jsx)("span", {
+					className: et.skillNameClickable,
 					onClick: () => l(e, t, n, o),
 					children: e.name
 				})
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: nt.skillChar,
-				children: /* @__PURE__ */ (0, C.jsx)(ot, {
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: et.skillChar,
+				children: /* @__PURE__ */ (0, E.jsx)(it, {
 					characteristic: e.characteristic,
 					characteristics: r,
 					isEditable: i || a,
@@ -11137,16 +11179,16 @@ function st({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: 
 					fieldPath: `system.skills.${u}.${t}.characteristic`
 				})
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: nt.skillDice,
-				children: /* @__PURE__ */ (0, C.jsx)(tt, {
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: et.skillDice,
+				children: /* @__PURE__ */ (0, E.jsx)($e, {
 					proficiencyDice: d,
 					abilityDice: f
 				})
 			}),
-			/* @__PURE__ */ (0, C.jsx)("div", {
-				className: nt.skillCareer,
-				children: /* @__PURE__ */ (0, C.jsx)("input", {
+			/* @__PURE__ */ (0, E.jsx)("div", {
+				className: et.skillCareer,
+				children: /* @__PURE__ */ (0, E.jsx)("input", {
 					type: "checkbox",
 					checked: e.career || !1,
 					onChange: (e) => s({
@@ -11155,7 +11197,7 @@ function st({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: 
 					})
 				})
 			}),
-			/* @__PURE__ */ (0, C.jsx)(rt, {
+			/* @__PURE__ */ (0, E.jsx)(tt, {
 				rank: e.rank || 0,
 				skillKey: t,
 				category: u,
@@ -11166,10 +11208,10 @@ function st({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: 
 	});
 }
 // src/components/skills/SkillTableBody.tsx
-function ct({ skills: e, customSkills: t = {}, category: n, customCategory: r = null, characteristics: i, isCustom: a = !1, isCustomKnowledge: o = !1, onUpdateField: s, onRankToggle: c, onOpenRoller: l }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: Qe.skillTableBody,
-		children: [Object.entries(e).map(([e, t]) => /* @__PURE__ */ (0, C.jsx)(st, {
+function ot({ skills: e, customSkills: t = {}, category: n, customCategory: r = null, characteristics: i, isCustom: a = !1, isCustomKnowledge: o = !1, onUpdateField: s, onRankToggle: c, onOpenRoller: l }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: Xe.skillTableBody,
+		children: [Object.entries(e).map(([e, t]) => /* @__PURE__ */ (0, E.jsx)(at, {
 			skill: t,
 			skillKey: e,
 			category: n,
@@ -11180,7 +11222,7 @@ function ct({ skills: e, customSkills: t = {}, category: n, customCategory: r = 
 			onUpdateField: s,
 			onRankToggle: c,
 			onOpenRoller: l
-		}, e)), Object.entries(t).map(([e, t]) => /* @__PURE__ */ (0, C.jsx)(st, {
+		}, e)), Object.entries(t).map(([e, t]) => /* @__PURE__ */ (0, E.jsx)(at, {
 			skill: t,
 			skillKey: e,
 			category: r || n,
@@ -11195,7 +11237,7 @@ function ct({ skills: e, customSkills: t = {}, category: n, customCategory: r = 
 	});
 }
 // src/components/skills/SkillsTable.tsx
-function lt({ title: e, skills: t, customSkills: n = {}, category: r, customCategory: i = null, characteristics: a, isCustom: o = !1, isCustomKnowledge: s = !1, onUpdateField: c, onRankToggle: l, onOpenRoller: u, onAddSkill: d, onRemoveSkill: f }) {
+function st({ title: e, skills: t, customSkills: n = {}, category: r, customCategory: i = null, characteristics: a, isCustom: o = !1, isCustomKnowledge: s = !1, onUpdateField: c, onRankToggle: l, onOpenRoller: u, onAddSkill: d, onRemoveSkill: f }) {
 	let p = () => {
 		d && d(i || r, `custom_${Date.now()}`, {
 			name: "New Skill",
@@ -11212,18 +11254,18 @@ function lt({ title: e, skills: t, customSkills: n = {}, category: r, customCate
 			let [t, n] = a[0];
 			await o.confirm({
 				window: { title: "Remove Skill" },
-				content: `<p>Remove skill "${Ye(n.name || "Unnamed")}"?</p>`,
+				content: `<p>Remove skill "${qe(n.name || "Unnamed")}"?</p>`,
 				rejectClose: !1
 			}) === !0 && f(e, t);
 			return;
 		}
-		let c = a.map(([e, t]) => `<option value="${Ye(e)}">${Ye(t.name || "Unnamed")}</option>`).join(""), l = await o.wait({
+		let c = a.map(([e, t]) => `<option value="${qe(e)}">${qe(t.name || "Unnamed")}</option>`).join(""), l = await o.wait({
 			window: { title: "Remove Skill" },
 			position: { width: 400 },
 			content: `
         <div>
-          <label class="${Qe.skillRemoveDialogLabel}">Select skill to remove:</label>
-          <select name="skillToRemove" class="${Qe.skillRemoveDialogSelect}">
+          <label class="${Xe.skillRemoveDialogLabel}">Select skill to remove:</label>
+          <select name="skillToRemove" class="${Xe.skillRemoveDialogSelect}">
             ${c}
           </select>
         </div>
@@ -11246,17 +11288,17 @@ function lt({ title: e, skills: t, customSkills: n = {}, category: r, customCate
 		}), u = a.find(([e]) => e === l)?.[0];
 		u && f(e, u);
 	}, h = o || s, g = Object.keys(s ? n : t).length > 0;
-	return /* @__PURE__ */ (0, C.jsxs)(Ue, {
+	return /* @__PURE__ */ (0, E.jsxs)(Ve, {
 		title: e,
 		level: 3,
-		bodyClassName: Qe.skillTable,
-		actions: h && /* @__PURE__ */ (0, C.jsxs)(C.Fragment, { children: [/* @__PURE__ */ (0, C.jsx)(w, {
+		bodyClassName: Xe.skillTable,
+		actions: h && /* @__PURE__ */ (0, E.jsxs)(E.Fragment, { children: [/* @__PURE__ */ (0, E.jsx)(D, {
 			square: !0,
 			size: "sm",
 			onClick: p,
 			title: "Add skill",
 			children: "+"
-		}), /* @__PURE__ */ (0, C.jsx)(w, {
+		}), /* @__PURE__ */ (0, E.jsx)(D, {
 			square: !0,
 			size: "sm",
 			onClick: m,
@@ -11264,7 +11306,7 @@ function lt({ title: e, skills: t, customSkills: n = {}, category: r, customCate
 			disabled: !g,
 			children: "−"
 		})] }),
-		children: [/* @__PURE__ */ (0, C.jsx)($e, { isCustomKnowledge: s }), /* @__PURE__ */ (0, C.jsx)(ct, {
+		children: [/* @__PURE__ */ (0, E.jsx)(Ze, { isCustomKnowledge: s }), /* @__PURE__ */ (0, E.jsx)(ot, {
 			skills: t,
 			customSkills: n,
 			category: r,
@@ -11278,20 +11320,20 @@ function lt({ title: e, skills: t, customSkills: n = {}, category: r, customCate
 		})]
 	});
 }
-var ut = {
+var ct = {
 	skillsSection: "_skillsSection_1de9e_2",
 	skillsColumns: "_skillsColumns_1de9e_18",
 	skillsColumn: "_skillsColumn_1de9e_18"
 };
 // src/components/skills/SkillsContainer.tsx
-function dt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankToggle: r, onOpenRoller: i, onAddSkill: a, onRemoveSkill: o }) {
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: ut.skillsSection,
-		children: [/* @__PURE__ */ (0, C.jsx)("h2", { children: "Skills" }), /* @__PURE__ */ (0, C.jsxs)("div", {
-			className: ut.skillsColumns,
-			children: [/* @__PURE__ */ (0, C.jsxs)("div", {
-				className: ut.skillsColumn,
-				children: [/* @__PURE__ */ (0, C.jsx)(lt, {
+function lt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankToggle: r, onOpenRoller: i, onAddSkill: a, onRemoveSkill: o }) {
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: ct.skillsSection,
+		children: [/* @__PURE__ */ (0, E.jsx)("h2", { children: "Skills" }), /* @__PURE__ */ (0, E.jsxs)("div", {
+			className: ct.skillsColumns,
+			children: [/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: ct.skillsColumn,
+				children: [/* @__PURE__ */ (0, E.jsx)(st, {
 					title: "General Skills",
 					skills: e.general,
 					category: "general",
@@ -11299,7 +11341,7 @@ function dt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 					onUpdateField: n,
 					onRankToggle: r,
 					onOpenRoller: i
-				}), /* @__PURE__ */ (0, C.jsx)(lt, {
+				}), /* @__PURE__ */ (0, E.jsx)(st, {
 					title: "Magic Skills",
 					skills: e.magic,
 					category: "magic",
@@ -11308,10 +11350,10 @@ function dt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 					onRankToggle: r,
 					onOpenRoller: i
 				})]
-			}), /* @__PURE__ */ (0, C.jsxs)("div", {
-				className: ut.skillsColumn,
+			}), /* @__PURE__ */ (0, E.jsxs)("div", {
+				className: ct.skillsColumn,
 				children: [
-					/* @__PURE__ */ (0, C.jsx)(lt, {
+					/* @__PURE__ */ (0, E.jsx)(st, {
 						title: "Combat Skills",
 						skills: e.combat,
 						category: "combat",
@@ -11320,7 +11362,7 @@ function dt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 						onRankToggle: r,
 						onOpenRoller: i
 					}),
-					/* @__PURE__ */ (0, C.jsx)(lt, {
+					/* @__PURE__ */ (0, E.jsx)(st, {
 						title: "Social Skills",
 						skills: e.social,
 						category: "social",
@@ -11329,7 +11371,7 @@ function dt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 						onRankToggle: r,
 						onOpenRoller: i
 					}),
-					/* @__PURE__ */ (0, C.jsx)(lt, {
+					/* @__PURE__ */ (0, E.jsx)(st, {
 						title: "Knowledge Skills",
 						skills: {},
 						customSkills: e.customKnowledge,
@@ -11343,7 +11385,7 @@ function dt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 						onAddSkill: a,
 						onRemoveSkill: o
 					}),
-					/* @__PURE__ */ (0, C.jsx)(lt, {
+					/* @__PURE__ */ (0, E.jsx)(st, {
 						title: "Custom Skills",
 						skills: e.custom,
 						category: "custom",
@@ -11360,7 +11402,7 @@ function dt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 		})]
 	});
 }
-var A = {
+var N = {
 	biographyContainer: "_biographyContainer_1jtq6_5",
 	twoColumnSection: "_twoColumnSection_1jtq6_21",
 	illustrationSection: "_illustrationSection_1jtq6_39",
@@ -11383,13 +11425,13 @@ var A = {
 	checkbox: "_checkbox_1jtq6_349"
 };
 // src/elements/TextArea/TextArea.tsx
-function ft({ value: e, onCommit: t, onFocus: n, onBlur: r, onKeyDown: i, ...a }) {
-	let o = Fe({
+function ut({ value: e, onCommit: t, onFocus: n, onBlur: r, onKeyDown: i, ...a }) {
+	let o = Ne({
 		value: e ?? "",
 		onCommit: t,
 		commitOnEnter: !1
 	});
-	return /* @__PURE__ */ (0, C.jsx)("textarea", {
+	return /* @__PURE__ */ (0, E.jsx)("textarea", {
 		...a,
 		value: o.value,
 		onChange: o.onChange,
@@ -11405,12 +11447,12 @@ function ft({ value: e, onCommit: t, onFocus: n, onBlur: r, onKeyDown: i, ...a }
 	});
 }
 // src/components/character/BiographyEquipmentTab.tsx
-var pt = [
+var dt = [
 	"strength",
 	"flaw",
 	"desire",
 	"fear"
-], mt = [
+], ft = [
 	{
 		key: "gender",
 		label: "Gender"
@@ -11436,7 +11478,7 @@ var pt = [
 		label: "Eyes"
 	}
 ];
-function ht({ actor: e, onUpdateField: t, onEditImage: n }) {
+function pt({ actor: e, onUpdateField: t, onEditImage: n }) {
 	let r = e.system.biography || {}, i = r.motivations || {}, a = r.description || {}, o = r.equipment || {}, s = r.criticalInjuries || [
 		{
 			severities: [],
@@ -11483,27 +11525,27 @@ function ht({ actor: e, onUpdateField: t, onEditImage: n }) {
 			...t
 		} : n));
 	};
-	return /* @__PURE__ */ (0, C.jsxs)("div", {
-		className: A.biographyContainer,
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: N.biographyContainer,
 		children: [
-			/* @__PURE__ */ (0, C.jsx)(Ue, {
+			/* @__PURE__ */ (0, E.jsx)(Ve, {
 				title: "Motivations",
-				bodyClassName: A.motivationsGrid,
-				children: pt.map((e) => {
-					let t = qe(e);
-					return /* @__PURE__ */ (0, C.jsxs)("div", {
-						className: A.motivationItem,
-						children: [/* @__PURE__ */ (0, C.jsx)(k, {
+				bodyClassName: N.motivationsGrid,
+				children: dt.map((e) => {
+					let t = Ge(e);
+					return /* @__PURE__ */ (0, E.jsxs)("div", {
+						className: N.motivationItem,
+						children: [/* @__PURE__ */ (0, E.jsx)(M, {
 							label: t,
-							children: /* @__PURE__ */ (0, C.jsx)(Ie, {
-								className: A.input,
+							children: /* @__PURE__ */ (0, E.jsx)(Pe, {
+								className: N.input,
 								value: i[e]?.title || "",
 								onCommit: (t) => c(`system.biography.motivations.${e}.title`, t),
 								placeholder: `Enter ${e}...`
 							})
-						}), /* @__PURE__ */ (0, C.jsx)(ft, {
+						}), /* @__PURE__ */ (0, E.jsx)(ut, {
 							"aria-label": `${t} description`,
-							className: A.textarea,
+							className: N.textarea,
 							value: i[e]?.description || "",
 							onCommit: (t) => c(`system.biography.motivations.${e}.description`, t),
 							placeholder: `Describe your ${e}...`,
@@ -11512,38 +11554,38 @@ function ht({ actor: e, onUpdateField: t, onEditImage: n }) {
 					}, e);
 				})
 			}),
-			/* @__PURE__ */ (0, C.jsxs)("div", {
-				className: A.twoColumnSection,
-				children: [/* @__PURE__ */ (0, C.jsxs)(Ue, {
+			/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: N.twoColumnSection,
+				children: [/* @__PURE__ */ (0, E.jsxs)(Ve, {
 					title: "Character Illustration",
-					className: A.illustrationSection,
-					bodyClassName: A.illustrationContainer,
-					children: [r.illustration && /* @__PURE__ */ (0, C.jsx)("img", {
+					className: N.illustrationSection,
+					bodyClassName: N.illustrationContainer,
+					children: [r.illustration && /* @__PURE__ */ (0, E.jsx)("img", {
 						src: r.illustration,
 						alt: "Character",
-						className: A.illustrationImage
-					}), /* @__PURE__ */ (0, C.jsx)(w, {
+						className: N.illustrationImage
+					}), /* @__PURE__ */ (0, E.jsx)(D, {
 						onClick: () => n?.("system.biography.illustration"),
 						children: "Browse Image"
 					})]
-				}), /* @__PURE__ */ (0, C.jsxs)(Ue, {
+				}), /* @__PURE__ */ (0, E.jsxs)(Ve, {
 					title: "Character Description",
-					bodyClassName: A.fieldStack,
-					children: [/* @__PURE__ */ (0, C.jsx)("div", {
-						className: A.descriptionGrid,
-						children: mt.map((e) => /* @__PURE__ */ (0, C.jsx)(k, {
+					bodyClassName: N.fieldStack,
+					children: [/* @__PURE__ */ (0, E.jsx)("div", {
+						className: N.descriptionGrid,
+						children: ft.map((e) => /* @__PURE__ */ (0, E.jsx)(M, {
 							label: e.label,
-							children: /* @__PURE__ */ (0, C.jsx)(Ie, {
-								className: A.input,
+							children: /* @__PURE__ */ (0, E.jsx)(Pe, {
+								className: N.input,
 								value: a[e.key] || "",
 								onCommit: (t) => c(`system.biography.description.${e.key}`, t),
 								placeholder: `Enter ${e.label.toLowerCase()}...`
 							})
 						}, e.key))
-					}), /* @__PURE__ */ (0, C.jsx)(k, {
+					}), /* @__PURE__ */ (0, E.jsx)(M, {
 						label: "Notable Features",
-						children: /* @__PURE__ */ (0, C.jsx)(ft, {
-							className: A.textarea,
+						children: /* @__PURE__ */ (0, E.jsx)(ut, {
+							className: N.textarea,
 							value: a.notableFeatures || "",
 							onCommit: (e) => c("system.biography.description.notableFeatures", e),
 							placeholder: "Describe any notable features...",
@@ -11552,44 +11594,44 @@ function ht({ actor: e, onUpdateField: t, onEditImage: n }) {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, C.jsx)(Ue, {
+			/* @__PURE__ */ (0, E.jsx)(Ve, {
 				title: "Archetype/Species Abilities",
-				children: /* @__PURE__ */ (0, C.jsx)(ft, {
+				children: /* @__PURE__ */ (0, E.jsx)(ut, {
 					"aria-label": "Archetype/Species Abilities",
-					className: A.textarea,
+					className: N.textarea,
 					value: r.archetypeAbilities || "",
 					onCommit: (e) => c("system.biography.archetypeAbilities", e),
 					placeholder: "Describe your archetype or species abilities...",
 					rows: 5
 				})
 			}),
-			/* @__PURE__ */ (0, C.jsxs)(Ue, {
+			/* @__PURE__ */ (0, E.jsxs)(Ve, {
 				title: "Equipment Log",
-				bodyClassName: A.fieldStack,
+				bodyClassName: N.fieldStack,
 				children: [
-					/* @__PURE__ */ (0, C.jsx)(k, {
+					/* @__PURE__ */ (0, E.jsx)(M, {
 						label: "Money",
-						children: /* @__PURE__ */ (0, C.jsx)(Ie, {
-							className: A.input,
+						children: /* @__PURE__ */ (0, E.jsx)(Pe, {
+							className: N.input,
 							value: o.money || "",
 							onCommit: (e) => c("system.biography.equipment.money", e),
 							placeholder: "Enter amount..."
 						})
 					}),
-					/* @__PURE__ */ (0, C.jsx)(k, {
+					/* @__PURE__ */ (0, E.jsx)(M, {
 						label: "Weapons & Armor",
-						children: /* @__PURE__ */ (0, C.jsx)(ft, {
-							className: A.textarea,
+						children: /* @__PURE__ */ (0, E.jsx)(ut, {
+							className: N.textarea,
 							value: o.weaponsArmor || "",
 							onCommit: (e) => c("system.biography.equipment.weaponsArmor", e),
 							placeholder: "List your weapons and armor...",
 							rows: 5
 						})
 					}),
-					/* @__PURE__ */ (0, C.jsx)(k, {
+					/* @__PURE__ */ (0, E.jsx)(M, {
 						label: "Personal Gear",
-						children: /* @__PURE__ */ (0, C.jsx)(ft, {
-							className: A.textarea,
+						children: /* @__PURE__ */ (0, E.jsx)(ut, {
+							className: N.textarea,
 							value: o.personalGear || "",
 							onCommit: (e) => c("system.biography.equipment.personalGear", e),
 							placeholder: "List your personal gear...",
@@ -11598,30 +11640,30 @@ function ht({ actor: e, onUpdateField: t, onEditImage: n }) {
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, C.jsx)(Ue, {
+			/* @__PURE__ */ (0, E.jsx)(Ve, {
 				title: "Critical Injuries",
-				bodyClassName: A.injuriesGrid,
-				children: s.map((e, t) => /* @__PURE__ */ (0, C.jsxs)("div", {
-					className: A.injuryColumn,
-					children: [t === 0 || t === 1 ? /* @__PURE__ */ (0, C.jsxs)("div", {
-						className: A.injuryHeaderRow,
-						children: [/* @__PURE__ */ (0, C.jsx)("div", {
-							className: A.headerCell,
+				bodyClassName: N.injuriesGrid,
+				children: s.map((e, t) => /* @__PURE__ */ (0, E.jsxs)("div", {
+					className: N.injuryColumn,
+					children: [t === 0 || t === 1 ? /* @__PURE__ */ (0, E.jsxs)("div", {
+						className: N.injuryHeaderRow,
+						children: [/* @__PURE__ */ (0, E.jsx)("div", {
+							className: N.headerCell,
 							children: "Severity"
-						}), /* @__PURE__ */ (0, C.jsx)("div", {
-							className: A.headerCell,
+						}), /* @__PURE__ */ (0, E.jsx)("div", {
+							className: N.headerCell,
 							children: "Result"
 						})]
-					}) : null, /* @__PURE__ */ (0, C.jsxs)("div", {
-						className: A.injuryRow,
-						children: [/* @__PURE__ */ (0, C.jsx)("div", {
-							className: A.severityCheckboxes,
+					}) : null, /* @__PURE__ */ (0, E.jsxs)("div", {
+						className: N.injuryRow,
+						children: [/* @__PURE__ */ (0, E.jsx)("div", {
+							className: N.severityCheckboxes,
 							children: [
 								1,
 								2,
 								3,
 								4
-							].map((n) => /* @__PURE__ */ (0, C.jsx)(S.Fragment, { children: /* @__PURE__ */ (0, C.jsx)("input", {
+							].map((n) => /* @__PURE__ */ (0, E.jsx)(C.Fragment, { children: /* @__PURE__ */ (0, E.jsx)("input", {
 								type: "checkbox",
 								"aria-label": `Injury ${t + 1} severity ${n}`,
 								checked: (e.severities || []).includes(n),
@@ -11630,9 +11672,9 @@ function ht({ actor: e, onUpdateField: t, onEditImage: n }) {
 									l(t, { severities: r.includes(n) ? r.filter((e) => e !== n) : [...r, n] });
 								}
 							}) }, n))
-						}), /* @__PURE__ */ (0, C.jsx)(Ie, {
+						}), /* @__PURE__ */ (0, E.jsx)(Pe, {
 							"aria-label": `Injury ${t + 1} result`,
-							className: A.input,
+							className: N.input,
 							value: e.result || "",
 							onCommit: (e) => l(t, { result: e }),
 							placeholder: "Enter injury result..."
@@ -11644,7 +11686,7 @@ function ht({ actor: e, onUpdateField: t, onEditImage: n }) {
 	});
 }
 // src/utils/diceCalculator.ts
-function gt(e, t) {
+function mt(e, t) {
 	let n = {};
 	return Object.entries(e || {}).forEach(([e, r]) => {
 		n[e] = {}, Object.entries(r).forEach(([r, i]) => {
@@ -11661,9 +11703,9 @@ function gt(e, t) {
 	}), n;
 }
 // src/hooks/useXpCalculation.ts
-function _t({ characteristics: e, skills: t, talents: n, availableXp: r, currentTotalXp: i, onUpdateField: a }) {
-	(0, S.useEffect)(() => {
-		let o = Oe(e, t, n) + r;
+function ht({ characteristics: e, skills: t, talents: n, availableXp: r, currentTotalXp: i, onUpdateField: a }) {
+	(0, C.useEffect)(() => {
+		let o = Ee(e, t, n) + r;
 		i !== o && a({
 			fieldPath: "system.experience.totalXp",
 			value: o
@@ -11677,7 +11719,7 @@ function _t({ characteristics: e, skills: t, talents: n, availableXp: r, current
 		a
 	]);
 }
-var j = {
+var gt = {
 	weaponsSection: "_weaponsSection_mxcui_2",
 	weaponList: "_weaponList_mxcui_7",
 	weaponListHeader: "_weaponListHeader_mxcui_13",
@@ -11686,18 +11728,18 @@ var j = {
 	attackButton: "_attackButton_mxcui_31"
 };
 // src/components/character/CharacterWeapons.tsx
-function vt(e) {
+function _t(e) {
 	let t = e.trim();
 	if (t === "" || t === "+") return "0";
 	if (/^(\+)?\d+$/.test(t)) return t;
 	let n = t.match(/^(\+)?(\d+)/);
 	return n ? (n[1] || "") + n[2] : "0";
 }
-function yt(e) {
+function vt(e) {
 	let t = parseInt(e, 10);
 	return Number.isNaN(t) ? null : t;
 }
-function bt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRoller: i }) {
+function yt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRoller: i }) {
 	let a = (e) => {
 		if (i) {
 			let r = t[e.skill];
@@ -11718,11 +11760,11 @@ function bt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 		value: e,
 		label: p(e)
 	}));
-	return /* @__PURE__ */ (0, C.jsxs)(Ue, {
+	return /* @__PURE__ */ (0, E.jsxs)(Ve, {
 		title: "Weapons",
-		className: j.weaponsSection,
-		bodyClassName: j.weaponList,
-		actions: /* @__PURE__ */ (0, C.jsxs)(C.Fragment, { children: [/* @__PURE__ */ (0, C.jsx)(w, {
+		className: gt.weaponsSection,
+		bodyClassName: gt.weaponList,
+		actions: /* @__PURE__ */ (0, E.jsxs)(E.Fragment, { children: [/* @__PURE__ */ (0, E.jsx)(D, {
 			square: !0,
 			size: "sm",
 			name: "addWeapon",
@@ -11739,7 +11781,7 @@ function bt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 				}
 			}),
 			children: "+"
-		}), /* @__PURE__ */ (0, C.jsx)(w, {
+		}), /* @__PURE__ */ (0, E.jsx)(D, {
 			square: !0,
 			size: "sm",
 			name: "removeWeapon",
@@ -11751,92 +11793,92 @@ function bt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 			children: "-"
 		})] }),
 		children: [
-			/* @__PURE__ */ (0, C.jsx)("h3", {
-				className: j.weaponListHeader,
+			/* @__PURE__ */ (0, E.jsx)("h3", {
+				className: gt.weaponListHeader,
 				children: "Weapon"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("h3", {
-				className: j.weaponListHeader,
+			/* @__PURE__ */ (0, E.jsx)("h3", {
+				className: gt.weaponListHeader,
 				children: "Skill"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("h3", {
-				className: j.weaponListHeader,
+			/* @__PURE__ */ (0, E.jsx)("h3", {
+				className: gt.weaponListHeader,
 				children: "Damage"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("h3", {
-				className: j.weaponListHeader,
+			/* @__PURE__ */ (0, E.jsx)("h3", {
+				className: gt.weaponListHeader,
 				children: "Crit"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("h3", {
-				className: j.weaponListHeader,
+			/* @__PURE__ */ (0, E.jsx)("h3", {
+				className: gt.weaponListHeader,
 				children: "Range"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("h3", {
-				className: j.weaponListHeader,
+			/* @__PURE__ */ (0, E.jsx)("h3", {
+				className: gt.weaponListHeader,
 				children: "Special"
 			}),
-			/* @__PURE__ */ (0, C.jsx)("h3", { className: j.weaponListHeader }),
-			e.map((e, t) => /* @__PURE__ */ (0, C.jsxs)(C.Fragment, { children: [
-				/* @__PURE__ */ (0, C.jsx)("div", {
-					className: j.weaponField,
-					children: /* @__PURE__ */ (0, C.jsx)(Ie, {
+			/* @__PURE__ */ (0, E.jsx)("h3", { className: gt.weaponListHeader }),
+			e.map((e, t) => /* @__PURE__ */ (0, E.jsxs)(E.Fragment, { children: [
+				/* @__PURE__ */ (0, E.jsx)("div", {
+					className: gt.weaponField,
+					children: /* @__PURE__ */ (0, E.jsx)(Pe, {
 						"aria-label": "Weapon name",
 						value: e.name,
 						onCommit: (e) => o(t, "name", e),
 						placeholder: "Weapon name"
 					})
 				}),
-				/* @__PURE__ */ (0, C.jsx)("div", {
-					className: j.weaponField,
-					children: /* @__PURE__ */ (0, C.jsx)(it, {
+				/* @__PURE__ */ (0, E.jsx)("div", {
+					className: gt.weaponField,
+					children: /* @__PURE__ */ (0, E.jsx)(nt, {
 						"aria-label": "Weapon skill",
-						className: j.weaponSkill,
+						className: gt.weaponSkill,
 						value: e.skill,
 						options: s,
 						onCommit: (e) => o(t, "skill", e)
 					})
 				}),
-				/* @__PURE__ */ (0, C.jsx)("div", {
-					className: j.weaponField,
-					children: /* @__PURE__ */ (0, C.jsx)(Ie, {
+				/* @__PURE__ */ (0, E.jsx)("div", {
+					className: gt.weaponField,
+					children: /* @__PURE__ */ (0, E.jsx)(Pe, {
 						"aria-label": "Damage",
 						value: e.damage,
-						normalize: vt,
+						normalize: _t,
 						onCommit: (e) => o(t, "damage", e),
 						placeholder: "5 or +3"
 					})
 				}),
-				/* @__PURE__ */ (0, C.jsx)("div", {
-					className: j.weaponField,
-					children: /* @__PURE__ */ (0, C.jsx)(Ve, {
+				/* @__PURE__ */ (0, E.jsx)("div", {
+					className: gt.weaponField,
+					children: /* @__PURE__ */ (0, E.jsx)(ze, {
 						"aria-label": "Crit",
-						value: yt(e.crit),
+						value: vt(e.crit),
 						min: 0,
 						allowEmpty: !0,
 						onCommit: (e) => o(t, "crit", e === null ? "" : String(e))
 					})
 				}),
-				/* @__PURE__ */ (0, C.jsx)("div", {
-					className: j.weaponField,
-					children: /* @__PURE__ */ (0, C.jsx)(Ie, {
+				/* @__PURE__ */ (0, E.jsx)("div", {
+					className: gt.weaponField,
+					children: /* @__PURE__ */ (0, E.jsx)(Pe, {
 						"aria-label": "Range",
 						value: e.range,
 						onCommit: (e) => o(t, "range", e)
 					})
 				}),
-				/* @__PURE__ */ (0, C.jsx)("div", {
-					className: j.weaponField,
-					children: /* @__PURE__ */ (0, C.jsx)(Ie, {
+				/* @__PURE__ */ (0, E.jsx)("div", {
+					className: gt.weaponField,
+					children: /* @__PURE__ */ (0, E.jsx)(Pe, {
 						"aria-label": "Special",
 						value: e.special,
 						onCommit: (e) => o(t, "special", e)
 					})
 				}),
-				/* @__PURE__ */ (0, C.jsx)("div", {
-					className: j.weaponField,
-					children: /* @__PURE__ */ (0, C.jsx)(w, {
+				/* @__PURE__ */ (0, E.jsx)("div", {
+					className: gt.weaponField,
+					children: /* @__PURE__ */ (0, E.jsx)(D, {
 						variant: "primary",
-						className: j.attackButton,
+						className: gt.attackButton,
 						onClick: () => a(e),
 						children: "Attack"
 					})
@@ -11845,7 +11887,7 @@ function bt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 		]
 	});
 }
-var xt = {
+var bt = {
 	experienceSection: "_experienceSection_42lt8_2",
 	experienceBoxes: "_experienceBoxes_42lt8_6",
 	experienceBox: "_experienceBox_42lt8_6",
@@ -11855,37 +11897,37 @@ var xt = {
 	addXpSection: "_addXpSection_42lt8_44"
 };
 // src/components/character/CharacterExperience.tsx
-function St({ experience: e, onAddXp: t }) {
-	let [n, r] = (0, S.useState)(""), i = e.totalXp - e.availableXp, a = () => {
+function xt({ experience: e, onAddXp: t }) {
+	let [n, r] = (0, C.useState)(""), i = e.totalXp - e.availableXp, a = () => {
 		let e = Number(n);
 		e > 0 && (t(e), r(""));
 	};
-	return /* @__PURE__ */ (0, C.jsxs)(Ue, {
-		className: xt.experienceSection,
-		bodyClassName: xt.experienceBoxes,
+	return /* @__PURE__ */ (0, E.jsxs)(Ve, {
+		className: bt.experienceSection,
+		bodyClassName: bt.experienceBoxes,
 		children: [
-			/* @__PURE__ */ (0, C.jsxs)(Ue, {
+			/* @__PURE__ */ (0, E.jsxs)(Ve, {
 				variant: "inset",
-				className: xt.experienceBox,
-				bodyClassName: xt.experienceBoxBody,
-				children: [/* @__PURE__ */ (0, C.jsx)("label", { children: "Total Experience" }), /* @__PURE__ */ (0, C.jsx)("div", {
-					className: xt.experienceValue,
+				className: bt.experienceBox,
+				bodyClassName: bt.experienceBoxBody,
+				children: [/* @__PURE__ */ (0, E.jsx)("label", { children: "Total Experience" }), /* @__PURE__ */ (0, E.jsx)("div", {
+					className: bt.experienceValue,
 					children: e.totalXp
 				})]
 			}),
-			/* @__PURE__ */ (0, C.jsxs)(Ue, {
+			/* @__PURE__ */ (0, E.jsxs)(Ve, {
 				variant: "inset",
-				className: xt.experienceBox,
-				bodyClassName: xt.experienceBoxBody,
-				children: [/* @__PURE__ */ (0, C.jsxs)("div", {
-					className: xt.availableXpBox,
-					children: [/* @__PURE__ */ (0, C.jsx)("label", { children: "Available Experience" }), /* @__PURE__ */ (0, C.jsx)("div", {
-						className: xt.experienceValue,
+				className: bt.experienceBox,
+				bodyClassName: bt.experienceBoxBody,
+				children: [/* @__PURE__ */ (0, E.jsxs)("div", {
+					className: bt.availableXpBox,
+					children: [/* @__PURE__ */ (0, E.jsx)("label", { children: "Available Experience" }), /* @__PURE__ */ (0, E.jsx)("div", {
+						className: bt.experienceValue,
 						children: e.availableXp
 					})]
-				}), /* @__PURE__ */ (0, C.jsxs)("div", {
-					className: xt.addXpSection,
-					children: [/* @__PURE__ */ (0, C.jsx)("input", {
+				}), /* @__PURE__ */ (0, E.jsxs)("div", {
+					className: bt.addXpSection,
+					children: [/* @__PURE__ */ (0, E.jsx)("input", {
 						type: "number",
 						"aria-label": "XP to add",
 						value: n,
@@ -11895,19 +11937,19 @@ function St({ experience: e, onAddXp: t }) {
 						},
 						placeholder: "XP to add",
 						min: "0"
-					}), /* @__PURE__ */ (0, C.jsx)(w, {
+					}), /* @__PURE__ */ (0, E.jsx)(D, {
 						variant: "primary",
 						onClick: a,
 						children: "Add XP"
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, C.jsxs)(Ue, {
+			/* @__PURE__ */ (0, E.jsxs)(Ve, {
 				variant: "inset",
-				className: xt.experienceBox,
-				bodyClassName: xt.experienceBoxBody,
-				children: [/* @__PURE__ */ (0, C.jsx)("label", { children: "Spent Experience" }), /* @__PURE__ */ (0, C.jsx)("div", {
-					className: xt.experienceValue,
+				className: bt.experienceBox,
+				bodyClassName: bt.experienceBoxBody,
+				children: [/* @__PURE__ */ (0, E.jsx)("label", { children: "Spent Experience" }), /* @__PURE__ */ (0, E.jsx)("div", {
+					className: bt.experienceValue,
 					children: i
 				})]
 			})
@@ -11915,8 +11957,8 @@ function St({ experience: e, onAddXp: t }) {
 	});
 }
 // src/components/character/CharacterSheet.tsx
-function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemoveSkill: i, onEditImage: a }) {
-	let [o, s] = (0, S.useState)(() => localStorage.getItem("characterSheetActiveTab") || "stats"), c = (e) => {
+function St({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemoveSkill: i, onEditImage: a }) {
+	let [o, s] = (0, C.useState)(() => localStorage.getItem("characterSheetActiveTab") || "stats"), c = (e) => {
 		s(e), localStorage.setItem("characterSheetActiveTab", e);
 	}, l = [
 		"brawn",
@@ -11926,7 +11968,7 @@ function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 		"willpower",
 		"presence"
 	], u = e.system || {};
-	_t({
+	ht({
 		characteristics: u.characteristics || {},
 		skills: u.skills || {},
 		talents: u.talents || [],
@@ -11934,7 +11976,7 @@ function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 		currentTotalXp: u.experience?.totalXp || 0,
 		onUpdateField: t
 	});
-	let d = gt(u.skills || {}, u.characteristics || {}), f = {
+	let d = mt(u.skills || {}, u.characteristics || {}), f = {
 		general: d.general || {},
 		magic: d.magic || {},
 		combat: d.combat || {},
@@ -11951,7 +11993,7 @@ function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 			isRankToggle: !0
 		}), s < a) {
 			let e = 0;
-			for (let t = s + 1; t <= a; t++) e += E(t, o);
+			for (let t = s + 1; t <= a; t++) e += Ce(t, o);
 			t({
 				fieldPath: "system.experience.availableXp",
 				value: (u.experience?.availableXp || 0) + e
@@ -11976,46 +12018,46 @@ function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 	}, v = (e, t) => {
 		i({ fieldPath: `system.skills.${e}.${t}` });
 	};
-	return /* @__PURE__ */ (0, C.jsxs)("form", {
-		className: Le.genesysCharacterSheet,
+	return /* @__PURE__ */ (0, E.jsxs)("form", {
+		className: Fe.genesysCharacterSheet,
 		autoComplete: "off",
 		children: [
-			/* @__PURE__ */ (0, C.jsx)(ze, {
+			/* @__PURE__ */ (0, E.jsx)(Le, {
 				actor: e,
 				system: u,
 				onUpdateField: p
 			}),
-			/* @__PURE__ */ (0, C.jsxs)("div", {
-				className: Le.tabNavigation,
+			/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: Fe.tabNavigation,
 				children: [
-					/* @__PURE__ */ (0, C.jsx)(w, {
+					/* @__PURE__ */ (0, E.jsx)(D, {
 						variant: "ghost",
 						size: "lg",
-						className: (0, ue.default)(Le.tabButton, { [Le.active]: o === "stats" }),
+						className: (0, w.default)(Fe.tabButton, { [Fe.active]: o === "stats" }),
 						onClick: () => c("stats"),
 						children: "Stats & Skills"
 					}),
-					/* @__PURE__ */ (0, C.jsx)(w, {
+					/* @__PURE__ */ (0, E.jsx)(D, {
 						variant: "ghost",
 						size: "lg",
-						className: (0, ue.default)(Le.tabButton, { [Le.active]: o === "biography" }),
+						className: (0, w.default)(Fe.tabButton, { [Fe.active]: o === "biography" }),
 						onClick: () => c("biography"),
 						children: "Biography & Equipment"
 					}),
-					/* @__PURE__ */ (0, C.jsx)(w, {
+					/* @__PURE__ */ (0, E.jsx)(D, {
 						variant: "ghost",
 						size: "lg",
-						className: (0, ue.default)(Le.tabButton, { [Le.active]: o === "talents" }),
+						className: (0, w.default)(Fe.tabButton, { [Fe.active]: o === "talents" }),
 						onClick: () => c("talents"),
 						children: "Talents"
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, C.jsxs)("div", {
-				className: Le.sheetBody,
+			/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: Fe.sheetBody,
 				children: [
-					o === "stats" && /* @__PURE__ */ (0, C.jsxs)("div", { children: [
-						/* @__PURE__ */ (0, C.jsx)(Ke, {
+					o === "stats" && /* @__PURE__ */ (0, E.jsxs)("div", { children: [
+						/* @__PURE__ */ (0, E.jsx)(We, {
 							soakValue: u.soakValue || 0,
 							wounds: u.wounds || {
 								threshold: 0,
@@ -12031,13 +12073,13 @@ function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 							},
 							onUpdateField: p
 						}),
-						/* @__PURE__ */ (0, C.jsx)(Ze, {
+						/* @__PURE__ */ (0, E.jsx)(Ye, {
 							characteristics: u.characteristics || {},
 							characteristicNames: l,
 							onUpdateField: p,
 							availableXp: u.experience?.availableXp || 0
 						}),
-						/* @__PURE__ */ (0, C.jsx)(dt, {
+						/* @__PURE__ */ (0, E.jsx)(lt, {
 							skillsWithDice: f,
 							characteristics: l,
 							onUpdateField: p,
@@ -12046,14 +12088,14 @@ function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 							onAddSkill: _,
 							onRemoveSkill: v
 						}),
-						/* @__PURE__ */ (0, C.jsx)(bt, {
+						/* @__PURE__ */ (0, E.jsx)(yt, {
 							weapons: u.weapons || [],
 							combatSkills: d.combat || {},
 							brawn: u.characteristics?.brawn || 0,
 							onUpdateField: p,
 							onOpenRoller: g
 						}),
-						/* @__PURE__ */ (0, C.jsx)(St, {
+						/* @__PURE__ */ (0, E.jsx)(xt, {
 							experience: u.experience || {
 								totalXp: 0,
 								availableXp: 0
@@ -12070,12 +12112,12 @@ function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 							}
 						})
 					] }, "stats-tab"),
-					o === "biography" && /* @__PURE__ */ (0, C.jsx)("div", { children: /* @__PURE__ */ (0, C.jsx)(ht, {
+					o === "biography" && /* @__PURE__ */ (0, E.jsx)("div", { children: /* @__PURE__ */ (0, E.jsx)(pt, {
 						actor: e,
 						onUpdateField: p,
 						onEditImage: a
 					}) }, "biography-tab"),
-					o === "talents" && /* @__PURE__ */ (0, C.jsx)("div", { children: /* @__PURE__ */ (0, C.jsx)(Pe, {
+					o === "talents" && /* @__PURE__ */ (0, E.jsx)("div", { children: /* @__PURE__ */ (0, E.jsx)(Me, {
 						talents: u.talents || [],
 						availableXp: u.experience?.availableXp || 0,
 						onUpdateField: p
@@ -12086,7 +12128,7 @@ function Ct({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 	});
 }
 // src/components/ErrorBoundary.tsx
-var wt = class extends S.Component {
+var Ct = class extends C.Component {
 	constructor(e) {
 		super(e), this.state = {
 			hasError: !1,
@@ -12103,9 +12145,9 @@ var wt = class extends S.Component {
 		console.error("CharacterSheet render error:", e);
 	}
 	render() {
-		return this.state.hasError ? /* @__PURE__ */ (0, C.jsxs)("div", { children: ["Error rendering character sheet: ", this.state.error?.message] }) : this.props.children;
+		return this.state.hasError ? /* @__PURE__ */ (0, E.jsxs)("div", { children: ["Error rendering character sheet: ", this.state.error?.message] }) : this.props.children;
 	}
-}, Tt = class extends foundry.applications.sheets.ActorSheetV2 {
+}, wt = class extends foundry.applications.sheets.ActorSheetV2 {
 	static DEFAULT_OPTIONS = {
 		classes: [
 			"genesys",
@@ -12135,7 +12177,7 @@ var wt = class extends S.Component {
 			let e = document.createElement("div");
 			e.className = "genesys-character-sheet", t.replaceChildren(e), this.reactRoot = (0, oe.createRoot)(e);
 		}
-		this.reactRoot.render(S.createElement(wt, null, S.createElement(Ct, {
+		this.reactRoot.render(C.createElement(Ct, null, C.createElement(St, {
 			actor: this.actor,
 			onUpdateField: this.handleUpdateField.bind(this),
 			onOpenRoller: this.handleOpenRoller.bind(this),
@@ -12157,7 +12199,7 @@ var wt = class extends S.Component {
 			}
 			let o = r === n ? Math.max(0, n - 1) : n;
 			if (o > r) {
-				let [, , e, n] = t.split("."), s = i.skills?.[e]?.[n], c = s?.career || !1, l = Ee(r, o, c), u = i.experience?.availableXp || 0, d = i.experience?.totalXp || 0;
+				let [, , e, n] = t.split("."), s = i.skills?.[e]?.[n], c = s?.career || !1, l = we(r, o, c), u = i.experience?.availableXp || 0, d = i.experience?.totalXp || 0;
 				if (u >= l) a[t] = o, a["system.experience.availableXp"] = u - l, a["system.experience.totalXp"] = d - l;
 				else {
 					console.warn(`Character Sheet | Not enough XP to increase ${s?.name} to rank ${o}. Required: ${l}, Available: ${u}`);
@@ -12209,7 +12251,7 @@ var wt = class extends S.Component {
 		} else if (t.startsWith("system.characteristics.")) {
 			let e = t.split(".")[2], r = n;
 			if (r > (i.characteristics?.[e] || 0)) {
-				let n = T(r), o = i.experience?.availableXp || 0, s = i.experience?.totalXp || 0;
+				let n = k(r), o = i.experience?.availableXp || 0, s = i.experience?.totalXp || 0;
 				if (o >= n) a[t] = r, a["system.experience.availableXp"] = o - n, a["system.experience.totalXp"] = s - n;
 				else {
 					console.warn(`Character Sheet | Not enough XP to increase ${e} to ${r}. Required: ${n}, Available: ${o}`);
@@ -12220,7 +12262,7 @@ var wt = class extends S.Component {
 		this.actor.update(a);
 	}
 	handleOpenRoller(e) {
-		e.weaponName ? new xe(e.weaponName, e.skillName, e.proficiencyDice, e.abilityDice, e.damageFormula, e.brawn, e.critThreshold).render(!0) : new ye(e.skillName, e.abilityDice, e.proficiencyDice).render(!0);
+		e.weaponName ? new ye(e.weaponName, e.skillName, e.proficiencyDice, e.abilityDice, e.damageFormula, e.brawn, e.critThreshold).render(!0) : new _e(e.skillName, e.abilityDice, e.proficiencyDice).render(!0);
 	}
 	handleAddSkill(e) {
 		let { category: t, skillKey: n, skillData: r } = e, i = `system.skills.${t}.${n}`;
@@ -12249,7 +12291,83 @@ var wt = class extends S.Component {
 			document: this.actor
 		}).browse();
 	};
-}, M = [
+}, Tt = {
+	careerSheet: "_careerSheet_18ms9_1",
+	section: "_section_18ms9_13",
+	label: "_label_18ms9_17",
+	textarea: "_textarea_18ms9_28",
+	grid: "_grid_18ms9_46",
+	characteristicsGrid: "_characteristicsGrid_18ms9_53",
+	characteristic: "_characteristic_18ms9_53",
+	numberInput: "_numberInput_18ms9_77"
+};
+// src/components/career/CareerSheet.tsx
+function Et({ item: e }) {
+	let t = e.system;
+	return /* @__PURE__ */ (0, E.jsxs)("div", {
+		className: Tt.careerSheet,
+		children: [
+			/* @__PURE__ */ (0, E.jsx)("h2", { children: e.name }),
+			/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: Tt.section,
+				children: [/* @__PURE__ */ (0, E.jsx)("label", {
+					className: Tt.label,
+					children: /* @__PURE__ */ (0, E.jsx)("strong", { children: "Description:" })
+				}), /* @__PURE__ */ (0, E.jsx)("p", {
+					className: Tt.textarea,
+					children: t.description || ""
+				})]
+			}),
+			/* @__PURE__ */ (0, E.jsxs)("div", {
+				className: Tt.section,
+				children: [/* @__PURE__ */ (0, E.jsx)("label", {
+					className: Tt.label,
+					children: /* @__PURE__ */ (0, E.jsx)("strong", { children: "Career Skills (one per line):" })
+				}), /* @__PURE__ */ (0, E.jsx)("p", {
+					className: Tt.textarea,
+					children: (t.careerSkills || []).join(", ")
+				})]
+			})
+		]
+	});
+}
+// src/js/sheets/career-sheet.tsx
+var Dt = class extends foundry.applications.sheets.ItemSheetV2 {
+	static DEFAULT_OPTIONS = {
+		classes: [
+			"genesys",
+			"sheet",
+			"item",
+			"career"
+		],
+		position: {
+			width: 800,
+			height: "auto"
+		},
+		window: { resizable: !0 },
+		form: {
+			submitOnChange: !1,
+			closeOnSubmit: !1
+		}
+	};
+	reactRoot = null;
+	get title() {
+		return `${this.item.name} - Career`;
+	}
+	async _renderHTML() {
+		return null;
+	}
+	_replaceHTML(e, t) {
+		if (!this.reactRoot) {
+			let e = document.createElement("div");
+			e.className = "genesys-career-sheet", t.replaceChildren(e), this.reactRoot = (0, oe.createRoot)(e);
+		}
+		this.reactRoot.render(C.createElement(Ct, null, C.createElement(Et, { item: this.item })));
+	}
+	_onClose(e) {
+		this.reactRoot?.unmount(), this.reactRoot = null, super._onClose(e);
+	}
+}, P = [
 	{
 		range: "01–05",
 		severity: "Easy",
@@ -12425,7 +12543,7 @@ var wt = class extends S.Component {
 		description: "Complete, obliterated death"
 	}
 ];
-function Et(e) {
+function Ot(e) {
 	let t = {
 		Easy: 1,
 		Average: 2,
@@ -12436,21 +12554,29 @@ function Et(e) {
 	for (let e = 0; e < t; e++) n += "<span style=\"font-family: Genesys; font-size: 16px; color: #522381; margin-right: 2px;\">k</span>";
 	return n;
 }
-function Dt(e) {
-	return e <= 5 ? M[0] : e <= 10 ? M[1] : e <= 15 ? M[2] : e <= 20 ? M[3] : e <= 25 ? M[4] : e <= 30 ? M[5] : e <= 35 ? M[6] : e <= 40 ? M[7] : e <= 45 ? M[8] : e <= 50 ? M[9] : e <= 55 ? M[10] : e <= 60 ? M[11] : e <= 65 ? M[12] : e <= 70 ? M[13] : e <= 75 ? M[14] : e <= 80 ? M[15] : e <= 85 ? M[16] : e <= 90 ? M[17] : e <= 95 ? M[18] : e <= 100 ? M[19] : e <= 105 ? M[20] : e <= 110 ? M[21] : e <= 115 ? M[22] : e <= 120 ? M[23] : e <= 125 ? M[24] : e <= 130 ? M[25] : e <= 140 ? M[26] : e <= 150 ? M[27] : M[28];
+function kt(e) {
+	return e <= 5 ? P[0] : e <= 10 ? P[1] : e <= 15 ? P[2] : e <= 20 ? P[3] : e <= 25 ? P[4] : e <= 30 ? P[5] : e <= 35 ? P[6] : e <= 40 ? P[7] : e <= 45 ? P[8] : e <= 50 ? P[9] : e <= 55 ? P[10] : e <= 60 ? P[11] : e <= 65 ? P[12] : e <= 70 ? P[13] : e <= 75 ? P[14] : e <= 80 ? P[15] : e <= 85 ? P[16] : e <= 90 ? P[17] : e <= 95 ? P[18] : e <= 100 ? P[19] : e <= 105 ? P[20] : e <= 110 ? P[21] : e <= 115 ? P[22] : e <= 120 ? P[23] : e <= 125 ? P[24] : e <= 130 ? P[25] : e <= 140 ? P[26] : e <= 150 ? P[27] : P[28];
 }
 console.log("Genesys | Loading system"), Hooks.once("init", () => {
 	console.log("Genesys | Initializing"), CONFIG.Actor.dataModels.player = v, CONFIG.Actor.typeLabels = {
 		player: "Character",
 		vehicle: "Vehicle"
+	}, CONFIG.Item.dataModels.career = y, CONFIG.Item.typeLabels = {
+		item: "Item",
+		career: "Career"
 	};
 	let { Actors: e } = foundry.documents.collections;
-	e.unregisterSheet("core", foundry.appv1.sheets.ActorSheet), e.registerSheet("blargh-genesys", Tt, {
+	e.unregisterSheet("core", foundry.appv1.sheets.ActorSheet), e.registerSheet("blargh-genesys", wt, {
 		types: ["player"],
 		makeDefault: !0
 	});
+	let { Items: t } = foundry.documents.collections;
+	t.registerSheet("blargh-genesys", Dt, {
+		types: ["career"],
+		makeDefault: !0
+	});
 });
-var Ot = [
+var At = [
 	0,
 	10,
 	20,
@@ -12463,8 +12589,8 @@ var Ot = [
 	90,
 	100
 ];
-async function kt() {
-	let e = Ot.map((e) => `<option value="${e}"${e === 0 ? " selected" : ""}>${e}</option>`).join(""), t = await foundry.applications.api.DialogV2.wait({
+async function jt() {
+	let e = At.map((e) => `<option value="${e}"${e === 0 ? " selected" : ""}>${e}</option>`).join(""), t = await foundry.applications.api.DialogV2.wait({
 		window: { title: "Critical Injury Roll" },
 		content: `
       <div style="padding: 12px;">
@@ -12494,15 +12620,15 @@ async function kt() {
 	});
 	return typeof t == "number" ? t : null;
 }
-function At(e, t) {
-	let n = e + t, r = Dt(n);
+function Mt(e, t) {
+	let n = e + t, r = kt(n);
 	return `<div style="padding: 8px; background: #3a3a3a; border-radius: 3px; border: 1px solid #505050; margin-top: 8px;">
     <div style="font-size: 14px; margin-bottom: 8px;">
       <strong style="color: #d4af37;">d100 Roll:</strong> ${e}${t > 0 ? ` + ${t} (prior injuries) = <strong style="color: #d4af37;">${n}</strong>` : ""}
     </div>
     <div style="border-top: 1px solid #505050; padding-top: 8px;">
       <div style="font-size: 13px; margin-bottom: 4px;">
-        <strong style="color: #d4af37;">${r.range}</strong> — <strong>${r.severity}</strong> ${Et(r.severity)}
+        <strong style="color: #d4af37;">${r.range}</strong> — <strong>${r.severity}</strong> ${Ot(r.severity)}
       </div>
       <div style="font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 4px;">
         ${r.name}
@@ -12516,9 +12642,9 @@ function At(e, t) {
 Hooks.on("renderChatMessageHTML", (e, t) => {
 	t.querySelectorAll(".d100-crit-roll").forEach((t) => {
 		t.addEventListener("click", async () => {
-			let n = await kt();
+			let n = await jt();
 			if (n === null) return;
-			let r = At(Math.floor(Math.random() * 100) + 1, n);
+			let r = Mt(Math.floor(Math.random() * 100) + 1, n);
 			e.update({ content: e.content + r }), t.remove();
 		});
 	});

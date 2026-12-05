@@ -1,6 +1,6 @@
 /**
  * The Foundry hook system, plus the `game` and `CONFIG` globals and the
- * `foundry.documents.collections.Actors` collection.
+ * `foundry.documents.collections` collections.
  */
 
 /** Registers and calls hook callbacks for Foundry lifecycle and render events. */
@@ -43,6 +43,37 @@ declare namespace Hooks {
     : (...args: never[]) => unknown;
 }
 
+/** A Foundry User. */
+declare class User {
+  id: string;
+  name: string;
+}
+
+/** A Foundry Actor document. */
+declare class Actor<TSystem extends Record<string, unknown> = Record<string, unknown>> {
+  id: string;
+  name: string;
+  type: string;
+  system: TSystem;
+  update(data: Record<string, unknown>): Promise<this>;
+}
+
+/** A Foundry Item document. */
+declare class Item<TSystem extends Record<string, unknown> = Record<string, unknown>> {
+  id: string;
+  name: string;
+  type: string;
+  system: TSystem;
+  update(data: Record<string, unknown>): Promise<this>;
+}
+
+/** A Foundry ChatMessage document. */
+declare class ChatMessage {
+  id: string;
+  content: string;
+  update(data: Record<string, unknown>): Promise<this>;
+}
+
 /** The `game` global. */
 interface Game {
   /** The current user. Null until the game is ready. */
@@ -59,6 +90,14 @@ interface CONFIG {
     /** Data models for each actor sub-type, keyed by type name. */
     dataModels: Record<string, typeof foundry.abstract.TypeDataModel>;
     /** Display labels for each actor sub-type, keyed by type name. */
+    typeLabels: Record<string, string>;
+  };
+  Item: {
+    /** The class used for Item documents. */
+    documentClass: typeof Item;
+    /** Data models for each item sub-type, keyed by type name. */
+    dataModels: Record<string, typeof foundry.abstract.TypeDataModel>;
+    /** Display labels for each item sub-type, keyed by type name. */
     typeLabels: Record<string, string>;
   };
 }
@@ -102,4 +141,37 @@ declare namespace foundry.documents.collections {
       canConfigure?: boolean;
     }
   }
+
+  /** The Items world collection. Used here only to register item sheets. */
+  class Items {
+    /** Registers a sheet class for one or more item types. */
+    static registerSheet(
+      scope: string,
+      sheetClass: new (...args: never[]) => foundry.applications.api.ApplicationV2,
+      options?: Items.RegisterSheetOptions
+    ): void;
+
+    /** Removes a previously registered sheet class. */
+    static unregisterSheet(
+      scope: string,
+      sheetClass: abstract new (...args: never[]) => object,
+      options?: { types?: string[] }
+    ): void;
+  }
+
+  namespace Items {
+    interface RegisterSheetOptions {
+      /** Item types the sheet applies to. Defaults to all types. */
+      types?: string[];
+      /** Make this the default sheet for those types. */
+      makeDefault?: boolean;
+      /** The label shown in sheet configuration. */
+      label?: string | (() => string);
+      /** Whether the sheet can be chosen as default. */
+      canBeDefault?: boolean;
+      /** Whether users can choose this sheet. */
+      canConfigure?: boolean;
+    }
+  }
 }
+

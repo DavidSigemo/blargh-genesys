@@ -1,0 +1,16 @@
+_id: JFbSf2OO8wc1nwq2
+name: Leader
+type: career
+system:
+  description: "Takes charge, directs others and interacts well with people. Leadership styles vary from kind boss to soft-spoken politician to strict military commander."
+  careerSkills:
+  - Charm
+  - Coercion
+  - Cool
+  - Discipline
+  - Leadership
+  - Melee
+  - Negotiation
+  - Perception
+flags: {}
+_key: '!items!JFbSf2OO8wc1nwq2'

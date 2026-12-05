@@ -1,0 +1,16 @@
+_id: C7SHVZayjrb3wFi3
+name: Starship Captain
+type: career
+system:
+  description: "Commands a starship and its crew, and is competent at repairing, programming and piloting the vessel. Can also be a ship or airship captain in other settings."
+  careerSkills:
+  - Computers
+  - Discipline
+  - Gunnery
+  - Knowledge
+  - Leadership
+  - Mechanics
+  - Operating
+  - Perception
+flags: {}
+_key: '!items!C7SHVZayjrb3wFi3'
