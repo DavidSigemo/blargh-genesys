@@ -8,8 +8,8 @@
 }
 
 .section {
-  background: #3a3a3a;
-  border: 1px solid #505050;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color-light);
   border-radius: 5px;
   padding: 15px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -37,11 +37,11 @@
 .sectionTitle {
   font-size: 16px;
   font-weight: 700;
-  color: #8b7a3e;
+  color: var(--color-primary-dark);
   margin: 0 0 15px 0;
   text-transform: uppercase;
   letter-spacing: 1px;
-  border-bottom: 2px solid #505050;
+  border-bottom: 2px solid var(--border-color-light);
   padding-bottom: 10px;
 }
 
@@ -49,7 +49,7 @@
   font-weight: 600;
   font-size: 12px;
   text-transform: uppercase;
-  color: #a0a0a0;
+  color: var(--text-secondary);
   margin-bottom: 5px;
   letter-spacing: 0.5px;
   display: block;
@@ -59,9 +59,9 @@
 .textarea {
   width: 100%;
   padding: 8px 10px;
-  background: #2a2a2a;
-  border: 1px solid #404040;
-  color: #e0e0e0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
   border-radius: 3px;
   font-size: 13px;
   font-family: inherit;
@@ -76,8 +76,8 @@
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #8b7a3e;
-  background: #333333;
+  border-color: var(--color-primary-dark);
+  background: var(--color-background-hover);
 }
 
 .textarea {
@@ -111,8 +111,8 @@
   align-items: center;
   gap: 15px;
   padding: 20px;
-  background: #2a2a2a;
-  border: 2px dashed #505050;
+  background: var(--bg-secondary);
+  border: 2px dashed var(--border-color-light);
   border-radius: 5px;
   min-height: 200px;
   justify-content: center;
@@ -128,15 +128,15 @@
 .fileInput {
   padding: 10px;
   font-size: 13px;
-  color: #e0e0e0;
+  color: var(--text-primary);
   cursor: pointer;
 }
 
 .fileInput::file-selector-button {
   padding: 8px 15px;
-  background: #505050;
-  border: 1px solid #606060;
-  color: #e0e0e0;
+  background: var(--border-color-light);
+  border: 1px solid var(--border-color-hover);
+  color: var(--text-primary);
   border-radius: 3px;
   cursor: pointer;
   font-weight: 600;
@@ -144,7 +144,7 @@
 }
 
 .fileInput::file-selector-button:hover {
-  background: #606060;
+  background: var(--border-color-hover);
 }
 
 /* Description Grid */
@@ -187,7 +187,7 @@
   align-items: center;
   padding: 10px;
   margin-bottom: 5px;
-  border-bottom: 2px solid #505050;
+  border-bottom: 2px solid var(--border-color-light);
 }
 
 .headerCell {
@@ -195,7 +195,7 @@
   font-weight: 600;
   font-size: 12px;
   text-transform: uppercase;
-  color: #a0a0a0;
+  color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
 
@@ -203,10 +203,10 @@
   font-weight: 600;
   font-size: 12px;
   text-transform: uppercase;
-  color: #a0a0a0;
+  color: var(--text-secondary);
   letter-spacing: 0.5px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #505050;
+  border-bottom: 2px solid var(--border-color-light);
 }
 
 .injuryRow {
@@ -215,9 +215,9 @@
   gap: 15px;
   align-items: center;
   padding: 10px;
-  background: #2a2a2a;
+  background: var(--bg-secondary);
   border-radius: 3px;
-  border: 1px solid #404040;
+  border: 1px solid var(--border-color);
 }
 
 .severityCheckboxes {
@@ -232,7 +232,7 @@
   gap: 5px;
   cursor: pointer;
   font-size: 12px;
-  color: #e0e0e0;
+  color: var(--text-primary);
   user-select: none;
 }
 
@@ -240,7 +240,7 @@
   cursor: pointer;
   width: 16px;
   height: 16px;
-  accent-color: #8b7a3e;
+  accent-color: var(--color-primary-dark);
 }
 
 @media (max-width: 768px) {

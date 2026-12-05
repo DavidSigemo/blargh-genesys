@@ -5,15 +5,15 @@
   flex-direction: column;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   padding: 15px;
-  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
-  color: #e0e0e0;
+  background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary));
+  color: var(--text-primary);
 }
 
 /* Header Section */
 .sheetHeader {
   margin-bottom: 20px;
   padding-bottom: 15px;
-  border-bottom: 2px solid #404040;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .headerRow {
@@ -32,16 +32,16 @@
   font-weight: bold;
   font-size: 12px;
   text-transform: uppercase;
-  color: #a0a0a0;
+  color: var(--text-secondary);
   margin-bottom: 5px;
   letter-spacing: 1px;
 }
 
 .formGroup input[type="text"] {
   padding: 8px 10px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color-light);
+  color: var(--text-primary);
   border-radius: 3px;
   font-size: 14px;
   transition: border-color 0.2s;
@@ -50,8 +50,8 @@
 
 .formGroup input[type="text"]:focus {
   outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
+  border-color: var(--color-primary-dark);
+  background: var(--bg-elevated);
 }
 
 /* Tab Navigation */
@@ -59,7 +59,7 @@
   display: flex;
   gap: 0;
   margin-bottom: 20px;
-  border-bottom: 2px solid #404040;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .tabButton {
@@ -67,7 +67,7 @@
   background: transparent;
   border: none;
   border-bottom: 3px solid transparent;
-  color: #a0a0a0;
+  color: var(--text-secondary);
   font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
@@ -77,13 +77,13 @@
 }
 
 .tabButton:hover {
-  color: #e0e0e0;
+  color: var(--text-primary);
   background: rgba(255, 255, 255, 0.05);
 }
 
 .tabButton.active {
-  color: #8b7a3e;
-  border-bottom-color: #8b7a3e;
+  color: var(--color-primary-dark);
+  border-bottom-color: var(--color-primary-dark);
 }
 
 /* Body Section */

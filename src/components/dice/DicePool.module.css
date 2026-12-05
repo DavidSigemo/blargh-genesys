@@ -19,16 +19,16 @@
 }
 
 .proficiencyDie {
-  color: #ffd700;
+  color: var(--color-proficiency);
   text-shadow:
-    0 0 3px rgba(255, 215, 0, 0.6),
+    0 0 3px rgba(254, 232, 0, 0.6),
     0 0 6px rgba(0, 0, 0, 0.5);
 }
 
 .abilityDie {
-  color: #4ade80;
+  color: var(--color-ability);
   text-shadow:
-    0 0 3px rgba(74, 222, 128, 0.6),
+    0 0 3px rgba(65, 173, 72, 0.6),
     0 0 6px rgba(0, 0, 0, 0.5);
 }
 

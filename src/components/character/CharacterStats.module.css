@@ -7,8 +7,8 @@
 }
 
 .statBox {
-  background: #2d2d2d;
-  border: 1px solid #404040;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 5px;
   padding: 15px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
@@ -22,7 +22,7 @@
   margin: 0 0 12px 0;
   font-size: 13px;
   text-transform: uppercase;
-  color: #d4af37;
+  color: var(--color-primary);
   letter-spacing: 1px;
   text-align: center;
   font-weight: bold;
@@ -31,9 +31,9 @@
 .statBox input[type="number"] {
   width: 100%;
   padding: 10px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color-light);
+  color: var(--text-primary);
   border-radius: 3px;
   font-size: 16px;
   text-align: center;
@@ -43,8 +43,8 @@
 
 .statBox input[type="number"]:focus {
   outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
+  border-color: var(--color-primary-dark);
+  background: var(--bg-elevated);
 }
 
 .statPair {
@@ -61,7 +61,7 @@
 .statInput label {
   font-size: 11px;
   text-transform: uppercase;
-  color: #a0a0a0;
+  color: var(--text-secondary);
   margin-bottom: 4px;
   letter-spacing: 0.5px;
   text-align: center;
@@ -70,9 +70,9 @@
 .statInput input[type="number"] {
   width: 100%;
   padding: 8px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color-light);
+  color: var(--text-primary);
   border-radius: 3px;
   font-size: 14px;
   text-align: center;
@@ -81,6 +81,6 @@
 
 .statInput input[type="number"]:focus {
   outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
+  border-color: var(--color-primary-dark);
+  background: var(--bg-elevated);
 }

@@ -1,8 +1,8 @@
 /* Characteristics Section */
 .characteristicsSection {
   margin-top: 20px;
-  background: #2d2d2d;
-  border: 1px solid #404040;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 5px;
   padding: 15px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
@@ -12,10 +12,10 @@
   margin: 0 0 15px 0;
   font-size: 16px;
   text-transform: uppercase;
-  color: #d4af37;
+  color: var(--color-primary);
   letter-spacing: 1px;
   font-weight: bold;
-  border-bottom: 1px solid #404040;
+  border-bottom: 1px solid var(--border-color);
   padding-bottom: 10px;
 }
 
@@ -33,7 +33,7 @@
 .characteristic label {
   font-size: 12px;
   text-transform: uppercase;
-  color: #a0a0a0;
+  color: var(--text-secondary);
   margin-bottom: 6px;
   letter-spacing: 0.5px;
   text-align: center;
@@ -42,9 +42,9 @@
 
 .characteristic input[type="number"] {
   padding: 10px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color-light);
+  color: var(--text-primary);
   border-radius: 3px;
   font-size: 16px;
   text-align: center;
@@ -54,8 +54,8 @@
 
 .characteristic input[type="number"]:focus {
   outline: none;
-  border-color: #8b7a3e;
-  background: #454545;
+  border-color: var(--color-primary-dark);
+  background: var(--bg-elevated);
 }
 
 .characteristicControls {
@@ -64,8 +64,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 8px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color-light);
   border-radius: 3px;
 }
 
@@ -74,7 +74,7 @@
   text-align: center;
   font-size: 20px;
   font-weight: bold;
-  color: #d4af37;
+  color: var(--color-primary);
 }
 
 .increaseButton,
@@ -82,9 +82,9 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  background: #505050;
-  border: 1px solid #606060;
-  color: #e0e0e0;
+  background: var(--border-color-light);
+  border: 1px solid var(--border-color-hover);
+  color: var(--text-primary);
   border-radius: 2px;
   font-size: 14px;
   font-weight: bold;
@@ -97,21 +97,21 @@
 
 .increaseButton:hover:not(:disabled),
 .decreaseButton:hover:not(:disabled) {
-  background: #606060;
-  border-color: #8b7a3e;
-  color: #d4af37;
+  background: var(--border-color-hover);
+  border-color: var(--color-primary-dark);
+  color: var(--color-primary);
 }
 
 .increaseButton:active:not(:disabled),
 .decreaseButton:active:not(:disabled) {
-  background: #404040;
+  background: var(--border-color);
 }
 
 .increaseButton:disabled,
 .decreaseButton:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  color: #707070;
+  color: var(--text-muted);
 }
 
 /* Responsive Design */

@@ -5,6 +5,7 @@
   --color-primary: #d4af37;
   --color-primary-dark: #8b7a3e;
   --color-primary-light: #e6c547;
+  --color-primary-hover-border: #a0963c;
 
   --color-success: #41ad48;
   --color-failure: #ef4444;
@@ -12,7 +13,7 @@
   --color-threat: #f97316;
   --color-triumph: #d4af37;
   --color-despair: #991b1b;
-  
+
   --color-boost: #72cedd;
   --color-setback: #000000;
   --color-ability: #41ad48;
@@ -32,9 +33,34 @@
   --text-muted: #808080;
   --text-dark: #000000;
 
+  /* Dice and Effects */
+  --dice-outline: #494949;
+
   /* Borders */
   --border-color: #404040;
   --border-color-light: #505050;
+  --border-color-hover: #606060;
+  --border-color-hover-light: #707070;
+
+  /* Semantic color aliases (for consistency across components) */
+  --color-background-primary: #1a1a1a;
+  --color-background-secondary: #2a2a2a;
+  --color-background-tertiary: #3a3a3a;
+  --color-background-hover: #353535;
+  --text-secondary-light: #c0c0c0;
+  --color-border: #404040;
+
+  /* Accent and status colors */
+  --color-accent: #d4af37;
+  --color-info-background: #1e3a8a;
+  --color-info-text: #3b82f6;
+  --color-success-background: #15803d;
+  --color-success-text: #86efac;
+  --color-success-border: #22c55e;
+  --color-success-background-hover: #166534;
+  --color-warning-background: #7c2d12;
+  --color-warning-text: #fb923c;
+  --color-underline-header: #404040;
 
   /* Spacing */
   --spacing-xs: 4px;

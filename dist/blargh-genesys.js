@@ -9622,13 +9622,13 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}) : window.classNames = r;
 	})();
 })))(), 1), ue = {
-	baseDice: "_baseDice_5qd6o_3",
-	diceRow: "_diceRow_5qd6o_19",
-	diceGroup: "_diceGroup_5qd6o_41",
-	diceDisplay: "_diceDisplay_5qd6o_79",
-	dieIcon: "_dieIcon_5qd6o_99",
-	dieProficiency: "_dieProficiency_5qd6o_117",
-	dieAbility: "_dieAbility_5qd6o_125"
+	baseDice: "_baseDice_yvlto_3",
+	diceRow: "_diceRow_yvlto_19",
+	diceGroup: "_diceGroup_yvlto_41",
+	diceDisplay: "_diceDisplay_yvlto_79",
+	dieIcon: "_dieIcon_yvlto_99",
+	dieProficiency: "_dieProficiency_yvlto_117",
+	dieAbility: "_dieAbility_yvlto_125"
 }, de = /* @__PURE__ */ o(((e) => {
 	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
 	function r(e, n, r) {
@@ -9675,16 +9675,16 @@ function fe({ proficiencyDice: e, abilityDice: t }) {
 	});
 }
 var pe = {
-	additionalDice: "_additionalDice_u5seh_2",
-	diceModifier: "_diceModifier_u5seh_9",
-	diceInputGroup: "_diceInputGroup_u5seh_28",
-	diceBtn: "_diceBtn_u5seh_35",
-	diceInput: "_diceInput_u5seh_28",
-	diceInfo: "_diceInfo_u5seh_65",
-	boost: "_boost_u5seh_71",
-	setback: "_setback_u5seh_74",
-	difficulty: "_difficulty_u5seh_77",
-	challenge: "_challenge_u5seh_80"
+	additionalDice: "_additionalDice_18012_2",
+	diceModifier: "_diceModifier_18012_9",
+	diceInputGroup: "_diceInputGroup_18012_28",
+	diceBtn: "_diceBtn_18012_35",
+	diceInput: "_diceInput_18012_28",
+	diceInfo: "_diceInfo_18012_65",
+	boost: "_boost_18012_71",
+	setback: "_setback_18012_74",
+	difficulty: "_difficulty_18012_77",
+	challenge: "_challenge_18012_80"
 };
 // src/components/dice/AdditionalDiceModifier.tsx
 function me({ label: e, diceType: t, value: n, displayValue: r, onIncrement: i, onDecrement: a }) {
@@ -9724,28 +9724,28 @@ function me({ label: e, diceType: t, value: n, displayValue: r, onIncrement: i, 
 	});
 }
 var he = {
-	diceRollerDialog: "_diceRollerDialog_1iwb3_3",
-	diceRow: "_diceRow_1iwb3_61",
-	diceConfiguration: "_diceConfiguration_1iwb3_83",
-	diceActions: "_diceActions_1iwb3_91",
-	btn: "_btn_1iwb3_105",
-	btnPrimary: "_btnPrimary_1iwb3_143",
-	diceResults: "_diceResults_1iwb3_181",
-	diceRolls: "_diceRolls_1iwb3_197",
-	diceGroupDisplay: "_diceGroupDisplay_1iwb3_211",
-	dieResult: "_dieResult_1iwb3_223",
-	dieShape: "_dieShape_1iwb3_243",
-	dieSymbols: "_dieSymbols_1iwb3_259",
-	rollSummary: "_rollSummary_1iwb3_283",
-	summaryItem: "_summaryItem_1iwb3_303",
-	symbol: "_symbol_1iwb3_321",
-	count: "_count_1iwb3_337",
-	success: "_success_1iwb3_349",
-	failure: "_failure_1iwb3_357",
-	advantage: "_advantage_1iwb3_365",
-	threat: "_threat_1iwb3_373",
-	triumph: "_triumph_1iwb3_381",
-	despair: "_despair_1iwb3_389"
+	diceRollerDialog: "_diceRollerDialog_drwoa_3",
+	diceRow: "_diceRow_drwoa_61",
+	diceConfiguration: "_diceConfiguration_drwoa_83",
+	diceActions: "_diceActions_drwoa_91",
+	btn: "_btn_drwoa_105",
+	btnPrimary: "_btnPrimary_drwoa_143",
+	diceResults: "_diceResults_drwoa_181",
+	diceRolls: "_diceRolls_drwoa_197",
+	diceGroupDisplay: "_diceGroupDisplay_drwoa_211",
+	dieResult: "_dieResult_drwoa_223",
+	dieShape: "_dieShape_drwoa_243",
+	dieSymbols: "_dieSymbols_drwoa_259",
+	rollSummary: "_rollSummary_drwoa_283",
+	summaryItem: "_summaryItem_drwoa_303",
+	symbol: "_symbol_drwoa_321",
+	count: "_count_drwoa_337",
+	success: "_success_drwoa_349",
+	failure: "_failure_drwoa_357",
+	advantage: "_advantage_drwoa_365",
+	threat: "_threat_drwoa_373",
+	triumph: "_triumph_drwoa_381",
+	despair: "_despair_drwoa_389"
 };
 // src/components/dice/DiceRollerDialog.tsx
 function ge({ skillName: e, proficiencyDice: t, abilityDice: n, onRoll: r }) {
@@ -10402,14 +10402,14 @@ function we({ talents: e = [], availableXp: t = 0, totalXp: n = 0, onUpdateField
 	});
 }
 var Te = {
-	genesysCharacterSheet: "_genesysCharacterSheet_1j87q_5",
-	sheetHeader: "_sheetHeader_1j87q_25",
-	headerRow: "_headerRow_1j87q_37",
-	formGroup: "_formGroup_1j87q_51",
-	tabNavigation: "_tabNavigation_1j87q_115",
-	tabButton: "_tabButton_1j87q_129",
-	active: "_active_1j87q_167",
-	sheetBody: "_sheetBody_1j87q_179"
+	genesysCharacterSheet: "_genesysCharacterSheet_wohas_5",
+	sheetHeader: "_sheetHeader_wohas_25",
+	headerRow: "_headerRow_wohas_37",
+	formGroup: "_formGroup_wohas_51",
+	tabNavigation: "_tabNavigation_wohas_115",
+	tabButton: "_tabButton_wohas_129",
+	active: "_active_wohas_167",
+	sheetBody: "_sheetBody_wohas_179"
 };
 // src/components/character/CharacterHeader.tsx
 function T({ actor: e, system: t, onUpdateField: n }) {
@@ -10477,10 +10477,10 @@ function T({ actor: e, system: t, onUpdateField: n }) {
 	});
 }
 var E = {
-	statsRow: "_statsRow_nzjnh_2",
-	statBox: "_statBox_nzjnh_9",
-	statPair: "_statPair_nzjnh_50",
-	statInput: "_statInput_nzjnh_56"
+	statsRow: "_statsRow_7kgge_2",
+	statBox: "_statBox_7kgge_9",
+	statPair: "_statPair_7kgge_50",
+	statInput: "_statInput_7kgge_56"
 };
 // src/components/character/CharacterStats.tsx
 function Ee({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }) {
@@ -10631,13 +10631,13 @@ function D(e, t, n) {
 	return r;
 }
 var je = {
-	characteristicsSection: "_characteristicsSection_1k116_2",
-	characteristicsGrid: "_characteristicsGrid_1k116_22",
-	characteristic: "_characteristic_1k116_2",
-	characteristicControls: "_characteristicControls_1k116_61",
-	ratingDisplay: "_ratingDisplay_1k116_72",
-	increaseButton: "_increaseButton_1k116_80",
-	decreaseButton: "_decreaseButton_1k116_81"
+	characteristicsSection: "_characteristicsSection_46s75_2",
+	characteristicsGrid: "_characteristicsGrid_46s75_22",
+	characteristic: "_characteristic_46s75_2",
+	characteristicControls: "_characteristicControls_46s75_61",
+	ratingDisplay: "_ratingDisplay_46s75_72",
+	increaseButton: "_increaseButton_46s75_80",
+	decreaseButton: "_decreaseButton_46s75_81"
 };
 // src/components/character/CharacterCharacteristics.tsx
 function Me({ characteristics: e, characteristicNames: t, onUpdateField: n, availableXp: r }) {
@@ -10709,20 +10709,20 @@ function Me({ characteristics: e, characteristicNames: t, onUpdateField: n, avai
 	});
 }
 var O = {
-	skillsTable: "_skillsTable_15bq5_2",
-	skillTable: "_skillTable_15bq5_22",
-	skillTableHeader: "_skillTableHeader_15bq5_29",
-	skillName: "_skillName_15bq5_51",
-	skillTableBody: "_skillTableBody_15bq5_55",
-	skillNameClickable: "_skillNameClickable_15bq5_60",
-	skillsTableHeader: "_skillsTableHeader_15bq5_72",
-	customCategory: "_customCategory_15bq5_80",
-	skillsTableActions: "_skillsTableActions_15bq5_90",
-	skillBtnAdd: "_skillBtnAdd_15bq5_95",
-	skillBtnRemove: "_skillBtnRemove_15bq5_96",
-	skillRemoveDialogLabel: "_skillRemoveDialogLabel_15bq5_126",
-	skillRemoveDialogSelect: "_skillRemoveDialogSelect_15bq5_130",
-	skillRow: "_skillRow_15bq5_148"
+	skillsTable: "_skillsTable_17afe_2",
+	skillTable: "_skillTable_17afe_22",
+	skillTableHeader: "_skillTableHeader_17afe_29",
+	skillName: "_skillName_17afe_51",
+	skillTableBody: "_skillTableBody_17afe_55",
+	skillNameClickable: "_skillNameClickable_17afe_60",
+	skillsTableHeader: "_skillsTableHeader_17afe_72",
+	customCategory: "_customCategory_17afe_80",
+	skillsTableActions: "_skillsTableActions_17afe_90",
+	skillBtnAdd: "_skillBtnAdd_17afe_95",
+	skillBtnRemove: "_skillBtnRemove_17afe_96",
+	skillRemoveDialogLabel: "_skillRemoveDialogLabel_17afe_126",
+	skillRemoveDialogSelect: "_skillRemoveDialogSelect_17afe_130",
+	skillRow: "_skillRow_17afe_148"
 };
 // src/components/skills/SkillTableHeader.tsx
 function Ne({ isCustomKnowledge: e = !1 }) {
@@ -10753,10 +10753,10 @@ function Ne({ isCustomKnowledge: e = !1 }) {
 	});
 }
 var Pe = {
-	dicePool: "_dicePool_1fszu_2",
-	die: "_die_1fszu_11",
-	proficiencyDie: "_proficiencyDie_1fszu_21",
-	abilityDie: "_abilityDie_1fszu_28"
+	dicePool: "_dicePool_1hva4_2",
+	die: "_die_1hva4_11",
+	proficiencyDie: "_proficiencyDie_1hva4_21",
+	abilityDie: "_abilityDie_1hva4_28"
 };
 // src/components/dice/DicePool.tsx
 function Fe({ proficiencyDice: e, abilityDice: t }) {
@@ -10774,17 +10774,17 @@ function Fe({ proficiencyDice: e, abilityDice: t }) {
 	});
 }
 var Ie = {
-	skillRow: "_skillRow_1vnee_2",
-	skillName: "_skillName_1vnee_25",
-	skillChar: "_skillChar_1vnee_30",
-	skillDice: "_skillDice_1vnee_37",
-	skillCareer: "_skillCareer_1vnee_41",
-	skillRank: "_skillRank_1vnee_45",
-	skillNameInput: "_skillNameInput_1vnee_51",
-	skillCharacteristicSelect: "_skillCharacteristicSelect_1vnee_74",
-	skillCareerCheckbox: "_skillCareerCheckbox_1vnee_100",
-	skillRankBox: "_skillRankBox_1vnee_108",
-	marked: "_marked_1vnee_124"
+	skillRow: "_skillRow_tcdnx_2",
+	skillName: "_skillName_tcdnx_25",
+	skillChar: "_skillChar_tcdnx_30",
+	skillDice: "_skillDice_tcdnx_37",
+	skillCareer: "_skillCareer_tcdnx_41",
+	skillRank: "_skillRank_tcdnx_45",
+	skillNameInput: "_skillNameInput_tcdnx_51",
+	skillCharacteristicSelect: "_skillCharacteristicSelect_tcdnx_74",
+	skillCareerCheckbox: "_skillCareerCheckbox_tcdnx_100",
+	skillRankBox: "_skillRankBox_tcdnx_108",
+	marked: "_marked_tcdnx_124"
 };
 // src/components/skills/RankSelector.tsx
 function Le({ rank: e, skillKey: t, category: n, isCareer: r, onRankToggle: i }) {
@@ -10994,9 +10994,9 @@ function He({ title: e, skills: t, customSkills: n = {}, isCustomCategory: r = !
 	});
 }
 var Ue = {
-	skillsSection: "_skillsSection_12vjg_2",
-	skillsColumns: "_skillsColumns_12vjg_18",
-	skillsColumn: "_skillsColumn_12vjg_18"
+	skillsSection: "_skillsSection_1de9e_2",
+	skillsColumns: "_skillsColumns_1de9e_18",
+	skillsColumn: "_skillsColumn_1de9e_18"
 };
 // src/components/skills/SkillsContainer.tsx
 function We({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankToggle: r, onOpenRoller: i, onAddSkill: a, onRemoveSkill: o }) {
@@ -11078,29 +11078,29 @@ function We({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 	});
 }
 var k = {
-	biographyContainer: "_biographyContainer_1ob2j_5",
-	section: "_section_1ob2j_19",
-	twoColumnSection: "_twoColumnSection_1ob2j_35",
-	illustrationSection: "_illustrationSection_1ob2j_53 _section_1ob2j_19",
-	illustrationContainer: "_illustrationContainer_1ob2j_63",
-	sectionTitle: "_sectionTitle_1ob2j_73",
-	label: "_label_1ob2j_95",
-	input: "_input_1ob2j_115",
-	textarea: "_textarea_1ob2j_117",
-	injuryRow: "_injuryRow_1ob2j_143",
-	motivationsGrid: "_motivationsGrid_1ob2j_177",
-	motivationItem: "_motivationItem_1ob2j_189",
-	illustrationImage: "_illustrationImage_1ob2j_241",
-	fileInput: "_fileInput_1ob2j_255",
-	descriptionGrid: "_descriptionGrid_1ob2j_301",
-	formGroup: "_formGroup_1ob2j_315",
-	injuriesGrid: "_injuriesGrid_1ob2j_341",
-	injuryColumn: "_injuryColumn_1ob2j_353",
-	injuryHeaderRow: "_injuryHeaderRow_1ob2j_365",
-	headerCell: "_headerCell_1ob2j_385",
-	injuryHeader: "_injuryHeader_1ob2j_365",
-	severityCheckboxes: "_severityCheckboxes_1ob2j_445",
-	checkbox: "_checkbox_1ob2j_457"
+	biographyContainer: "_biographyContainer_88p3f_5",
+	section: "_section_88p3f_19",
+	twoColumnSection: "_twoColumnSection_88p3f_35",
+	illustrationSection: "_illustrationSection_88p3f_53 _section_88p3f_19",
+	illustrationContainer: "_illustrationContainer_88p3f_63",
+	sectionTitle: "_sectionTitle_88p3f_73",
+	label: "_label_88p3f_95",
+	input: "_input_88p3f_115",
+	textarea: "_textarea_88p3f_117",
+	injuryRow: "_injuryRow_88p3f_143",
+	motivationsGrid: "_motivationsGrid_88p3f_177",
+	motivationItem: "_motivationItem_88p3f_189",
+	illustrationImage: "_illustrationImage_88p3f_241",
+	fileInput: "_fileInput_88p3f_255",
+	descriptionGrid: "_descriptionGrid_88p3f_301",
+	formGroup: "_formGroup_88p3f_315",
+	injuriesGrid: "_injuriesGrid_88p3f_341",
+	injuryColumn: "_injuryColumn_88p3f_353",
+	injuryHeaderRow: "_injuryHeaderRow_88p3f_365",
+	headerCell: "_headerCell_88p3f_385",
+	injuryHeader: "_injuryHeader_88p3f_365",
+	severityCheckboxes: "_severityCheckboxes_88p3f_445",
+	checkbox: "_checkbox_88p3f_457"
 };
 // src/components/character/BiographyEquipmentTab.tsx
 function Ge({ actor: e, onUpdateField: t, onEditImage: n }) {
@@ -11487,13 +11487,13 @@ function qe({ characteristics: e, skills: t, talents: n, availableXp: r, current
 	]);
 }
 var Je = {
-	weaponsSection: "_weaponsSection_1o73p_1",
-	weaponList: "_weaponList_1o73p_33",
-	weaponListHeader: "_weaponListHeader_1o73p_55",
-	weaponField: "_weaponField_1o73p_65",
-	weaponSkill: "_weaponSkill_1o73p_107",
-	attackButton: "_attackButton_1o73p_155",
-	weaponButtons: "_weaponButtons_1o73p_195"
+	weaponsSection: "_weaponsSection_1vmcb_1",
+	weaponList: "_weaponList_1vmcb_33",
+	weaponListHeader: "_weaponListHeader_1vmcb_55",
+	weaponField: "_weaponField_1vmcb_65",
+	weaponSkill: "_weaponSkill_1vmcb_107",
+	attackButton: "_attackButton_1vmcb_155",
+	weaponButtons: "_weaponButtons_1vmcb_195"
 };
 // src/components/character/CharacterWeapons.tsx
 function Ye({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRoller: i }) {
@@ -11674,10 +11674,10 @@ function Ye({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 	});
 }
 var Xe = {
-	experienceSection: "_experienceSection_zng86_1",
-	experienceBoxes: "_experienceBoxes_zng86_21",
-	experienceBox: "_experienceBox_zng86_21",
-	experienceValue: "_experienceValue_zng86_49"
+	experienceSection: "_experienceSection_1l8k5_1",
+	experienceBoxes: "_experienceBoxes_1l8k5_21",
+	experienceBox: "_experienceBox_1l8k5_21",
+	experienceValue: "_experienceValue_1l8k5_49"
 };
 // src/components/character/CharacterExperience.tsx
 function Ze({ experience: e, onChangeAvailableXp: t }) {

@@ -1,7 +1,7 @@
 /* Skills Table */
 .skillsTable {
-  background: #2d2d2d;
-  border: 1px solid #404040;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 5px;
   padding: 12px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
@@ -11,7 +11,7 @@
   margin: 0;
   font-size: 13px;
   text-transform: uppercase;
-  color: #a0a0a0;
+  color: var(--text-secondary);
   letter-spacing: 1px;
   font-weight: bold;
   width: 100%;
@@ -30,19 +30,19 @@
   display: grid;
   grid-template-columns: subgrid;
   grid-column: 1 / -1;
-  background: #1f1f1f;
+  background: var(--bg-primary);
   font-weight: bold;
   text-transform: uppercase;
   font-size: 10px;
   letter-spacing: 0.5px;
-  border-bottom: 1px solid #404040;
+  border-bottom: 1px solid var(--border-color);
   padding: 8px 6px;
   gap: 0;
 }
 
 .skillTableHeader > div {
   padding: 0;
-  color: #808080;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,12 +59,12 @@
 /* Skill name clickability */
 .skillNameClickable {
   cursor: pointer;
-  color: #c0c0c0;
+  color: var(--text-secondary);
   transition: color 0.2s;
 }
 
 .skillNameClickable:hover {
-  color: #d4af37;
+  color: var(--color-primary);
   text-decoration: underline;
 }
 
@@ -76,7 +76,7 @@
   margin-bottom: 10px;
   border-bottom: 1px solid var(--color-underline-header);
   gap: 16px;
-  
+
   &.customCategory {
     padding-bottom: 8px;
     align-items: flex-end;
@@ -100,9 +100,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #505050;
-  border: 1px solid #606060;
-  color: #e0e0e0;
+  background: var(--border-color-light);
+  border: 1px solid var(--border-color-hover);
+  color: var(--text-primary);
   border-radius: 2px;
   font-size: 14px;
   font-weight: bold;
@@ -112,8 +112,8 @@
 
 .skillBtnAdd:hover,
 .skillBtnRemove:hover {
-  background: #606060;
-  border-color: #707070;
+  background: var(--border-color-hover);
+  border-color: var(--border-color-hover-light);
 }
 
 .skillBtnAdd:disabled,
@@ -131,9 +131,9 @@
   width: 100%;
   padding: 5px;
   margin-top: 5px;
-  background: #3a3a3a;
-  border: 1px solid #505050;
-  color: #e0e0e0;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color-light);
+  color: var(--text-primary);
   border-radius: 3px;
   font-family: inherit;
 }
