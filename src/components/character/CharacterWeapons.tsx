@@ -4,6 +4,8 @@ import { Fragment } from "react/jsx-runtime";
 import { SkillWithDice } from "@/utils/diceCalculator";
 import { getSkillName } from "@/js/data/skills";
 import type { Talent } from "../../types/talent";
+import { Button } from "../../elements/Button";
+
 interface CharacterWeaponsProps {
   weapons: Weapon[];
   combatSkills: Record<string, SkillWithDice>;
@@ -138,21 +140,23 @@ export function CharacterWeapons({
               />
             </div>
             <div className={styles.weaponField}>
-              <button
-                type="button"
+              <Button
+                variant="primary"
                 className={styles.attackButton}
                 onClick={() => handleWeaponAttack(weapon)}
               >
                 Attack
-              </button>
+              </Button>
             </div>
           </Fragment>
         ))}
       </div>
       <div className={styles.weaponButtons}>
-        <button
-          type="button"
+        <Button
+          square
+          size="sm"
           name="addWeapon"
+          title="Add weapon"
           onClick={() => {
             // return onUpdateField({
             //   fieldPath: `weapons.${weapons.length}`,
@@ -172,14 +176,16 @@ export function CharacterWeapons({
           }}
         >
           +
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          square
+          size="sm"
           name="removeWeapon"
+          title="Remove last weapon"
           onClick={() => onUpdateField({ fieldPath: `weapons`, value: weapons.slice(0, -1) })}
         >
           -
-        </button>
+        </Button>
       </div>
     </div>
   );

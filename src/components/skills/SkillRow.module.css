@@ -50,58 +50,12 @@
 /* Skill Name Input */
 .skillNameInput {
   width: 100%;
-  padding: 4px 6px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
-  color: var(--text-primary);
-  border-radius: 3px;
-  font-size: 12px;
-  font-family: inherit;
-  transition: border-color 0.2s;
-}
-
-.skillNameInput:focus {
-  outline: none;
-  border-color: var(--color-primary-dark);
-  background: var(--bg-elevated);
-}
-
-.skillNameInput::placeholder {
-  color: var(--text-secondary);
 }
 
 /* Skill Characteristic Select */
 .skillCharacteristicSelect {
   width: 100%;
   min-width: 55px;
-  padding: 4px 6px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
-  color: var(--text-primary);
-  border-radius: 3px;
-  font-size: 11px;
-  font-family: inherit;
-  transition: border-color 0.2s;
-  cursor: pointer;
-}
-
-.skillCharacteristicSelect:focus {
-  outline: none;
-  border-color: var(--color-primary-dark);
-  background: var(--bg-elevated);
-}
-
-.skillCharacteristicSelect option {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-}
-
-/* Career Checkbox */
-.skillCareerCheckbox {
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-  accent-color: var(--color-primary);
 }
 
 /* Skill Rank Boxes */

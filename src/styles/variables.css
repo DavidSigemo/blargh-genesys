@@ -75,6 +75,23 @@
   --radius-md: 3px;
   --radius-lg: 5px;
 
+  /* Form Fields (inputs, selects, textareas, checkboxes) */
+  --field-height: 28px;
+  --field-padding-x: 8px;
+  --field-font-size: 13px;
+  --field-radius: var(--radius-md);
+  --field-background: var(--bg-tertiary);
+  --field-background-focus: var(--bg-elevated);
+  --field-border-color: var(--border-color-light);
+  --field-border-color-hover: var(--border-color-hover-light);
+  --field-border-color-focus: var(--color-primary-dark);
+  --field-checkbox-size: 16px;
+
+  /* Buttons */
+  --button-height-sm: 24px;
+  --button-height-md: var(--field-height);
+  --button-height-lg: 36px;
+
   /* Fonts */
   --font-family-base: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   --font-family-symbols: "Genesys", sans-serif;

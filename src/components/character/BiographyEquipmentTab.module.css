@@ -55,34 +55,14 @@
   display: block;
 }
 
+/* Field look comes from the global form field styles */
 .input,
 .textarea {
   width: 100%;
-  padding: 8px 10px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  border-radius: 3px;
-  font-size: 13px;
-  font-family: inherit;
-  transition: border-color 0.2s;
-  box-sizing: border-box;
 }
 
 .injuryRow .input {
   flex: 1;
-}
-
-.input:focus,
-.textarea:focus {
-  outline: none;
-  border-color: var(--color-primary-dark);
-  background: var(--color-background-hover);
-}
-
-.textarea {
-  resize: vertical;
-  min-height: 60px;
 }
 
 /* Motivations Grid */
@@ -234,13 +214,6 @@
   font-size: 12px;
   color: var(--text-primary);
   user-select: none;
-}
-
-.checkbox input[type='checkbox'] {
-  cursor: pointer;
-  width: 16px;
-  height: 16px;
-  accent-color: var(--color-primary-dark);
 }
 
 @media (max-width: 768px) {

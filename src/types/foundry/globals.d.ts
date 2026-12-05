@@ -1,5 +1,6 @@
 /**
- * The Foundry hook system, plus the `game`, `CONFIG`, and `Actors` globals.
+ * The Foundry hook system, plus the `game` and `CONFIG` globals and the
+ * `foundry.documents.collections.Actors` collection.
  */
 
 /** Registers and calls hook callbacks for Foundry lifecycle and render events. */
@@ -26,14 +27,14 @@ declare namespace Hooks {
    * type more hooks.
    */
   interface Callbacks {
-    /** Runs once when Foundry starts initializing. Register data models, sheets, and helpers here. */
+    /** Runs once when Foundry starts initializing. Register data models and sheets here. */
     init: () => void;
     /** Runs once after `init`, before the game data is ready. */
     setup: () => void;
     /** Runs once when the game is fully loaded. */
     ready: () => void;
-    /** Runs each time a chat message renders. */
-    renderChatMessage: (message: ChatMessage, html: JQuery, messageData: object) => void;
+    /** Runs each time a chat message renders. `html` is the message's element. */
+    renderChatMessageHTML: (message: ChatMessage, html: HTMLElement, context: object) => void;
   }
 
   /** The callback type for `K`, or any callback for hooks not listed in `Callbacks`. */
@@ -69,36 +70,36 @@ interface Window {
   CONFIG: CONFIG;
 }
 
-/** The Actors world collection. Used here only to register actor sheets. */
-declare class Actors {
-  /** Registers a sheet class for one or more actor types. */
-  static registerSheet(
-    scope: string,
-    sheetClass: Actors.SheetClass,
-    options?: Actors.RegisterSheetOptions
-  ): void;
+declare namespace foundry.documents.collections {
+  /** The Actors world collection. Used here only to register actor sheets. */
+  class Actors {
+    /** Registers a sheet class for one or more actor types. */
+    static registerSheet(
+      scope: string,
+      sheetClass: new (...args: never[]) => foundry.applications.api.ApplicationV2,
+      options?: Actors.RegisterSheetOptions
+    ): void;
 
-  /** Removes a previously registered sheet class. */
-  static unregisterSheet(
-    scope: string,
-    sheetClass: Actors.SheetClass,
-    options?: { types?: string[] }
-  ): void;
-}
+    /** Removes a previously registered sheet class, such as a core v1 sheet. */
+    static unregisterSheet(
+      scope: string,
+      sheetClass: abstract new (...args: never[]) => object,
+      options?: { types?: string[] }
+    ): void;
+  }
 
-declare namespace Actors {
-  type SheetClass = new (...args: never[]) => Application;
-
-  interface RegisterSheetOptions {
-    /** Actor types the sheet applies to. Defaults to all types. */
-    types?: string[];
-    /** Make this the default sheet for those types. */
-    makeDefault?: boolean;
-    /** The label shown in sheet configuration. */
-    label?: string | (() => string);
-    /** Whether the sheet can be chosen as default. */
-    canBeDefault?: boolean;
-    /** Whether users can choose this sheet. */
-    canConfigure?: boolean;
+  namespace Actors {
+    interface RegisterSheetOptions {
+      /** Actor types the sheet applies to. Defaults to all types. */
+      types?: string[];
+      /** Make this the default sheet for those types. */
+      makeDefault?: boolean;
+      /** The label shown in sheet configuration. */
+      label?: string | (() => string);
+      /** Whether the sheet can be chosen as default. */
+      canBeDefault?: boolean;
+      /** Whether users can choose this sheet. */
+      canConfigure?: boolean;
+    }
   }
 }

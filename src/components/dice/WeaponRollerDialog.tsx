@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { BaseDicePool } from './BaseDicePool';
 import { AdditionalDiceModifier } from './AdditionalDiceModifier';
 import styles from './DiceRollerDialog.module.css';
+import { Button } from '../../elements/Button';
 
 interface WeaponRollerDialogProps {
   weaponName: string;
@@ -149,9 +150,9 @@ export function WeaponRollerDialog({
       </div>
 
       <div className={styles['diceActions']}>
-        <button className={styles['btnPrimary']} onClick={handleRollDice} type="button">
+        <Button variant="primary" size="lg" onClick={handleRollDice}>
           Roll Attack
-        </button>
+        </Button>
       </div>
     </div>
   );

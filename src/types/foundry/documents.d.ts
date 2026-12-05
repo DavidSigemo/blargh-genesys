@@ -53,7 +53,7 @@ declare namespace ChatMessage {
 
   interface GetSpeakerOptions {
     scene?: foundry.abstract.Document | null;
-    actor?: Actor | null;
+    actor?: Actor<object> | null;
     token?: foundry.abstract.Document | null;
     alias?: string;
   }
@@ -75,7 +75,7 @@ declare namespace ChatMessage {
 declare class User extends foundry.abstract.Document {
   name: string;
   /** The actor assigned to this user as their character, if any. */
-  character: Actor | null;
+  character: Actor<object> | null;
   /** Whether the user has the Gamemaster or Assistant GM role. */
   readonly isGM: boolean;
 }

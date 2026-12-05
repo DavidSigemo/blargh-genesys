@@ -1,8 +1,10 @@
 import { SkillTableHeader } from './SkillTableHeader';
 import { SkillTableBody } from './SkillTableBody';
 import { SkillData } from '../../types/skills';
+import { escapeHtml } from '../../utils/stringUtils';
 import styles from './SkillsTable.module.css';
 import classNames from 'classnames';
+import { Button } from '../../elements/Button';
 
 interface SkillsTableProps {
   title: string;
@@ -49,7 +51,7 @@ export function SkillsTable({
     });
   };
 
-  const handleRemoveSkill = () => {
+  const handleRemoveSkill = async () => {
     if (!onRemoveSkill) return;
     const targetCategory = customCategory || category;
     const skillsToUse = isCustomKnowledge ? customSkills : skills;
@@ -57,50 +59,57 @@ export function SkillsTable({
 
     if (skillEntries.length === 0) return;
 
+    const { DialogV2 } = foundry.applications.api;
+
     if (skillEntries.length === 1) {
       const [skillKey, skill] = skillEntries[0];
-      if (confirm(`Remove skill "${skill.name || 'Unnamed'}"?`)) {
+      const confirmed = await DialogV2.confirm({
+        window: { title: 'Remove Skill' },
+        content: `<p>Remove skill "${escapeHtml(skill.name || 'Unnamed')}"?</p>`,
+        rejectClose: false,
+      });
+      if (confirmed === true) {
         onRemoveSkill(targetCategory, skillKey);
       }
       return;
     }
 
-    const skillOptions = skillEntries.map(([key, skill]) => `<option value="${key}">${skill.name || 'Unnamed'}</option>`).join('');
+    const skillOptions = skillEntries
+      .map(([key, skill]) => `<option value="${escapeHtml(key)}">${escapeHtml(skill.name || 'Unnamed')}</option>`)
+      .join('');
 
-    const dialog = new (window as any).Dialog(
-      {
-        title: 'Remove Skill',
-        content: `
-          <div>
-            <label class="${styles['skillRemoveDialogLabel']}">Select skill to remove:</label>
-            <select id="skill-to-remove" class="${styles['skillRemoveDialogSelect']}">
-              ${skillOptions}
-            </select>
-          </div>
-        `,
-        buttons: {
-          remove: {
-            icon: '<i class="fas fa-trash"></i>',
-            label: 'Remove',
-            callback: (html: HTMLElement | any) => {
-              const form = html instanceof (window as any).jQuery ? html[0] : html;
-              const skillKey = form.querySelector('#skill-to-remove')?.value;
-              if (skillKey) {
-                onRemoveSkill(targetCategory, skillKey);
-              }
-            },
-          },
-          cancel: {
-            icon: '<i class="fas fa-times"></i>',
-            label: 'Cancel',
+    const result = await DialogV2.wait({
+      window: { title: 'Remove Skill' },
+      position: { width: 400 },
+      content: `
+        <div>
+          <label class="${styles['skillRemoveDialogLabel']}">Select skill to remove:</label>
+          <select name="skillToRemove" class="${styles['skillRemoveDialogSelect']}">
+            ${skillOptions}
+          </select>
+        </div>
+      `,
+      buttons: [
+        {
+          action: 'remove',
+          label: 'Remove',
+          icon: 'fa-solid fa-trash',
+          default: true,
+          callback: (_event, button) => {
+            const select = button.form?.elements.namedItem('skillToRemove');
+            return select instanceof HTMLSelectElement ? select.value : null;
           },
         },
-        default: 'remove',
-      },
-      { width: 400 }
-    );
+        { action: 'cancel', label: 'Cancel', icon: 'fa-solid fa-times' },
+      ],
+      rejectClose: false,
+    });
 
-    dialog.render(true);
+    // Cancel resolves to its action name, so only accept a known skill key.
+    const skillKey = skillEntries.find(([key]) => key === result)?.[0];
+    if (skillKey) {
+      onRemoveSkill(targetCategory, skillKey);
+    }
   };
 
   const canRemove = isCustom || isCustomKnowledge;
@@ -113,18 +122,18 @@ export function SkillsTable({
         <h3>{title}</h3>
         {canRemove && (
           <div className={styles['skillsTableActions']}>
-            <button type="button" className={styles['skillBtnAdd']} onClick={handleAddSkill} title="Add skill">
+            <Button square size="sm" onClick={handleAddSkill} title="Add skill">
               +
-            </button>
-            <button
-              type="button"
-              className={styles['skillBtnRemove']}
+            </Button>
+            <Button
+              square
+              size="sm"
               onClick={handleRemoveSkill}
               title="Remove last skill"
               disabled={!hasSkills}
             >
               −
-            </button>
+            </Button>
           </div>
         )}
       </div>

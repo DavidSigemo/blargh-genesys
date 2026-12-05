@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { capitalizeFirst, substring } from './stringUtils';
+import { capitalizeFirst, escapeHtml, substring } from './stringUtils';
 
 describe('stringUtils', () => {
   describe('capitalizeFirst', () => {
@@ -48,5 +48,21 @@ describe('stringUtils', () => {
     it('should handle indices that exceed string length', () => {
       expect(substring('hi', 0, 10)).toBe('hi');
     });
+  });
+});
+
+describe('escapeHtml', () => {
+  it('escapes HTML special characters', () => {
+    expect(escapeHtml('<b>"Tom" & \'Jerry\'</b>')).toBe(
+      '&lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;'
+    );
+  });
+
+  it('leaves plain text unchanged', () => {
+    expect(escapeHtml('Knowledge (Lore)')).toBe('Knowledge (Lore)');
+  });
+
+  it('handles empty strings', () => {
+    expect(escapeHtml('')).toBe('');
   });
 });

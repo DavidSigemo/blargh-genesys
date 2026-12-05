@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Talent } from "@/types/talent";
 import { TalentEditDialog } from "./TalentEditDialog";
 import styles from "./TalentTab.module.css";
+import { Button } from "../../elements/Button";
 
 interface TalentItemProps {
   talent: Talent;
@@ -45,22 +46,12 @@ export function TalentItem({ talent, talentIndex, onUpdateField, onDeleteTalent 
             </span>
           )}
           <div className={styles.talentActions}>
-            <button
-              type="button"
-              className={styles.talentActionBtn}
-              onClick={() => setShowEditDialog(true)}
-              title="Edit talent"
-            >
+            <Button square size="sm" onClick={() => setShowEditDialog(true)} title="Edit talent">
               ✎
-            </button>
-            <button
-              type="button"
-              className={styles.talentActionBtn}
-              onClick={handleDelete}
-              title="Delete talent"
-            >
+            </Button>
+            <Button square size="sm" onClick={handleDelete} title="Delete talent">
               ✕
-            </button>
+            </Button>
           </div>
         </div>
         {talent.rules && (

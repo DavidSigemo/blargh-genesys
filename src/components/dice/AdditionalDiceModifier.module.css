@@ -32,32 +32,9 @@
   align-items: center;
 }
 
-.diceBtn {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  background: var(--border-color-light);
-  border: 1px solid var(--border-color-hover);
-  color: var(--text-primary);
-  border-radius: 2px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.diceBtn:hover {
-  background: var(--border-color-hover);
-  border-color: var(--border-color-hover-light);
-}
-
 .diceInput {
   width: 40px;
-  padding: 4px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color-light);
-  color: var(--text-primary);
-  border-radius: 2px;
+  padding: 0 4px;
   text-align: center;
   font-weight: bold;
 }

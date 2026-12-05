@@ -1,6 +1,7 @@
 import { capitalizeFirst } from '../../utils/stringUtils';
 import { calculateCharacteristicCost } from '../../utils/xpCalculator';
 import styles from './CharacterCharacteristics.module.css';
+import { Button } from '../../elements/Button';
 
 interface CharacteristicData {
   [key: string]: number;
@@ -73,25 +74,23 @@ export function CharacterCharacteristics({
           <div key={char} className={styles['characteristic']}>
             <label>{capitalizeFirst(char)}</label>
             <div className={styles['characteristicControls']}>
-              <button
-                type="button"
-                className={styles['decreaseButton']}
+              <Button
+                square
                 onClick={() => handleDecrease(char)}
                 disabled={!characteristics[char] || characteristics[char] <= 0}
                 title={getDecreaseTooltip(char)}
               >
                 ▼
-              </button>
+              </Button>
               <span className={styles['ratingDisplay']}>{characteristics[char] || 0}</span>
-              <button
-                type="button"
-                className={styles['increaseButton']}
+              <Button
+                square
                 onClick={() => handleIncrease(char)}
                 disabled={!canIncrease(char)}
                 title={getIncreaseTooltip(char)}
               >
                 ▲
-              </button>
+              </Button>
             </div>
           </div>
         ))}

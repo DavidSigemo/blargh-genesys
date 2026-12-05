@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Experience } from "@/types/experience";
 import styles from "./CharacterExperience.module.css";
+import { Button } from "../../elements/Button";
+
 interface CharacterExperienceProps {
   experience: Experience;
   onAddXp: (amount: number) => void;
@@ -46,9 +48,9 @@ export function CharacterExperience({ experience, onAddXp }: CharacterExperience
               placeholder="XP to add"
               min="0"
             />
-            <button type="button" onClick={handleAddXp} className={styles.addXpButton}>
+            <Button variant="primary" onClick={handleAddXp}>
               Add XP
-            </button>
+            </Button>
           </div>
         </div>
 

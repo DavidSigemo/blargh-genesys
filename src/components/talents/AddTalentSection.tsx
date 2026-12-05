@@ -1,4 +1,5 @@
 import styles from "./TalentTab.module.css";
+import { Button } from "../../elements/Button";
 
 interface AddTalentSectionProps {
   tier: number;
@@ -17,15 +18,15 @@ export function AddTalentSection({
 }: AddTalentSectionProps) {
   return (
     <div className={styles.addTalentContainer}>
-      <button
-        type="button"
-        className={styles.addTalentBtn}
+      <Button
+        variant="primary"
+        size="lg"
         onClick={onAddTalent}
         disabled={!canPurchase}
         title={disabledReason || "Add a talent of this tier"}
       >
         + Add Tier {tier} Talent ({5 * tier} XP)
-      </button>
+      </Button>
       {disabledReason && (
         <p className={styles.disabledReason}>
           {disabledReason}

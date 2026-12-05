@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { BaseDicePool } from './BaseDicePool';
 import { AdditionalDiceModifier } from './AdditionalDiceModifier';
 import styles from './DiceRollerDialog.module.css';
+import { Button } from '../../elements/Button';
 
 interface DiceRollerDialogProps {
   skillName: string;
@@ -109,9 +110,9 @@ export function DiceRollerDialog({
       </div>
 
       <div className={styles['diceActions']}>
-        <button className={styles['btnPrimary']} onClick={handleRollDice} type="button">
+        <Button variant="primary" size="lg" onClick={handleRollDice}>
           Roll Dice
-        </button>
+        </Button>
       </div>
     </div>
   );

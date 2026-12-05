@@ -1,0 +1,48 @@
+import { ButtonHTMLAttributes } from "react";
+import classNames from "classnames";
+import styles from "./Button.module.css";
+
+export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonSize = "sm" | "md" | "lg";
+
+export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
+  /**
+   * `primary` is yellow with black text, for the main action in an area.
+   * `secondary` is gray with light text, for everything else.
+   * `ghost` is transparent until hovered, for tabs and low-emphasis actions.
+   */
+  variant?: ButtonVariant;
+  /** `sm` is 24px tall, `md` matches form field height, `lg` is 36px. */
+  size?: ButtonSize;
+  /** Makes the button square, for icon or symbol buttons like `+` and `✕`. */
+  square?: boolean;
+}
+
+/**
+ * The standard button. Always renders `type="button"` so it never submits
+ * the Foundry sheet form it sits in.
+ */
+export function Button({
+  variant = "secondary",
+  size = "md",
+  square = false,
+  className,
+  children,
+  ...buttonProps
+}: ButtonProps) {
+  return (
+    <button
+      {...buttonProps}
+      type="button"
+      className={classNames(
+        styles.button,
+        styles[variant],
+        styles[size],
+        { [styles.square]: square },
+        className
+      )}
+    >
+      {children}
+    </button>
+  );
+}

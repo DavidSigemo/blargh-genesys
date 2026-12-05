@@ -63,7 +63,6 @@ export function SkillRow({
       <div className={styles.skillCareer}>
         <input
           type="checkbox"
-          className={styles.skillCareerCheckbox}
           checked={skill.career || false}
           onChange={(e) =>
             onUpdateField({

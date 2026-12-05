@@ -1,16 +1,23 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, Root } from "react-dom/client";
+import { flushSync } from "react-dom";
 import React from "react";
 import { DiceRoller, DiceRollerResult } from "../utils/dice-roller";
 import { WeaponRollerDialog as WeaponRollerDialogComponent } from "../../components/dice/WeaponRollerDialog";
 
-export class WeaponRollerDialog extends Dialog {
+/** A window for adding dice to a weapon attack and rolling it to chat. */
+export class WeaponRollerDialog extends foundry.applications.api.ApplicationV2 {
+  static DEFAULT_OPTIONS: foundry.applications.api.ApplicationV2.DefaultOptions = {
+    classes: ["genesys", "weapon-roller-dialog"],
+    position: { width: 500, height: "auto" },
+  };
+
   diceRoller: DiceRoller;
   weaponName: string;
   skillName: string;
   damageFormula: string;
   brawn: number;
   critThreshold: number;
-  private reactRoot: any = null;
+  private reactRoot: Root | null = null;
 
   constructor(
     weaponName: string,
@@ -21,31 +28,9 @@ export class WeaponRollerDialog extends Dialog {
     brawn: number,
     critThreshold: number
   ) {
-    const diceRoller = new DiceRoller(skillName, abilityDice, proficiencyDice);
+    super({ window: { title: `Roll ${weaponName}` } });
 
-    const buttons = {
-      close: {
-        icon: '<i class="fas fa-times"></i>',
-        label: "Close",
-        callback: () => {},
-      },
-    };
-
-    super(
-      {
-        title: `Roll ${weaponName}`,
-        content: '<div id="weapon-roller-mount" style="min-height: 802px;"></div>',
-        buttons: buttons,
-        default: "close",
-      },
-      {
-        width: 500,
-        height: "auto",
-        classes: ["genesys", "weapon-roller-dialog"],
-      }
-    );
-
-    this.diceRoller = diceRoller;
+    this.diceRoller = new DiceRoller(skillName, abilityDice, proficiencyDice);
     this.weaponName = weaponName;
     this.skillName = skillName;
     this.damageFormula = damageFormula;
@@ -72,55 +57,36 @@ export class WeaponRollerDialog extends Dialog {
     return !isNaN(damage) ? damage : 0;
   }
 
-  activateListeners(html: any): void {
-    super.activateListeners(html);
-
-    // Mount React component
-    const container = (html[0] || html) as HTMLElement;
-    const mountPoint = container.querySelector("#weapon-roller-mount");
-    if (!mountPoint) return;
-
-    const diceRoller = this.diceRoller;
-    const handleRoll = this._onRollDice.bind(this);
-
-    this.reactRoot = createRoot(mountPoint);
-
-    this.reactRoot.render(
-      React.createElement(WeaponRollerDialogComponent, {
-        weaponName: this.weaponName,
-        skillName: this.skillName,
-        proficiencyDice: diceRoller.baseDice.proficiency,
-        abilityDice: diceRoller.baseDice.ability,
-        damageFormula: this.damageFormula,
-        brawn: this.brawn,
-        critThreshold: this.critThreshold,
-        onRoll: handleRoll,
-      })
-    );
-
-    // Recalculate dialog height after React renders
-    const recalculateHeight = () => {
-      const dialogContent = container.querySelector(".window-content");
-      if (dialogContent) {
-        const contentHeight = dialogContent.scrollHeight;
-        (this as any).setPosition({ height: Math.max(500, contentHeight + 50) });
-      }
-    };
-
-    // Initial recalculation
-    setTimeout(recalculateHeight, 200);
-    // Secondary recalculation to ensure full render
-    setTimeout(recalculateHeight, 500);
+  // React renders the content, so there is no HTML to produce.
+  protected async _renderHTML(): Promise<null> {
+    return null;
   }
 
-  close(options = {}): Promise<void> {
-    // Clean up React root
-    if (this.reactRoot) {
-      this.reactRoot.unmount();
-      this.reactRoot = null;
-    }
+  protected _replaceHTML(_result: unknown, content: HTMLElement): void {
+    this.reactRoot ??= createRoot(content);
+    const diceRoller = this.diceRoller;
 
-    return super.close(options);
+    // Render synchronously so Foundry measures the full content for height: "auto".
+    flushSync(() => {
+      this.reactRoot!.render(
+        React.createElement(WeaponRollerDialogComponent, {
+          weaponName: this.weaponName,
+          skillName: this.skillName,
+          proficiencyDice: diceRoller.baseDice.proficiency,
+          abilityDice: diceRoller.baseDice.ability,
+          damageFormula: this.damageFormula,
+          brawn: this.brawn,
+          critThreshold: this.critThreshold,
+          onRoll: this._onRollDice.bind(this),
+        })
+      );
+    });
+  }
+
+  protected _onClose(options: foundry.applications.api.ApplicationV2.CloseOptions): void {
+    this.reactRoot?.unmount();
+    this.reactRoot = null;
+    super._onClose(options);
   }
 
   private _onRollDice(payload: { additionalDice: any }): void {
@@ -136,7 +102,7 @@ export class WeaponRollerDialog extends Dialog {
     this._postResultsToChat(result);
 
     // Close the dialog
-    this.close();
+    void this.close();
   }
 
   private _postResultsToChat(result: DiceRollerResult): void {
@@ -260,7 +226,7 @@ export class WeaponRollerDialog extends Dialog {
     // Create chat message
     ChatMessage.create({
       content: content,
-      speaker: ChatMessage.getSpeaker({ actor: (game as any).user.character }),
+      speaker: ChatMessage.getSpeaker({ actor: game.user?.character ?? null }),
     });
   }
 }

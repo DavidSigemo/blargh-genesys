@@ -1,85 +1,50 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, Root } from "react-dom/client";
+import { flushSync } from "react-dom";
 import React from "react";
 import { DiceRoller, DiceRollerResult } from "../utils/dice-roller";
 import { DiceRollerDialog as DiceRollerDialogComponent } from "../../components/dice/DiceRollerDialog";
 
-export class DiceRollerDialog extends Dialog {
+/** A window for adding dice to a skill check and rolling it to chat. */
+export class DiceRollerDialog extends foundry.applications.api.ApplicationV2 {
+  static DEFAULT_OPTIONS: foundry.applications.api.ApplicationV2.DefaultOptions = {
+    classes: ["genesys", "dice-roller-dialog"],
+    position: { width: 500, height: "auto" },
+  };
+
   diceRoller: DiceRoller;
-  private reactRoot: any = null;
+  private reactRoot: Root | null = null;
 
   constructor(skillName: string, abilityDice: number, proficiencyDice: number) {
-    const diceRoller = new DiceRoller(skillName, abilityDice, proficiencyDice);
-
-    const buttons = {
-      close: {
-        icon: '<i class="fas fa-times"></i>',
-        label: "Close",
-        callback: () => {},
-      },
-    };
-
-    super(
-      {
-        title: `Roll ${skillName}`,
-        content: '<div id="dice-roller-mount"></div>',
-        buttons: buttons,
-        default: "close",
-      },
-      {
-        width: 500,
-        height: "auto",
-        classes: ["genesys", "dice-roller-dialog"],
-      }
-    );
-
-    this.diceRoller = diceRoller;
+    super({ window: { title: `Roll ${skillName}` } });
+    this.diceRoller = new DiceRoller(skillName, abilityDice, proficiencyDice);
   }
 
-  activateListeners(html: any): void {
-    super.activateListeners(html);
+  // React renders the content, so there is no HTML to produce.
+  protected async _renderHTML(): Promise<null> {
+    return null;
+  }
 
-    // Mount React component
-    const container = (html[0] || html) as HTMLElement;
-    const mountPoint = container.querySelector("#dice-roller-mount");
-    if (!mountPoint) return;
-
+  protected _replaceHTML(_result: unknown, content: HTMLElement): void {
+    this.reactRoot ??= createRoot(content);
     const diceRoller = this.diceRoller;
-    const handleRoll = this._onRollDice.bind(this);
 
-    this.reactRoot = createRoot(mountPoint);
-
-    this.reactRoot.render(
-      React.createElement(DiceRollerDialogComponent, {
-        skillName: diceRoller.skillName,
-        proficiencyDice: diceRoller.baseDice.proficiency,
-        abilityDice: diceRoller.baseDice.ability,
-        onRoll: handleRoll,
-      })
-    );
-
-    // Recalculate dialog height after React renders
-    const recalculateHeight = () => {
-      const dialogContent = container.querySelector(".window-content");
-      if (dialogContent) {
-        const contentHeight = dialogContent.scrollHeight;
-        (this as any).setPosition({ height: Math.max(500, contentHeight + 50) });
-      }
-    };
-
-    // Initial recalculation
-    setTimeout(recalculateHeight, 200);
-    // Secondary recalculation to ensure full render
-    setTimeout(recalculateHeight, 500);
+    // Render synchronously so Foundry measures the full content for height: "auto".
+    flushSync(() => {
+      this.reactRoot!.render(
+        React.createElement(DiceRollerDialogComponent, {
+          skillName: diceRoller.skillName,
+          proficiencyDice: diceRoller.baseDice.proficiency,
+          abilityDice: diceRoller.baseDice.ability,
+          onRoll: this._onRollDice.bind(this),
+        })
+      );
+    });
   }
 
-  close(options = {}): Promise<void> {
-    // Clean up React root
-    if (this.reactRoot) {
-      this.reactRoot.unmount();
-      this.reactRoot = null;
-    }
-
-    return super.close(options);
+  protected _onClose(options: foundry.applications.api.ApplicationV2.CloseOptions): void {
+    this.reactRoot?.unmount();
+    this.reactRoot = null;
+    super._onClose(options);
   }
 
   private _onRollDice(payload: { additionalDice: any }): void {
@@ -95,7 +60,7 @@ export class DiceRollerDialog extends Dialog {
     this._postResultsToChat(result);
 
     // Close the dialog
-    this.close();
+    void this.close();
   }
 
   private _postResultsToChat(result: DiceRollerResult): void {
@@ -272,7 +237,7 @@ export class DiceRollerDialog extends Dialog {
     // Create chat message
     ChatMessage.create({
       content: content,
-      speaker: ChatMessage.getSpeaker({ actor: (game as any).user.character }),
+      speaker: ChatMessage.getSpeaker({ actor: game.user?.character ?? null }),
     });
   }
 }

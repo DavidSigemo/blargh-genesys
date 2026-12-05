@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Talent } from "@/types/talent";
 import styles from "./TalentTab.module.css";
+import { Button } from "../../elements/Button";
 
 interface TalentEditDialogProps {
   talent: Talent;
@@ -65,7 +66,6 @@ export function TalentEditDialog({ talent, onSave, onCancel }: TalentEditDialogP
               type="checkbox"
               checked={formData.ranked}
               onChange={e => handleInputChange("ranked", e.target.checked)}
-              className={styles.formCheckbox}
             />
             Ranked
           </label>
@@ -93,7 +93,6 @@ export function TalentEditDialog({ talent, onSave, onCancel }: TalentEditDialogP
               type="checkbox"
               checked={formData.activation}
               onChange={e => handleInputChange("activation", e.target.checked)}
-              className={styles.formCheckbox}
             />
             Active (Requires Activation)
           </label>
@@ -112,20 +111,12 @@ export function TalentEditDialog({ talent, onSave, onCancel }: TalentEditDialogP
         </div>
 
         <div className={styles.dialogActions}>
-          <button
-            type="button"
-            onClick={handleSave}
-            className={styles.buttonPrimary}
-          >
+          <Button variant="primary" size="lg" onClick={handleSave} className={styles.dialogButton}>
             Save Changes
-          </button>
-          <button
-            type="button"
-            onClick={onCancel}
-            className={styles.buttonSecondary}
-          >
+          </Button>
+          <Button size="lg" onClick={onCancel} className={styles.dialogButton}>
             Cancel
-          </button>
+          </Button>
         </div>
       </div>
     </div>

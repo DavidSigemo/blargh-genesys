@@ -1,95 +1,67 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, Root } from "react-dom/client";
 import React from "react";
 import { DiceRollerDialog } from "../dialogs/dice-roller";
 import { WeaponRollerDialog } from "../dialogs/weapon-roller";
 import { CharacterSheet } from "../../components/character/CharacterSheet";
 import { ErrorBoundary } from "../../components/ErrorBoundary";
 import { calculateCharacteristicCost, calculateSkillRankCostRange } from "../../utils/xpCalculator";
+import { SystemData } from "../../types/actor";
 
-export class GenesysCharacterSheet extends ActorSheet {
-  private reactRoot: any = null;
+/**
+ * The player character sheet. React owns the sheet's DOM: Foundry renders the
+ * window frame, and every render (including re-renders after the actor
+ * updates) passes fresh props to the same React root.
+ */
+export class GenesysCharacterSheet extends foundry.applications.sheets.ActorSheetV2<
+  Actor<SystemData>
+> {
+  static DEFAULT_OPTIONS: foundry.applications.api.ApplicationV2.DefaultOptions = {
+    classes: ["genesys", "sheet", "actor", "player"],
+    position: { width: 1200, height: 1200 },
+    window: { resizable: true },
+    // React writes changes with actor.update(), so the form never submits.
+    form: { submitOnChange: false, closeOnSubmit: false },
+  };
 
-  static get defaultOptions(): any {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["genesys", "sheet", "actor", "player"],
-      template: "systems/blargh-genesys/templates/sheets/character-sheet.html",
-      width: 1200,
-      height: 1200,
-      scrollY: [".sheet-body"],
-    });
-  }
+  private reactRoot: Root | null = null;
 
   get title(): string {
     return `${this.actor.name} - Character`;
   }
 
-  async getData(options: any): Promise<any> {
-    const context = await super.getData(options);
-    context.system = (this.actor as any).system;
-    context.actor = this.actor;
-    return context;
+  // React renders the content, so there is no HTML to produce.
+  protected async _renderHTML(): Promise<null> {
+    return null;
   }
 
-  render(force = false, options: Application.RenderOptions = {}): this {
-    // For data updates (not forced renders), skip HTML regeneration to preserve React app
-    // Only regenerate HTML on forced renders or initial render
-    if (!force && this.element && this.element.length > 0) {
-      // Update React component with new actor data
-      this.activateListeners(this.element);
-      return this;
+  protected _replaceHTML(_result: unknown, content: HTMLElement): void {
+    if (!this.reactRoot) {
+      const mount = document.createElement("div");
+      mount.className = "genesys-character-sheet";
+      content.replaceChildren(mount);
+      this.reactRoot = createRoot(mount);
     }
 
-    // For initial render or forced refresh, allow super.render() but don't unmount React
-    return super.render(force, options);
-  }
-
-  activateListeners(html: any): void {
-    super.activateListeners(html);
-
-    const container = (html[0] || html) as HTMLElement;
-    let form = container.querySelector("form") as HTMLFormElement;
-    if (!form && container.tagName === "FORM") {
-      form = container as HTMLFormElement;
-    }
-
-    if (!form) {
-      console.error("Character Sheet | No form found");
-      return;
-    }
-
-    // Check if wrapper already exists
-    let wrapper = form.querySelector("#react-app-container") as HTMLElement;
-
-    if (!wrapper) {
-      console.log("Character Sheet | Creating React wrapper");
-      wrapper = document.createElement("div");
-      wrapper.id = "react-app-container";
-      form.appendChild(wrapper);
-      this.reactRoot = createRoot(wrapper);
-    }
-
-    const actor = this.actor;
-    const handleUpdateField = this.handleUpdateField.bind(this);
-    const handleOpenRoller = this.handleOpenRoller.bind(this);
-    const handleAddSkill = this.handleAddSkill.bind(this);
-    const handleRemoveSkill = this.handleRemoveSkill.bind(this);
-    const handleEditImage = this.handleEditImage.bind(this);
-
-    // Always re-render with updated props
-    this.reactRoot!.render(
+    this.reactRoot.render(
       React.createElement(
         ErrorBoundary,
         null,
         React.createElement(CharacterSheet, {
-          actor: actor,
-          onUpdateField: handleUpdateField,
-          onOpenRoller: handleOpenRoller,
-          onAddSkill: handleAddSkill,
-          onRemoveSkill: handleRemoveSkill,
-          onEditImage: handleEditImage,
+          actor: this.actor,
+          onUpdateField: this.handleUpdateField.bind(this),
+          onOpenRoller: this.handleOpenRoller.bind(this),
+          onAddSkill: this.handleAddSkill.bind(this),
+          onRemoveSkill: this.handleRemoveSkill.bind(this),
+          onEditImage: this.handleEditImage,
         })
       )
     );
+  }
+
+  protected _onClose(options: foundry.applications.api.ApplicationV2.CloseOptions): void {
+    this.reactRoot?.unmount();
+    this.reactRoot = null;
+    super._onClose(options);
   }
 
   private handleUpdateField(payload: {
@@ -98,8 +70,9 @@ export class GenesysCharacterSheet extends ActorSheet {
     isRankToggle?: boolean;
   }): void {
     const { fieldPath, value, isRankToggle } = payload;
+    const system = this.actor.system;
 
-    const updateData: any = {};
+    const updateData: Record<string, unknown> = {};
 
     if (isRankToggle) {
       // Get current rank to check if we're decreasing it
@@ -107,7 +80,7 @@ export class GenesysCharacterSheet extends ActorSheet {
       let currentRank = 0;
       if (pathParts.length === 5) {
         const [, , category, skillKey] = pathParts;
-        currentRank = (this.actor as any).system.skills[category][skillKey].rank || 0;
+        currentRank = system.skills?.[category]?.[skillKey]?.rank || 0;
       }
 
       // If clicking the same rank, decrease by 1; otherwise set to new rank
@@ -117,11 +90,11 @@ export class GenesysCharacterSheet extends ActorSheet {
       if (finalRank > currentRank) {
         const pathParts = fieldPath.split(".");
         const [, , category, skillKey] = pathParts;
-        const skill = (this.actor as any).system.skills[category][skillKey];
+        const skill = system.skills?.[category]?.[skillKey];
         const isCareer = skill?.career || false;
         const cost = calculateSkillRankCostRange(currentRank, finalRank, isCareer);
-        const currentAvailableXp = (this.actor as any).system.experience?.availableXp || 0;
-        const currentTotalXp = (this.actor as any).system.experience?.totalXp || 0;
+        const currentAvailableXp = system.experience?.availableXp || 0;
+        const currentTotalXp = system.experience?.totalXp || 0;
 
         if (currentAvailableXp >= cost) {
           updateData[fieldPath] = finalRank;
@@ -148,7 +121,7 @@ export class GenesysCharacterSheet extends ActorSheet {
           const weaponIndex = parseInt(pathParts[1], 10);
 
           if (!isNaN(weaponIndex)) {
-            const weapons = [...((this.actor as any).system.weapons || [])];
+            const weapons = [...(system.weapons || [])];
 
             if (pathParts.length === 2) {
               // Adding a new weapon or replacing entire weapon object (weapons.2)
@@ -174,7 +147,7 @@ export class GenesysCharacterSheet extends ActorSheet {
           const talentIndex = parseInt(pathParts[1], 10);
 
           if (!isNaN(talentIndex)) {
-            const talents = [...((this.actor as any).system.talents || [])];
+            const talents = [...(system.talents || [])];
             const currentTalentsLength = talents.length;
 
             if (pathParts.length === 2) {
@@ -184,8 +157,8 @@ export class GenesysCharacterSheet extends ActorSheet {
               // If adding a new talent (index >= current length), deduct XP
               if (talentIndex >= currentTalentsLength && value.tier) {
                 const cost = 5 * value.tier;
-                const currentAvailableXp = (this.actor as any).system.experience?.availableXp || 0;
-                const currentTotalXp = (this.actor as any).system.experience?.totalXp || 0;
+                const currentAvailableXp = system.experience?.availableXp || 0;
+                const currentTotalXp = system.experience?.totalXp || 0;
 
                 // Check if there's enough XP
                 if (currentAvailableXp >= cost) {
@@ -214,13 +187,13 @@ export class GenesysCharacterSheet extends ActorSheet {
         if (fieldPath.startsWith("system.characteristics.")) {
           const charName = fieldPath.split(".")[2];
           const newRating = value;
-          const currentRating = (this.actor as any).system.characteristics[charName] || 0;
+          const currentRating = system.characteristics?.[charName] || 0;
 
           // If increasing a characteristic, deduct XP
           if (newRating > currentRating) {
             const cost = calculateCharacteristicCost(newRating);
-            const currentAvailableXp = (this.actor as any).system.experience?.availableXp || 0;
-            const currentTotalXp = (this.actor as any).system.experience?.totalXp || 0;
+            const currentAvailableXp = system.experience?.availableXp || 0;
+            const currentTotalXp = system.experience?.totalXp || 0;
 
             if (currentAvailableXp >= cost) {
               updateData[fieldPath] = newRating;
@@ -246,7 +219,7 @@ export class GenesysCharacterSheet extends ActorSheet {
       }
     }
 
-    (this.actor as any).update(updateData);
+    this.actor.update(updateData);
   }
 
   private handleOpenRoller(skillData: any): void {
@@ -273,42 +246,39 @@ export class GenesysCharacterSheet extends ActorSheet {
   private handleAddSkill(payload: { category: string; skillKey: string; skillData: any }): void {
     const { category, skillKey, skillData } = payload;
     const fieldPath = `system.skills.${category}.${skillKey}`;
-    (this.actor as any).update({ [fieldPath]: skillData });
+    this.actor.update({ [fieldPath]: skillData });
   }
 
   private handleRemoveSkill(payload: { fieldPath: string }): void {
     const { fieldPath } = payload;
 
     // For deletion within SchemaField, set to null
-    const updateData: any = {};
-    updateData[fieldPath] = null;
-
-    (this.actor as any).update(updateData).catch((err: any) => {
+    this.actor.update({ [fieldPath]: null }).catch((err: unknown) => {
       console.error("Character Sheet | skill removal update failed:", err);
     });
   }
 
   private handleEditImage = async (fieldPath: string): Promise<void> => {
-    const current = (foundry as any).utils.getProperty((this.actor as any)._source, fieldPath);
-    const defaultArtwork =
-      (this.actor as any).constructor.getDefaultArtwork?.((this.actor as any)._source) ?? {};
-    const defaultImage = (foundry as any).utils.getProperty(defaultArtwork, fieldPath);
+    const source = this.actor._source;
+    const current = foundry.utils.getProperty(source, fieldPath);
+    const defaultArtwork = (this.actor.constructor as typeof Actor).getDefaultArtwork(source);
+    const defaultImage = foundry.utils.getProperty(defaultArtwork, fieldPath);
 
-    const fp = new (foundry as any).applications.apps.FilePicker.implementation({
-      current,
+    const fp = new foundry.applications.apps.FilePicker.implementation({
+      current: typeof current === "string" ? current : undefined,
       type: "image",
-      redirectToRoot: defaultImage ? [defaultImage] : [],
+      redirectToRoot: typeof defaultImage === "string" && defaultImage ? [defaultImage] : [],
       callback: (path: string) => {
-        const updateData: any = { [fieldPath]: path };
+        const updateData: Record<string, unknown> = { [fieldPath]: path };
         // Also update actor portrait if updating the biography illustration
         if (fieldPath === "system.biography.illustration") {
           updateData["img"] = path;
         }
-        (this.actor as any).update(updateData);
+        this.actor.update(updateData);
       },
       position: {
-        top: (this.position as any).top + 40,
-        left: (this.position as any).left + 10,
+        top: this.position.top + 40,
+        left: this.position.left + 10,
       },
       document: this.actor,
     });

@@ -1,3 +1,4 @@
+import classNames from "classnames";
 import { useState } from "react";
 import { TalentTab } from "../talents/TalentTab";
 import { CharacterHeader } from "./CharacterHeader";
@@ -12,6 +13,7 @@ import { Actor } from "../../types/actor";
 import styles from "./CharacterSheet.module.css";
 import { CharacterWeapons } from "./CharacterWeapons";
 import { CharacterExperience } from "./CharacterExperience";
+import { Button } from "../../elements/Button";
 
 interface CharacterSheetProps {
   actor: Actor;
@@ -121,27 +123,30 @@ export function CharacterSheet({
       <CharacterHeader actor={actor} system={system} onUpdateField={handleUpdateField} />
 
       <div className={styles["tabNavigation"]}>
-        <button
-          type="button"
-          className={`${styles["tabButton"]} ${activeTab === "stats" ? styles["active"] : ""}`}
+        <Button
+          variant="ghost"
+          size="lg"
+          className={classNames(styles["tabButton"], { [styles["active"]]: activeTab === "stats" })}
           onClick={() => handleTabChange("stats")}
         >
           Stats & Skills
-        </button>
-        <button
-          type="button"
-          className={`${styles["tabButton"]} ${activeTab === "biography" ? styles["active"] : ""}`}
+        </Button>
+        <Button
+          variant="ghost"
+          size="lg"
+          className={classNames(styles["tabButton"], { [styles["active"]]: activeTab === "biography" })}
           onClick={() => handleTabChange("biography")}
         >
           Biography & Equipment
-        </button>
-        <button
-          type="button"
-          className={`${styles["tabButton"]} ${activeTab === "talents" ? styles["active"] : ""}`}
+        </Button>
+        <Button
+          variant="ghost"
+          size="lg"
+          className={classNames(styles["tabButton"], { [styles["active"]]: activeTab === "talents" })}
           onClick={() => handleTabChange("talents")}
         >
           Talents
-        </button>
+        </Button>
       </div>
 
       <div className={styles["sheetBody"]}>

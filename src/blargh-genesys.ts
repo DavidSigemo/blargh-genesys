@@ -95,105 +95,93 @@ Hooks.once("init", () => {
     vehicle: "Vehicle",
   };
 
-  // Register character sheet
-  Actors.unregisterSheet("core", ActorSheet);
+  // Register character sheet, replacing the core v1 sheet
+  const { Actors } = foundry.documents.collections;
+  Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
   Actors.registerSheet("blargh-genesys", GenesysCharacterSheet, {
     types: ["player"],
     makeDefault: true,
   });
-
-  // Register Handlebars helpers
-  Handlebars.registerHelper("substring", function (str: string, start: number, end: number) {
-    return str.substring(start, end);
-  });
-
-  Handlebars.registerHelper("times", function (n: number, options: any) {
-    let result = "";
-    for (let i = 0; i < n; i++) {
-      result += options.fn(i);
-    }
-    return result;
-  });
-
-  Handlebars.registerHelper("range", function (n: number) {
-    return Array.from({ length: n }, (_, i) => i);
-  });
-
-  Handlebars.registerHelper("add", function (a: number, b: number) {
-    return a + b;
-  });
-
-  Handlebars.registerHelper("lte", function (a: number, b: number) {
-    return a <= b;
-  });
 });
 
-Hooks.on("renderChatMessage", (message: ChatMessage, html: JQuery<HTMLElement>) => {
-  const d100Button = html.find(".d100-crit-roll");
-  if (d100Button.length > 0) {
-    d100Button.on("click", () => {
-      new Dialog({
-        title: "Critical Injury Roll",
-        content: `
-          <div style="padding: 12px;">
-            <label for="prior-injuries" style="display: block; margin-bottom: 8px;">
-              <strong>Prior Critical Injuries on Target:</strong>
-            </label>
-            <select id="prior-injuries" style="width: 100%; padding: 6px; border-radius: 3px; border: 1px solid #505050;">
-              <option value="0" selected>0</option>
-              <option value="10">10</option>
-              <option value="20">20</option>
-              <option value="30">30</option>
-              <option value="40">40</option>
-              <option value="50">50</option>
-              <option value="60">60</option>
-              <option value="70">70</option>
-              <option value="80">80</option>
-              <option value="90">90</option>
-              <option value="100">100</option>
-            </select>
-          </div>
-        `,
-        buttons: {
-          roll: {
-            icon: '<i class="fas fa-dice-d20"></i>',
-            label: "Roll",
-            callback: (html: JQuery<HTMLElement>) => {
-              const priorInjuries = parseInt(html.find("#prior-injuries").val() as string || "0");
-              const roll = Math.floor(Math.random() * 100) + 1;
-              const finalRoll = roll + priorInjuries;
-              const injury = getCriticalInjury(finalRoll);
+const PRIOR_INJURY_OPTIONS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
-              const rollResult = `<div style="padding: 8px; background: #3a3a3a; border-radius: 3px; border: 1px solid #505050; margin-top: 8px;">
-                <div style="font-size: 14px; margin-bottom: 8px;">
-                  <strong style="color: #d4af37;">d100 Roll:</strong> ${roll}${priorInjuries > 0 ? ` + ${priorInjuries} (prior injuries) = <strong style="color: #d4af37;">${finalRoll}</strong>` : ""}
-                </div>
-                <div style="border-top: 1px solid #505050; padding-top: 8px;">
-                  <div style="font-size: 13px; margin-bottom: 4px;">
-                    <strong style="color: #d4af37;">${injury.range}</strong> — <strong>${injury.severity}</strong> ${getDifficultyDice(injury.severity)}
-                  </div>
-                  <div style="font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 4px;">
-                    ${injury.name}
-                  </div>
-                  <div style="font-size: 13px; color: #ccc; line-height: 1.4;">
-                    ${injury.description}
-                  </div>
-                </div>
-              </div>`;
+/**
+ * Asks how many Critical Injuries the target already has. Resolves to the
+ * bonus to add to the d100 roll, or null if the dialog was cancelled.
+ */
+async function promptPriorInjuries(): Promise<number | null> {
+  const options = PRIOR_INJURY_OPTIONS.map(
+    (value) => `<option value="${value}"${value === 0 ? " selected" : ""}>${value}</option>`
+  ).join("");
 
-              message.update({ content: message.content + rollResult });
-              d100Button.remove();
-            },
-          },
-          cancel: {
-            icon: '<i class="fas fa-times"></i>',
-            label: "Cancel",
-          },
+  const result = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Critical Injury Roll" },
+    content: `
+      <div style="padding: 12px;">
+        <label for="prior-injuries" style="display: block; margin-bottom: 8px;">
+          <strong>Prior Critical Injuries on Target:</strong>
+        </label>
+        <select id="prior-injuries" name="priorInjuries" style="width: 100%; padding: 6px; border-radius: 3px; border: 1px solid #505050;">
+          ${options}
+        </select>
+      </div>
+    `,
+    buttons: [
+      {
+        action: "roll",
+        label: "Roll",
+        icon: "fa-solid fa-dice-d20",
+        default: true,
+        callback: (_event, button) => {
+          const select = button.form?.elements.namedItem("priorInjuries");
+          return select instanceof HTMLSelectElement ? parseInt(select.value || "0", 10) : 0;
         },
-        default: "roll",
-      }).render(true);
+      },
+      { action: "cancel", label: "Cancel", icon: "fa-solid fa-times" },
+    ],
+    rejectClose: false,
+  });
+
+  // Cancel resolves to its action name and closing the window resolves to null.
+  return typeof result === "number" ? result : null;
+}
+
+function renderCriticalInjuryResult(roll: number, priorInjuries: number): string {
+  const finalRoll = roll + priorInjuries;
+  const injury = getCriticalInjury(finalRoll);
+
+  return `<div style="padding: 8px; background: #3a3a3a; border-radius: 3px; border: 1px solid #505050; margin-top: 8px;">
+    <div style="font-size: 14px; margin-bottom: 8px;">
+      <strong style="color: #d4af37;">d100 Roll:</strong> ${roll}${priorInjuries > 0 ? ` + ${priorInjuries} (prior injuries) = <strong style="color: #d4af37;">${finalRoll}</strong>` : ""}
+    </div>
+    <div style="border-top: 1px solid #505050; padding-top: 8px;">
+      <div style="font-size: 13px; margin-bottom: 4px;">
+        <strong style="color: #d4af37;">${injury.range}</strong> — <strong>${injury.severity}</strong> ${getDifficultyDice(injury.severity)}
+      </div>
+      <div style="font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 4px;">
+        ${injury.name}
+      </div>
+      <div style="font-size: 13px; color: #ccc; line-height: 1.4;">
+        ${injury.description}
+      </div>
+    </div>
+  </div>`;
+}
+
+Hooks.on("renderChatMessageHTML", (message, html) => {
+  html.querySelectorAll<HTMLElement>(".d100-crit-roll").forEach((d100Button) => {
+    d100Button.addEventListener("click", async () => {
+      const priorInjuries = await promptPriorInjuries();
+      if (priorInjuries === null) return;
+
+      const roll = Math.floor(Math.random() * 100) + 1;
+      const rollResult = renderCriticalInjuryResult(roll, priorInjuries);
+
+      message.update({ content: message.content + rollResult });
+      d100Button.remove();
     });
-  }
+  });
 });
 
 Hooks.once("ready", () => {

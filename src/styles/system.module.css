@@ -126,10 +126,6 @@
   composes: skillCharacteristicSelect from '../components/skills/SkillRow.module.css';
 }
 
-.skill-careerCheckbox {
-  composes: skillCareerCheckbox from '../components/skills/SkillRow.module.css';
-}
-
 .skill-rank-box {
   composes: skillRankBox from '../components/skills/SkillRow.module.css';
 }
@@ -140,14 +136,6 @@
 
 .skills-table-actions {
   composes: skillsTableActions from '../components/skills/SkillsTable.module.css';
-}
-
-.skill-btn-add {
-  composes: skillBtnAdd from '../components/skills/SkillsTable.module.css';
-}
-
-.skill-btn-remove {
-  composes: skillBtnRemove from '../components/skills/SkillsTable.module.css';
 }
 
 .skill-remove-dialog-label {
@@ -218,10 +206,6 @@
   composes: diceInputGroup from '../components/dice/AdditionalDiceModifier.module.css';
 }
 
-.dice-btn {
-  composes: diceBtn from '../components/dice/AdditionalDiceModifier.module.css';
-}
-
 .dice-input {
   composes: diceInput from '../components/dice/AdditionalDiceModifier.module.css';
 }
@@ -244,10 +228,6 @@
 
 .btn {
   composes: btn from '../components/dice/DiceRollerDialog.module.css';
-}
-
-.btn-primary {
-  composes: btnPrimary from '../components/dice/DiceRollerDialog.module.css';
 }
 
 .dice-results {

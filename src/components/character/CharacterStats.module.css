@@ -30,21 +30,9 @@
 
 .statBox input[type="number"] {
   width: 100%;
-  padding: 10px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
-  color: var(--text-primary);
-  border-radius: 3px;
   font-size: 16px;
   text-align: center;
   font-weight: bold;
-  transition: border-color 0.2s;
-}
-
-.statBox input[type="number"]:focus {
-  outline: none;
-  border-color: var(--color-primary-dark);
-  background: var(--bg-elevated);
 }
 
 .statPair {
@@ -69,18 +57,5 @@
 
 .statInput input[type="number"] {
   width: 100%;
-  padding: 8px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
-  color: var(--text-primary);
-  border-radius: 3px;
-  font-size: 14px;
   text-align: center;
-  transition: border-color 0.2s;
-}
-
-.statInput input[type="number"]:focus {
-  outline: none;
-  border-color: var(--color-primary-dark);
-  background: var(--bg-elevated);
 }

@@ -3,7 +3,6 @@ html {
   font-size: 16px;
 }
 
-
 @font-face {
   font-family: "Genesys";
   src: url("/fonts/genesys.woff2") format("woff2");
@@ -59,44 +58,165 @@ html {
   }
 }
 
-/* Dice Roller Dialog - Fix height constraint */
-.dice-roller-dialog.window-app {
-  height: auto !important;
-  max-height: 90vh !important;
-  min-height: 500px !important;
-}
-
-body.game .app.window-app .window-content {
+/* Genesys windows (ApplicationV2) */
+.application.genesys .window-content {
   overflow-y: auto !important;
-  max-height: calc(90vh - 100px) !important;
   background: var(--bg-secondary) !important;
   background-image: none !important;
 }
 
+/* Roller dialogs - size to content, within the viewport */
+.application.dice-roller-dialog,
+.application.weapon-roller-dialog {
+  max-height: 90vh !important;
+}
 
-/* Inputs */
-input,
-textarea {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
+.application.dice-roller-dialog {
+  min-height: 500px !important;
+}
+
+/*
+ * Form fields
+ *
+ * One look for every field in Genesys windows. The selectors are wrapped in
+ * :where() so they have zero specificity: component modules can still set
+ * layout and emphasis (width, text-align, font-size) without fighting these
+ * rules. They are unlayered, so they still win over Foundry's core styles,
+ * which live in CSS cascade layers.
+ */
+:where(.genesys)
+  :where(
+    input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]),
+    select,
+    textarea
+  ) {
+  box-sizing: border-box;
+  height: var(--field-height);
+  margin: 0;
+  padding: 0 var(--field-padding-x);
+  background-color: var(--field-background);
+  border: 1px solid var(--field-border-color);
+  border-radius: var(--field-radius);
+  box-shadow: none;
+  outline: none;
   color: var(--text-primary);
-  padding: 6px 8px;
-  border-radius: 4px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  height: 100%;
+  font-family: var(--font-family-base);
+  font-size: var(--field-font-size);
+  line-height: normal;
+  transition:
+    border-color var(--transition-normal),
+    background-color var(--transition-normal);
 }
 
-select {
-  height: 100%;
+:where(.genesys) :where(textarea) {
+  height: auto;
+  min-height: 60px;
+  padding: 6px var(--field-padding-x);
+  line-height: 1.4;
+  resize: vertical;
 }
 
-input::placeholder,
-textarea::placeholder {
+:where(.genesys) :where(select) {
+  cursor: pointer;
+}
+
+:where(.genesys) :where(select) option {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+:where(.genesys) :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), select, textarea)::placeholder {
   color: var(--text-secondary);
 }
 
-input:focus,
-textarea:focus {
+:where(.genesys) :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), select, textarea):hover:not(:disabled, :focus) {
+  border-color: var(--field-border-color-hover);
+}
+
+:where(.genesys) :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), select, textarea):focus {
   outline: none;
-  border-color: var(--border-color-light);
+  box-shadow: none;
+  border-color: var(--field-border-color-focus);
+  background-color: var(--field-background-focus);
+}
+
+:where(.genesys) :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/*
+ * Checkboxes
+ *
+ * Drawn entirely on the input itself, with the tick as an SVG background.
+ * Foundry draws its own checkbox with ::before and ::after; `content: none`
+ * stops the browser generating those at all, so Foundry's theme can't leak in.
+ */
+:where(.genesys) :where(input[type="checkbox"]) {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--field-checkbox-size);
+  height: var(--field-checkbox-size);
+  margin: 0;
+  padding: 0;
+  background-color: var(--field-background);
+  background-image: none;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  border: 1px solid var(--border-color-hover);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+:where(.genesys) :where(input[type="checkbox"])::before,
+:where(.genesys) :where(input[type="checkbox"])::after {
+  content: none;
+  display: none;
+}
+
+/* The tick is black (--text-dark); CSS variables can't be used inside a data URI */
+:where(.genesys) :where(input[type="checkbox"]):checked {
+  background-color: var(--color-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: var(--color-primary);
+}
+
+:where(.genesys) :where(input[type="checkbox"]):hover:not(:disabled) {
+  border-color: var(--field-border-color-hover);
+}
+
+:where(.genesys) :where(input[type="checkbox"]):checked:hover:not(:disabled) {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+}
+
+:where(.genesys) :where(input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--field-border-color-focus);
+  outline-offset: 1px;
+}
+
+:where(.genesys) :where(input[type="checkbox"]):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+h3 {
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  border-bottom: none;
+  width: 100%;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
 }

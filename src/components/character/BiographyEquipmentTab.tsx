@@ -1,6 +1,7 @@
 import { useRef, useEffect, Fragment } from "react";
 import { Actor } from "../../types/actor";
 import styles from "./BiographyEquipmentTab.module.css";
+import { Button } from "../../elements/Button";
 
 interface BiographyEquipmentTabProps {
   actor: Actor;
@@ -113,21 +114,9 @@ export function BiographyEquipmentTab({
                 className={styles["illustrationImage"]}
               />
             )}
-            <button
-              type="button"
-              onClick={() => onEditImage?.("system.biography.illustration")}
-              style={{
-                padding: "8px 15px",
-                background: "#505050",
-                border: "1px solid #606060",
-                color: "#e0e0e0",
-                borderRadius: "3px",
-                cursor: "pointer",
-                fontWeight: 600,
-              }}
-            >
+            <Button onClick={() => onEditImage?.("system.biography.illustration")}>
               Browse Image
-            </button>
+            </Button>
           </div>
         </div>
 

@@ -41,21 +41,9 @@
 }
 
 .characteristic input[type="number"] {
-  padding: 10px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
-  color: var(--text-primary);
-  border-radius: 3px;
   font-size: 16px;
   text-align: center;
   font-weight: bold;
-  transition: border-color 0.2s;
-}
-
-.characteristic input[type="number"]:focus {
-  outline: none;
-  border-color: var(--color-primary-dark);
-  background: var(--bg-elevated);
 }
 
 .characteristicControls {
@@ -75,43 +63,6 @@
   font-size: 20px;
   font-weight: bold;
   color: var(--color-primary);
-}
-
-.increaseButton,
-.decreaseButton {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  background: var(--border-color-light);
-  border: 1px solid var(--border-color-hover);
-  color: var(--text-primary);
-  border-radius: 2px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.increaseButton:hover:not(:disabled),
-.decreaseButton:hover:not(:disabled) {
-  background: var(--border-color-hover);
-  border-color: var(--color-primary-dark);
-  color: var(--color-primary);
-}
-
-.increaseButton:active:not(:disabled),
-.decreaseButton:active:not(:disabled) {
-  background: var(--border-color);
-}
-
-.increaseButton:disabled,
-.decreaseButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  color: var(--text-muted);
 }
 
 /* Responsive Design */

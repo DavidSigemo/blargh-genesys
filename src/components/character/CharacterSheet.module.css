@@ -1,4 +1,4 @@
-@import '../shared/shared.module.css';
+@import "../shared/shared.module.css";
 
 .genesysCharacterSheet {
   display: flex;
@@ -38,50 +38,33 @@
 }
 
 .formGroup input[type="text"] {
-  padding: 8px 10px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color-light);
-  color: var(--text-primary);
-  border-radius: 3px;
-  font-size: 14px;
-  transition: border-color 0.2s;
   text-align: center;
-}
-
-.formGroup input[type="text"]:focus {
-  outline: none;
-  border-color: var(--color-primary-dark);
-  background: var(--bg-elevated);
 }
 
 /* Tab Navigation */
 .tabNavigation {
   display: flex;
+  justify-content: space-evenly;
   gap: 0;
   margin-bottom: 20px;
   border-bottom: 2px solid var(--border-color);
 }
 
+/* Tabs are ghost Buttons; these rules add the tab layout and underline */
 .tabButton {
+  flex: 1;
+  height: auto;
   padding: 12px 20px;
-  background: transparent;
   border: none;
   border-bottom: 3px solid transparent;
-  color: var(--text-secondary);
+  border-radius: 0;
   font-size: 14px;
-  font-weight: 600;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s;
   letter-spacing: 1px;
 }
 
-.tabButton:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.tabButton.active {
+/* Includes :hover so the active colors win over the ghost hover state */
+.tabButton.active,
+.tabButton.active:hover {
   color: var(--color-primary-dark);
   border-bottom-color: var(--color-primary-dark);
 }
