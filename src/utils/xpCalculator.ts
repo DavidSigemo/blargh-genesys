@@ -24,6 +24,21 @@ export function calculateSkillRankCostRange(
   return totalCost;
 }
 
+/**
+ * Calculate the total XP cost for a talent
+ * For ranked talents: 5 * tier per rank
+ * For non-ranked talents: 5 * tier
+ */
+export function calculateTalentCost(talent: Talent): number {
+  if (talent.ranked) {
+    // Ranked talents cost 5 * tier per rank
+    return 5 * talent.tier * talent.ranks;
+  } else {
+    // Non-ranked talents cost 5 * tier once
+    return 5 * talent.tier;
+  }
+}
+
 export function calculateSpentXp(
   characteristics: Record<string, number>,
   skills: Record<string, Record<string, any>>,
@@ -60,11 +75,11 @@ export function calculateSpentXp(
     }
   }
 
-  // Talents: 5 * tier for each talent
+  // Talents: calculate using the talent cost function
   if (talents && Array.isArray(talents)) {
     for (const talent of talents) {
-      if (talent && talent.tier) {
-        spent += 5 * talent.tier;
+      if (talent) {
+        spent += calculateTalentCost(talent);
       }
     }
   }

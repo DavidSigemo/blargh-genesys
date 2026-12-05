@@ -1,0 +1,66 @@
+import { Talent } from "@/types/talent";
+import { TalentsList } from "./TalentsList";
+import { AddTalentSection } from "./AddTalentSection";
+import styles from "./TalentTab.module.css";
+
+interface TalentTierAccordionProps {
+  tier: number;
+  talents: Talent[];
+  isExpanded: boolean;
+  canPurchase: boolean;
+  disabledReason: string | null;
+  onToggleTier: (tier: number) => void;
+  onAddTalent: (tier: number) => void;
+  onUpdateField: (payload: { fieldPath: string; value: any }) => void;
+  totalTalents: number;
+  talentStartIndex: number;
+  availableXp: number;
+}
+
+export function TalentTierAccordion({
+  tier,
+  talents,
+  isExpanded,
+  canPurchase,
+  disabledReason,
+  onToggleTier,
+  onAddTalent,
+  onUpdateField,
+  totalTalents,
+  talentStartIndex,
+  availableXp
+}: TalentTierAccordionProps) {
+  return (
+    <div className={styles.accordionItem}>
+      <div
+        className={styles.accordionHeader}
+        onClick={() => onToggleTier(tier)}
+      >
+        <span className={styles.accordionToggle}>
+          {isExpanded ? "▼" : "▶"}
+        </span>
+        <span className={styles.accordionTitle}>
+          Tier {tier} ({talents.length})
+        </span>
+      </div>
+
+      {isExpanded && (
+        <div className={styles.accordionContent}>
+          <TalentsList
+            talents={talents}
+            availableXp={availableXp}
+            onUpdateField={onUpdateField}
+            startingIndex={talentStartIndex}
+          />
+          <AddTalentSection
+            tier={tier}
+            canPurchase={canPurchase}
+            disabledReason={disabledReason}
+            onAddTalent={() => onAddTalent(tier)}
+            totalTalents={totalTalents}
+          />
+        </div>
+      )}
+    </div>
+  );
+}

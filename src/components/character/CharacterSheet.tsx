@@ -207,7 +207,6 @@ export function CharacterSheet({
             <TalentTab
               talents={system.talents || []}
               availableXp={system.experience?.availableXp || 0}
-              totalXp={system.experience?.totalXp || 0}
               onUpdateField={handleUpdateField}
             />
           </div>
