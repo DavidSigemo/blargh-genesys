@@ -1,0 +1,69 @@
+/**
+ * Applies a career to an actor by:
+ * 1. Setting the career name in system.career
+ * 2. Marking all career skills as career: true
+ * 3. Giving rank 1 in selected skills
+ */
+export function getCareerApplicationUpdates(
+  actorSystem: Record<string, unknown>,
+  careerItem: Item<Record<string, unknown>>,
+  selectedSkills: string[]
+): Record<string, unknown> {
+  const careerSystem = careerItem.system as Record<string, unknown>;
+  const careerSkills = (careerSystem.careerSkills as string[]) || [];
+  const careerName = careerItem.name;
+
+  const updates: Record<string, unknown> = {
+    "system.career": careerName,
+  };
+
+  const skills = (actorSystem.skills as Record<string, Record<string, any>>) || {};
+
+  // For each skill category
+  Object.keys(skills).forEach((category) => {
+    if (typeof skills[category] !== "object" || skills[category] === null) return;
+
+    Object.keys(skills[category]).forEach((skillKey) => {
+      const skillData = skills[category][skillKey];
+      if (typeof skillData !== "object" || skillData === null) return;
+
+      const skillName = skillData.name as string;
+
+      // Mark all career skills as career: true
+      if (careerSkills.includes(skillName)) {
+        updates[`system.skills.${category}.${skillKey}.career`] = true;
+      }
+
+      // Give rank 1 in selected skills
+      if (selectedSkills.includes(skillName)) {
+        updates[`system.skills.${category}.${skillKey}.rank`] = 1;
+      }
+    });
+  });
+
+  return updates;
+}
+
+/**
+ * Removes a career from an actor
+ */
+export function getCareerRemovalUpdates(
+  actorSystem: Record<string, unknown>
+): Record<string, unknown> {
+  const updates: Record<string, unknown> = {
+    "system.career": "",
+  };
+
+  const skills = (actorSystem.skills as Record<string, Record<string, any>>) || {};
+
+  // Remove career flag from all skills
+  Object.keys(skills).forEach((category) => {
+    if (typeof skills[category] !== "object" || skills[category] === null) return;
+
+    Object.keys(skills[category]).forEach((skillKey) => {
+      updates[`system.skills.${category}.${skillKey}.career`] = false;
+    });
+  });
+
+  return updates;
+}

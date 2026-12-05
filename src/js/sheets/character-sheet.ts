@@ -5,6 +5,8 @@ import { WeaponRollerDialog } from "../dialogs/weapon-roller";
 import { CharacterSheet } from "../../components/character/CharacterSheet";
 import { ErrorBoundary } from "../../components/ErrorBoundary";
 import { calculateCharacteristicCost, calculateSkillRankCostRange } from "../../utils/xpCalculator";
+import { getCareerApplicationUpdates, getCareerRemovalUpdates } from "../../utils/careerUtils";
+import { getArchetypeApplicationUpdates, getArchetypeRemovalUpdates } from "../../utils/archetypeUtils";
 import { SystemData } from "../../types/actor";
 
 /**
@@ -53,6 +55,8 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
           onAddSkill: this.handleAddSkill.bind(this),
           onRemoveSkill: this.handleRemoveSkill.bind(this),
           onEditImage: this.handleEditImage,
+          onRemoveCareer: this.handleRemoveCareer.bind(this),
+          onRemoveArchetype: this.handleRemoveArchetype.bind(this),
         })
       )
     );
@@ -284,4 +288,279 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
     });
     await fp.browse();
   };
+
+  private async handleApplyCareer(careerItem: Item<Record<string, unknown>>): Promise<void> {
+    const careerSystem = careerItem.system as Record<string, unknown>;
+    const careerSkills = (careerSystem.careerSkills as string[]) || [];
+
+    if (careerSkills.length === 0) {
+      ui.notifications?.warn("This career has no skills available to select.");
+      return;
+    }
+
+    // Create skill options for the dialog
+    const skillOptions = careerSkills
+      .map((skill) => `<option value="${skill}">${skill}</option>`)
+      .join("");
+
+    const selectCount = Math.min(4, careerSkills.length);
+
+    const result = await foundry.applications.api.DialogV2.wait({
+      window: { title: "Select Career Skills" },
+      content: `
+        <div style="padding: 12px;">
+          <p>Select ${selectCount} skills for your career (${careerItem.name}):</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+            ${Array.from({ length: selectCount })
+              .map(
+                (_, i) =>
+                  `<div>
+                <label for="skill-${i}" style="display: block; margin-bottom: 4px;">Skill ${i + 1}:</label>
+                <select id="skill-${i}" name="skill-${i}" style="width: 100%; padding: 6px; border-radius: 3px; border: 1px solid #505050; background-color: #2a2a2a; color: #fff;">
+                  <option value="">-- Select --</option>
+                  ${skillOptions}
+                </select>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `,
+      buttons: [
+        {
+          action: "apply",
+          label: "Apply Career",
+          icon: "fa-solid fa-check",
+          default: true,
+          callback: (_event, button) => {
+            const form = button.form;
+            if (!form) return null;
+            const selected = Array.from({ length: selectCount })
+              .map((_, i) => {
+                const select = form.elements.namedItem(`skill-${i}`);
+                return select instanceof HTMLSelectElement ? select.value : null;
+              })
+              .filter((skill): skill is string => skill !== null && skill.length > 0);
+
+            if (selected.length !== selectCount) {
+              ui.notifications?.error(`Please select ${selectCount} different skills.`);
+              return false;
+            }
+
+            const uniqueSkills = new Set(selected);
+            if (uniqueSkills.size !== selectCount) {
+              ui.notifications?.error("Please select different skills for each slot.");
+              return false;
+            }
+
+            return selected;
+          },
+        },
+        { action: "cancel", label: "Cancel", icon: "fa-solid fa-times" },
+      ],
+      rejectClose: false,
+    });
+
+    if (Array.isArray(result)) {
+      const updates = getCareerApplicationUpdates(this.actor.system as Record<string, unknown>, careerItem, result);
+      await this.actor.update(updates);
+      ui.notifications?.info(`Career "${careerItem.name}" applied successfully!`);
+    }
+  }
+
+  private async handleRemoveCareer(): Promise<void> {
+    const careerName = this.actor.system.career || "Career";
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "Remove Career" },
+      content: `<p>Are you sure you want to remove your ${careerName}?</p>`,
+    });
+
+    if (confirmed) {
+      const updates = getCareerRemovalUpdates(this.actor.system as Record<string, unknown>);
+      await this.actor.update(updates);
+      ui.notifications?.info("Career removed.");
+    }
+  }
+
+  private async handleApplyArchetype(archetypeItem: Item<Record<string, unknown>>): Promise<void> {
+    console.log("handleApplyArchetype called for:", archetypeItem.name);
+
+    const archetypeSystem = archetypeItem.system as Record<string, unknown>;
+    const startingSkills = archetypeSystem.startingSkills as Record<string, unknown>;
+    const skillsList = (startingSkills?.skills as string[]) || [];
+    const chooseFromNonCareer = (startingSkills?.chooseFromNonCareerSkills as number) || 0;
+
+    console.log("Archetype config:", {
+      name: archetypeItem.name,
+      skillsList,
+      chooseFromNonCareer
+    });
+
+    // Special case: Average Human allows selecting skills from all non-career skills
+    if (archetypeItem.name === "Average Human" && chooseFromNonCareer > 0) {
+      console.log("Average Human detected - showing skill selection dialog");
+
+      // Collect all non-career skills from the actor
+      const actorSystem = this.actor.system as Record<string, unknown>;
+      const allSkills: string[] = [];
+      const skillsByCategory = (actorSystem.skills as Record<string, Record<string, any>>) || {};
+
+      Object.entries(skillsByCategory).forEach(([category, categorySkills]) => {
+        console.log("Processing skill category:", category);
+        if (typeof categorySkills !== "object" || categorySkills === null) return;
+        Object.entries(categorySkills).forEach(([skillKey, skill]: [string, any]) => {
+          if (typeof skill === "object" && skill !== null && !skill.career) {
+            const skillName = skill.name as string;
+            if (skillName) {
+              allSkills.push(skillName);
+              console.log("Added non-career skill:", skillName);
+            }
+          }
+        });
+      });
+
+      console.log("Total non-career skills found:", allSkills.length, allSkills);
+
+      if (allSkills.length === 0) {
+        ui.notifications?.warn("No non-career skills available to select.");
+        return;
+      }
+
+      const skillOptions = allSkills
+        .map((skill) => `<option value="${skill}">${skill}</option>`)
+        .join("");
+
+      console.log("Opening dialog with", chooseFromNonCareer, "skill slots");
+
+      const result = await foundry.applications.api.DialogV2.wait({
+        window: { title: "Select Starting Skills" },
+        content: `
+          <div style="padding: 12px;">
+            <p>Select ${chooseFromNonCareer} non-career skill(s) to gain a rank in:</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+              ${Array.from({ length: chooseFromNonCareer })
+                .map(
+                  (_, i) => `
+              <div>
+                <label for="skill-${i}" style="display: block; margin-bottom: 4px;">Skill ${i + 1}:</label>
+                <select id="skill-${i}" name="skill-${i}" style="width: 100%; padding: 6px; border-radius: 3px; border: 1px solid #505050; background-color: #2a2a2a; color: #fff;">
+                  <option value="">-- Select --</option>
+                  ${skillOptions}
+                </select>
+              </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `,
+        buttons: [
+          {
+            action: "apply",
+            label: "Apply Archetype",
+            icon: "fa-solid fa-check",
+            default: true,
+            callback: (_event, button) => {
+              const form = button.form;
+              if (!form) return null;
+              const selected = Array.from({ length: chooseFromNonCareer })
+                .map((_, i) => {
+                  const select = form.elements.namedItem(`skill-${i}`);
+                  return select instanceof HTMLSelectElement ? select.value : null;
+                })
+                .filter((skill): skill is string => skill !== null && skill.length > 0);
+
+              console.log("Selected skills:", selected);
+
+              if (selected.length !== chooseFromNonCareer) {
+                ui.notifications?.error(`Please select ${chooseFromNonCareer} different skills.`);
+                return false;
+              }
+
+              const uniqueSkills = new Set(selected);
+              if (uniqueSkills.size !== chooseFromNonCareer) {
+                ui.notifications?.error("Please select different skills for each slot.");
+                return false;
+              }
+
+              return selected;
+            },
+          },
+          { action: "cancel", label: "Cancel", icon: "fa-solid fa-times" },
+        ],
+        rejectClose: false,
+      });
+
+      console.log("Dialog result:", result);
+
+      if (Array.isArray(result)) {
+        const updates = getArchetypeApplicationUpdates(this.actor.system as Record<string, unknown>, archetypeItem, result);
+        await this.actor.update(updates);
+        ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
+      }
+    } else if (skillsList.length > 0) {
+      console.log("Applying archetype with predefined skills");
+      // For archetypes with predefined skills, apply them
+      const updates = getArchetypeApplicationUpdates(this.actor.system as Record<string, unknown>, archetypeItem);
+      await this.actor.update(updates);
+      ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
+    } else {
+      console.log("Applying archetype without special skill handling");
+      // For other archetypes with no special handling, apply directly
+      const updates = getArchetypeApplicationUpdates(this.actor.system as Record<string, unknown>, archetypeItem);
+      await this.actor.update(updates);
+      ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
+    }
+  }
+
+  private async handleRemoveArchetype(): Promise<void> {
+    const archetypeName = this.actor.system.species || "Archetype";
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "Remove Archetype" },
+      content: `<p>Are you sure you want to remove your ${archetypeName}?</p>`,
+    });
+
+    if (confirmed) {
+      const updates = getArchetypeRemovalUpdates(this.actor.system as Record<string, unknown>);
+      await this.actor.update(updates);
+      ui.notifications?.info("Archetype removed.");
+    }
+  }
+
+  protected async _onDrop(event: DragEvent): Promise<boolean> {
+    // Check if we dropped an item BEFORE the parent handles it
+    const data = event.dataTransfer?.getData("text/plain");
+
+    if (data) {
+      try {
+        const dragData = JSON.parse(data);
+        console.log("Character Sheet | Drag data:", dragData);
+
+        if (dragData.type === "Item" && dragData.uuid) {
+          // Try to get the item from the drag data
+          const item = (await fromUuid(dragData.uuid)) as Item<Record<string, unknown>> | null;
+          console.log("Character Sheet | Dropped item:", item?.name, "type:", item?.type);
+
+          // If it's a career item, handle it ourselves (don't let parent add it automatically)
+          if (item && item.type === "career") {
+            console.log("Character Sheet | Applying career:", item.name);
+            await this.handleApplyCareer(item);
+            return true;
+          }
+
+          // If it's an archetype item, handle it ourselves
+          if (item && item.type === "archetype") {
+            console.log("Character Sheet | Applying archetype:", item.name);
+            await this.handleApplyArchetype(item);
+            return true;
+          }
+        }
+      } catch (err) {
+        console.error("Character Sheet | Drop error:", err);
+      }
+    }
+
+    // For non-career/non-archetype items, let parent handle the drop
+    return await super._onDrop(event);
+  }
 }

@@ -101,6 +101,9 @@ declare namespace foundry.applications.api {
 
     /** Runs after the application closes and its element is removed. */
     protected _onClose(options: ApplicationV2.CloseOptions): void;
+
+    /** Handles drag and drop events. */
+    protected _onDrop(event: DragEvent): Promise<boolean>;
   }
 
   namespace ApplicationV2 {

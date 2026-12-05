@@ -6,7 +6,6 @@ interface AddTalentSectionProps {
   canPurchase: boolean;
   disabledReason: string | null;
   onAddTalent: () => void;
-  totalTalents: number;
 }
 
 export function AddTalentSection({
@@ -14,7 +13,6 @@ export function AddTalentSection({
   canPurchase,
   disabledReason,
   onAddTalent,
-  totalTalents
 }: AddTalentSectionProps) {
   return (
     <div className={styles.addTalentContainer}>

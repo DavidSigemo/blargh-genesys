@@ -1,0 +1,92 @@
+.careerSheet {
+  padding: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.careerSheet h2 {
+  margin: 0 0 16px 0;
+  font-size: 24px;
+  color: #d4af37;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.label strong {
+  color: #d4af37;
+}
+
+.textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #505050;
+  border-radius: 3px;
+  background-color: #2a2a2a;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 4px rgba(212, 175, 55, 0.3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.characteristicsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.characteristic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background-color: #2a2a2a;
+  border: 1px solid #505050;
+  border-radius: 3px;
+}
+
+.characteristic label {
+  margin: 0;
+  font-size: 13px;
+  flex: 1;
+  color: #ccc;
+}
+
+.numberInput {
+  width: 50px;
+  padding: 4px;
+  border: 1px solid #505050;
+  border-radius: 3px;
+  background-color: #3a3a3a;
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+
+.numberInput:focus {
+  outline: none;
+  border-color: #d4af37;
+  background-color: #2a2a2a;
+}

@@ -1,0 +1,92 @@
+/**
+ * Applies an archetype to an actor by updating:
+ * - Characteristics
+ * - Wound/Strain thresholds
+ * - Starting XP
+ * - Starting skills
+ * - Archetype abilities
+ */
+export function getArchetypeApplicationUpdates(
+  actorSystem: Record<string, unknown>,
+  archetypeItem: Item<Record<string, unknown>>,
+  selectedSkills?: string[]
+): Record<string, unknown> {
+  const archetypeSystem = archetypeItem.system as Record<string, unknown>;
+  const archetypeName = archetypeItem.name;
+
+  const updates: Record<string, unknown> = {
+    "system.species": archetypeName,
+  };
+
+  // Apply characteristics
+  const characteristics = archetypeSystem.characteristics as Record<string, number>;
+  if (characteristics) {
+    Object.entries(characteristics).forEach(([char, value]) => {
+      updates[`system.characteristics.${char}`] = value;
+    });
+  }
+
+  // Apply wound and strain thresholds
+  const woundThreshold = archetypeSystem.woundThresholdBase as number;
+  const strainThreshold = archetypeSystem.strainThresholdBase as number;
+  if (woundThreshold !== undefined) {
+    updates["system.wounds.threshold"] = woundThreshold;
+  }
+  if (strainThreshold !== undefined) {
+    updates["system.strain.threshold"] = strainThreshold;
+  }
+
+  // Apply starting XP
+  const startingXp = archetypeSystem.startingExperience as number;
+  if (startingXp !== undefined) {
+    updates["system.experience.availableXp"] = startingXp;
+    updates["system.experience.totalXp"] = startingXp;
+  }
+
+  // Apply starting skills
+  const startingSkills = archetypeSystem.startingSkills as Record<string, unknown>;
+  if (startingSkills) {
+    const skillsList = (startingSkills.skills as string[]) || [];
+    const ranksEach = (startingSkills.ranksEach as number) || 1;
+    const skillsToAdd = selectedSkills || skillsList;
+
+    const skills = (actorSystem.skills as Record<string, Record<string, any>>) || {};
+
+    Object.keys(skills).forEach((category) => {
+      if (typeof skills[category] !== "object" || skills[category] === null) return;
+
+      Object.keys(skills[category]).forEach((skillKey) => {
+        const skillData = skills[category][skillKey];
+        if (typeof skillData !== "object" || skillData === null) return;
+
+        const skillName = skillData.name as string;
+
+        // Add ranks to selected skills
+        if (skillsToAdd.includes(skillName)) {
+          updates[`system.skills.${category}.${skillKey}.rank`] = ranksEach;
+        }
+      });
+    });
+  }
+
+  // Apply archetype ability
+  const ability = archetypeSystem.ability as Record<string, unknown>;
+  if (ability && ability.name) {
+    const abilityText = `${ability.name}: ${ability.description || ""}`.trim();
+    updates["system.biography.archetypeAbilities"] = abilityText;
+  }
+
+  return updates;
+}
+
+/**
+ * Removes an archetype from an actor
+ */
+export function getArchetypeRemovalUpdates(
+  _actorSystem: Record<string, unknown>
+): Record<string, unknown> {
+  return {
+    "system.species": "",
+    "system.biography.archetypeAbilities": "",
+  };
+}

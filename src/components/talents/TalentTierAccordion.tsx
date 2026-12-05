@@ -12,7 +12,6 @@ interface TalentTierAccordionProps {
   onToggleTier: (tier: number) => void;
   onAddTalent: (tier: number) => void;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
-  totalTalents: number;
   talentStartIndex: number;
   availableXp: number;
 }
@@ -26,7 +25,6 @@ export function TalentTierAccordion({
   onToggleTier,
   onAddTalent,
   onUpdateField,
-  totalTalents,
   talentStartIndex,
   availableXp
 }: TalentTierAccordionProps) {
@@ -57,7 +55,6 @@ export function TalentTierAccordion({
             canPurchase={canPurchase}
             disabledReason={disabledReason}
             onAddTalent={() => onAddTalent(tier)}
-            totalTalents={totalTalents}
           />
         </div>
       )}

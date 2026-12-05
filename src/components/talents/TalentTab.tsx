@@ -79,7 +79,6 @@ export function TalentTab({ talents = [], availableXp = 0, onUpdateField }: Tale
               onToggleTier={toggleTier}
               onAddTalent={handleAddTalent}
               onUpdateField={onUpdateField}
-              totalTalents={talents?.length || 0}
               talentStartIndex={talentStartIndex}
               availableXp={availableXp}
             />

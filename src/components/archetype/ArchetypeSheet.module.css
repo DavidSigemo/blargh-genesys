@@ -1,0 +1,39 @@
+.archetypeSheet {
+  padding: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.archetypeSheet h2 {
+  margin: 0 0 16px 0;
+  font-size: 24px;
+  color: #d4af37;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.label strong {
+  color: #d4af37;
+}
+
+.textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #505050;
+  border-radius: 3px;
+  background-color: #2a2a2a;
+  color: #ccc;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+}

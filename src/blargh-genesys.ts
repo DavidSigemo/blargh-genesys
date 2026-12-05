@@ -1,7 +1,9 @@
 import { GenesysCharacterData } from "./js/data/character";
 import { GenesysCareerData } from "./js/data/career";
+import { GenesysArchetypeData } from "./js/data/archetype";
 import { GenesysCharacterSheet } from "./js/sheets/character-sheet";
 import { GenesysCareerSheet } from "./js/sheets/career-sheet";
+import { GenesysArchetypeSheet } from "./js/sheets/archetype-sheet";
 import "./styles/index.css";
 
 const CRITICAL_INJURIES = [
@@ -98,10 +100,12 @@ Hooks.once("init", () => {
   };
 
   CONFIG.Item.dataModels.career = GenesysCareerData;
+  CONFIG.Item.dataModels.archetype = GenesysArchetypeData;
 
   CONFIG.Item.typeLabels = {
     item: "Item",
     career: "Career",
+    archetype: "Archetype",
   };
 
   // Register character sheet, replacing the core v1 sheet
@@ -116,6 +120,12 @@ Hooks.once("init", () => {
   const { Items } = foundry.documents.collections;
   Items.registerSheet("blargh-genesys", GenesysCareerSheet, {
     types: ["career"],
+    makeDefault: true,
+  });
+
+  // Register archetype item sheet
+  Items.registerSheet("blargh-genesys", GenesysArchetypeSheet, {
+    types: ["archetype"],
     makeDefault: true,
   });
 });

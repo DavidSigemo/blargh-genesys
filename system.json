@@ -22,7 +22,8 @@
     },
     "Item": {
       "item": {},
-      "career": {}
+      "career": {},
+      "archetype": {}
     }
   },
   "languages": [
@@ -35,16 +36,29 @@
   "packs": [
     {
       "name": "careers",
-      "label": "Careers (SRD)",
+      "label": "Careers",
       "system": "blargh-genesys",
       "path": "packs/careers",
       "type": "Item",
       "private": false,
       "flags": {
         "blargh-genesys": {
-          "rulesVersion": "legacy",
           "sourceBook": "Genesys Core Rules",
           "types": ["career"]
+        }
+      }
+    },
+    {
+      "name": "archetypes",
+      "label": "Archetypes",
+      "system": "blargh-genesys",
+      "path": "packs/archetypes",
+      "type": "Item",
+      "private": false,
+      "flags": {
+        "blargh-genesys": {
+          "sourceBook": "Genesys Core Rules",
+          "types": ["archetype"]
         }
       }
     }
@@ -55,7 +69,8 @@
       "color": "#cd2c1e",
       "sorting": "m",
       "packs": [
-        "careers"
+        "careers",
+        "archetypes"
       ]
     }
   ]

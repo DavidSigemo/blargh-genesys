@@ -22,6 +22,8 @@ interface CharacterSheetProps {
   onAddSkill: (payload: { category: string; skillKey: string; skillData: any }) => void;
   onRemoveSkill: (payload: { fieldPath: string }) => void;
   onEditImage?: (fieldPath: string) => Promise<void>;
+  onRemoveCareer?: () => void;
+  onRemoveArchetype?: () => void;
 }
 
 export function CharacterSheet({
@@ -31,6 +33,8 @@ export function CharacterSheet({
   onAddSkill,
   onRemoveSkill,
   onEditImage,
+  onRemoveCareer,
+  onRemoveArchetype,
 }: CharacterSheetProps) {
   const [activeTab, setActiveTab] = useState<"stats" | "biography" | "talents">(() => {
     const saved = localStorage.getItem("characterSheetActiveTab");
@@ -41,10 +45,9 @@ export function CharacterSheet({
     setActiveTab(tab);
     localStorage.setItem("characterSheetActiveTab", tab);
   };
-
+  console.log("Actor", actor);
   const characteristicNames = ["brawn", "agility", "intellect", "cunning", "willpower", "presence"];
   const system = actor.system || {};
-
   useXpCalculation({
     characteristics: system.characteristics || {},
     skills: system.skills || {},
@@ -120,7 +123,7 @@ export function CharacterSheet({
 
   return (
     <form className={styles["genesysCharacterSheet"]} autoComplete="off">
-      <CharacterHeader actor={actor} system={system} onUpdateField={handleUpdateField} />
+      <CharacterHeader actor={actor} system={system} onUpdateField={handleUpdateField} onRemoveCareer={onRemoveCareer} onRemoveArchetype={onRemoveArchetype} />
 
       <div className={styles["tabNavigation"]}>
         <Button

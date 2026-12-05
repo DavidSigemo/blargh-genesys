@@ -130,8 +130,8 @@ export class GenesysCharacterData extends foundry.abstract.TypeDataModel {
 
       // Experience
       experience: new fields.SchemaField({
-        availableXp: new fields.NumberField({ initial: 5, min: 0 }),
-        totalXp: new fields.NumberField({ initial: 5, min: 0 }),
+        availableXp: new fields.NumberField({ initial: 0, min: 0 }),
+        totalXp: new fields.NumberField({ initial: 0, min: 0 }),
       }),
 
       // Talents - using ObjectField like custom skills for better update support

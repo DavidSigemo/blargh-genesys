@@ -67,6 +67,14 @@ declare class Item<TSystem extends Record<string, unknown> = Record<string, unkn
   update(data: Record<string, unknown>): Promise<this>;
 }
 
+/** A collection of embedded documents (e.g., items in an actor). */
+declare class EmbeddedCollection<TDocument extends foundry.abstract.Document = foundry.abstract.Document> {
+  get size(): number;
+  forEach(callback: (doc: TDocument) => void): void;
+  map<R>(callback: (doc: TDocument) => R): R[];
+  filter(callback: (doc: TDocument) => boolean): TDocument[];
+}
+
 /** A Foundry ChatMessage document. */
 declare class ChatMessage {
   id: string;
@@ -103,6 +111,22 @@ interface CONFIG {
 }
 
 declare const CONFIG: CONFIG;
+
+/** The `ui` global for notifications and UI interactions. */
+interface UI {
+  notifications?: {
+    info(message: string): void;
+    warn(message: string): void;
+    error(message: string): void;
+  };
+}
+
+declare const ui: UI;
+
+/**
+ * Resolves a UUID to a Document.
+ */
+declare function fromUuid(uuid: string): Promise<foundry.abstract.Document | null>;
 
 interface Window {
   game: Game;
