@@ -1,8 +1,8 @@
 import { SKILLS, CUSTOM_KNOWLEDGE_SKILLS } from "./skills";
 
 function createSkillField(skillList: Array<{ name: string; characteristic: string }>) {
-  const fields = (foundry as any).data.fields;
-  const schema: Record<string, any> = {};
+  const fields = foundry.data.fields;
+  const schema: foundry.data.fields.DataSchema = {};
   skillList.forEach((skill) => {
     schema[skill.name.toLowerCase().replace(/\s+/g, "-")] = new fields.SchemaField({
       name: new fields.StringField({ initial: skill.name }),
@@ -15,14 +15,14 @@ function createSkillField(skillList: Array<{ name: string; characteristic: strin
 }
 
 function createCustomSkillField() {
-  const fields = (foundry as any).data.fields;
+  const fields = foundry.data.fields;
   return new fields.ObjectField({
     initial: {},
   });
 }
 
 function createTalentsField() {
-  const fields = (foundry as any).data.fields;
+  const fields = foundry.data.fields;
   return new fields.ArrayField(
     new fields.SchemaField({
       name: new fields.StringField({ initial: "" }),
@@ -41,8 +41,11 @@ function createTalentsField() {
 function createCustomKnowledgeField(
   initialSkills: Array<{ name: string; characteristic: string }>
 ) {
-  const fields = (foundry as any).data.fields;
-  const initial: any = {};
+  const fields = foundry.data.fields;
+  const initial: Record<
+    string,
+    { name: string; characteristic: string; rank: number; career: boolean }
+  > = {};
   initialSkills.forEach((skill, index) => {
     const key = `custom-knowledge-${index + 1}`;
     initial[key] = {
@@ -57,9 +60,9 @@ function createCustomKnowledgeField(
   });
 }
 
-export class GenesysCharacterData extends (foundry as any).abstract.TypeDataModel {
-  static defineSchema() {
-    const fields = (foundry as any).data.fields;
+export class GenesysCharacterData extends foundry.abstract.TypeDataModel {
+  static defineSchema(): foundry.data.fields.DataSchema {
+    const fields = foundry.data.fields;
     return {
       // Character Info
       species: new fields.StringField({ initial: "" }),

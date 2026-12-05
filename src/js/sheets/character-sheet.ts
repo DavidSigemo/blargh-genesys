@@ -30,13 +30,13 @@ export class GenesysCharacterSheet extends ActorSheet {
     return context;
   }
 
-  async render(force = false, options = {}): Promise<string | void> {
+  render(force = false, options: Application.RenderOptions = {}): this {
     // For data updates (not forced renders), skip HTML regeneration to preserve React app
     // Only regenerate HTML on forced renders or initial render
     if (!force && this.element && this.element.length > 0) {
       // Update React component with new actor data
       this.activateListeners(this.element);
-      return;
+      return this;
     }
 
     // For initial render or forced refresh, allow super.render() but don't unmount React

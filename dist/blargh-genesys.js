@@ -12152,9 +12152,8 @@ var it = class extends S.Component {
 		let t = await super.getData(e);
 		return t.system = this.actor.system, t.actor = this.actor, t;
 	}
-	async render(e = !1, t = {}) {
-		if (!e && this.element && this.element.length > 0) this.activateListeners(this.element);
-		else return super.render(e, t);
+	render(e = !1, t = {}) {
+		return !e && this.element && this.element.length > 0 ? (this.activateListeners(this.element), this) : super.render(e, t);
 	}
 	activateListeners(e) {
 		super.activateListeners(e);
