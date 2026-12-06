@@ -14,6 +14,8 @@ export interface SystemData extends Record<string, unknown> {
   defense?: { ranged: number; melee: number };
   characteristics?: Record<string, number>;
   skills?: Record<string, Record<string, any>>;
+  chosenCareerSkills?: string[];
+  chosenArchetypeSkills?: string[];
   weapons?: Array<Weapon>;
   experience?: Experience;
   biography?: {

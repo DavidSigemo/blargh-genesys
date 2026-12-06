@@ -1,3 +1,4 @@
+import { Archetype } from "@/types/archetype";
 import { Talent } from "@/types/talent";
 
 export function calculateCharacteristicCost(newRating: number): number {
@@ -42,16 +43,24 @@ export function calculateTalentCost(talent: Talent): number {
 export function calculateSpentXp(
   characteristics: Record<string, number>,
   skills: Record<string, Record<string, any>>,
-  talents: Talent[]
+  talents: Talent[],
+  archetype?: Archetype,
+  chosenCareerSkills?: Array<string>,
+  chosenArchetypeSkills?: Array<string>,
 ): number {
   let spent = 0;
 
   // Characteristics: cost = 10 * rating for each rating above 2
   if (characteristics) {
-    for (const [, rating] of Object.entries(characteristics)) {
-      if (typeof rating === 'number' && rating > 2) {
-        for (let r = 3; r <= rating; r++) {
-          spent += 10 * r;
+    // If archetype has characteristic values, use them as the base for cost calculation instead of 2
+    const baseCharacteristics = archetype?.system.characteristics || {};
+    for (const [name, rating] of Object.entries(characteristics)) {
+      if (typeof rating === 'number') {
+        const baseRating = baseCharacteristics[name] || 2;
+        if (rating > baseRating) {
+          for (let r = baseRating + 1; r <= rating; r++) {
+            spent += 10 * r;
+          }
         }
       }
     }
@@ -59,6 +68,14 @@ export function calculateSpentXp(
 
   // Skills: sum of rank costs for each skill
   if (skills) {
+    // Combine chosen career and archetype skills with a count for each occurrence
+    const chosenSkillsCount: Record<string, number> = {};
+    for (const skill of chosenCareerSkills || []) {
+      chosenSkillsCount[skill] = (chosenSkillsCount[skill] || 0) + 1;
+    }
+    for (const skill of chosenArchetypeSkills || []) {
+      chosenSkillsCount[skill] = (chosenSkillsCount[skill] || 0) + 1;
+    }
     for (const category of Object.values(skills)) {
       if (typeof category === 'object' && category !== null) {
         for (const skill of Object.values(category)) {
@@ -66,7 +83,13 @@ export function calculateSpentXp(
             const skillData = skill as any;
             const rank = skillData.rank || 0;
             const isCareer = skillData.career || false;
+
+            // Don't count ranks for skills that are chosen as career or archetype skills
+            // Skip counting n ranks for skills per chosenSkillsCount
+            const skipRanks = chosenSkillsCount[skillData.name] || 0;
+
             for (let r = 1; r <= rank; r++) {
+              if (r <= skipRanks) continue;
               spent += calculateSkillRankCost(r, isCareer);
             }
           }

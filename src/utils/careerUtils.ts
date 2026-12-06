@@ -41,6 +41,9 @@ export function getCareerApplicationUpdates(
     });
   });
 
+  // Track which skills were chosen from the career (after processing all categories)
+  updates[`system.chosenCareerSkills`] = selectedSkills;
+
   return updates;
 }
 
@@ -52,6 +55,7 @@ export function getCareerRemovalUpdates(
 ): Record<string, unknown> {
   const updates: Record<string, unknown> = {
     "system.career": "",
+    "system.chosenCareerSkills": [],
   };
 
   const skills = (actorSystem.skills as Record<string, Record<string, any>>) || {};

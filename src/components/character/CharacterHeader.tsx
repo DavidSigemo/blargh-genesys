@@ -3,6 +3,8 @@ import { TextInput } from "../../elements/TextInput/TextInput";
 import { Field } from "../../elements/Field/Field";
 import { Button } from "../../elements/Button/Button";
 import styles from "./CharacterHeader.module.css";
+import { useContext } from "react";
+import { ItemContext } from "@/context/ItemContext";
 
 interface CharacterHeaderProps {
   actor: Actor;
@@ -18,8 +20,8 @@ export function CharacterHeader({
   onRemoveArchetype,
 }: CharacterHeaderProps) {
   const system = actor.system || {};
-  const careerItem = actor.items.contents.find((item) => item.type === "career");
-  const archetypeItem = actor.items.contents.find((item) => item.type === "archetype");
+
+  const { career: careerItem, archetype: archetypeItem } = useContext(ItemContext) || {};
 
   const careerName = system.career ?? "";
   const archetypeName = system.species ?? "";

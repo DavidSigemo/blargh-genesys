@@ -3,7 +3,8 @@ import { RankSelector } from "./RankSelector";
 import { CharacteristicSelect } from "./CharacteristicSelect";
 import { SkillData } from "../../types/skills";
 import styles from "./SkillRow.module.css";
-
+import { useContext } from "react";
+import { ItemContext } from "@/context/ItemContext";
 interface SkillRowProps {
   skill: SkillData;
   skillKey: string;
@@ -38,6 +39,18 @@ export function SkillRow({
   const proficiencyDice = skill.proficiencyDice || 0;
   const abilityDice = skill.abilityDice || 0;
 
+  const {
+    career: career,
+    chosenCareerSkills,
+    chosenArchetypeSkills,
+  } = useContext(ItemContext) || {};
+
+  const isCareerSkill = career && career.system.careerSkills.includes(skill.name);
+
+  const frozenSkillRanks =
+    (chosenCareerSkills || []).filter((skillName) => skillName === skill.name).length +
+    (chosenArchetypeSkills?.filter((skillName) => skillName === skill.name).length || 0);
+
   return (
     <div className={styles.skillRow}>
       <div className={styles.skillName}>
@@ -70,6 +83,7 @@ export function SkillRow({
               value: e.target.checked,
             })
           }
+          disabled={isCareerSkill}
         />
       </div>
       <RankSelector
@@ -78,6 +92,7 @@ export function SkillRow({
         category={targetCategory}
         isCareer={skill.career || false}
         onRankToggle={onRankToggle}
+        disabledSkillRanks={frozenSkillRanks}
       />
     </div>
   );

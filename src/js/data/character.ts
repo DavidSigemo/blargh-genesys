@@ -104,6 +104,16 @@ export class GenesysCharacterData extends foundry.abstract.TypeDataModel {
         custom: createCustomSkillField(),
       }),
 
+      // Chosen Career skills
+      chosenCareerSkills: new fields.ArrayField(
+        new fields.StringField({ initial: "" }),
+        { initial: [] }
+      ),
+      chosenArchetypeSkills: new fields.ArrayField(
+        new fields.StringField({ initial: "" }),
+        { initial: [] }
+      ),
+
       // Weapons
       weapons: new fields.ArrayField(
         new fields.SchemaField({

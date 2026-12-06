@@ -14,6 +14,7 @@ import styles from "./CharacterSheet.module.css";
 import { CharacterWeapons } from "./CharacterWeapons";
 import { CharacterExperience } from "./CharacterExperience";
 import { Button } from "../../elements/Button/Button";
+import { ItemContext } from "@/context/ItemContext";
 
 interface CharacterSheetProps {
   actor: Actor;
@@ -48,6 +49,11 @@ export function CharacterSheet({
   console.log("Actor", actor);
   const characteristicNames = ["brawn", "agility", "intellect", "cunning", "willpower", "presence"];
   const system = actor.system || {};
+
+  // Find career and archetype items - must be before useXpCalculation call
+  const careerItem = actor.items.contents.find((item) => item.type === "career");
+  const archetypeItem = actor.items.contents.find((item) => item.type === "archetype");
+
   useXpCalculation({
     characteristics: system.characteristics || {},
     skills: system.skills || {},
@@ -55,6 +61,9 @@ export function CharacterSheet({
     availableXp: system.experience?.availableXp || 0,
     currentTotalXp: system.experience?.totalXp || 0,
     onUpdateField,
+    archetype: archetypeItem,
+    chosenCareerSkills: actor.system.chosenCareerSkills,
+    chosenArchetypeSkills: actor.system.chosenArchetypeSkills,
   });
 
   const allDicePools = calculateDicePools(system.skills || {}, system.characteristics || {});
@@ -122,106 +131,132 @@ export function CharacterSheet({
   };
 
   return (
-    <form className={styles["genesysCharacterSheet"]} autoComplete="off">
-      <CharacterHeader actor={actor} onUpdateField={handleUpdateField} onRemoveCareer={onRemoveCareer} onRemoveArchetype={onRemoveArchetype} />
+    <ItemContext.Provider
+      value={{
+        career: careerItem,
+        archetype: archetypeItem,
+        chosenCareerSkills: actor.system.chosenCareerSkills,
+        chosenArchetypeSkills: actor.system.chosenArchetypeSkills,
+      }}
+    >
+      <form className={styles["genesysCharacterSheet"]} autoComplete="off">
+        <CharacterHeader
+          actor={actor}
+          onUpdateField={handleUpdateField}
+          onRemoveCareer={onRemoveCareer}
+          onRemoveArchetype={onRemoveArchetype}
+        />
 
-      <div className={styles["tabNavigation"]}>
-        <Button
-          variant="ghost"
-          size="lg"
-          className={classNames(styles["tabButton"], { [styles["active"]]: activeTab === "stats" })}
-          onClick={() => handleTabChange("stats")}
-        >
-          Stats & Skills
-        </Button>
-        <Button
-          variant="ghost"
-          size="lg"
-          className={classNames(styles["tabButton"], { [styles["active"]]: activeTab === "biography" })}
-          onClick={() => handleTabChange("biography")}
-        >
-          Biography & Equipment
-        </Button>
-        <Button
-          variant="ghost"
-          size="lg"
-          className={classNames(styles["tabButton"], { [styles["active"]]: activeTab === "talents" })}
-          onClick={() => handleTabChange("talents")}
-        >
-          Talents
-        </Button>
-      </div>
+        <div className={styles["tabNavigation"]}>
+          <Button
+            variant="ghost"
+            size="lg"
+            className={classNames(styles["tabButton"], {
+              [styles["active"]]: activeTab === "stats",
+            })}
+            onClick={() => handleTabChange("stats")}
+          >
+            Stats & Skills
+          </Button>
+          <Button
+            variant="ghost"
+            size="lg"
+            className={classNames(styles["tabButton"], {
+              [styles["active"]]: activeTab === "biography",
+            })}
+            onClick={() => handleTabChange("biography")}
+          >
+            Biography & Equipment
+          </Button>
+          <Button
+            variant="ghost"
+            size="lg"
+            className={classNames(styles["tabButton"], {
+              [styles["active"]]: activeTab === "talents",
+            })}
+            onClick={() => handleTabChange("talents")}
+          >
+            Talents
+          </Button>
+        </div>
 
-      <div className={styles["sheetBody"]}>
-        {activeTab === "stats" && (
-          <div key="stats-tab">
-            <CharacterStats
-              soakValue={system.soakValue || 0}
-              wounds={system.wounds || { threshold: 0, current: 0 }}
-              strain={system.strain || { threshold: 0, current: 0 }}
-              defense={system.defense || { ranged: 0, melee: 0 }}
-              onUpdateField={handleUpdateField}
-            />
+        <div className={styles["sheetBody"]}>
+          {activeTab === "stats" && (
+            <div key="stats-tab">
+              <CharacterStats
+                soakValue={system.soakValue || 0}
+                wounds={system.wounds || { threshold: 0, current: 0 }}
+                strain={system.strain || { threshold: 0, current: 0 }}
+                defense={system.defense || { ranged: 0, melee: 0 }}
+                onUpdateField={handleUpdateField}
+              />
 
-            <CharacterCharacteristics
-              characteristics={system.characteristics || {}}
-              characteristicNames={characteristicNames}
-              onUpdateField={handleUpdateField}
-              availableXp={system.experience?.availableXp || 0}
-            />
+              <CharacterCharacteristics
+                characteristics={system.characteristics || {}}
+                characteristicNames={characteristicNames}
+                onUpdateField={handleUpdateField}
+                availableXp={system.experience?.availableXp || 0}
+              />
 
-            <SkillsContainer
-              skillsWithDice={skillsWithDice as any}
-              characteristics={characteristicNames}
-              onUpdateField={handleUpdateField}
-              onRankToggle={handleRankToggle}
-              onOpenRoller={handleOpenRoller}
-              onAddSkill={handleAddSkill}
-              onRemoveSkill={handleRemoveSkill}
-            />
+              <SkillsContainer
+                skillsWithDice={skillsWithDice as any}
+                characteristics={characteristicNames}
+                onUpdateField={handleUpdateField}
+                onRankToggle={handleRankToggle}
+                onOpenRoller={handleOpenRoller}
+                onAddSkill={handleAddSkill}
+                onRemoveSkill={handleRemoveSkill}
+              />
 
-            <CharacterWeapons
-              weapons={system.weapons || []}
-              combatSkills={allDicePools.combat || {}}
-              brawn={system.characteristics?.brawn || 0}
-              onUpdateField={handleUpdateField}
-              onOpenRoller={handleOpenWeaponRoller}
-            />
+              <CharacterWeapons
+                weapons={system.weapons || []}
+                combatSkills={allDicePools.combat || {}}
+                brawn={system.characteristics?.brawn || 0}
+                onUpdateField={handleUpdateField}
+                onOpenRoller={handleOpenWeaponRoller}
+              />
 
-            <CharacterExperience
-              experience={system.experience || { totalXp: 0, availableXp: 0 }}
-              onAddXp={(amountToAdd) => {
-                const currentAvailable = system.experience?.availableXp || 0;
-                const newAvailable = currentAvailable + amountToAdd;
-                handleUpdateField({ fieldPath: "system.experience.availableXp", value: newAvailable });
-                const totalXp = system.experience?.totalXp || 0;
-                if (totalXp < newAvailable) {
-                  handleUpdateField({ fieldPath: "system.experience.totalXp", value: newAvailable });
-                }
-              }}
-            />
-          </div>
-        )}
+              <CharacterExperience
+                experience={system.experience || { totalXp: 0, availableXp: 0 }}
+                onAddXp={(amountToAdd) => {
+                  const currentAvailable = system.experience?.availableXp || 0;
+                  const newAvailable = currentAvailable + amountToAdd;
+                  handleUpdateField({
+                    fieldPath: "system.experience.availableXp",
+                    value: newAvailable,
+                  });
+                  const totalXp = system.experience?.totalXp || 0;
+                  if (totalXp < newAvailable) {
+                    handleUpdateField({
+                      fieldPath: "system.experience.totalXp",
+                      value: newAvailable,
+                    });
+                  }
+                }}
+              />
+            </div>
+          )}
 
-        {activeTab === "biography" && (
-          <div key="biography-tab">
-            <BiographyEquipmentTab
-              actor={actor}
-              onUpdateField={handleUpdateField}
-              onEditImage={onEditImage}
-            />
-          </div>
-        )}
-        {activeTab === "talents" && (
-          <div key="talents-tab">
-            <TalentTab
-              talents={system.talents || []}
-              availableXp={system.experience?.availableXp || 0}
-              onUpdateField={handleUpdateField}
-            />
-          </div>
-        )}
-      </div>
-    </form>
+          {activeTab === "biography" && (
+            <div key="biography-tab">
+              <BiographyEquipmentTab
+                actor={actor}
+                onUpdateField={handleUpdateField}
+                onEditImage={onEditImage}
+              />
+            </div>
+          )}
+          {activeTab === "talents" && (
+            <div key="talents-tab">
+              <TalentTab
+                talents={system.talents || []}
+                availableXp={system.experience?.availableXp || 0}
+                onUpdateField={handleUpdateField}
+              />
+            </div>
+          )}
+        </div>
+      </form>
+    </ItemContext.Provider>
   );
 }

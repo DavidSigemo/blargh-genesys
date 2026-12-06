@@ -67,6 +67,7 @@ export function getArchetypeApplicationUpdates(
         }
       });
     });
+    updates[`system.chosenArchetypeSkills`] = skillsToAdd;
   }
 
   // Apply archetype ability
@@ -88,5 +89,6 @@ export function getArchetypeRemovalUpdates(
   return {
     "system.species": "",
     "system.biography.archetypeAbilities": "",
+    "system.chosenArchetypeSkills": [],
   };
 }
