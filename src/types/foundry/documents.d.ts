@@ -1,30 +1,9 @@
 /**
  * Client-side document classes available as globals.
+ *
+ * Note: Actor is defined in src/types/actor.ts as the single source of truth
+ * for all actor-related types including system data and items.
  */
-
-/**
- * An Actor document. `TSystem` is the shape of `actor.system`, which comes from
- * the TypeDataModel registered for the actor's type in `CONFIG.Actor.dataModels`.
- */
-declare class Actor<TSystem extends object = Record<string, unknown>> extends foundry.abstract.Document {
-  name: string;
-  /** The actor's portrait image path. */
-  img: string | null;
-  /** The actor sub-type, e.g. `"player"`. */
-  type: string;
-  /** System-specific data, prepared by the registered TypeDataModel. */
-  system: TSystem;
-
-  /** Returns the default portrait and token artwork for new actors. */
-  static getDefaultArtwork(actorData: object): Actor.DefaultArtwork;
-}
-
-declare namespace Actor {
-  interface DefaultArtwork {
-    img: string;
-    texture: { src: string };
-  }
-}
 
 /** A message posted to the chat log. */
 declare class ChatMessage extends foundry.abstract.Document {
@@ -42,6 +21,7 @@ declare class ChatMessage extends foundry.abstract.Document {
   /** Builds speaker data for a message from an actor, token, scene, or alias. */
   static getSpeaker(options?: ChatMessage.GetSpeakerOptions): ChatMessage.SpeakerData;
 }
+
 
 declare namespace ChatMessage {
   interface SpeakerData {

@@ -1,0 +1,32 @@
+@import "../shared/shared.module.css";
+
+/* Header Section */
+.sheetHeader {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.headerField input {
+  text-align: center;
+}
+
+.fieldWithAction {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .headerRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}

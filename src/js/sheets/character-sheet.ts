@@ -7,7 +7,7 @@ import { ErrorBoundary } from "../../components/ErrorBoundary";
 import { calculateCharacteristicCost, calculateSkillRankCostRange } from "../../utils/xpCalculator";
 import { getCareerApplicationUpdates, getCareerRemovalUpdates } from "../../utils/careerUtils";
 import { getArchetypeApplicationUpdates, getArchetypeRemovalUpdates } from "../../utils/archetypeUtils";
-import { SystemData } from "../../types/actor";
+import { Actor, SystemData } from "../../types/actor";
 
 /**
  * The player character sheet. React owns the sheet's DOM: Foundry renders the
@@ -265,7 +265,7 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
   private handleEditImage = async (fieldPath: string): Promise<void> => {
     const source = this.actor._source;
     const current = foundry.utils.getProperty(source, fieldPath);
-    const defaultArtwork = (this.actor.constructor as typeof Actor).getDefaultArtwork(source);
+    const defaultArtwork = this.actor.getDefaultArtwork(source);
     const defaultImage = foundry.utils.getProperty(defaultArtwork, fieldPath);
 
     const fp = new foundry.applications.apps.FilePicker.implementation({
@@ -408,7 +408,7 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       Object.entries(skillsByCategory).forEach(([category, categorySkills]) => {
         console.log("Processing skill category:", category);
         if (typeof categorySkills !== "object" || categorySkills === null) return;
-        Object.entries(categorySkills).forEach(([skillKey, skill]: [string, any]) => {
+        Object.entries(categorySkills).forEach(([_skillKey, skill]: [string, any]) => {
           if (typeof skill === "object" && skill !== null && !skill.career) {
             const skillName = skill.name as string;
             if (skillName) {
@@ -541,17 +541,21 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
           const item = (await fromUuid(dragData.uuid)) as Item<Record<string, unknown>> | null;
           console.log("Character Sheet | Dropped item:", item?.name, "type:", item?.type);
 
-          // If it's a career item, handle it ourselves (don't let parent add it automatically)
+          // If it's a career item, handle it ourselves and manually add to actor
           if (item && item.type === "career") {
             console.log("Character Sheet | Applying career:", item.name);
             await this.handleApplyCareer(item);
+            // Manually add the item to the actor
+            await this.actor.createEmbeddedDocuments("Item", [item.toObject()]);
             return true;
           }
 
-          // If it's an archetype item, handle it ourselves
+          // If it's an archetype item, handle it ourselves and manually add to actor
           if (item && item.type === "archetype") {
             console.log("Character Sheet | Applying archetype:", item.name);
             await this.handleApplyArchetype(item);
+            // Manually add the item to the actor
+            await this.actor.createEmbeddedDocuments("Item", [item.toObject()]);
             return true;
           }
         }
@@ -560,7 +564,7 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       }
     }
 
-    // For non-career/non-archetype items, let parent handle the drop
+    // For all other items, let parent handle the drop
     return await super._onDrop(event);
   }
 }

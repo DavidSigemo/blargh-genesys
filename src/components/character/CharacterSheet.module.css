@@ -9,24 +9,6 @@
   color: var(--text-primary);
 }
 
-/* Header Section */
-.sheetHeader {
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 2px solid var(--border-color);
-}
-
-.headerRow {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 15px;
-  margin-bottom: 10px;
-}
-
-.headerField input {
-  text-align: center;
-}
-
 /* Tab Navigation */
 .tabNavigation {
   display: flex;
@@ -63,10 +45,6 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .headerRow {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .tabNavigation {
     flex-wrap: wrap;
   }

@@ -44,7 +44,6 @@ export function BiographyEquipmentTab({
     { severities: [], result: "" },
     { severities: [], result: "" },
   ];
-  console.log("criticalInjuries", criticalInjuries);
 
   const handleUpdateField = (fieldPath: string, value: any) => {
     onUpdateField({ fieldPath, value });

@@ -123,7 +123,7 @@ export function CharacterSheet({
 
   return (
     <form className={styles["genesysCharacterSheet"]} autoComplete="off">
-      <CharacterHeader actor={actor} system={system} onUpdateField={handleUpdateField} onRemoveCareer={onRemoveCareer} onRemoveArchetype={onRemoveArchetype} />
+      <CharacterHeader actor={actor} onUpdateField={handleUpdateField} onRemoveCareer={onRemoveCareer} onRemoveArchetype={onRemoveArchetype} />
 
       <div className={styles["tabNavigation"]}>
         <Button

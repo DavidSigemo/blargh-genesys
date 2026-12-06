@@ -43,36 +43,41 @@ declare namespace Hooks {
     : (...args: never[]) => unknown;
 }
 
-/** A Foundry User. */
-declare class User {
-  id: string;
-  name: string;
-}
-
-/** A Foundry Actor document. */
-declare class Actor<TSystem extends Record<string, unknown> = Record<string, unknown>> {
-  id: string;
-  name: string;
-  type: string;
-  system: TSystem;
-  update(data: Record<string, unknown>): Promise<this>;
-}
-
 /** A Foundry Item document. */
-declare class Item<TSystem extends Record<string, unknown> = Record<string, unknown>> {
+declare class Item<
+  TSystem extends Record<string, Career | Archetype> = Record<string, Career | Archetype>,
+>
+  extends foundry.abstract.Document
+{
   id: string;
   name: string;
   type: string;
   system: TSystem;
-  update(data: Record<string, unknown>): Promise<this>;
+  update(data: Record<string, Career | Archetype>): Promise<this>;
+  toObject(keepId?: boolean): Record<string, Career | Archetype>;
 }
 
 /** A collection of embedded documents (e.g., items in an actor). */
-declare class EmbeddedCollection<TDocument extends foundry.abstract.Document = foundry.abstract.Document> {
+declare class EmbeddedCollection<
+  TDocument extends foundry.abstract.Document = foundry.abstract.Document,
+> implements Iterable<TDocument> {
+  // Accessors
+  get contents(): TDocument[];
   get size(): number;
-  forEach(callback: (doc: TDocument) => void): void;
-  map<R>(callback: (doc: TDocument) => R): R[];
+
+  // Methods
+  find(predicate: (doc: TDocument) => boolean): TDocument | undefined;
   filter(callback: (doc: TDocument) => boolean): TDocument[];
+  forEach(callback: (doc: TDocument) => void): void;
+  get(key: string | number): TDocument | undefined;
+  map<R>(callback: (doc: TDocument) => R): R[];
+  reduce<R>(callback: (accumulator: R, doc: TDocument) => R, initial: R): R;
+  some(predicate: (doc: TDocument) => boolean): boolean;
+  toJSON(): Record<string, Career | Archetype>;
+  getName(): string;
+
+  // Iterator
+  [Symbol.iterator](): Iterator<TDocument>;
 }
 
 /** A Foundry ChatMessage document. */
@@ -198,4 +203,3 @@ declare namespace foundry.documents.collections {
     }
   }
 }
-

@@ -418,41 +418,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		let e = foundry.data.fields;
 		return {
 			description: new e.StringField({ initial: "" }),
-			startingCharacteristics: new e.SchemaField({
-				brawn: new e.NumberField({
-					initial: 0,
-					min: 0,
-					max: 5
-				}),
-				agility: new e.NumberField({
-					initial: 0,
-					min: 0,
-					max: 5
-				}),
-				intellect: new e.NumberField({
-					initial: 0,
-					min: 0,
-					max: 5
-				}),
-				cunning: new e.NumberField({
-					initial: 0,
-					min: 0,
-					max: 5
-				}),
-				willpower: new e.NumberField({
-					initial: 0,
-					min: 0,
-					max: 5
-				}),
-				presence: new e.NumberField({
-					initial: 0,
-					min: 0,
-					max: 5
-				})
-			}),
-			careerSkills: new e.ArrayField(new e.StringField({ initial: "" }), { initial: [] }),
-			startingTalents: new e.ArrayField(new e.StringField({ initial: "" }), { initial: [] }),
-			notes: new e.StringField({ initial: "" })
+			careerSkills: new e.ArrayField(new e.StringField({ initial: "" }), { initial: [] })
 		};
 	}
 }, b = class extends foundry.abstract.TypeDataModel {
@@ -1379,9 +1345,9 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function k(e, t) {
 		Ee++, Te[Ee] = e.current, e.current = t;
 	}
-	var ke = De(null), Ae = De(null), je = De(null), Me = De(null);
-	function Ne(e, t) {
-		switch (k(je, t), k(Ae, e), k(ke, null), t.nodeType) {
+	var ke = De(null), A = De(null), Ae = De(null), je = De(null);
+	function Me(e, t) {
+		switch (k(Ae, t), k(A, e), k(ke, null), t.nodeType) {
 			case 9:
 			case 11:
 				e = (e = t.documentElement) && (e = e.namespaceURI) ? dp(e) : 0;
@@ -1399,27 +1365,27 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 		Oe(ke), k(ke, e);
 	}
-	function Pe() {
-		Oe(ke), Oe(Ae), Oe(je);
+	function Ne() {
+		Oe(ke), Oe(A), Oe(Ae);
+	}
+	function Pe(e) {
+		var t = e.memoizedState;
+		t !== null && (ch._currentValue = t.memoizedState, k(je, e)), t = ke.current;
+		var n = fp(t, e.type);
+		t !== n && (k(A, e), k(ke, n));
 	}
 	function Fe(e) {
-		var t = e.memoizedState;
-		t !== null && (ch._currentValue = t.memoizedState, k(Me, e)), t = ke.current;
-		var n = fp(t, e.type);
-		t !== n && (k(Ae, e), k(ke, n));
+		A.current === e && (Oe(ke), Oe(A)), je.current === e && (Oe(je), ch._currentValue = we);
 	}
-	function Ie(e) {
-		Ae.current === e && (Oe(ke), Oe(Ae)), Me.current === e && (Oe(Me), ch._currentValue = we);
-	}
-	var Le, Re;
-	function A(e) {
-		if (Le === void 0) try {
+	var Ie, Le;
+	function Re(e) {
+		if (Ie === void 0) try {
 			throw Error();
 		} catch (e) {
 			var t = e.stack.trim().match(/\n( *(at )?)/);
-			Le = t && t[1] || "", Re = -1 < e.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < e.stack.indexOf("@") ? "@unknown:0:0" : "";
+			Ie = t && t[1] || "", Le = -1 < e.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < e.stack.indexOf("@") ? "@unknown:0:0" : "";
 		}
-		return "\n" + Le + e + Re;
+		return "\n" + Ie + e + Le;
 	}
 	var ze = !1;
 	function Be(e, t) {
@@ -1497,22 +1463,22 @@ var v = class extends foundry.abstract.TypeDataModel {
 		} finally {
 			ze = !1, Error.prepareStackTrace = n;
 		}
-		return (n = e ? e.displayName || e.name : "") ? A(n) : "";
+		return (n = e ? e.displayName || e.name : "") ? Re(n) : "";
 	}
 	function Ve(e, t) {
 		switch (e.tag) {
 			case 26:
 			case 27:
-			case 5: return A(e.type);
-			case 16: return A("Lazy");
-			case 13: return e.child !== t && t !== null ? A("Suspense Fallback") : A("Suspense");
-			case 19: return A("SuspenseList");
+			case 5: return Re(e.type);
+			case 16: return Re("Lazy");
+			case 13: return e.child !== t && t !== null ? Re("Suspense Fallback") : Re("Suspense");
+			case 19: return Re("SuspenseList");
 			case 0:
 			case 15: return Be(e.type, !1);
 			case 11: return Be(e.type.render, !1);
 			case 1: return Be(e.type, !0);
-			case 31: return A("Activity");
-			case 30: return A("ViewTransition");
+			case 31: return Re("Activity");
+			case 30: return Re("ViewTransition");
 			default: return "";
 		}
 	}
@@ -1537,8 +1503,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function lt(e) {
 		return e >>>= 0, e === 0 ? 32 : 31 - (st(e) / ct | 0) | 0;
 	}
-	var ut = 256, dt = 262144, ft = 4194304;
-	function j(e) {
+	var ut = 256, dt = 262144, j = 4194304;
+	function ft(e) {
 		var t = e & 42;
 		if (t !== 0) return t;
 		switch (e & -e) {
@@ -1582,7 +1548,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		var i = 0, a = e.suspendedLanes, o = e.pingedLanes;
 		e = e.warmLanes;
 		var s = r & 0x7ffffff;
-		return s === 0 ? (s = r & ~a, s === 0 ? o === 0 ? n || (n = r & ~e, n !== 0 && (i = j(n))) : i = j(o) : i = j(s)) : (r = s & ~a, r === 0 ? (o &= s, o === 0 ? n || (n = s & ~e, n !== 0 && (i = j(n))) : i = j(o)) : i = j(r)), i === 0 ? 0 : t !== 0 && t !== i && (t & a) === 0 && (a = i & -i, n = t & -t, a >= n || a === 32 && n & 4194048) ? t : i;
+		return s === 0 ? (s = r & ~a, s === 0 ? o === 0 ? n || (n = r & ~e, n !== 0 && (i = ft(n))) : i = ft(o) : i = ft(s)) : (r = s & ~a, r === 0 ? (o &= s, o === 0 ? n || (n = s & ~e, n !== 0 && (i = ft(n))) : i = ft(o)) : i = ft(r)), i === 0 ? 0 : t !== 0 && t !== i && (t & a) === 0 && (a = i & -i, n = t & -t, a >= n || a === 32 && n & 4194048) ? t : i;
 	}
 	function mt(e, t) {
 		return (e.pendingLanes & ~(e.suspendedLanes & ~e.pingedLanes) & t) === 0;
@@ -1624,8 +1590,8 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function _t() {
-		var e = ft;
-		return ft <<= 1, !(ft & 62914560) && (ft = 4194304), e;
+		var e = j;
+		return j <<= 1, !(j & 62914560) && (j = 4194304), e;
 	}
 	function vt(e) {
 		for (var t = [], n = 0; 31 > n; n++) t.push(e);
@@ -2907,7 +2873,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					var c = a.type;
 					Gr(a.pendingProps.value, s.value) || (e === null ? e = [c] : e.push(c));
 				}
-			} else if (a === Me.current) {
+			} else if (a === je.current) {
 				if (s = a.alternate, s === null) throw Error(i(387));
 				s.memoizedState.memoizedState !== a.memoizedState.memoizedState && (e === null ? e = [ch] : e.push(ch));
 			}
@@ -4840,14 +4806,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function hl(e, t, n) {
 		switch (t.tag) {
 			case 3:
-				Ne(t, t.stateNode.containerInfo), Sa(t, Fa, e.memoizedState.cache), ga();
+				Me(t, t.stateNode.containerInfo), Sa(t, Fa, e.memoizedState.cache), ga();
 				break;
 			case 27:
 			case 5:
-				Fe(t);
+				Pe(t);
 				break;
 			case 4:
-				Ne(t, t.stateNode.containerInfo);
+				Me(t, t.stateNode.containerInfo);
 				break;
 			case 10:
 				Sa(t, t.type, t.memoizedProps.value);
@@ -4915,7 +4881,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case 1: return r = t.type, a = Ec(r, t.pendingProps), Zc(e, t, r, a, n);
 			case 3:
 				e: {
-					if (Ne(t, t.stateNode.containerInfo), e === null) throw Error(i(387));
+					if (Me(t, t.stateNode.containerInfo), e === null) throw Error(i(387));
 					r = t.pendingProps;
 					var o = t.memoizedState;
 					a = o.element, bo(e, t), Do(t, r, null, n);
@@ -4944,12 +4910,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 					t = t.child;
 				}
 				return t;
-			case 26: return Jc(e, t), e === null ? (n = Pm(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : L || (t.stateNode = pp(t.type, t.pendingProps, je.current, t)) : t.memoizedState = Pm(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
-			case 27: return Fe(t), e === null && L && (r = t.stateNode = gm(t.type, t.pendingProps, je.current), ca = t, ua = !0, a = I, Cp(t.type) ? (dm = a, I = um(r.firstChild)) : I = a), Rc(e, t, t.pendingProps.children, n), Jc(e, t), e === null && (t.flags |= 4194304), t.child;
-			case 5: return e === null && L && ((a = r = I) && (r = im(r, t.type, t.pendingProps, ua), r === null ? a = !1 : (t.stateNode = r, ca = t, I = um(r.firstChild), ua = !1, a = !0)), a || fa(t)), Fe(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, mp(a, o) ? r = null : s !== null && mp(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = ns(e, t, as, null, null, n), ch._currentValue = a), Jc(e, t), Rc(e, t, r, n), t.child;
+			case 26: return Jc(e, t), e === null ? (n = Pm(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : L || (t.stateNode = pp(t.type, t.pendingProps, Ae.current, t)) : t.memoizedState = Pm(t.type, e.memoizedProps, t.pendingProps, e.memoizedState), null;
+			case 27: return Pe(t), e === null && L && (r = t.stateNode = gm(t.type, t.pendingProps, Ae.current), ca = t, ua = !0, a = I, Cp(t.type) ? (dm = a, I = um(r.firstChild)) : I = a), Rc(e, t, t.pendingProps.children, n), Jc(e, t), e === null && (t.flags |= 4194304), t.child;
+			case 5: return e === null && L && ((a = r = I) && (r = im(r, t.type, t.pendingProps, ua), r === null ? a = !1 : (t.stateNode = r, ca = t, I = um(r.firstChild), ua = !1, a = !0)), a || fa(t)), Pe(t), a = t.type, o = t.pendingProps, s = e === null ? null : e.memoizedProps, r = o.children, mp(a, o) ? r = null : s !== null && mp(a, s) && (t.flags |= 32), t.memoizedState !== null && (a = ns(e, t, as, null, null, n), ch._currentValue = a), Jc(e, t), Rc(e, t, r, n), t.child;
 			case 6: return e === null && L && ((e = n = I) && (n = am(n, t.pendingProps, ua), n === null ? e = !1 : (t.stateNode = n, ca = t, I = null, e = !0)), e || fa(t)), null;
 			case 13: return nl(e, t, n);
-			case 4: return Ne(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = go(t, null, r, n) : Rc(e, t, r, n), t.child;
+			case 4: return Me(t, t.stateNode.containerInfo), r = t.pendingProps, e === null ? t.child = go(t, null, r, n) : Rc(e, t, r, n), t.child;
 			case 11: return zc(e, t, t.type, t.pendingProps, n);
 			case 7: return r = t.pendingProps, Jc(e, t), Rc(e, t, r, n), t.child;
 			case 8:
@@ -5032,12 +4998,12 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case 9:
 			case 14:
 			case 1: return V(t), null;
-			case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), Ca(Fa), Pe(), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (ha(t) ? _l(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, _a())), V(t), null;
+			case 3: return n = t.stateNode, r = null, e !== null && (r = e.memoizedState.cache), t.memoizedState.cache !== r && (t.flags |= 2048), Ca(Fa), Ne(), n.pendingContext && (n.context = n.pendingContext, n.pendingContext = null), (e === null || e.child === null) && (ha(t) ? _l(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024, _a())), V(t), null;
 			case 26:
 				var a = t.type, o = t.memoizedState;
 				return e === null ? (_l(t), o === null ? (V(t), vl(t, a, null, r, n)) : (V(t), yl(t, o))) : o ? o === e.memoizedState ? (V(t), t.flags &= -16777217) : (_l(t), V(t), yl(t, o)) : (e = e.memoizedProps, e !== r && _l(t), V(t), vl(t, a, e, r, n)), null;
 			case 27:
-				if (Ie(t), n = je.current, a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && _l(t);
+				if (Fe(t), n = Ae.current, a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && _l(t);
 				else {
 					if (!r) {
 						if (t.stateNode === null) throw Error(i(166));
@@ -5047,7 +5013,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				return V(t), t.subtreeFlags &= -33554433, null;
 			case 5:
-				if (Ie(t), a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && _l(t);
+				if (Fe(t), a = t.type, e !== null && t.stateNode != null) e.memoizedProps !== r && _l(t);
 				else {
 					if (!r) {
 						if (t.stateNode === null) throw Error(i(166));
@@ -5055,7 +5021,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					}
 					if (o = ke.current, ha(t)) pa(t, o);
 					else {
-						var s = up(je.current);
+						var s = up(Ae.current);
 						switch (o) {
 							case 1:
 								o = s.createElementNS("http://www.w3.org/2000/svg", a);
@@ -5113,7 +5079,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				if (e && t.stateNode != null) e.memoizedProps !== r && _l(t);
 				else {
 					if (typeof r != "string" && t.stateNode === null) throw Error(i(166));
-					if (e = je.current, ha(t)) {
+					if (e = Ae.current, ha(t)) {
 						if (e = t.stateNode, n = t.memoizedProps, r = null, a = ca, a !== null) switch (a.tag) {
 							case 27:
 							case 5: r = a.memoizedProps;
@@ -5149,7 +5115,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					if (!a) return t.flags & 256 ? (Vo(t), t) : (Vo(t), null);
 				}
 				return Vo(t), t.flags & 128 ? (t.lanes = n, t) : (n = r !== null, e = e !== null && e.memoizedState !== null, n && (r = t.child, a = null, r.alternate !== null && r.alternate.memoizedState !== null && r.alternate.memoizedState.cachePool !== null && (a = r.alternate.memoizedState.cachePool.pool), o = null, r.memoizedState !== null && r.memoizedState.cachePool !== null && (o = r.memoizedState.cachePool.pool), o !== a && (r.flags |= 2048)), n !== e && n && (t.child.flags |= 8192), bl(t, t.updateQueue), V(t), null);
-			case 4: return Pe(), e === null && Gf(t.stateNode.containerInfo), t.flags |= 67108864, V(t), null;
+			case 4: return Ne(), e === null && Gf(t.stateNode.containerInfo), t.flags |= 67108864, V(t), null;
 			case 10: return Ca(t.type), V(t), null;
 			case 19:
 				if (Wo(t), r = t.memoizedState, r === null) return V(t), null;
@@ -5199,10 +5165,10 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function Cl(e, t) {
 		switch (oa(t), t.tag) {
 			case 1: return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
-			case 3: return Ca(Fa), Pe(), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
+			case 3: return Ca(Fa), Ne(), e = t.flags, e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128, t) : null;
 			case 26:
 			case 27:
-			case 5: return Ie(t), null;
+			case 5: return Fe(t), null;
 			case 31:
 				if (t.memoizedState !== null) {
 					if (Vo(t), t.alternate === null) throw Error(i(340));
@@ -5216,7 +5182,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				return e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
 			case 19: return Wo(t), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, e = t.memoizedState, e !== null && (e.rendering = null, e.tail = null), t.flags |= 4, t) : null;
-			case 4: return Pe(), null;
+			case 4: return Ne(), null;
 			case 10: return Ca(t.type), null;
 			case 22:
 			case 23: return Vo(t), Po(), e !== null && Oe(Ya), e = t.flags, e & 65536 ? (t.flags = e & -65537 | 128, t) : null;
@@ -5227,15 +5193,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function wl(e, t) {
 		switch (oa(t), t.tag) {
 			case 3:
-				Ca(Fa), Pe();
+				Ca(Fa), Ne();
 				break;
 			case 26:
 			case 27:
 			case 5:
-				Ie(t);
+				Fe(t);
 				break;
 			case 4:
-				Pe();
+				Ne();
 				break;
 			case 31:
 				t.memoizedState !== null && Vo(t);
@@ -8818,7 +8784,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function Pm(e, t, n, r) {
-		var a = (a = je.current) ? xm(a) : null;
+		var a = (a = Ae.current) ? xm(a) : null;
 		if (!a) throw Error(i(446));
 		switch (e) {
 			case "meta":
@@ -9146,7 +9112,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 					if (a !== null) switch (a.tag) {
 						case 3:
 							if (a = a.stateNode, a.current.memoizedState.isDehydrated) {
-								var o = j(a.pendingLanes);
+								var o = ft(a.pendingLanes);
 								if (o !== 0) {
 									var s = a;
 									for (s.pendingLanes |= 2, s.entangledLanes |= 2; o;) {
@@ -10402,7 +10368,7 @@ var k = {
 	inline: "_inline_18ehf_36"
 };
 // src/elements/Field/Field.tsx
-function Ae({ label: e, children: t, hint: n, inline: r = !1, className: i }) {
+function A({ label: e, children: t, hint: n, inline: r = !1, className: i }) {
 	let a = (0, C.useId)(), o = t.props.id ?? a, s = n ? `${o}-hint` : void 0, c = [t.props["aria-describedby"], s].filter(Boolean).join(" ") || void 0, l = (0, C.cloneElement)(t, {
 		id: o,
 		"aria-describedby": c
@@ -10421,7 +10387,7 @@ function Ae({ label: e, children: t, hint: n, inline: r = !1, className: i }) {
 	});
 }
 // src/components/talents/TalentEditDialog.tsx
-function je({ talent: e, onSave: t, onCancel: n }) {
+function Ae({ talent: e, onSave: t, onCancel: n }) {
 	let [r, i] = (0, C.useState)(e), a = (e, t) => {
 		i((n) => ({
 			...n,
@@ -10442,7 +10408,7 @@ function je({ talent: e, onSave: t, onCancel: n }) {
 				/* @__PURE__ */ (0, T.jsxs)("div", {
 					className: k.formFields,
 					children: [
-						/* @__PURE__ */ (0, T.jsx)(Ae, {
+						/* @__PURE__ */ (0, T.jsx)(A, {
 							label: "Name",
 							children: /* @__PURE__ */ (0, T.jsx)("input", {
 								id: "talent-name",
@@ -10453,7 +10419,7 @@ function je({ talent: e, onSave: t, onCancel: n }) {
 								placeholder: "Talent name"
 							})
 						}),
-						/* @__PURE__ */ (0, T.jsx)(Ae, {
+						/* @__PURE__ */ (0, T.jsx)(A, {
 							label: "Tier",
 							hint: "Tier cannot be changed after creation",
 							children: /* @__PURE__ */ (0, T.jsx)("select", {
@@ -10474,7 +10440,7 @@ function je({ talent: e, onSave: t, onCancel: n }) {
 								}, e))
 							})
 						}),
-						/* @__PURE__ */ (0, T.jsx)(Ae, {
+						/* @__PURE__ */ (0, T.jsx)(A, {
 							label: "Ranked",
 							hint: "If checked, this talent can be purchased multiple times",
 							inline: !0,
@@ -10484,7 +10450,7 @@ function je({ talent: e, onSave: t, onCancel: n }) {
 								onChange: (e) => a("ranked", e.target.checked)
 							})
 						}),
-						r.ranked && /* @__PURE__ */ (0, T.jsx)(Ae, {
+						r.ranked && /* @__PURE__ */ (0, T.jsx)(A, {
 							label: "Number of Ranks",
 							children: /* @__PURE__ */ (0, T.jsx)("input", {
 								id: "talent-ranks",
@@ -10496,7 +10462,7 @@ function je({ talent: e, onSave: t, onCancel: n }) {
 								className: k.formInput
 							})
 						}),
-						/* @__PURE__ */ (0, T.jsx)(Ae, {
+						/* @__PURE__ */ (0, T.jsx)(A, {
 							label: "Active (Requires Activation)",
 							inline: !0,
 							children: /* @__PURE__ */ (0, T.jsx)("input", {
@@ -10505,7 +10471,7 @@ function je({ talent: e, onSave: t, onCancel: n }) {
 								onChange: (e) => a("activation", e.target.checked)
 							})
 						}),
-						/* @__PURE__ */ (0, T.jsx)(Ae, {
+						/* @__PURE__ */ (0, T.jsx)(A, {
 							label: "Rules / Description",
 							children: /* @__PURE__ */ (0, T.jsx)("textarea", {
 								id: "talent-rules",
@@ -10540,7 +10506,7 @@ function je({ talent: e, onSave: t, onCancel: n }) {
 	});
 }
 // src/components/talents/TalentItem.tsx
-function Me({ talent: e, talentIndex: t, onUpdateField: n, onDeleteTalent: r }) {
+function je({ talent: e, talentIndex: t, onUpdateField: n, onDeleteTalent: r }) {
 	let [i, a] = (0, C.useState)(!1);
 	return /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsxs)("div", {
 		className: k.talentItem,
@@ -10582,7 +10548,7 @@ function Me({ talent: e, talentIndex: t, onUpdateField: n, onDeleteTalent: r }) 
 			className: k.talentRules,
 			children: e.rules
 		})]
-	}), i && /* @__PURE__ */ (0, T.jsx)(je, {
+	}), i && /* @__PURE__ */ (0, T.jsx)(Ae, {
 		talent: e,
 		onSave: (e) => {
 			n({
@@ -10594,7 +10560,7 @@ function Me({ talent: e, talentIndex: t, onUpdateField: n, onDeleteTalent: r }) 
 	})] });
 }
 // src/components/talents/TalentsList.tsx
-function Ne({ talents: e, availableXp: t, onUpdateField: n, startingIndex: r = 0 }) {
+function Me({ talents: e, availableXp: t, onUpdateField: n, startingIndex: r = 0 }) {
 	let i = (r) => () => {
 		let i = e[r];
 		if (!i) {
@@ -10615,7 +10581,7 @@ function Ne({ talents: e, availableXp: t, onUpdateField: n, startingIndex: r = 0
 		children: "No talents acquired"
 	}) : /* @__PURE__ */ (0, T.jsx)("div", {
 		className: k.talentsList,
-		children: e.map((e, t) => /* @__PURE__ */ (0, T.jsx)(Me, {
+		children: e.map((e, t) => /* @__PURE__ */ (0, T.jsx)(je, {
 			talent: e,
 			talentIndex: r + t,
 			onUpdateField: n,
@@ -10624,7 +10590,7 @@ function Ne({ talents: e, availableXp: t, onUpdateField: n, startingIndex: r = 0
 	});
 }
 // src/components/talents/AddTalentSection.tsx
-function Pe({ tier: e, canPurchase: t, disabledReason: n, onAddTalent: r }) {
+function Ne({ tier: e, canPurchase: t, disabledReason: n, onAddTalent: r }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: k.addTalentContainer,
 		children: [/* @__PURE__ */ (0, T.jsxs)(E, {
@@ -10647,7 +10613,7 @@ function Pe({ tier: e, canPurchase: t, disabledReason: n, onAddTalent: r }) {
 	});
 }
 // src/components/talents/TalentTierAccordion.tsx
-function Fe({ tier: e, talents: t, isExpanded: n, canPurchase: r, disabledReason: i, onToggleTier: a, onAddTalent: o, onUpdateField: s, talentStartIndex: c, availableXp: l }) {
+function Pe({ tier: e, talents: t, isExpanded: n, canPurchase: r, disabledReason: i, onToggleTier: a, onAddTalent: o, onUpdateField: s, talentStartIndex: c, availableXp: l }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: k.accordionItem,
 		children: [/* @__PURE__ */ (0, T.jsxs)("div", {
@@ -10668,12 +10634,12 @@ function Fe({ tier: e, talents: t, isExpanded: n, canPurchase: r, disabledReason
 			})]
 		}), n && /* @__PURE__ */ (0, T.jsxs)("div", {
 			className: k.accordionContent,
-			children: [/* @__PURE__ */ (0, T.jsx)(Ne, {
+			children: [/* @__PURE__ */ (0, T.jsx)(Me, {
 				talents: t,
 				availableXp: l,
 				onUpdateField: s,
 				startingIndex: c
-			}), /* @__PURE__ */ (0, T.jsx)(Pe, {
+			}), /* @__PURE__ */ (0, T.jsx)(Ne, {
 				tier: e,
 				canPurchase: r,
 				disabledReason: i,
@@ -10683,7 +10649,7 @@ function Fe({ tier: e, talents: t, isExpanded: n, canPurchase: r, disabledReason
 	});
 }
 // src/components/talents/TalentTab.tsx
-function Ie({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
+function Fe({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
 	let [r, i] = (0, C.useState)(/* @__PURE__ */ new Set([1])), a = (0, C.useMemo)(() => Ce(e), [e]), o = (0, C.useMemo)(() => D(e), [e]), s = (e) => {
 		let t = 0;
 		for (let n = 1; n < e; n++) t += (o.get(n) || []).length;
@@ -10716,7 +10682,7 @@ function Ie({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
 				5
 			].map((e) => {
 				let i = o.get(e) || [], u = r.has(e), d = O(e, a, t), f = !d, p = s(e);
-				return /* @__PURE__ */ (0, T.jsx)(Fe, {
+				return /* @__PURE__ */ (0, T.jsx)(Pe, {
 					tier: e,
 					talents: i,
 					isExpanded: u,
@@ -10733,7 +10699,7 @@ function Ie({ talents: e = [], availableXp: t = 0, onUpdateField: n }) {
 	});
 }
 // src/hooks/useDraftValue.ts
-function Le({ value: e, onCommit: t, normalize: n, commitOnEnter: r = !0 }) {
+function Ie({ value: e, onCommit: t, normalize: n, commitOnEnter: r = !0 }) {
 	let [i, a] = (0, C.useState)(e), [o, s] = (0, C.useState)(!1), [c, l] = (0, C.useState)(e);
 	e !== c && (l(e), o || a(e));
 	let u = () => {
@@ -10763,8 +10729,8 @@ function Le({ value: e, onCommit: t, normalize: n, commitOnEnter: r = !0 }) {
 	};
 }
 // src/elements/TextInput/TextInput.tsx
-function Re({ value: e, onCommit: t, normalize: n, onFocus: r, onBlur: i, onKeyDown: a, ...o }) {
-	let s = Le({
+function Le({ value: e, onCommit: t, normalize: n, onFocus: r, onBlur: i, onKeyDown: a, ...o }) {
+	let s = Ie({
 		value: e ?? "",
 		onCommit: t,
 		normalize: n
@@ -10785,103 +10751,88 @@ function Re({ value: e, onCommit: t, normalize: n, onFocus: r, onBlur: i, onKeyD
 		}
 	});
 }
-var A = {
-	genesysCharacterSheet: "_genesysCharacterSheet_1yi1x_5",
-	sheetHeader: "_sheetHeader_1yi1x_25",
-	headerRow: "_headerRow_1yi1x_37",
-	headerField: "_headerField_1yi1x_51",
-	tabNavigation: "_tabNavigation_1yi1x_61",
-	tabButton: "_tabButton_1yi1x_79",
-	active: "_active_1yi1x_103",
-	sheetBody: "_sheetBody_1yi1x_117"
-}, ze = [
-	{
-		id: "charName",
-		label: "Character Name",
-		fieldPath: "name"
-	},
-	{
-		id: "species",
-		label: "Species/Archetype",
-		fieldPath: "system.species"
-	},
-	{
-		id: "player",
-		label: "Player",
-		fieldPath: "system.player"
-	}
-];
-function Be({ actor: e, system: t, onUpdateField: n, onRemoveCareer: r, onRemoveArchetype: i }) {
-	let a = {
-		charName: e.name,
-		species: t.species ?? "",
-		player: t.player ?? ""
-	}, o = t.career ?? "", s = t.species ?? "";
+var Re = {
+	sheetHeader: "_sheetHeader_htarj_4",
+	headerRow: "_headerRow_htarj_10",
+	headerField: "_headerField_htarj_17",
+	fieldWithAction: "_fieldWithAction_htarj_21"
+};
+// src/components/character/CharacterHeader.tsx
+function ze({ actor: e, onUpdateField: t, onRemoveCareer: n, onRemoveArchetype: r }) {
+	let i = e.system || {}, a = e.items.contents.find((e) => e.type === "career"), o = e.items.contents.find((e) => e.type === "archetype"), s = i.career ?? "", c = i.species ?? "";
 	return /* @__PURE__ */ (0, T.jsx)("div", {
-		className: A.sheetHeader,
+		className: Re.sheetHeader,
 		children: /* @__PURE__ */ (0, T.jsxs)("div", {
-			className: A.headerRow,
+			className: Re.headerRow,
 			children: [
-				ze.map(({ id: e, label: t, fieldPath: r }) => /* @__PURE__ */ (0, T.jsx)(Ae, {
-					label: t,
-					className: A.headerField,
-					children: /* @__PURE__ */ (0, T.jsx)(Re, {
-						id: e,
-						value: a[e],
-						onCommit: (e) => n({
-							fieldPath: r,
+				/* @__PURE__ */ (0, T.jsx)(A, {
+					label: "Character Name",
+					className: Re.headerField,
+					children: /* @__PURE__ */ (0, T.jsx)(Le, {
+						id: "charName",
+						value: e.name,
+						onCommit: (e) => t({
+							fieldPath: "name",
 							value: e
 						})
 					})
-				}, e)),
-				/* @__PURE__ */ (0, T.jsx)(Ae, {
-					label: "Career",
-					className: A.headerField,
+				}),
+				/* @__PURE__ */ (0, T.jsx)(A, {
+					label: "Archetype",
+					className: Re.headerField,
 					children: /* @__PURE__ */ (0, T.jsxs)("div", {
-						style: {
-							display: "flex",
-							gap: "8px",
-							alignItems: "center"
-						},
-						children: [/* @__PURE__ */ (0, T.jsx)(Re, {
-							id: "career",
-							value: o,
-							onCommit: (e) => n({
-								fieldPath: "system.career",
+						className: Re.fieldWithAction,
+						children: [/* @__PURE__ */ (0, T.jsx)(Le, {
+							id: "archetype",
+							value: c,
+							onCommit: (e) => t({
+								fieldPath: "system.species",
 								value: e
 							}),
-							disabled: !0
+							disabled: !!o
 						}), o && r && /* @__PURE__ */ (0, T.jsx)(E, {
 							variant: "secondary",
 							size: "sm",
 							square: !0,
-							title: "Remove Career",
+							title: "Remove Archetype",
 							onClick: r,
 							children: "✕"
 						})]
 					})
 				}),
-				/* @__PURE__ */ (0, T.jsx)(Ae, {
-					label: "Archetype",
-					className: A.headerField,
+				/* @__PURE__ */ (0, T.jsx)(A, {
+					label: "Career",
+					className: Re.headerField,
 					children: /* @__PURE__ */ (0, T.jsxs)("div", {
-						style: {
-							display: "flex",
-							gap: "8px",
-							alignItems: "center"
-						},
-						children: [/* @__PURE__ */ (0, T.jsx)(Re, {
-							id: "archetype",
+						className: Re.fieldWithAction,
+						children: [/* @__PURE__ */ (0, T.jsx)(Le, {
+							id: "career",
 							value: s,
-							disabled: !0
-						}), s && i && /* @__PURE__ */ (0, T.jsx)(E, {
+							onCommit: (e) => t({
+								fieldPath: "system.career",
+								value: e
+							}),
+							disabled: !!a
+						}), a && n && /* @__PURE__ */ (0, T.jsx)(E, {
 							variant: "secondary",
 							size: "sm",
 							square: !0,
-							title: "Remove Archetype",
-							onClick: i,
+							title: "Remove Career",
+							onClick: n,
 							children: "✕"
 						})]
+					})
+				}),
+				/* @__PURE__ */ (0, T.jsx)(A, {
+					label: "Player",
+					className: Re.headerField,
+					children: /* @__PURE__ */ (0, T.jsx)(Le, {
+						id: "player",
+						value: i.player ?? "",
+						onCommit: (e) => t({
+							fieldPath: "system.player",
+							value: e
+						})
 					})
 				})
 			]
@@ -10889,7 +10840,7 @@ function Be({ actor: e, system: t, onUpdateField: n, onRemoveCareer: r, onRemove
 	});
 }
 // src/elements/NumberInput/NumberInput.tsx
-function Ve(e, { min: t, max: n, allowEmpty: r = !1 }) {
+function Be(e, { min: t, max: n, allowEmpty: r = !1 }) {
 	let i = e.trim();
 	if (i === "") return r ? "empty" : null;
 	let a = Number(i);
@@ -10897,12 +10848,12 @@ function Ve(e, { min: t, max: n, allowEmpty: r = !1 }) {
 	let o = Math.trunc(a);
 	return t !== void 0 && (o = Math.max(t, o)), n !== void 0 && (o = Math.min(n, o)), o;
 }
-function He({ value: e, onCommit: t, min: n, max: r, allowEmpty: i = !1, onFocus: a, onBlur: o, onKeyDown: s, ...c }) {
-	let l = Le({
+function Ve({ value: e, onCommit: t, min: n, max: r, allowEmpty: i = !1, onFocus: a, onBlur: o, onKeyDown: s, ...c }) {
+	let l = Ie({
 		value: e == null ? "" : String(e),
 		onCommit: (e) => t(e === "" ? null : Number(e)),
 		normalize: (e) => {
-			let t = Ve(e, {
+			let t = Be(e, {
 				min: n,
 				max: r,
 				allowEmpty: i
@@ -10929,7 +10880,7 @@ function He({ value: e, onCommit: t, min: n, max: r, allowEmpty: i = !1, onFocus
 		}
 	});
 }
-var Ue = {
+var He = {
 	panel: "_panel_1unzc_8",
 	default: "_default_1unzc_17",
 	inset: "_inset_1unzc_23",
@@ -10941,43 +10892,43 @@ var Ue = {
 	level3: "_level3_1unzc_73"
 };
 // src/elements/Panel/Panel.tsx
-function We({ title: e, level: t = 2, actions: n, variant: r = "default", className: i, bodyClassName: a, children: o, ...s }) {
+function Ue({ title: e, level: t = 2, actions: n, variant: r = "default", className: i, bodyClassName: a, children: o, ...s }) {
 	let c = (0, C.useId)(), l = t === 2 ? "h2" : "h3", u = e !== void 0 || n !== void 0;
 	return /* @__PURE__ */ (0, T.jsxs)("section", {
 		"aria-labelledby": e === void 0 ? void 0 : c,
 		...s,
-		className: (0, w.default)(Ue.panel, Ue[r], i),
+		className: (0, w.default)(He.panel, He[r], i),
 		children: [u && /* @__PURE__ */ (0, T.jsxs)("div", {
-			className: (0, w.default)(Ue.header, Ue[`level${t}`]),
+			className: (0, w.default)(He.header, He[`level${t}`]),
 			children: [e !== void 0 && /* @__PURE__ */ (0, T.jsx)(l, {
 				id: c,
-				className: Ue.title,
+				className: He.title,
 				children: e
 			}), n && /* @__PURE__ */ (0, T.jsx)("div", {
-				className: Ue.actions,
+				className: He.actions,
 				children: n
 			})]
 		}), /* @__PURE__ */ (0, T.jsx)("div", {
-			className: (0, w.default)(Ue.body, a),
+			className: (0, w.default)(He.body, a),
 			children: o
 		})]
 	});
 }
-var Ge = {
+var We = {
 	statsRow: "_statsRow_19nkv_2",
 	statBox: "_statBox_19nkv_10",
 	statPair: "_statPair_19nkv_22"
 };
 // src/components/character/CharacterStats.tsx
-function Ke({ title: e, fields: t, onUpdateField: n }) {
-	return /* @__PURE__ */ (0, T.jsx)(We, {
+function Ge({ title: e, fields: t, onUpdateField: n }) {
+	return /* @__PURE__ */ (0, T.jsx)(Ue, {
 		title: e,
 		level: 3,
-		className: Ge.statBox,
-		bodyClassName: Ge.statPair,
-		children: t.map(({ id: e, label: t, value: r, fieldPath: i }) => /* @__PURE__ */ (0, T.jsx)(Ae, {
+		className: We.statBox,
+		bodyClassName: We.statPair,
+		children: t.map(({ id: e, label: t, value: r, fieldPath: i }) => /* @__PURE__ */ (0, T.jsx)(A, {
 			label: t,
-			children: /* @__PURE__ */ (0, T.jsx)(He, {
+			children: /* @__PURE__ */ (0, T.jsx)(Ve, {
 				id: e,
 				value: r,
 				min: 0,
@@ -10989,15 +10940,15 @@ function Ke({ title: e, fields: t, onUpdateField: n }) {
 		}, e))
 	});
 }
-function qe({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }) {
+function Ke({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
-		className: Ge.statsRow,
+		className: We.statsRow,
 		children: [
-			/* @__PURE__ */ (0, T.jsx)(We, {
+			/* @__PURE__ */ (0, T.jsx)(Ue, {
 				title: "Soak Value",
 				level: 3,
-				className: Ge.statBox,
-				children: /* @__PURE__ */ (0, T.jsx)(He, {
+				className: We.statBox,
+				children: /* @__PURE__ */ (0, T.jsx)(Ve, {
 					"aria-label": "Soak Value",
 					value: e,
 					min: 0,
@@ -11007,7 +10958,7 @@ function qe({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }
 					})
 				})
 			}),
-			/* @__PURE__ */ (0, T.jsx)(Ke, {
+			/* @__PURE__ */ (0, T.jsx)(Ge, {
 				title: "Wounds",
 				onUpdateField: i,
 				fields: [{
@@ -11022,7 +10973,7 @@ function qe({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }
 					fieldPath: "system.wounds.current"
 				}]
 			}),
-			/* @__PURE__ */ (0, T.jsx)(Ke, {
+			/* @__PURE__ */ (0, T.jsx)(Ge, {
 				title: "Strain",
 				onUpdateField: i,
 				fields: [{
@@ -11037,7 +10988,7 @@ function qe({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }
 					fieldPath: "system.strain.current"
 				}]
 			}),
-			/* @__PURE__ */ (0, T.jsx)(Ke, {
+			/* @__PURE__ */ (0, T.jsx)(Ge, {
 				title: "Defense",
 				onUpdateField: i,
 				fields: [{
@@ -11056,20 +11007,20 @@ function qe({ soakValue: e, wounds: t, strain: n, defense: r, onUpdateField: i }
 	});
 }
 // src/utils/stringUtils.ts
-function Je(e) {
+function qe(e) {
 	return e.charAt(0).toUpperCase() + e.slice(1);
 }
-var Ye = {
+var Je = {
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;"
 };
-function Xe(e) {
-	return e.replace(/[&<>"']/g, (e) => Ye[e]);
+function Ye(e) {
+	return e.replace(/[&<>"']/g, (e) => Je[e]);
 }
-var Ze = {
+var Xe = {
 	characteristicsSection: "_characteristicsSection_90w10_2",
 	characteristicsGrid: "_characteristicsGrid_90w10_6",
 	characteristic: "_characteristic_90w10_2",
@@ -11077,7 +11028,7 @@ var Ze = {
 	ratingDisplay: "_ratingDisplay_90w10_44"
 };
 // src/components/character/CharacterCharacteristics.tsx
-function Qe({ characteristics: e, characteristicNames: t, onUpdateField: n, availableXp: r }) {
+function Ze({ characteristics: e, characteristicNames: t, onUpdateField: n, availableXp: r }) {
 	let i = (t) => {
 		let r = (e[t] || 0) + 1;
 		n({
@@ -11110,14 +11061,14 @@ function Qe({ characteristics: e, characteristicNames: t, onUpdateField: n, avai
 		let r = we(n);
 		return `Decrease to ${n - 1}: refund ${r} XP`;
 	};
-	return /* @__PURE__ */ (0, T.jsx)(We, {
+	return /* @__PURE__ */ (0, T.jsx)(Ue, {
 		title: "Characteristics",
-		className: Ze.characteristicsSection,
-		bodyClassName: Ze.characteristicsGrid,
+		className: Xe.characteristicsSection,
+		bodyClassName: Xe.characteristicsGrid,
 		children: t.map((t) => /* @__PURE__ */ (0, T.jsxs)("div", {
-			className: Ze.characteristic,
-			children: [/* @__PURE__ */ (0, T.jsx)("label", { children: Je(t) }), /* @__PURE__ */ (0, T.jsxs)("div", {
-				className: Ze.characteristicControls,
+			className: Xe.characteristic,
+			children: [/* @__PURE__ */ (0, T.jsx)("label", { children: qe(t) }), /* @__PURE__ */ (0, T.jsxs)("div", {
+				className: Xe.characteristicControls,
 				children: [
 					/* @__PURE__ */ (0, T.jsx)(E, {
 						square: !0,
@@ -11127,7 +11078,7 @@ function Qe({ characteristics: e, characteristicNames: t, onUpdateField: n, avai
 						children: "▼"
 					}),
 					/* @__PURE__ */ (0, T.jsx)("span", {
-						className: Ze.ratingDisplay,
+						className: Xe.ratingDisplay,
 						children: e[t] || 0
 					}),
 					/* @__PURE__ */ (0, T.jsx)(E, {
@@ -11142,7 +11093,7 @@ function Qe({ characteristics: e, characteristicNames: t, onUpdateField: n, avai
 		}, t))
 	});
 }
-var $e = {
+var Qe = {
 	skillTable: "_skillTable_1sqir_2",
 	skillTableHeader: "_skillTableHeader_1sqir_9",
 	skillName: "_skillName_1sqir_31",
@@ -11153,55 +11104,55 @@ var $e = {
 	skillRow: "_skillRow_1sqir_74"
 };
 // src/components/skills/SkillTableHeader.tsx
-function et({ isCustomKnowledge: e = !1 }) {
+function $e({ isCustomKnowledge: e = !1 }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
-		className: $e.skillTableHeader,
+		className: Qe.skillTableHeader,
 		children: [
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: $e.skillName,
+				className: Qe.skillName,
 				children: e ? "Skill Name" : "Skill"
 			}),
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: $e.skillChar,
+				className: Qe.skillChar,
 				children: "Char"
 			}),
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: $e.skillDice,
+				className: Qe.skillDice,
 				children: "Dice Pool"
 			}),
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: $e.skillCareer,
+				className: Qe.skillCareer,
 				children: "Career?"
 			}),
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: $e.skillRank,
+				className: Qe.skillRank,
 				children: "Rank"
 			})
 		]
 	});
 }
-var tt = {
+var et = {
 	dicePool: "_dicePool_1hva4_2",
 	die: "_die_1hva4_11",
 	proficiencyDie: "_proficiencyDie_1hva4_21",
 	abilityDie: "_abilityDie_1hva4_28"
 };
 // src/components/dice/DicePool.tsx
-function nt({ proficiencyDice: e, abilityDice: t }) {
+function tt({ proficiencyDice: e, abilityDice: t }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
-		className: tt.dicePool,
+		className: et.dicePool,
 		children: [Array.from({ length: e }).map((e, t) => /* @__PURE__ */ (0, T.jsx)("div", {
-			className: (0, w.default)(tt.die, tt.proficiencyDie),
+			className: (0, w.default)(et.die, et.proficiencyDie),
 			title: "Proficiency",
 			children: "⬢"
 		}, `prof-${t}`)), Array.from({ length: t }).map((e, t) => /* @__PURE__ */ (0, T.jsx)("div", {
-			className: (0, w.default)(tt.die, tt.abilityDie),
+			className: (0, w.default)(et.die, et.abilityDie),
 			title: "Ability",
 			children: "◆"
 		}, `abil-${t}`))]
 	});
 }
-var rt = {
+var nt = {
 	skillRow: "_skillRow_12myy_2",
 	skillName: "_skillName_12myy_25",
 	skillChar: "_skillChar_12myy_30",
@@ -11214,22 +11165,22 @@ var rt = {
 	marked: "_marked_12myy_78"
 };
 // src/components/skills/RankSelector.tsx
-function it({ rank: e, skillKey: t, category: n, isCareer: r, onRankToggle: i }) {
+function rt({ rank: e, skillKey: t, category: n, isCareer: r, onRankToggle: i }) {
 	let a = (t) => {
 		let n = t + 1;
 		return `Rank ${n}: ${Ee(e, n, r)} XP`;
 	};
 	return /* @__PURE__ */ (0, T.jsx)("div", {
-		className: rt.skillRank,
+		className: nt.skillRank,
 		children: Array.from({ length: 5 }).map((r, o) => /* @__PURE__ */ (0, T.jsx)("div", {
-			className: `${rt.skillRankBox} ${o < e ? rt.marked : ""}`,
+			className: `${nt.skillRankBox} ${o < e ? nt.marked : ""}`,
 			onClick: () => i(t, o, n),
 			title: a(o)
 		}, o))
 	});
 }
 // src/elements/Select/Select.tsx
-function at({ value: e, onCommit: t, options: n, ...r }) {
+function it({ value: e, onCommit: t, options: n, ...r }) {
 	return /* @__PURE__ */ (0, T.jsx)("select", {
 		...r,
 		value: e,
@@ -11243,7 +11194,7 @@ function at({ value: e, onCommit: t, options: n, ...r }) {
 	});
 }
 // src/components/skills/CharacteristicSelect.tsx
-var ot = {
+var at = {
 	brawn: "Brawn",
 	agility: "Agility",
 	intellect: "Intellect",
@@ -11251,38 +11202,38 @@ var ot = {
 	willpower: "Willpower",
 	presence: "Presence"
 };
-function st({ characteristic: e, characteristics: t, isEditable: n = !1, onChange: r, fieldPath: i }) {
-	return n && r && i ? /* @__PURE__ */ (0, T.jsx)(at, {
+function ot({ characteristic: e, characteristics: t, isEditable: n = !1, onChange: r, fieldPath: i }) {
+	return n && r && i ? /* @__PURE__ */ (0, T.jsx)(it, {
 		"aria-label": "Characteristic",
-		className: rt.skillCharacteristicSelect,
+		className: nt.skillCharacteristicSelect,
 		value: e,
 		options: t.map((e) => ({
 			value: e,
-			label: ot[e] || e.substring(0, 3)
+			label: at[e] || e.substring(0, 3)
 		})),
 		onCommit: (e) => r(i, e)
 	}) : /* @__PURE__ */ (0, T.jsx)("span", {
 		title: e,
-		children: ot[e] || e.substring(0, 3)
+		children: at[e] || e.substring(0, 3)
 	});
 }
 // src/components/skills/SkillRow.tsx
-function ct({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: i = !1, isCustomKnowledge: a = !1, customCategory: o = null, onUpdateField: s, onRankToggle: c, onOpenRoller: l }) {
+function st({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: i = !1, isCustomKnowledge: a = !1, customCategory: o = null, onUpdateField: s, onRankToggle: c, onOpenRoller: l }) {
 	let u = o || n, d = e.proficiencyDice || 0, f = e.abilityDice || 0;
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
-		className: rt.skillRow,
+		className: nt.skillRow,
 		children: [
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: rt.skillName,
+				className: nt.skillName,
 				children: /* @__PURE__ */ (0, T.jsx)("span", {
-					className: rt.skillNameClickable,
+					className: nt.skillNameClickable,
 					onClick: () => l(e, t, n, o),
 					children: e.name
 				})
 			}),
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: rt.skillChar,
-				children: /* @__PURE__ */ (0, T.jsx)(st, {
+				className: nt.skillChar,
+				children: /* @__PURE__ */ (0, T.jsx)(ot, {
 					characteristic: e.characteristic,
 					characteristics: r,
 					isEditable: i || a,
@@ -11294,14 +11245,14 @@ function ct({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: 
 				})
 			}),
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: rt.skillDice,
-				children: /* @__PURE__ */ (0, T.jsx)(nt, {
+				className: nt.skillDice,
+				children: /* @__PURE__ */ (0, T.jsx)(tt, {
 					proficiencyDice: d,
 					abilityDice: f
 				})
 			}),
 			/* @__PURE__ */ (0, T.jsx)("div", {
-				className: rt.skillCareer,
+				className: nt.skillCareer,
 				children: /* @__PURE__ */ (0, T.jsx)("input", {
 					type: "checkbox",
 					checked: e.career || !1,
@@ -11311,7 +11262,7 @@ function ct({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: 
 					})
 				})
 			}),
-			/* @__PURE__ */ (0, T.jsx)(it, {
+			/* @__PURE__ */ (0, T.jsx)(rt, {
 				rank: e.rank || 0,
 				skillKey: t,
 				category: u,
@@ -11322,10 +11273,10 @@ function ct({ skill: e, skillKey: t, category: n, characteristics: r, isCustom: 
 	});
 }
 // src/components/skills/SkillTableBody.tsx
-function lt({ skills: e, customSkills: t = {}, category: n, customCategory: r = null, characteristics: i, isCustom: a = !1, isCustomKnowledge: o = !1, onUpdateField: s, onRankToggle: c, onOpenRoller: l }) {
+function ct({ skills: e, customSkills: t = {}, category: n, customCategory: r = null, characteristics: i, isCustom: a = !1, isCustomKnowledge: o = !1, onUpdateField: s, onRankToggle: c, onOpenRoller: l }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
-		className: $e.skillTableBody,
-		children: [Object.entries(e).map(([e, t]) => /* @__PURE__ */ (0, T.jsx)(ct, {
+		className: Qe.skillTableBody,
+		children: [Object.entries(e).map(([e, t]) => /* @__PURE__ */ (0, T.jsx)(st, {
 			skill: t,
 			skillKey: e,
 			category: n,
@@ -11336,7 +11287,7 @@ function lt({ skills: e, customSkills: t = {}, category: n, customCategory: r = 
 			onUpdateField: s,
 			onRankToggle: c,
 			onOpenRoller: l
-		}, e)), Object.entries(t).map(([e, t]) => /* @__PURE__ */ (0, T.jsx)(ct, {
+		}, e)), Object.entries(t).map(([e, t]) => /* @__PURE__ */ (0, T.jsx)(st, {
 			skill: t,
 			skillKey: e,
 			category: r || n,
@@ -11351,7 +11302,7 @@ function lt({ skills: e, customSkills: t = {}, category: n, customCategory: r = 
 	});
 }
 // src/components/skills/SkillsTable.tsx
-function ut({ title: e, skills: t, customSkills: n = {}, category: r, customCategory: i = null, characteristics: a, isCustom: o = !1, isCustomKnowledge: s = !1, onUpdateField: c, onRankToggle: l, onOpenRoller: u, onAddSkill: d, onRemoveSkill: f }) {
+function lt({ title: e, skills: t, customSkills: n = {}, category: r, customCategory: i = null, characteristics: a, isCustom: o = !1, isCustomKnowledge: s = !1, onUpdateField: c, onRankToggle: l, onOpenRoller: u, onAddSkill: d, onRemoveSkill: f }) {
 	let p = () => {
 		d && d(i || r, `custom_${Date.now()}`, {
 			name: "New Skill",
@@ -11368,18 +11319,18 @@ function ut({ title: e, skills: t, customSkills: n = {}, category: r, customCate
 			let [t, n] = a[0];
 			await o.confirm({
 				window: { title: "Remove Skill" },
-				content: `<p>Remove skill "${Xe(n.name || "Unnamed")}"?</p>`,
+				content: `<p>Remove skill "${Ye(n.name || "Unnamed")}"?</p>`,
 				rejectClose: !1
 			}) === !0 && f(e, t);
 			return;
 		}
-		let c = a.map(([e, t]) => `<option value="${Xe(e)}">${Xe(t.name || "Unnamed")}</option>`).join(""), l = await o.wait({
+		let c = a.map(([e, t]) => `<option value="${Ye(e)}">${Ye(t.name || "Unnamed")}</option>`).join(""), l = await o.wait({
 			window: { title: "Remove Skill" },
 			position: { width: 400 },
 			content: `
         <div>
-          <label class="${$e.skillRemoveDialogLabel}">Select skill to remove:</label>
-          <select name="skillToRemove" class="${$e.skillRemoveDialogSelect}">
+          <label class="${Qe.skillRemoveDialogLabel}">Select skill to remove:</label>
+          <select name="skillToRemove" class="${Qe.skillRemoveDialogSelect}">
             ${c}
           </select>
         </div>
@@ -11402,10 +11353,10 @@ function ut({ title: e, skills: t, customSkills: n = {}, category: r, customCate
 		}), u = a.find(([e]) => e === l)?.[0];
 		u && f(e, u);
 	}, h = o || s, g = Object.keys(s ? n : t).length > 0;
-	return /* @__PURE__ */ (0, T.jsxs)(We, {
+	return /* @__PURE__ */ (0, T.jsxs)(Ue, {
 		title: e,
 		level: 3,
-		bodyClassName: $e.skillTable,
+		bodyClassName: Qe.skillTable,
 		actions: h && /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [/* @__PURE__ */ (0, T.jsx)(E, {
 			square: !0,
 			size: "sm",
@@ -11420,7 +11371,7 @@ function ut({ title: e, skills: t, customSkills: n = {}, category: r, customCate
 			disabled: !g,
 			children: "−"
 		})] }),
-		children: [/* @__PURE__ */ (0, T.jsx)(et, { isCustomKnowledge: s }), /* @__PURE__ */ (0, T.jsx)(lt, {
+		children: [/* @__PURE__ */ (0, T.jsx)($e, { isCustomKnowledge: s }), /* @__PURE__ */ (0, T.jsx)(ct, {
 			skills: t,
 			customSkills: n,
 			category: r,
@@ -11434,20 +11385,20 @@ function ut({ title: e, skills: t, customSkills: n = {}, category: r, customCate
 		})]
 	});
 }
-var dt = {
+var ut = {
 	skillsSection: "_skillsSection_1de9e_2",
 	skillsColumns: "_skillsColumns_1de9e_18",
 	skillsColumn: "_skillsColumn_1de9e_18"
 };
 // src/components/skills/SkillsContainer.tsx
-function ft({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankToggle: r, onOpenRoller: i, onAddSkill: a, onRemoveSkill: o }) {
+function dt({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankToggle: r, onOpenRoller: i, onAddSkill: a, onRemoveSkill: o }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
-		className: dt.skillsSection,
+		className: ut.skillsSection,
 		children: [/* @__PURE__ */ (0, T.jsx)("h2", { children: "Skills" }), /* @__PURE__ */ (0, T.jsxs)("div", {
-			className: dt.skillsColumns,
+			className: ut.skillsColumns,
 			children: [/* @__PURE__ */ (0, T.jsxs)("div", {
-				className: dt.skillsColumn,
-				children: [/* @__PURE__ */ (0, T.jsx)(ut, {
+				className: ut.skillsColumn,
+				children: [/* @__PURE__ */ (0, T.jsx)(lt, {
 					title: "General Skills",
 					skills: e.general,
 					category: "general",
@@ -11455,7 +11406,7 @@ function ft({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 					onUpdateField: n,
 					onRankToggle: r,
 					onOpenRoller: i
-				}), /* @__PURE__ */ (0, T.jsx)(ut, {
+				}), /* @__PURE__ */ (0, T.jsx)(lt, {
 					title: "Magic Skills",
 					skills: e.magic,
 					category: "magic",
@@ -11465,9 +11416,9 @@ function ft({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 					onOpenRoller: i
 				})]
 			}), /* @__PURE__ */ (0, T.jsxs)("div", {
-				className: dt.skillsColumn,
+				className: ut.skillsColumn,
 				children: [
-					/* @__PURE__ */ (0, T.jsx)(ut, {
+					/* @__PURE__ */ (0, T.jsx)(lt, {
 						title: "Combat Skills",
 						skills: e.combat,
 						category: "combat",
@@ -11476,7 +11427,7 @@ function ft({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 						onRankToggle: r,
 						onOpenRoller: i
 					}),
-					/* @__PURE__ */ (0, T.jsx)(ut, {
+					/* @__PURE__ */ (0, T.jsx)(lt, {
 						title: "Social Skills",
 						skills: e.social,
 						category: "social",
@@ -11485,7 +11436,7 @@ function ft({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 						onRankToggle: r,
 						onOpenRoller: i
 					}),
-					/* @__PURE__ */ (0, T.jsx)(ut, {
+					/* @__PURE__ */ (0, T.jsx)(lt, {
 						title: "Knowledge Skills",
 						skills: {},
 						customSkills: e.customKnowledge,
@@ -11499,7 +11450,7 @@ function ft({ skillsWithDice: e, characteristics: t, onUpdateField: n, onRankTog
 						onAddSkill: a,
 						onRemoveSkill: o
 					}),
-					/* @__PURE__ */ (0, T.jsx)(ut, {
+					/* @__PURE__ */ (0, T.jsx)(lt, {
 						title: "Custom Skills",
 						skills: e.custom,
 						category: "custom",
@@ -11539,8 +11490,8 @@ var j = {
 	checkbox: "_checkbox_1jtq6_349"
 };
 // src/elements/TextArea/TextArea.tsx
-function pt({ value: e, onCommit: t, onFocus: n, onBlur: r, onKeyDown: i, ...a }) {
-	let o = Le({
+function ft({ value: e, onCommit: t, onFocus: n, onBlur: r, onKeyDown: i, ...a }) {
+	let o = Ie({
 		value: e ?? "",
 		onCommit: t,
 		commitOnEnter: !1
@@ -11561,12 +11512,12 @@ function pt({ value: e, onCommit: t, onFocus: n, onBlur: r, onKeyDown: i, ...a }
 	});
 }
 // src/components/character/BiographyEquipmentTab.tsx
-var mt = [
+var pt = [
 	"strength",
 	"flaw",
 	"desire",
 	"fear"
-], ht = [
+], mt = [
 	{
 		key: "gender",
 		label: "Gender"
@@ -11592,7 +11543,7 @@ var mt = [
 		label: "Eyes"
 	}
 ];
-function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
+function ht({ actor: e, onUpdateField: t, onEditImage: n }) {
 	let r = e.system.biography || {}, i = r.motivations || {}, a = r.description || {}, o = r.equipment || {}, s = r.criticalInjuries || [
 		{
 			severities: [],
@@ -11626,9 +11577,7 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 			severities: [],
 			result: ""
 		}
-	];
-	console.log("criticalInjuries", s);
-	let c = (e, n) => {
+	], c = (e, n) => {
 		t({
 			fieldPath: e,
 			value: n
@@ -11642,22 +11591,22 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 	return /* @__PURE__ */ (0, T.jsxs)("div", {
 		className: j.biographyContainer,
 		children: [
-			/* @__PURE__ */ (0, T.jsx)(We, {
+			/* @__PURE__ */ (0, T.jsx)(Ue, {
 				title: "Motivations",
 				bodyClassName: j.motivationsGrid,
-				children: mt.map((e) => {
-					let t = Je(e);
+				children: pt.map((e) => {
+					let t = qe(e);
 					return /* @__PURE__ */ (0, T.jsxs)("div", {
 						className: j.motivationItem,
-						children: [/* @__PURE__ */ (0, T.jsx)(Ae, {
+						children: [/* @__PURE__ */ (0, T.jsx)(A, {
 							label: t,
-							children: /* @__PURE__ */ (0, T.jsx)(Re, {
+							children: /* @__PURE__ */ (0, T.jsx)(Le, {
 								className: j.input,
 								value: i[e]?.title || "",
 								onCommit: (t) => c(`system.biography.motivations.${e}.title`, t),
 								placeholder: `Enter ${e}...`
 							})
-						}), /* @__PURE__ */ (0, T.jsx)(pt, {
+						}), /* @__PURE__ */ (0, T.jsx)(ft, {
 							"aria-label": `${t} description`,
 							className: j.textarea,
 							value: i[e]?.description || "",
@@ -11670,7 +11619,7 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 			}),
 			/* @__PURE__ */ (0, T.jsxs)("div", {
 				className: j.twoColumnSection,
-				children: [/* @__PURE__ */ (0, T.jsxs)(We, {
+				children: [/* @__PURE__ */ (0, T.jsxs)(Ue, {
 					title: "Character Illustration",
 					className: j.illustrationSection,
 					bodyClassName: j.illustrationContainer,
@@ -11682,23 +11631,23 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 						onClick: () => n?.("system.biography.illustration"),
 						children: "Browse Image"
 					})]
-				}), /* @__PURE__ */ (0, T.jsxs)(We, {
+				}), /* @__PURE__ */ (0, T.jsxs)(Ue, {
 					title: "Character Description",
 					bodyClassName: j.fieldStack,
 					children: [/* @__PURE__ */ (0, T.jsx)("div", {
 						className: j.descriptionGrid,
-						children: ht.map((e) => /* @__PURE__ */ (0, T.jsx)(Ae, {
+						children: mt.map((e) => /* @__PURE__ */ (0, T.jsx)(A, {
 							label: e.label,
-							children: /* @__PURE__ */ (0, T.jsx)(Re, {
+							children: /* @__PURE__ */ (0, T.jsx)(Le, {
 								className: j.input,
 								value: a[e.key] || "",
 								onCommit: (t) => c(`system.biography.description.${e.key}`, t),
 								placeholder: `Enter ${e.label.toLowerCase()}...`
 							})
 						}, e.key))
-					}), /* @__PURE__ */ (0, T.jsx)(Ae, {
+					}), /* @__PURE__ */ (0, T.jsx)(A, {
 						label: "Notable Features",
-						children: /* @__PURE__ */ (0, T.jsx)(pt, {
+						children: /* @__PURE__ */ (0, T.jsx)(ft, {
 							className: j.textarea,
 							value: a.notableFeatures || "",
 							onCommit: (e) => c("system.biography.description.notableFeatures", e),
@@ -11708,9 +11657,9 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, T.jsx)(We, {
+			/* @__PURE__ */ (0, T.jsx)(Ue, {
 				title: "Archetype/Species Abilities",
-				children: /* @__PURE__ */ (0, T.jsx)(pt, {
+				children: /* @__PURE__ */ (0, T.jsx)(ft, {
 					"aria-label": "Archetype/Species Abilities",
 					className: j.textarea,
 					value: r.archetypeAbilities || "",
@@ -11719,22 +11668,22 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 					rows: 5
 				})
 			}),
-			/* @__PURE__ */ (0, T.jsxs)(We, {
+			/* @__PURE__ */ (0, T.jsxs)(Ue, {
 				title: "Equipment Log",
 				bodyClassName: j.fieldStack,
 				children: [
-					/* @__PURE__ */ (0, T.jsx)(Ae, {
+					/* @__PURE__ */ (0, T.jsx)(A, {
 						label: "Money",
-						children: /* @__PURE__ */ (0, T.jsx)(Re, {
+						children: /* @__PURE__ */ (0, T.jsx)(Le, {
 							className: j.input,
 							value: o.money || "",
 							onCommit: (e) => c("system.biography.equipment.money", e),
 							placeholder: "Enter amount..."
 						})
 					}),
-					/* @__PURE__ */ (0, T.jsx)(Ae, {
+					/* @__PURE__ */ (0, T.jsx)(A, {
 						label: "Weapons & Armor",
-						children: /* @__PURE__ */ (0, T.jsx)(pt, {
+						children: /* @__PURE__ */ (0, T.jsx)(ft, {
 							className: j.textarea,
 							value: o.weaponsArmor || "",
 							onCommit: (e) => c("system.biography.equipment.weaponsArmor", e),
@@ -11742,9 +11691,9 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 							rows: 5
 						})
 					}),
-					/* @__PURE__ */ (0, T.jsx)(Ae, {
+					/* @__PURE__ */ (0, T.jsx)(A, {
 						label: "Personal Gear",
-						children: /* @__PURE__ */ (0, T.jsx)(pt, {
+						children: /* @__PURE__ */ (0, T.jsx)(ft, {
 							className: j.textarea,
 							value: o.personalGear || "",
 							onCommit: (e) => c("system.biography.equipment.personalGear", e),
@@ -11754,7 +11703,7 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, T.jsx)(We, {
+			/* @__PURE__ */ (0, T.jsx)(Ue, {
 				title: "Critical Injuries",
 				bodyClassName: j.injuriesGrid,
 				children: s.map((e, t) => /* @__PURE__ */ (0, T.jsxs)("div", {
@@ -11786,7 +11735,7 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 									l(t, { severities: r.includes(n) ? r.filter((e) => e !== n) : [...r, n] });
 								}
 							}) }, n))
-						}), /* @__PURE__ */ (0, T.jsx)(Re, {
+						}), /* @__PURE__ */ (0, T.jsx)(Le, {
 							"aria-label": `Injury ${t + 1} result`,
 							className: j.input,
 							value: e.result || "",
@@ -11800,7 +11749,7 @@ function gt({ actor: e, onUpdateField: t, onEditImage: n }) {
 	});
 }
 // src/utils/diceCalculator.ts
-function _t(e, t) {
+function gt(e, t) {
 	let n = {};
 	return Object.entries(e || {}).forEach(([e, r]) => {
 		n[e] = {}, Object.entries(r).forEach(([r, i]) => {
@@ -11817,7 +11766,7 @@ function _t(e, t) {
 	}), n;
 }
 // src/hooks/useXpCalculation.ts
-function vt({ characteristics: e, skills: t, talents: n, availableXp: r, currentTotalXp: i, onUpdateField: a }) {
+function _t({ characteristics: e, skills: t, talents: n, availableXp: r, currentTotalXp: i, onUpdateField: a }) {
 	(0, C.useEffect)(() => {
 		let o = Oe(e, t, n) + r;
 		i !== o && a({
@@ -11833,7 +11782,13 @@ function vt({ characteristics: e, skills: t, talents: n, availableXp: r, current
 		a
 	]);
 }
-var M = {
+var vt = {
+	genesysCharacterSheet: "_genesysCharacterSheet_p1ztp_5",
+	tabNavigation: "_tabNavigation_p1ztp_25",
+	tabButton: "_tabButton_p1ztp_43",
+	active: "_active_p1ztp_67",
+	sheetBody: "_sheetBody_p1ztp_81"
+}, M = {
 	weaponsSection: "_weaponsSection_mxcui_2",
 	weaponList: "_weaponList_mxcui_7",
 	weaponListHeader: "_weaponListHeader_mxcui_13",
@@ -11874,7 +11829,7 @@ function xt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 		value: e,
 		label: p(e)
 	}));
-	return /* @__PURE__ */ (0, T.jsxs)(We, {
+	return /* @__PURE__ */ (0, T.jsxs)(Ue, {
 		title: "Weapons",
 		className: M.weaponsSection,
 		bodyClassName: M.weaponList,
@@ -11935,7 +11890,7 @@ function xt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 			e.map((e, t) => /* @__PURE__ */ (0, T.jsxs)(T.Fragment, { children: [
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: M.weaponField,
-					children: /* @__PURE__ */ (0, T.jsx)(Re, {
+					children: /* @__PURE__ */ (0, T.jsx)(Le, {
 						"aria-label": "Weapon name",
 						value: e.name,
 						onCommit: (e) => o(t, "name", e),
@@ -11944,7 +11899,7 @@ function xt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 				}),
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: M.weaponField,
-					children: /* @__PURE__ */ (0, T.jsx)(at, {
+					children: /* @__PURE__ */ (0, T.jsx)(it, {
 						"aria-label": "Weapon skill",
 						className: M.weaponSkill,
 						value: e.skill,
@@ -11954,7 +11909,7 @@ function xt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 				}),
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: M.weaponField,
-					children: /* @__PURE__ */ (0, T.jsx)(Re, {
+					children: /* @__PURE__ */ (0, T.jsx)(Le, {
 						"aria-label": "Damage",
 						value: e.damage,
 						normalize: yt,
@@ -11964,7 +11919,7 @@ function xt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 				}),
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: M.weaponField,
-					children: /* @__PURE__ */ (0, T.jsx)(He, {
+					children: /* @__PURE__ */ (0, T.jsx)(Ve, {
 						"aria-label": "Crit",
 						value: bt(e.crit),
 						min: 0,
@@ -11974,7 +11929,7 @@ function xt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 				}),
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: M.weaponField,
-					children: /* @__PURE__ */ (0, T.jsx)(Re, {
+					children: /* @__PURE__ */ (0, T.jsx)(Le, {
 						"aria-label": "Range",
 						value: e.range,
 						onCommit: (e) => o(t, "range", e)
@@ -11982,7 +11937,7 @@ function xt({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 				}),
 				/* @__PURE__ */ (0, T.jsx)("div", {
 					className: M.weaponField,
-					children: /* @__PURE__ */ (0, T.jsx)(Re, {
+					children: /* @__PURE__ */ (0, T.jsx)(Le, {
 						"aria-label": "Special",
 						value: e.special,
 						onCommit: (e) => o(t, "special", e)
@@ -12016,11 +11971,11 @@ function Ct({ experience: e, onAddXp: t }) {
 		let e = Number(n);
 		e > 0 && (t(e), r(""));
 	};
-	return /* @__PURE__ */ (0, T.jsxs)(We, {
+	return /* @__PURE__ */ (0, T.jsxs)(Ue, {
 		className: St.experienceSection,
 		bodyClassName: St.experienceBoxes,
 		children: [
-			/* @__PURE__ */ (0, T.jsxs)(We, {
+			/* @__PURE__ */ (0, T.jsxs)(Ue, {
 				variant: "inset",
 				className: St.experienceBox,
 				bodyClassName: St.experienceBoxBody,
@@ -12029,7 +11984,7 @@ function Ct({ experience: e, onAddXp: t }) {
 					children: e.totalXp
 				})]
 			}),
-			/* @__PURE__ */ (0, T.jsxs)(We, {
+			/* @__PURE__ */ (0, T.jsxs)(Ue, {
 				variant: "inset",
 				className: St.experienceBox,
 				bodyClassName: St.experienceBoxBody,
@@ -12058,7 +12013,7 @@ function Ct({ experience: e, onAddXp: t }) {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, T.jsxs)(We, {
+			/* @__PURE__ */ (0, T.jsxs)(Ue, {
 				variant: "inset",
 				className: St.experienceBox,
 				bodyClassName: St.experienceBoxBody,
@@ -12084,7 +12039,7 @@ function wt({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 		"willpower",
 		"presence"
 	], f = e.system || {};
-	vt({
+	_t({
 		characteristics: f.characteristics || {},
 		skills: f.skills || {},
 		talents: f.talents || [],
@@ -12092,7 +12047,7 @@ function wt({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 		currentTotalXp: f.experience?.totalXp || 0,
 		onUpdateField: t
 	});
-	let p = _t(f.skills || {}, f.characteristics || {}), m = {
+	let p = gt(f.skills || {}, f.characteristics || {}), m = {
 		general: p.general || {},
 		magic: p.magic || {},
 		combat: p.combat || {},
@@ -12135,47 +12090,46 @@ function wt({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 		i({ fieldPath: `system.skills.${e}.${t}` });
 	};
 	return /* @__PURE__ */ (0, T.jsxs)("form", {
-		className: A.genesysCharacterSheet,
+		className: vt.genesysCharacterSheet,
 		autoComplete: "off",
 		children: [
-			/* @__PURE__ */ (0, T.jsx)(Be, {
+			/* @__PURE__ */ (0, T.jsx)(ze, {
 				actor: e,
-				system: f,
 				onUpdateField: h,
 				onRemoveCareer: o,
 				onRemoveArchetype: s
 			}),
 			/* @__PURE__ */ (0, T.jsxs)("div", {
-				className: A.tabNavigation,
+				className: vt.tabNavigation,
 				children: [
 					/* @__PURE__ */ (0, T.jsx)(E, {
 						variant: "ghost",
 						size: "lg",
-						className: (0, w.default)(A.tabButton, { [A.active]: c === "stats" }),
+						className: (0, w.default)(vt.tabButton, { [vt.active]: c === "stats" }),
 						onClick: () => u("stats"),
 						children: "Stats & Skills"
 					}),
 					/* @__PURE__ */ (0, T.jsx)(E, {
 						variant: "ghost",
 						size: "lg",
-						className: (0, w.default)(A.tabButton, { [A.active]: c === "biography" }),
+						className: (0, w.default)(vt.tabButton, { [vt.active]: c === "biography" }),
 						onClick: () => u("biography"),
 						children: "Biography & Equipment"
 					}),
 					/* @__PURE__ */ (0, T.jsx)(E, {
 						variant: "ghost",
 						size: "lg",
-						className: (0, w.default)(A.tabButton, { [A.active]: c === "talents" }),
+						className: (0, w.default)(vt.tabButton, { [vt.active]: c === "talents" }),
 						onClick: () => u("talents"),
 						children: "Talents"
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, T.jsxs)("div", {
-				className: A.sheetBody,
+				className: vt.sheetBody,
 				children: [
 					c === "stats" && /* @__PURE__ */ (0, T.jsxs)("div", { children: [
-						/* @__PURE__ */ (0, T.jsx)(qe, {
+						/* @__PURE__ */ (0, T.jsx)(Ke, {
 							soakValue: f.soakValue || 0,
 							wounds: f.wounds || {
 								threshold: 0,
@@ -12191,13 +12145,13 @@ function wt({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 							},
 							onUpdateField: h
 						}),
-						/* @__PURE__ */ (0, T.jsx)(Qe, {
+						/* @__PURE__ */ (0, T.jsx)(Ze, {
 							characteristics: f.characteristics || {},
 							characteristicNames: d,
 							onUpdateField: h,
 							availableXp: f.experience?.availableXp || 0
 						}),
-						/* @__PURE__ */ (0, T.jsx)(ft, {
+						/* @__PURE__ */ (0, T.jsx)(dt, {
 							skillsWithDice: m,
 							characteristics: d,
 							onUpdateField: h,
@@ -12230,12 +12184,12 @@ function wt({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 							}
 						})
 					] }, "stats-tab"),
-					c === "biography" && /* @__PURE__ */ (0, T.jsx)("div", { children: /* @__PURE__ */ (0, T.jsx)(gt, {
+					c === "biography" && /* @__PURE__ */ (0, T.jsx)("div", { children: /* @__PURE__ */ (0, T.jsx)(ht, {
 						actor: e,
 						onUpdateField: h,
 						onEditImage: a
 					}) }, "biography-tab"),
-					c === "talents" && /* @__PURE__ */ (0, T.jsx)("div", { children: /* @__PURE__ */ (0, T.jsx)(Ie, {
+					c === "talents" && /* @__PURE__ */ (0, T.jsx)("div", { children: /* @__PURE__ */ (0, T.jsx)(Fe, {
 						talents: f.talents || [],
 						availableXp: f.experience?.availableXp || 0,
 						onUpdateField: h
@@ -12448,7 +12402,7 @@ var At = class extends foundry.applications.sheets.ActorSheetV2 {
 		});
 	}
 	handleEditImage = async (e) => {
-		let t = this.actor._source, n = foundry.utils.getProperty(t, e), r = this.actor.constructor.getDefaultArtwork(t), i = foundry.utils.getProperty(r, e);
+		let t = this.actor._source, n = foundry.utils.getProperty(t, e), r = this.actor.getDefaultArtwork(t), i = foundry.utils.getProperty(r, e);
 		await new foundry.applications.apps.FilePicker.implementation({
 			current: typeof n == "string" ? n : void 0,
 			type: "image",
@@ -12614,8 +12568,8 @@ var At = class extends foundry.applications.sheets.ActorSheetV2 {
 			let e = JSON.parse(t);
 			if (console.log("Character Sheet | Drag data:", e), e.type === "Item" && e.uuid) {
 				let t = await fromUuid(e.uuid);
-				if (console.log("Character Sheet | Dropped item:", t?.name, "type:", t?.type), t && t.type === "career") return console.log("Character Sheet | Applying career:", t.name), await this.handleApplyCareer(t), !0;
-				if (t && t.type === "archetype") return console.log("Character Sheet | Applying archetype:", t.name), await this.handleApplyArchetype(t), !0;
+				if (console.log("Character Sheet | Dropped item:", t?.name, "type:", t?.type), t && t.type === "career") return console.log("Character Sheet | Applying career:", t.name), await this.handleApplyCareer(t), await this.actor.createEmbeddedDocuments("Item", [t.toObject()]), !0;
+				if (t && t.type === "archetype") return console.log("Character Sheet | Applying archetype:", t.name), await this.handleApplyArchetype(t), await this.actor.createEmbeddedDocuments("Item", [t.toObject()]), !0;
 			}
 		} catch (e) {
 			console.error("Character Sheet | Drop error:", e);

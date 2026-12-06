@@ -1,8 +1,10 @@
 import { Experience } from "./experience";
 import { Weapon } from "./weapon";
 import { Talent } from "./talent";
+import { Career } from "./career";
+import { Archetype } from "./archetype";
 
-export interface SystemData {
+export interface SystemData extends Record<string, unknown> {
   species?: string;
   career?: string;
   player?: string;
@@ -45,7 +47,33 @@ export interface SystemData {
   talents?: Array<Talent>;
 }
 
-export interface Actor {
+/**
+ * Complete Actor document type with all Foundry properties and Genesys custom data.
+ * This is the single source of truth for actor types.
+ */
+export interface Actor<TSystem extends object = SystemData> extends foundry.abstract.Document {
+  // Foundry core properties
+  id: string;
+  _id: string;
   name: string;
-  system: SystemData;
+  type: string;
+  img: string | null;
+
+  // Custom Genesys data
+  system: TSystem;
+
+  // Document properties
+  _source: Record<string, unknown>;
+  uuid: string;
+  documentName: string;
+
+  // Collections
+  items: EmbeddedCollection<Career | Archetype>;
+
+  // Custom methods
+  createEmbeddedDocuments(
+    embeddedName: string,
+    data: Record<string, unknown>[],
+    options?: Record<string, unknown>
+  ): Promise<Item<Record<string, unknown>>[]>;
 }
