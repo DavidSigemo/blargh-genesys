@@ -49,6 +49,12 @@ jobs:
       run: npm run build
 
 
+    - name: Move build artifacts to root
+      run: |
+        mv dist/blargh-genesys.js blargh-genesys.js
+        mv dist/blargh-genesys.css blargh-genesys.css
+
+
     # Run some tests to make sure our `system.json` is correct
     - name: Verify correct naming
       env:
@@ -85,7 +91,7 @@ jobs:
       id: archive
       run: |
         # Create the list of files and directories to include in the release zip
-        INCLUDES="system.json dist/blargh-genesys.js dist/blargh-genesys.css packs lang"
+        INCLUDES="system.json blargh-genesys.js blargh-genesys.css packs lang"
         echo "result=$INCLUDES" >> $GITHUB_OUTPUT
 
 
