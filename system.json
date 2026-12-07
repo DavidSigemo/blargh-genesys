@@ -7,9 +7,9 @@
     "minimum": 14,
     "verified": 14
   },
-  "url": "https://github.com/blargh/blargh-genesys",
-  "manifest": "https://raw.githubusercontent.com/blargh/blargh-genesys/master/system.json",
-  "download": "https://github.com/blargh/blargh-genesys/releases/download/release-0.0.1/blargh-genesys-release-0.0.1.zip",
+  "url": "https://github.com/DavidSigemo/blargh-genesys",
+  "manifest": "https://raw.githubusercontent.com/DavidSigemo/blargh-genesys/master/system.json",
+  "download": "https://github.com/DavidSigemo/blargh-genesys/releases/download/release-0.0.1/blargh-genesys-release-0.0.1.zip",
   "authors": [
     {
       "name": "Blargh",
