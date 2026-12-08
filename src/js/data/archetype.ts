@@ -29,6 +29,10 @@ export class GenesysArchetypeData extends foundry.abstract.TypeDataModel {
           new fields.StringField({ initial: "" }),
           { initial: [] }
         ),
+        skillOptions: new fields.ArrayField(
+          new fields.StringField({ initial: "" }),
+          { initial: [] }
+        ),
         ranksEach: new fields.NumberField({ initial: 1, min: 0, max: 5 }),
         chooseFromNonCareerSkills: new fields.NumberField({ initial: 0, min: 0, max: 5 }),
       }),

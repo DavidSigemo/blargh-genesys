@@ -475,6 +475,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			startingSkills: new e.SchemaField({
 				description: new e.StringField({ initial: "" }),
 				skills: new e.ArrayField(new e.StringField({ initial: "" }), { initial: [] }),
+				skillOptions: new e.ArrayField(new e.StringField({ initial: "" }), { initial: [] }),
 				ranksEach: new e.NumberField({
 					initial: 1,
 					min: 0,
@@ -10313,14 +10314,7 @@ function De(e) {
 }
 function Oe(e, t, n, r, i, a) {
 	let o = 0;
-	if (typeof window < "u" && window.debugXp && console.log("[XP Debug]", {
-		hasArchetype: !!r,
-		archetypeName: r?.name,
-		archetypeCharacteristics: r?.system?.characteristics,
-		chosenCareerSkills: i,
-		chosenArchetypeSkills: a,
-		characteristics: e
-	}), e) {
+	if (e) {
 		let t = r?.system.characteristics || {};
 		for (let [n, r] of Object.entries(e)) if (typeof r == "number") {
 			let e = t[n] || 2;
@@ -12116,18 +12110,7 @@ function Dt({ actor: e, onUpdateField: t, onOpenRoller: n, onAddSkill: r, onRemo
 	}, te = (e, t) => {
 		i({ fieldPath: `system.skills.${e}.${t}` });
 	};
-	return typeof window < "u" && window.debugXp && console.log("[ItemContext] Populating ItemContext:", {
-		careerName: p?.name,
-		archetypeName: m?.name,
-		archetypeCharacteristics: m?.system?.characteristics,
-		chosenCareerSkills: e.system.chosenCareerSkills,
-		chosenArchetypeSkills: e.system.chosenArchetypeSkills,
-		actorItemCount: e.items.contents.length,
-		actorItemTypes: e.items.contents.map((e) => ({
-			name: e.name,
-			type: e.type
-		}))
-	}), /* @__PURE__ */ (0, T.jsx)(ze.Provider, {
+	return /* @__PURE__ */ (0, T.jsx)(ze.Provider, {
 		value: {
 			career: p,
 			archetype: m,
@@ -12278,16 +12261,17 @@ function kt(e, t, n) {
 		});
 	}), i["system.chosenCareerSkills"] = n, i;
 }
-function At(e) {
-	let t = {
+function At(e, t) {
+	let n = {
 		"system.career": "",
 		"system.chosenCareerSkills": []
-	}, n = e.skills || {};
-	return Object.keys(n).forEach((e) => {
-		typeof n[e] == "object" && n[e] !== null && Object.keys(n[e]).forEach((n) => {
-			t[`system.skills.${e}.${n}.career`] = !1;
+	}, r = e.skills || {}, i = e.chosenCareerSkills || [], a = t?.system.careerSkills || [];
+	return Object.keys(r).forEach((e) => {
+		typeof r[e] == "object" && r[e] !== null && Object.keys(r[e]).forEach((t) => {
+			let o = r[e][t], s = o.name;
+			a.includes(s) && (n[`system.skills.${e}.${t}.career`] = !1), i.includes(s) && (n[`system.skills.${e}.${t}.rank`] = o.rank - 1 || 0);
 		});
-	}), t;
+	}), n;
 }
 // src/utils/archetypeUtils.ts
 function jt(e, t, n) {
@@ -12314,12 +12298,30 @@ function jt(e, t, n) {
 	let u = r.ability;
 	return u && u.name && (i["system.biography.archetypeAbilities"] = `${u.name}: ${u.description || ""}`.trim()), i;
 }
-function Mt(e) {
-	return {
+function Mt(e, t) {
+	let n = t?.system.startingExperience, r = e.chosenArchetypeSkills, i = t?.system.startingSkills?.ranksEach || 1, a = e.skills || {};
+	console.log(`Removing ${i} ranks from ${r?.join(", ")}`);
+	let o = {
 		"system.species": "",
 		"system.biography.archetypeAbilities": "",
-		"system.chosenArchetypeSkills": []
+		"system.chosenArchetypeSkills": [],
+		"system.experience.availableXp": (e.experience?.availableXp || 0) - (n || 0),
+		"system.experience.totalXp": (e.experience?.totalXp || 0) - (n || 0),
+		"system.wounds.threshold": 0,
+		"system.strain.threshold": 0,
+		"system.characteristics.brawn": 2,
+		"system.characteristics.agility": 2,
+		"system.characteristics.intellect": 2,
+		"system.characteristics.cunning": 2,
+		"system.characteristics.willpower": 2,
+		"system.characteristics.presence": 2
 	};
+	return Object.keys(a).forEach((e) => {
+		typeof a[e] == "object" && a[e] !== null && Object.keys(a[e]).forEach((t) => {
+			let n = a[e][t], s = n.name;
+			r?.includes(s) && (o[`system.skills.${e}.${t}.rank`] = n.rank - i || 0);
+		});
+	}), console.log("Archetype removal updates:", o), o;
 }
 // src/js/sheets/character-sheet.ts
 var Nt = class extends foundry.applications.sheets.ActorSheetV2 {
@@ -12517,26 +12519,66 @@ var Nt = class extends foundry.applications.sheets.ActorSheetV2 {
 		}
 	}
 	async handleRemoveCareer() {
-		let e = this.actor.system.career || "Career";
-		if (await foundry.applications.api.DialogV2.confirm({
+		let e = this.actor.system.career || "Career", t = await foundry.applications.api.DialogV2.confirm({
 			window: { title: "Remove Career" },
 			content: `<p>Are you sure you want to remove your ${e}?</p>`
-		})) {
-			let e = At(this.actor.system);
-			await this.actor.update(e), ui.notifications?.info("Career removed.");
+		}), n = this.actor.items.find((e) => e.type === "career");
+		if (t) {
+			let e = At(this.actor.system, n);
+			await this.actor.deleteEmbeddedDocuments("Item", [n?.id || ""]), await this.actor.update(e), ui.notifications?.info("Career removed.");
 		}
 	}
 	async handleApplyArchetype(e) {
 		console.log("handleApplyArchetype called for:", e.name);
-		let t = e.system.startingSkills, n = t?.skills || [], r = t?.chooseFromNonCareerSkills || 0;
+		let t = e.system.startingSkills, n = t?.skills || [], r = t?.skillOptions || [], i = t?.ranksEach || 1, a = t?.chooseFromNonCareerSkills || 0;
 		if (console.log("Archetype config:", {
 			name: e.name,
 			skillsList: n,
-			chooseFromNonCareer: r
-		}), e.name === "Average Human" && r > 0) {
+			archetypeSkillOptions: r,
+			ranksEach: i,
+			chooseFromNonCareer: a
+		}), r.length > 0) {
+			console.log("Archetype skill options detected - showing skill selection dialog");
+			let t = r.map((e) => `<option value="${e}">${e}</option>`).join(""), n = await foundry.applications.api.DialogV2.wait({
+				window: { title: "Select Archetype Skill" },
+				content: `
+          <div style="padding: 12px;">
+            <p>Select a skill to gain ${i} rank(s) in:</p>
+            <div style="margin-top: 12px;">
+              <label for="skill-select" style="display: block; margin-bottom: 8px;">Skill:</label>
+              <select id="skill-select" name="skill" style="width: 100%; padding: 6px; border-radius: 3px; border: 1px solid #505050; background-color: #2a2a2a; color: #fff;">
+                <option value="">-- Select a skill --</option>
+                ${t}
+              </select>
+            </div>
+          </div>
+        `,
+				buttons: [{
+					action: "apply",
+					label: "Apply Archetype",
+					icon: "fa-solid fa-check",
+					default: !0,
+					callback: (e, t) => {
+						let n = t.form;
+						if (!n) return null;
+						let r = n.elements.namedItem("skill"), i = r instanceof HTMLSelectElement ? r.value : null;
+						return console.log("Selected skill:", i), !i || i.length === 0 ? (ui.notifications?.error("Please select a skill."), !1) : [i];
+					}
+				}, {
+					action: "cancel",
+					label: "Cancel",
+					icon: "fa-solid fa-times"
+				}],
+				rejectClose: !1
+			});
+			if (console.log("Dialog result:", n), Array.isArray(n)) {
+				let t = jt(this.actor.system, e, n);
+				await this.actor.update(t), ui.notifications?.info(`Archetype "${e.name}" applied successfully!`);
+			}
+		} else if (e.name === "Average Human" && a > 0) {
 			console.log("Average Human detected - showing skill selection dialog");
-			let t = this.actor.system, n = [], i = t.skills || {};
-			if (Object.entries(i).forEach(([e, t]) => {
+			let t = this.actor.system, n = [], r = t.skills || {};
+			if (Object.entries(r).forEach(([e, t]) => {
 				console.log("Processing skill category:", e), typeof t == "object" && t && Object.entries(t).forEach(([e, t]) => {
 					if (typeof t == "object" && t && !t.career) {
 						let e = t.name;
@@ -12547,20 +12589,20 @@ var Nt = class extends foundry.applications.sheets.ActorSheetV2 {
 				ui.notifications?.warn("No non-career skills available to select.");
 				return;
 			}
-			let a = n.map((e) => `<option value="${e}">${e}</option>`).join("");
-			console.log("Opening dialog with", r, "skill slots");
+			let i = n.map((e) => `<option value="${e}">${e}</option>`).join("");
+			console.log("Opening dialog with", a, "skill slots");
 			let o = await foundry.applications.api.DialogV2.wait({
 				window: { title: "Select Starting Skills" },
 				content: `
           <div style="padding: 12px;">
-            <p>Select ${r} non-career skill(s) to gain a rank in:</p>
+            <p>Select ${a} non-career skill(s) to gain a rank in:</p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
-              ${Array.from({ length: r }).map((e, t) => `
+              ${Array.from({ length: a }).map((e, t) => `
               <div>
                 <label for="skill-${t}" style="display: block; margin-bottom: 4px;">Skill ${t + 1}:</label>
                 <select id="skill-${t}" name="skill-${t}" style="width: 100%; padding: 6px; border-radius: 3px; border: 1px solid #505050; background-color: #2a2a2a; color: #fff;">
                   <option value="">-- Select --</option>
-                  ${a}
+                  ${i}
                 </select>
               </div>
               `).join("")}
@@ -12575,11 +12617,11 @@ var Nt = class extends foundry.applications.sheets.ActorSheetV2 {
 					callback: (e, t) => {
 						let n = t.form;
 						if (!n) return null;
-						let i = Array.from({ length: r }).map((e, t) => {
+						let r = Array.from({ length: a }).map((e, t) => {
 							let r = n.elements.namedItem(`skill-${t}`);
 							return r instanceof HTMLSelectElement ? r.value : null;
 						}).filter((e) => e !== null && e.length > 0);
-						return console.log("Selected skills:", i), i.length === r ? new Set(i).size === r ? i : (ui.notifications?.error("Please select different skills for each slot."), !1) : (ui.notifications?.error(`Please select ${r} different skills.`), !1);
+						return console.log("Selected skills:", r), r.length === a ? new Set(r).size === a ? r : (ui.notifications?.error("Please select different skills for each slot."), !1) : (ui.notifications?.error(`Please select ${a} different skills.`), !1);
 					}
 				}, {
 					action: "cancel",
@@ -12603,13 +12645,13 @@ var Nt = class extends foundry.applications.sheets.ActorSheetV2 {
 		}
 	}
 	async handleRemoveArchetype() {
-		let e = this.actor.system.species || "Archetype";
-		if (await foundry.applications.api.DialogV2.confirm({
+		let e = this.actor.system.species || "Archetype", t = await foundry.applications.api.DialogV2.confirm({
 			window: { title: "Remove Archetype" },
 			content: `<p>Are you sure you want to remove your ${e}?</p>`
-		})) {
-			let e = Mt(this.actor.system);
-			await this.actor.update(e), ui.notifications?.info("Archetype removed.");
+		}), n = this.actor.items.find((e) => e.type === "archetype");
+		if (t) {
+			let e = Mt(this.actor.system, n);
+			await this.actor.deleteEmbeddedDocuments("Item", [n?.id || ""]), await this.actor.update(e), ui.notifications?.info("Archetype removed.");
 		}
 	}
 	async _onDrop(e) {

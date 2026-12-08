@@ -1,3 +1,6 @@
+import { SystemData } from "@/types/actor";
+import { Archetype } from "@/types/archetype";
+
 /**
  * Applies an archetype to an actor by updating:
  * - Characteristics
@@ -84,11 +87,41 @@ export function getArchetypeApplicationUpdates(
  * Removes an archetype from an actor
  */
 export function getArchetypeRemovalUpdates(
-  _actorSystem: Record<string, unknown>
+  actorSystem: SystemData,
+  archetypeItem?: Archetype
 ): Record<string, unknown> {
-  return {
+  const startingXp = archetypeItem?.system.startingExperience;
+  const startingSkills = actorSystem.chosenArchetypeSkills;
+  const ranksToRemove = archetypeItem?.system.startingSkills?.ranksEach || 1;
+  const skills = (actorSystem.skills as Record<string, Record<string, any>>) || {};
+
+  const updates: Record<string, unknown> = {
     "system.species": "",
     "system.biography.archetypeAbilities": "",
     "system.chosenArchetypeSkills": [],
+    "system.experience.availableXp": (actorSystem.experience?.availableXp || 0) - (startingXp || 0),
+    "system.experience.totalXp": (actorSystem.experience?.totalXp || 0) - (startingXp || 0),
+    "system.wounds.threshold": 0,
+    "system.strain.threshold": 0,
+    "system.characteristics.brawn": 2,
+    "system.characteristics.agility": 2,
+    "system.characteristics.intellect": 2,
+    "system.characteristics.cunning": 2,
+    "system.characteristics.willpower": 2,
+    "system.characteristics.presence": 2,
   };
+
+  Object.keys(skills).forEach((category) => {
+    if (typeof skills[category] !== "object" || skills[category] === null) return;
+
+    Object.keys(skills[category]).forEach((skillKey) => {
+      const skillData = skills[category][skillKey];
+      const skillName = skillData.name as string;
+      if (startingSkills?.includes(skillName)) {
+        updates[`system.skills.${category}.${skillKey}.rank`] = skillData.rank - ranksToRemove || 0;
+      }
+    });
+  });
+
+  return updates;
 }

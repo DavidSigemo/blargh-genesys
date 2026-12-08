@@ -1,3 +1,6 @@
+import { Career } from "@/types/career";
+import { SystemData } from "@/types/actor";
+
 /**
  * Applies a career to an actor by:
  * 1. Setting the career name in system.career
@@ -51,7 +54,8 @@ export function getCareerApplicationUpdates(
  * Removes a career from an actor
  */
 export function getCareerRemovalUpdates(
-  actorSystem: Record<string, unknown>
+  actorSystem: SystemData,
+  careerItem: Career | undefined
 ): Record<string, unknown> {
   const updates: Record<string, unknown> = {
     "system.career": "",
@@ -59,13 +63,21 @@ export function getCareerRemovalUpdates(
   };
 
   const skills = (actorSystem.skills as Record<string, Record<string, any>>) || {};
+  const skillRanksToRemove = actorSystem.chosenCareerSkills || [];
+  const careerSkills = (careerItem?.system.careerSkills as string[]) || [];
 
-  // Remove career flag from all skills
   Object.keys(skills).forEach((category) => {
     if (typeof skills[category] !== "object" || skills[category] === null) return;
 
     Object.keys(skills[category]).forEach((skillKey) => {
-      updates[`system.skills.${category}.${skillKey}.career`] = false;
+      const skillData = skills[category][skillKey];
+      const skillName = skillData.name as string;
+      if (careerSkills.includes(skillName)) {
+        updates[`system.skills.${category}.${skillKey}.career`] = false;
+      }
+      if (skillRanksToRemove.includes(skillName)) {
+        updates[`system.skills.${category}.${skillKey}.rank`] = skillData.rank - 1 || 0;
+      }
     });
   });
 

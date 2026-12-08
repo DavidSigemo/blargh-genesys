@@ -78,4 +78,10 @@ export interface Actor<TSystem extends object = SystemData> extends foundry.abst
     data: Record<string, unknown>[],
     options?: Record<string, unknown>
   ): Promise<Item<Record<string, unknown>>[]>;
+
+  deleteEmbeddedDocuments(
+    embeddedName: string,
+    ids: string[],
+    options?: Record<string, unknown>
+  ): Promise<string[]>;
 }

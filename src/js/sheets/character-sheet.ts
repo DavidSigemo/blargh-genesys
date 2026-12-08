@@ -6,8 +6,13 @@ import { CharacterSheet } from "../../components/character/CharacterSheet";
 import { ErrorBoundary } from "../../components/ErrorBoundary";
 import { calculateCharacteristicCost, calculateSkillRankCostRange } from "../../utils/xpCalculator";
 import { getCareerApplicationUpdates, getCareerRemovalUpdates } from "../../utils/careerUtils";
-import { getArchetypeApplicationUpdates, getArchetypeRemovalUpdates } from "../../utils/archetypeUtils";
+import {
+  getArchetypeApplicationUpdates,
+  getArchetypeRemovalUpdates,
+} from "../../utils/archetypeUtils";
 import { Actor, SystemData } from "../../types/actor";
+import { Career } from "@/types/career";
+import { Archetype } from "@/types/archetype";
 
 /**
  * The player character sheet. React owns the sheet's DOM: Foundry renders the
@@ -362,7 +367,11 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
     });
 
     if (Array.isArray(result)) {
-      const updates = getCareerApplicationUpdates(this.actor.system as Record<string, unknown>, careerItem, result);
+      const updates = getCareerApplicationUpdates(
+        this.actor.system as Record<string, unknown>,
+        careerItem,
+        result
+      );
       await this.actor.update(updates);
       ui.notifications?.info(`Career "${careerItem.name}" applied successfully!`);
     }
@@ -375,8 +384,11 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       content: `<p>Are you sure you want to remove your ${careerName}?</p>`,
     });
 
+    const careerItem = this.actor.items.find((item) => item.type === "career") as
+      Career | undefined;
     if (confirmed) {
-      const updates = getCareerRemovalUpdates(this.actor.system as Record<string, unknown>);
+      const updates = getCareerRemovalUpdates(this.actor.system, careerItem);
+      await this.actor.deleteEmbeddedDocuments("Item", [careerItem?.id || ""]);
       await this.actor.update(updates);
       ui.notifications?.info("Career removed.");
     }
@@ -388,16 +400,78 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
     const archetypeSystem = archetypeItem.system as Record<string, unknown>;
     const startingSkills = archetypeSystem.startingSkills as Record<string, unknown>;
     const skillsList = (startingSkills?.skills as string[]) || [];
+    const archetypeSkillOptions = (startingSkills?.skillOptions as string[]) || [];
+    const ranksEach = (startingSkills?.ranksEach as number) || 1;
     const chooseFromNonCareer = (startingSkills?.chooseFromNonCareerSkills as number) || 0;
 
     console.log("Archetype config:", {
       name: archetypeItem.name,
       skillsList,
-      chooseFromNonCareer
+      archetypeSkillOptions,
+      ranksEach,
+      chooseFromNonCareer,
     });
 
-    // Special case: Average Human allows selecting skills from all non-career skills
-    if (archetypeItem.name === "Average Human" && chooseFromNonCareer > 0) {
+    // Handle archetype with skill options to choose from
+    if (archetypeSkillOptions.length > 0) {
+      console.log("Archetype skill options detected - showing skill selection dialog");
+
+      const skillOptions = archetypeSkillOptions
+        .map((skill) => `<option value="${skill}">${skill}</option>`)
+        .join("");
+
+      const result = await foundry.applications.api.DialogV2.wait({
+        window: { title: "Select Archetype Skill" },
+        content: `
+          <div style="padding: 12px;">
+            <p>Select a skill to gain ${ranksEach} rank(s) in:</p>
+            <div style="margin-top: 12px;">
+              <label for="skill-select" style="display: block; margin-bottom: 8px;">Skill:</label>
+              <select id="skill-select" name="skill" style="width: 100%; padding: 6px; border-radius: 3px; border: 1px solid #505050; background-color: #2a2a2a; color: #fff;">
+                <option value="">-- Select a skill --</option>
+                ${skillOptions}
+              </select>
+            </div>
+          </div>
+        `,
+        buttons: [
+          {
+            action: "apply",
+            label: "Apply Archetype",
+            icon: "fa-solid fa-check",
+            default: true,
+            callback: (_event, button) => {
+              const form = button.form;
+              if (!form) return null;
+              const select = form.elements.namedItem("skill");
+              const selectedSkill = select instanceof HTMLSelectElement ? select.value : null;
+
+              console.log("Selected skill:", selectedSkill);
+
+              if (!selectedSkill || selectedSkill.length === 0) {
+                ui.notifications?.error("Please select a skill.");
+                return false;
+              }
+
+              return [selectedSkill];
+            },
+          },
+          { action: "cancel", label: "Cancel", icon: "fa-solid fa-times" },
+        ],
+        rejectClose: false,
+      });
+
+      if (Array.isArray(result)) {
+        const updates = getArchetypeApplicationUpdates(
+          this.actor.system as Record<string, unknown>,
+          archetypeItem,
+          result
+        );
+        await this.actor.update(updates);
+        ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
+      }
+    } // Special case: Average Human allows selecting skills from all non-career skills
+    else if (archetypeItem.name === "Average Human" && chooseFromNonCareer > 0) {
       console.log("Average Human detected - showing skill selection dialog");
 
       // Collect all non-career skills from the actor
@@ -494,20 +568,30 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       console.log("Dialog result:", result);
 
       if (Array.isArray(result)) {
-        const updates = getArchetypeApplicationUpdates(this.actor.system as Record<string, unknown>, archetypeItem, result);
+        const updates = getArchetypeApplicationUpdates(
+          this.actor.system as Record<string, unknown>,
+          archetypeItem,
+          result
+        );
         await this.actor.update(updates);
         ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
       }
     } else if (skillsList.length > 0) {
       console.log("Applying archetype with predefined skills");
       // For archetypes with predefined skills, apply them
-      const updates = getArchetypeApplicationUpdates(this.actor.system as Record<string, unknown>, archetypeItem);
+      const updates = getArchetypeApplicationUpdates(
+        this.actor.system as Record<string, unknown>,
+        archetypeItem
+      );
       await this.actor.update(updates);
       ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
     } else {
       console.log("Applying archetype without special skill handling");
       // For other archetypes with no special handling, apply directly
-      const updates = getArchetypeApplicationUpdates(this.actor.system as Record<string, unknown>, archetypeItem);
+      const updates = getArchetypeApplicationUpdates(
+        this.actor.system as Record<string, unknown>,
+        archetypeItem
+      );
       await this.actor.update(updates);
       ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
     }
@@ -520,8 +604,12 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       content: `<p>Are you sure you want to remove your ${archetypeName}?</p>`,
     });
 
+    const archetypeItem = this.actor.items.find((item) => item.type === "archetype") as
+      Archetype | undefined;
+
     if (confirmed) {
-      const updates = getArchetypeRemovalUpdates(this.actor.system as Record<string, unknown>);
+      const updates = getArchetypeRemovalUpdates(this.actor.system, archetypeItem);
+      await this.actor.deleteEmbeddedDocuments("Item", [archetypeItem?.id || ""]);
       await this.actor.update(updates);
       ui.notifications?.info("Archetype removed.");
     }
