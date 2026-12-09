@@ -7,6 +7,7 @@ export interface ArchetypeSystem extends Record<string, unknown> {
   startingSkills: {
     description: string;
     skills: string[];
+    skillOptions: string[];
     ranksEach: number;
     chooseFromNonCareerSkills: number;
   };

@@ -15623,12 +15623,15 @@ function Fs({ item: e }) {
 					children: t.description || ""
 				})]
 			}),
-			/* @__PURE__ */ (0, E.jsx)("div", {
+			/* @__PURE__ */ (0, E.jsxs)("div", {
 				className: Ps.section,
-				children: /* @__PURE__ */ (0, E.jsx)("p", {
+				children: [/* @__PURE__ */ (0, E.jsx)("label", {
+					className: Ps.label,
+					children: /* @__PURE__ */ (0, E.jsx)("strong", { children: "Career Skills: (choose four)" })
+				}), /* @__PURE__ */ (0, E.jsx)("p", {
 					className: Ps.textarea,
 					children: (t.careerSkills || []).join(", ")
-				})
+				})]
 			})
 		]
 	});
@@ -15670,14 +15673,15 @@ var Is = class extends foundry.applications.sheets.ItemSheetV2 {
 		this.reactRoot?.unmount(), this.reactRoot = null, super._onClose(e);
 	}
 }, U = {
-	archetypeSheet: "_archetypeSheet_n9uid_1",
-	section: "_section_n9uid_13",
-	label: "_label_n9uid_17",
-	textarea: "_textarea_n9uid_28"
+	archetypeSheet: "_archetypeSheet_1joqz_1",
+	section: "_section_1joqz_13",
+	label: "_label_1joqz_17",
+	textarea: "_textarea_1joqz_28",
+	abilityName: "_abilityName_1joqz_41"
 };
 // src/components/archetype/ArchetypeSheet.tsx
 function Ls({ item: e }) {
-	let t = e.system;
+	let t = e.system, n = t.startingSkills, r = n.skills, i = n.skillOptions;
 	return /* @__PURE__ */ (0, E.jsxs)("div", {
 		className: U.archetypeSheet,
 		children: [
@@ -15699,7 +15703,7 @@ function Ls({ item: e }) {
 					children: /* @__PURE__ */ (0, E.jsx)("strong", { children: "Characteristics:" })
 				}), /* @__PURE__ */ (0, E.jsx)("p", {
 					className: U.textarea,
-					children: Object.entries(t.characteristics || {}).map(([e, t]) => `${e}: ${t}`).join(", ")
+					children: Object.entries(t.characteristics || {}).map(([e, t]) => `${e.charAt(0).toUpperCase() + e.slice(1)}: ${t}`).join(", ")
 				})]
 			}),
 			/* @__PURE__ */ (0, E.jsxs)("div", {
@@ -15740,28 +15744,32 @@ function Ls({ item: e }) {
 						children: /* @__PURE__ */ (0, E.jsx)("strong", { children: "Starting Skills:" })
 					}),
 					/* @__PURE__ */ (0, E.jsx)("p", { children: String(t.startingSkills?.description || "") }),
-					/* @__PURE__ */ (0, E.jsx)("p", {
+					r.length > 0 && /* @__PURE__ */ (0, E.jsx)("p", {
 						className: U.textarea,
-						children: (t.startingSkills?.skills || []).join(", ")
+						children: (r || []).join(", ")
+					}),
+					i.length > 0 && /* @__PURE__ */ (0, E.jsx)("p", {
+						className: U.textarea,
+						children: (i || []).join(", ")
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, E.jsxs)("div", {
 				className: U.section,
-				children: [
-					/* @__PURE__ */ (0, E.jsx)("label", {
-						className: U.label,
-						children: /* @__PURE__ */ (0, E.jsx)("strong", { children: "Ability:" })
-					}),
-					/* @__PURE__ */ (0, E.jsx)("p", {
-						className: U.textarea,
-						children: String(t.ability?.name || "")
-					}),
-					/* @__PURE__ */ (0, E.jsx)("p", {
-						className: U.textarea,
-						children: String(t.ability?.description || "")
-					})
-				]
+				children: [/* @__PURE__ */ (0, E.jsx)("label", {
+					className: U.label,
+					children: /* @__PURE__ */ (0, E.jsx)("strong", { children: "Ability:" })
+				}), /* @__PURE__ */ (0, E.jsxs)("p", {
+					className: U.textarea,
+					children: [
+						/* @__PURE__ */ (0, E.jsx)("span", {
+							className: U.abilityName,
+							children: t.ability.name
+						}),
+						/* @__PURE__ */ (0, E.jsx)("br", {}),
+						t.ability.description
+					]
+				})]
 			})
 		]
 	});

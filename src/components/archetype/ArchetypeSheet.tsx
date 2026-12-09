@@ -1,3 +1,4 @@
+import { Archetype } from "@/types/archetype";
 import styles from "./ArchetypeSheet.module.css";
 
 interface ArchetypeSheetProps {
@@ -5,7 +6,12 @@ interface ArchetypeSheetProps {
 }
 
 export function ArchetypeSheet({ item }: ArchetypeSheetProps) {
-  const system = item.system as Record<string, unknown>;
+  const archetypeItem = item as Archetype;
+  const system = archetypeItem.system;
+
+  const startingSkills = system.startingSkills;
+  const skills = startingSkills.skills;
+  const skillOptions = startingSkills.skillOptions;
 
   return (
     <div className={styles.archetypeSheet}>
@@ -24,7 +30,10 @@ export function ArchetypeSheet({ item }: ArchetypeSheetProps) {
         </label>
         <p className={styles.textarea}>
           {Object.entries((system.characteristics as Record<string, number>) || {})
-            .map(([key, value]) => `${key}: ${value}`)
+            .map(([key, value]) => {
+              const formattedKey = key.charAt(0).toUpperCase() + key.slice(1);
+              return `${formattedKey}: ${value}`;
+            })
             .join(", ")}
         </p>
       </div>
@@ -55,17 +64,21 @@ export function ArchetypeSheet({ item }: ArchetypeSheetProps) {
           <strong>Starting Skills:</strong>
         </label>
         <p>{String((system.startingSkills as Record<string, unknown>)?.description || "")}</p>
-        <p className={styles.textarea}>
-          {((system.startingSkills as Record<string, unknown>)?.skills as string[] || []).join(", ")}
-        </p>
+        {skills.length > 0 && <p className={styles.textarea}>{(skills || []).join(", ")}</p>}
+        {skillOptions.length > 0 && (
+          <p className={styles.textarea}>{(skillOptions || []).join(", ")}</p>
+        )}
       </div>
 
       <div className={styles.section}>
         <label className={styles.label}>
           <strong>Ability:</strong>
         </label>
-        <p className={styles.textarea}>{String((system.ability as Record<string, unknown>)?.name || "")}</p>
-        <p className={styles.textarea}>{String((system.ability as Record<string, unknown>)?.description || "")}</p>
+        <p className={styles.textarea}>
+          <span className={styles.abilityName}>{system.ability.name}</span>
+          <br />
+          {system.ability.description}
+        </p>
       </div>
     </div>
   );

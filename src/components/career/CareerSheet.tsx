@@ -19,6 +19,9 @@ export function CareerSheet({ item }: CareerSheetProps) {
       </div>
 
       <div className={styles.section}>
+        <label className={styles.label}>
+          <strong>Career Skills: (choose four)</strong>
+        </label>
         <p className={styles.textarea}>{((system.careerSkills as string[]) || []).join(", ")}</p>
       </div>
     </div>
