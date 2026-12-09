@@ -270,13 +270,10 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
   private handleEditImage = async (fieldPath: string): Promise<void> => {
     const source = this.actor._source;
     const current = foundry.utils.getProperty(source, fieldPath);
-    const defaultArtwork = this.actor.getDefaultArtwork(source);
-    const defaultImage = foundry.utils.getProperty(defaultArtwork, fieldPath);
 
     const fp = new foundry.applications.apps.FilePicker.implementation({
       current: typeof current === "string" ? current : undefined,
       type: "image",
-      redirectToRoot: typeof defaultImage === "string" && defaultImage ? [defaultImage] : [],
       callback: (path: string) => {
         const updateData: Record<string, unknown> = { [fieldPath]: path };
         // Also update actor portrait if updating the biography illustration

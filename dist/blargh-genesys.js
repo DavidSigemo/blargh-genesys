@@ -15396,11 +15396,10 @@ var Ns = class extends foundry.applications.sheets.ActorSheetV2 {
 		});
 	}
 	handleEditImage = async (e) => {
-		let t = this.actor._source, n = foundry.utils.getProperty(t, e), r = this.actor.getDefaultArtwork(t), i = foundry.utils.getProperty(r, e);
+		let t = this.actor._source, n = foundry.utils.getProperty(t, e);
 		await new foundry.applications.apps.FilePicker.implementation({
 			current: typeof n == "string" ? n : void 0,
 			type: "image",
-			redirectToRoot: typeof i == "string" && i ? [i] : [],
 			callback: (t) => {
 				let n = { [e]: t };
 				e === "system.biography.illustration" && (n.img = t), this.actor.update(n);

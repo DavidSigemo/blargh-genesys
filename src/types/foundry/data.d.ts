@@ -81,7 +81,6 @@ declare namespace foundry.abstract {
 
     /** Deletes the document from the database. */
     delete(operation?: DatabaseOperationOptions): Promise<this | undefined>;
-    getDefaultArtwork(source: Record<string, unknown>): Record<string, unknown>;
   }
 }
 
