@@ -3,7 +3,7 @@ import { TextInput } from "../../elements/TextInput/TextInput";
 import { Field } from "../../elements/Field/Field";
 import { Button } from "../../elements/Button/Button";
 import styles from "./CharacterHeader.module.css";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { ItemContext } from "@/context/ItemContext";
 
 interface CharacterHeaderProps {
@@ -19,12 +19,14 @@ export function CharacterHeader({
   onRemoveCareer,
   onRemoveArchetype,
 }: CharacterHeaderProps) {
-  const system = actor.system || {};
+  // Draft state initialized once from props, then becomes the single source of truth
+  // No external syncing - values can only change via user input in this component
+  const [draftName, setDraftName] = useState(() => actor.name);
+  const [draftArchetype, setDraftArchetype] = useState(() => actor.system?.species ?? "");
+  const [draftCareer, setDraftCareer] = useState(() => actor.system?.career ?? "");
+  const [draftPlayer, setDraftPlayer] = useState(() => actor.system?.player ?? "");
 
   const { career: careerItem, archetype: archetypeItem } = useContext(ItemContext) || {};
-
-  const careerName = system.career ?? "";
-  const archetypeName = system.species ?? "";
 
   return (
     <div className={styles.sheetHeader}>
@@ -32,7 +34,8 @@ export function CharacterHeader({
         <Field label="Character Name" className={styles.headerField}>
           <TextInput
             id="charName"
-            value={actor.name}
+            value={draftName}
+            onChange={setDraftName}
             onCommit={(value) => onUpdateField({ fieldPath: "name", value })}
           />
         </Field>
@@ -41,7 +44,8 @@ export function CharacterHeader({
           <div className={styles.fieldWithAction}>
             <TextInput
               id="archetype"
-              value={archetypeName}
+              value={draftArchetype}
+              onChange={setDraftArchetype}
               onCommit={(value) => onUpdateField({ fieldPath: "system.species", value })}
               disabled={!!archetypeItem}
             />
@@ -63,7 +67,8 @@ export function CharacterHeader({
           <div className={styles.fieldWithAction}>
             <TextInput
               id="career"
-              value={careerName}
+              value={draftCareer}
+              onChange={setDraftCareer}
               onCommit={(value) => onUpdateField({ fieldPath: "system.career", value })}
               disabled={!!careerItem}
             />
@@ -84,7 +89,8 @@ export function CharacterHeader({
         <Field label="Player" className={styles.headerField}>
           <TextInput
             id="player"
-            value={system.player ?? ""}
+            value={draftPlayer}
+            onChange={setDraftPlayer}
             onCommit={(value) => onUpdateField({ fieldPath: "system.player", value })}
           />
         </Field>

@@ -3,8 +3,11 @@ import { RankSelector } from "./RankSelector";
 import { CharacteristicSelect } from "./CharacteristicSelect";
 import { SkillData } from "../../types/skills";
 import styles from "./SkillRow.module.css";
-import { useContext } from "react";
+import { useContext, useState, useEffect } from "react";
 import { ItemContext } from "@/context/ItemContext";
+import { TextInput } from "@/elements/TextInput/TextInput";
+import classNames from "classnames";
+
 interface SkillRowProps {
   skill: SkillData;
   skillKey: string;
@@ -13,6 +16,8 @@ interface SkillRowProps {
   isCustom?: boolean;
   isCustomKnowledge?: boolean;
   customCategory?: string | null;
+  editMode?: boolean;
+  onExitEditMode?: (skillName: string) => void;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
   onRankToggle: (skillKey: string, boxIndex: number, category: string) => void;
   onOpenRoller: (
@@ -31,10 +36,20 @@ export function SkillRow({
   isCustom = false,
   isCustomKnowledge = false,
   customCategory = null,
+  editMode = false,
+  onExitEditMode,
   onUpdateField,
   onRankToggle,
   onOpenRoller,
 }: SkillRowProps) {
+  const [draftSkillName, setDraftSkillName] = useState(skill.name);
+
+  useEffect(() => {
+    if (!editMode && draftSkillName !== skill.name) {
+      onExitEditMode?.(draftSkillName);
+    }
+  }, [draftSkillName, editMode, onExitEditMode, skill.name]);
+
   const targetCategory = customCategory || category;
   const proficiencyDice = skill.proficiencyDice || 0;
   const abilityDice = skill.abilityDice || 0;
@@ -53,13 +68,20 @@ export function SkillRow({
 
   return (
     <div className={styles.skillRow}>
-      <div className={styles.skillName}>
-        <span
-          className={styles.skillNameClickable}
-          onClick={() => onOpenRoller(skill, skillKey, category, customCategory)}
-        >
-          {skill.name}
-        </span>
+      <div className={classNames(styles.skillName, { [styles.editMode]: editMode })}>
+        {editMode ? (
+          <TextInput
+            value={draftSkillName}
+            onChange={setDraftSkillName}
+          />
+        ) : (
+          <span
+            className={styles.skillNameClickable}
+            onClick={() => onOpenRoller(skill, skillKey, category, customCategory)}
+          >
+            {skill.name}
+          </span>
+        )}
       </div>
       <div className={styles.skillChar}>
         <CharacteristicSelect

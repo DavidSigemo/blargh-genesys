@@ -73,6 +73,7 @@ export function SkillsContainer({
             skills={{}}
             customSkills={skillsWithDice.customKnowledge}
             category="knowledge"
+            isCustom
             customCategory="customKnowledge"
             isCustomKnowledge
             characteristics={characteristics}

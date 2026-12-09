@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { Field } from "./Field";
 import { TextInput } from "../TextInput/TextInput";
 import styles from "./Field.module.css";
@@ -11,11 +12,15 @@ describe("Field", () => {
   });
 
   it("links the label to the control with a generated id", () => {
-    render(
-      <Field label="Career">
-        <TextInput value="Soldier" onCommit={vi.fn()} />
-      </Field>
-    );
+    const TestComponent = () => {
+      const [value, setValue] = useState("Soldier");
+      return (
+        <Field label="Career">
+          <TextInput value={value} onChange={setValue} onCommit={vi.fn()} />
+        </Field>
+      );
+    };
+    render(<TestComponent />);
 
     const input = screen.getByLabelText<HTMLInputElement>("Career");
     expect(input.value).toBe("Soldier");
@@ -48,11 +53,15 @@ describe("Field", () => {
   });
 
   it("focuses the control when the label is clicked", async () => {
-    render(
-      <Field label="Species">
-        <TextInput value="" onCommit={vi.fn()} />
-      </Field>
-    );
+    const TestComponent = () => {
+      const [value, setValue] = useState("");
+      return (
+        <Field label="Species">
+          <TextInput value={value} onChange={setValue} onCommit={vi.fn()} />
+        </Field>
+      );
+    };
+    render(<TestComponent />);
 
     await userEvent.click(screen.getByText("Species"));
 

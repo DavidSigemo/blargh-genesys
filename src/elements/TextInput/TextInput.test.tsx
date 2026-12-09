@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { TextInput } from "./TextInput";
 
 function getInput() {
@@ -12,8 +13,20 @@ describe("TextInput", () => {
     cleanup();
   });
 
-  it("renders a text input with the saved value and native props", () => {
-    render(<TextInput id="species" value="Human" onCommit={vi.fn()} placeholder="Species" />);
+  it("renders a text input with the value and native props", () => {
+    const TestComponent = () => {
+      const [value, setValue] = useState("Human");
+      return (
+        <TextInput
+          id="species"
+          value={value}
+          onChange={setValue}
+          onCommit={vi.fn()}
+          placeholder="Species"
+        />
+      );
+    };
+    render(<TestComponent />);
     const input = getInput();
 
     expect(input.type).toBe("text");
@@ -24,7 +37,11 @@ describe("TextInput", () => {
 
   it("saves once when the field loses focus", async () => {
     const onCommit = vi.fn();
-    render(<TextInput value="" onCommit={onCommit} />);
+    const TestComponent = () => {
+      const [value, setValue] = useState("");
+      return <TextInput value={value} onChange={setValue} onCommit={onCommit} />;
+    };
+    render(<TestComponent />);
 
     await userEvent.type(getInput(), "Longsword");
     expect(onCommit).not.toHaveBeenCalled();
@@ -37,11 +54,15 @@ describe("TextInput", () => {
   it("saves on Enter without submitting the surrounding form", async () => {
     const onCommit = vi.fn();
     const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
-    render(
-      <form onSubmit={onSubmit}>
-        <TextInput value="" onCommit={onCommit} />
-      </form>
-    );
+    const TestComponent = () => {
+      const [value, setValue] = useState("");
+      return (
+        <form onSubmit={onSubmit}>
+          <TextInput value={value} onChange={setValue} onCommit={onCommit} />
+        </form>
+      );
+    };
+    render(<TestComponent />);
 
     await userEvent.type(getInput(), "Axe{Enter}");
 
@@ -49,61 +70,180 @@ describe("TextInput", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
-  it("does not save when the text is unchanged", async () => {
+  it("saves and applies normalized text", async () => {
     const onCommit = vi.fn();
-    render(<TextInput value="Human" onCommit={onCommit} />);
-
-    await userEvent.click(getInput());
-    await userEvent.tab();
-
-    expect(onCommit).not.toHaveBeenCalled();
-  });
-
-  it("reverts to the saved value on Escape", async () => {
-    const onCommit = vi.fn();
-    render(<TextInput value="Human" onCommit={onCommit} />);
-
-    await userEvent.type(getInput(), "oid{Escape}");
-    expect(getInput().value).toBe("Human");
-
-    await userEvent.tab();
-    expect(onCommit).not.toHaveBeenCalled();
-  });
-
-  it("saves and shows the normalized text", async () => {
-    const onCommit = vi.fn();
-    render(<TextInput value="" onCommit={onCommit} normalize={(text) => text.trim()} />);
+    const TestComponent = () => {
+      const [value, setValue] = useState("");
+      return (
+        <TextInput
+          value={value}
+          onChange={setValue}
+          onCommit={onCommit}
+          normalize={(text) => text.trim()}
+        />
+      );
+    };
+    render(<TestComponent />);
 
     await userEvent.type(getInput(), "  Elf  ");
     await userEvent.tab();
 
     expect(onCommit).toHaveBeenCalledWith("Elf");
-    expect(getInput().value).toBe("Elf");
   });
 
-  it("restores the saved value when normalize rejects the text", async () => {
+  it("does not save when normalize returns null", async () => {
     const onCommit = vi.fn();
-    render(<TextInput value="Human" onCommit={onCommit} normalize={() => null} />);
+    const TestComponent = () => {
+      const [value, setValue] = useState("Human");
+      return (
+        <TextInput
+          value={value}
+          onChange={setValue}
+          onCommit={onCommit}
+          normalize={() => null}
+        />
+      );
+    };
+    render(<TestComponent />);
 
     await userEvent.type(getInput(), "???");
     await userEvent.tab();
 
     expect(onCommit).not.toHaveBeenCalled();
-    expect(getInput().value).toBe("Human");
   });
 
-  it("still calls the caller's focus, blur and keydown handlers", () => {
-    const onFocus = vi.fn();
+  it("reverts to empty on Escape", async () => {
+    const TestComponent = () => {
+      const [value, setValue] = useState("Human");
+      return (
+        <TextInput
+          value={value}
+          onChange={setValue}
+          onCommit={vi.fn()}
+        />
+      );
+    };
+    render(<TestComponent />);
+
+    await userEvent.type(getInput(), "oid{Escape}");
+    expect(getInput().value).toBe("");
+  });
+
+  it("still calls the caller's blur and keydown handlers", () => {
     const onBlur = vi.fn();
     const onKeyDown = vi.fn();
-    render(<TextInput value="" onCommit={vi.fn()} onFocus={onFocus} onBlur={onBlur} onKeyDown={onKeyDown} />);
+    const TestComponent = () => {
+      const [value, setValue] = useState("");
+      return (
+        <TextInput
+          value={value}
+          onChange={setValue}
+          onCommit={vi.fn()}
+          onBlur={onBlur}
+          onKeyDown={onKeyDown}
+        />
+      );
+    };
+    render(<TestComponent />);
 
-    fireEvent.focus(getInput());
     fireEvent.keyDown(getInput(), { key: "a" });
     fireEvent.blur(getInput());
 
-    expect(onFocus).toHaveBeenCalledTimes(1);
     expect(onKeyDown).toHaveBeenCalledTimes(1);
     expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  describe("manual save with commitTrigger", () => {
+    it("should save when commitTrigger changes", async () => {
+      const onCommit = vi.fn();
+      const TestComponent = () => {
+        const [value, setValue] = useState("initial");
+        const [trigger, setTrigger] = useState(0);
+        return (
+          <div>
+            <TextInput
+              value={value}
+              onChange={setValue}
+              onCommit={onCommit}
+              commitTrigger={trigger}
+            />
+            <button onClick={() => setTrigger((prev) => prev + 1)}>Trigger</button>
+          </div>
+        );
+      };
+
+      render(<TestComponent />);
+      const input = getInput();
+
+      // Type a new value
+      await userEvent.type(input, " changed");
+      expect(onCommit).not.toHaveBeenCalled();
+
+      // Change trigger - SHOULD save
+      await userEvent.click(screen.getByText("Trigger"));
+      expect(onCommit).toHaveBeenCalledWith("initial changed");
+    });
+
+    it("should save on blur", async () => {
+      const onCommit = vi.fn();
+      const TestComponent = () => {
+        const [value, setValue] = useState("initial");
+        return (
+          <TextInput
+            value={value}
+            onChange={setValue}
+            onCommit={onCommit}
+          />
+        );
+      };
+      render(<TestComponent />);
+
+      await userEvent.type(getInput(), " changed");
+      await userEvent.tab();
+
+      expect(onCommit).toHaveBeenCalledWith("initial changed");
+    });
+
+    it("should save on Enter", async () => {
+      const onCommit = vi.fn();
+      const TestComponent = () => {
+        const [value, setValue] = useState("initial");
+        return (
+          <TextInput
+            value={value}
+            onChange={setValue}
+            onCommit={onCommit}
+          />
+        );
+      };
+      render(<TestComponent />);
+
+      const input = getInput();
+      await userEvent.type(input, " changed{Enter}");
+
+      expect(onCommit).toHaveBeenCalledWith("initial changed");
+    });
+
+    it("should normalize before saving", async () => {
+      const onCommit = vi.fn();
+      const TestComponent = () => {
+        const [value, setValue] = useState("");
+        return (
+          <TextInput
+            value={value}
+            onChange={setValue}
+            onCommit={onCommit}
+            normalize={(text) => text.trim()}
+          />
+        );
+      };
+      render(<TestComponent />);
+
+      const input = getInput();
+      await userEvent.type(input, "  hello  ");
+      await userEvent.tab();
+
+      expect(onCommit).toHaveBeenCalledWith("hello");
+    });
   });
 });

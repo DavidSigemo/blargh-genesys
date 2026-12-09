@@ -1,44 +1,92 @@
-import { InputHTMLAttributes } from "react";
-import { useDraftValue } from "../../hooks/useDraftValue";
+import { InputHTMLAttributes, useEffect, useRef } from "react";
 
 type NativeInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  "type" | "value" | "defaultValue" | "onChange"
+  "type" | "value" | "defaultValue" | "onChange" | "autoSave"
 >;
 
 export interface TextInputProps extends NativeInputProps {
-  /** The saved value. */
+  /** The current input value. Parent manages this state. */
   value: string;
-  /** Saves the new text when editing finishes (blur or Enter), only if it changed. */
-  onCommit: (value: string) => void;
+  /** Called when user types. Parent is responsible for updating the value prop. */
+  onChange: (value: string) => void;
+  /** Called on blur or Enter. */
+  onCommit?: (value: string) => void;
   /** Cleans up the text before saving. Return null to reject it and restore the saved value. */
   normalize?: (value: string) => string | null;
+  /** Change this to trigger a save. Useful for manual save buttons in edit mode. */
+  commitTrigger?: unknown;
 }
 
 /**
- * A single-line text field that saves once when editing finishes, not on every
- * keystroke. Escape reverts to the saved value. Styled by the global form field
- * styles.
+ * A pure, controlled text input. Parent manages all state.
+ *
+ * ```tsx
+ * const [draft, setDraft] = useState("initial");
+ * <TextInput
+ *   value={draft}
+ *   onChange={setDraft}
+ *   onCommit={handleSave}
+ * />
+ * ```
+ *
+ * With manual save trigger:
+ * ```tsx
+ * const [trigger, setTrigger] = useState(0);
+ * <TextInput
+ *   value={draft}
+ *   onChange={setDraft}
+ *   onCommit={handleSave}
+ *   commitTrigger={trigger}
+ * />
+ * <Button onClick={() => setTrigger(prev => prev + 1)}>Save</Button>
+ * ```
  */
-export function TextInput({ value, onCommit, normalize, onFocus, onBlur, onKeyDown, ...inputProps }: TextInputProps) {
-  const draft = useDraftValue({ value: value ?? "", onCommit, normalize });
+export function TextInput({
+  value,
+  onChange,
+  onCommit,
+  normalize,
+  commitTrigger,
+  onBlur,
+  onKeyDown,
+  ...inputProps
+}: TextInputProps) {
+  const prevTriggerRef = useRef(commitTrigger);
+
+  const handleCommit = (text: string) => {
+    const normalized = normalize ? normalize(text) : text;
+    if (normalized === null) {
+      return;
+    }
+    onCommit?.(normalized);
+  };
+
+  // Trigger manual save when commitTrigger changes
+  useEffect(() => {
+    if (prevTriggerRef.current !== commitTrigger && commitTrigger !== undefined) {
+      prevTriggerRef.current = commitTrigger;
+      handleCommit(value);
+    }
+  });
 
   return (
     <input
       {...inputProps}
       type="text"
-      value={draft.value}
-      onChange={draft.onChange}
-      onFocus={(event) => {
-        draft.onFocus();
-        onFocus?.(event);
-      }}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
       onBlur={(event) => {
-        draft.onBlur();
+        handleCommit(value);
         onBlur?.(event);
       }}
       onKeyDown={(event) => {
-        draft.onKeyDown(event);
+        if (event.key === "Enter") {
+          event.preventDefault();
+          handleCommit(value);
+        } else if (event.key === "Escape") {
+          onChange("");
+        }
         onKeyDown?.(event);
       }}
     />

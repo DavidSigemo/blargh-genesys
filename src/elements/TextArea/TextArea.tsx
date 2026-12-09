@@ -1,5 +1,4 @@
-import { TextareaHTMLAttributes } from "react";
-import { useDraftValue } from "../../hooks/useDraftValue";
+import { TextareaHTMLAttributes, useRef, useEffect } from "react";
 
 type NativeTextAreaProps = Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -7,35 +6,69 @@ type NativeTextAreaProps = Omit<
 >;
 
 export interface TextAreaProps extends NativeTextAreaProps {
-  /** The saved value. */
+  /** The current value. Parent manages this state. */
   value: string;
-  /** Saves the new text when the field loses focus, only if it changed. */
-  onCommit: (value: string) => void;
+  /** Called when user types. Parent is responsible for updating the value prop. */
+  onChange: (value: string) => void;
+  /** Saves the text when the field loses focus, only if it changed. */
+  onCommit?: (value: string) => void;
+  /** Change this to trigger a save. Useful for manual save buttons. */
+  commitTrigger?: unknown;
 }
 
 /**
- * A multi-line text field that saves once when it loses focus, not on every
- * keystroke. Enter adds a new line; Escape reverts to the saved value. Styled
- * by the global form field styles.
+ * A multi-line text field that is fully controlled by the parent.
+ * Saves once when it loses focus (not on Enter). Escape clears the value.
+ *
+ * ```tsx
+ * const [draft, setDraft] = useState("initial");
+ * <TextArea
+ *   value={draft}
+ *   onChange={setDraft}
+ *   onCommit={handleSave}
+ * />
+ * ```
  */
-export function TextArea({ value, onCommit, onFocus, onBlur, onKeyDown, ...textAreaProps }: TextAreaProps) {
-  const draft = useDraftValue({ value: value ?? "", onCommit, commitOnEnter: false });
+export function TextArea({
+  value,
+  onChange,
+  onCommit,
+  commitTrigger,
+  onFocus,
+  onBlur,
+  onKeyDown,
+  ...textAreaProps
+}: TextAreaProps) {
+  const prevTriggerRef = useRef(commitTrigger);
+
+  const handleCommit = (text: string) => {
+    onCommit?.(text);
+  };
+
+  // Trigger manual save when commitTrigger changes
+  useEffect(() => {
+    if (prevTriggerRef.current !== commitTrigger && commitTrigger !== undefined) {
+      prevTriggerRef.current = commitTrigger;
+      handleCommit(value);
+    }
+  });
 
   return (
     <textarea
       {...textAreaProps}
-      value={draft.value}
-      onChange={draft.onChange}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
       onFocus={(event) => {
-        draft.onFocus();
         onFocus?.(event);
       }}
       onBlur={(event) => {
-        draft.onBlur();
+        handleCommit(value);
         onBlur?.(event);
       }}
       onKeyDown={(event) => {
-        draft.onKeyDown(event);
+        if (event.key === "Escape") {
+          onChange("");
+        }
         onKeyDown?.(event);
       }}
     />

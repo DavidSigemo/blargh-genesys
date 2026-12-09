@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { Actor } from "../../types/actor";
 import styles from "./BiographyEquipmentTab.module.css";
 import { Button } from "../../elements/Button/Button";
@@ -30,6 +30,21 @@ export function BiographyEquipmentTab({
   onUpdateField,
   onEditImage,
 }: BiographyEquipmentTabProps) {
+  // Draft state initialized once from props, then becomes the single source of truth
+  // No external syncing - values can only change via user input in this component
+  const [draftValues, setDraftValues] = useState<Record<string, string>>(() => ({}));
+
+  const getDraftValue = (key: string, fallback: string = "") => {
+    return draftValues[key] ?? fallback;
+  };
+
+  const setDraftValue = (key: string, value: string) => {
+    setDraftValues((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
   const biography = actor.system.biography || {};
   const motivations = biography.motivations || {};
   const description = biography.description || {};
@@ -67,7 +82,11 @@ export function BiographyEquipmentTab({
               <Field label={label}>
                 <TextInput
                   className={styles["input"]}
-                  value={motivations[motivation]?.title || ""}
+                  value={getDraftValue(
+                    `motivation-${motivation}`,
+                    motivations[motivation]?.title || ""
+                  )}
+                  onChange={(value) => setDraftValue(`motivation-${motivation}`, value)}
                   onCommit={(value) =>
                     handleUpdateField(`system.biography.motivations.${motivation}.title`, value)
                   }
@@ -77,7 +96,11 @@ export function BiographyEquipmentTab({
               <TextArea
                 aria-label={`${label} description`}
                 className={styles["textarea"]}
-                value={motivations[motivation]?.description || ""}
+                value={getDraftValue(
+                  `motivation-desc-${motivation}`,
+                  motivations[motivation]?.description || ""
+                )}
+                onChange={(value) => setDraftValue(`motivation-desc-${motivation}`, value)}
                 onCommit={(value) =>
                   handleUpdateField(`system.biography.motivations.${motivation}.description`, value)
                 }
@@ -107,10 +130,11 @@ export function BiographyEquipmentTab({
               <Field key={field.key} label={field.label}>
                 <TextInput
                   className={styles["input"]}
-                  value={description[field.key] || ""}
+                  value={getDraftValue(`description-${field.key}`, description[field.key] || "")}
                   onCommit={(value) =>
                     handleUpdateField(`system.biography.description.${field.key}`, value)
                   }
+                  onChange={(value) => setDraftValue(`description-${field.key}`, value)}
                   placeholder={`Enter ${field.label.toLowerCase()}...`}
                 />
               </Field>
@@ -119,7 +143,8 @@ export function BiographyEquipmentTab({
           <Field label="Notable Features">
             <TextArea
               className={styles["textarea"]}
-              value={description.notableFeatures || ""}
+              value={getDraftValue("description-notableFeatures", description.notableFeatures || "")}
+              onChange={(value) => setDraftValue("description-notableFeatures", value)}
               onCommit={(value) =>
                 handleUpdateField("system.biography.description.notableFeatures", value)
               }
@@ -134,7 +159,8 @@ export function BiographyEquipmentTab({
         <TextArea
           aria-label="Archetype/Species Abilities"
           className={styles["textarea"]}
-          value={biography.archetypeAbilities || ""}
+          value={getDraftValue("archetypeAbilities", biography.archetypeAbilities || "")}
+          onChange={(value) => setDraftValue("archetypeAbilities", value)}
           onCommit={(value) => handleUpdateField("system.biography.archetypeAbilities", value)}
           placeholder="Describe your archetype or species abilities..."
           rows={5}
@@ -145,7 +171,8 @@ export function BiographyEquipmentTab({
         <Field label="Money">
           <TextInput
             className={styles["input"]}
-            value={equipment.money || ""}
+            value={getDraftValue("money", equipment.money || "")}
+            onChange={(value) => setDraftValue("money", value)}
             onCommit={(value) => handleUpdateField("system.biography.equipment.money", value)}
             placeholder="Enter amount..."
           />
@@ -153,7 +180,8 @@ export function BiographyEquipmentTab({
         <Field label="Weapons & Armor">
           <TextArea
             className={styles["textarea"]}
-            value={equipment.weaponsArmor || ""}
+            value={getDraftValue("weaponsArmor", equipment.weaponsArmor || "")}
+            onChange={(value) => setDraftValue("weaponsArmor", value)}
             onCommit={(value) => handleUpdateField("system.biography.equipment.weaponsArmor", value)}
             placeholder="List your weapons and armor..."
             rows={5}
@@ -162,7 +190,8 @@ export function BiographyEquipmentTab({
         <Field label="Personal Gear">
           <TextArea
             className={styles["textarea"]}
-            value={equipment.personalGear || ""}
+            value={getDraftValue("personalGear", equipment.personalGear || "")}
+            onChange={(value) => setDraftValue("personalGear", value)}
             onCommit={(value) => handleUpdateField("system.biography.equipment.personalGear", value)}
             placeholder="List your personal gear..."
             rows={5}
@@ -202,7 +231,8 @@ export function BiographyEquipmentTab({
               <TextInput
                 aria-label={`Injury ${index + 1} result`}
                 className={styles["input"]}
-                value={injury.result || ""}
+                value={getDraftValue(`injury-${index}`, injury.result || "")}
+                onChange={(value) => setDraftValue(`injury-${index}`, value)}
                 onCommit={(value) => updateInjury(index, { result: value })}
                 placeholder="Enter injury result..."
               />

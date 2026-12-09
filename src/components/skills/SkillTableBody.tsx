@@ -10,6 +10,8 @@ interface SkillTableBodyProps {
   characteristics: string[];
   isCustom?: boolean;
   isCustomKnowledge?: boolean;
+  editMode?: boolean;
+  onExitEditMode?: (skillKey: string, skillName: string) => void;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
   onRankToggle: (skillKey: string, boxIndex: number, category: string) => void;
   onOpenRoller: (skillData: any, skillKey: string, category: string, customCategory?: string | null) => void;
@@ -23,6 +25,8 @@ export function SkillTableBody({
   characteristics,
   isCustom = false,
   isCustomKnowledge = false,
+  editMode = false,
+  onExitEditMode,
   onUpdateField,
   onRankToggle,
   onOpenRoller,
@@ -39,6 +43,8 @@ export function SkillTableBody({
           isCustom={isCustom}
           isCustomKnowledge={isCustomKnowledge}
           customCategory={customCategory}
+          editMode={editMode}
+          onExitEditMode={(skillName) => onExitEditMode?.(skillKey, skillName)}
           onUpdateField={onUpdateField}
           onRankToggle={onRankToggle}
           onOpenRoller={onOpenRoller}
@@ -55,6 +61,8 @@ export function SkillTableBody({
           isCustom={isCustom}
           isCustomKnowledge={isCustomKnowledge}
           customCategory={customCategory}
+          editMode={editMode}
+          onExitEditMode={(skillName) => onExitEditMode?.(skillKey, skillName)}
           onUpdateField={onUpdateField}
           onRankToggle={onRankToggle}
           onOpenRoller={onOpenRoller}

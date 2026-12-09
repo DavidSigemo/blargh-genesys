@@ -9,6 +9,7 @@ import { TextInput } from "../../elements/TextInput/TextInput";
 import { NumberInput } from "../../elements/NumberInput/NumberInput";
 import { Select } from "../../elements/Select/Select";
 import { Panel } from "../../elements/Panel/Panel";
+import { useState } from "react";
 
 /**
  * Cleans up weapon damage: a fixed number ("5") or a Brawn bonus ("+3").
@@ -43,6 +44,21 @@ export function CharacterWeapons({
   onUpdateField,
   onOpenRoller,
 }: CharacterWeaponsProps) {
+  // Draft state initialized empty, then becomes the single source of truth
+  // No external syncing - values can only change via user input in this component
+  const [draftValues, setDraftValues] = useState<Record<string, string>>(() => ({}));
+
+  const getDraftValue = (index: number, field: string) => {
+    const key = `${index}-${field}`;
+    return draftValues[key] ?? weapons[index]?.[field as keyof Weapon] ?? "";
+  };
+
+  const setDraftValue = (index: number, field: string, value: string) => {
+    setDraftValues((prev: Record<string, string>) => ({
+      ...prev,
+      [`${index}-${field}`]: value,
+    }));
+  };
   const handleWeaponAttack = (weapon: Weapon) => {
     if (onOpenRoller) {
       const skillData = combatSkills[weapon.skill];
@@ -124,7 +140,8 @@ export function CharacterWeapons({
           <div className={styles.weaponField}>
             <TextInput
               aria-label="Weapon name"
-              value={weapon.name}
+              value={getDraftValue(index, "name")}
+              onChange={(value) => setDraftValue(index, "name", value)}
               onCommit={(value) => updateWeapon(index, "name", value)}
               placeholder="Weapon name"
             />
@@ -141,7 +158,8 @@ export function CharacterWeapons({
           <div className={styles.weaponField}>
             <TextInput
               aria-label="Damage"
-              value={weapon.damage}
+              value={getDraftValue(index, "damage")}
+              onChange={(value) => setDraftValue(index, "damage", value)}
               normalize={sanitizeDamage}
               onCommit={(value) => updateWeapon(index, "damage", value)}
               placeholder="5 or +3"
@@ -159,14 +177,16 @@ export function CharacterWeapons({
           <div className={styles.weaponField}>
             <TextInput
               aria-label="Range"
-              value={weapon.range}
+              value={getDraftValue(index, "range")}
+              onChange={(value) => setDraftValue(index, "range", value)}
               onCommit={(value) => updateWeapon(index, "range", value)}
             />
           </div>
           <div className={styles.weaponField}>
             <TextInput
               aria-label="Special"
-              value={weapon.special}
+              value={getDraftValue(index, "special")}
+              onChange={(value) => setDraftValue(index, "special", value)}
               onCommit={(value) => updateWeapon(index, "special", value)}
             />
           </div>
