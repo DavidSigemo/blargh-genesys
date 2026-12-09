@@ -29,6 +29,12 @@ export function getArchetypeApplicationUpdates(
     });
   }
 
+  // Apply soak value from the brawn characteristic
+  const soakValue = characteristics?.brawn;
+  if (soakValue !== undefined) {
+    updates["system.soakValue"] = soakValue;
+  }
+
   // Apply wound and strain thresholds
   const woundThreshold = archetypeSystem.woundThresholdBase as number;
   const strainThreshold = archetypeSystem.strainThresholdBase as number;
@@ -94,6 +100,8 @@ export function getArchetypeRemovalUpdates(
   const startingSkills = actorSystem.chosenArchetypeSkills;
   const ranksToRemove = archetypeItem?.system.startingSkills?.ranksEach || 1;
   const skills = (actorSystem.skills as Record<string, Record<string, any>>) || {};
+  const brawn = archetypeItem?.system.characteristics?.brawn;
+  const newSoakValue = (actorSystem.soakValue || 0) - (brawn || 0);
 
   const updates: Record<string, unknown> = {
     "system.species": "",
@@ -109,6 +117,7 @@ export function getArchetypeRemovalUpdates(
     "system.characteristics.cunning": 2,
     "system.characteristics.willpower": 2,
     "system.characteristics.presence": 2,
+    "system.soakValue": newSoakValue < 0 ? 0 : newSoakValue,
   };
 
   Object.keys(skills).forEach((category) => {

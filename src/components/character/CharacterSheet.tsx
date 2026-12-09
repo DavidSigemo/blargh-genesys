@@ -15,6 +15,7 @@ import { CharacterWeapons } from "./CharacterWeapons";
 import { CharacterExperience } from "./CharacterExperience";
 import { Button } from "../../elements/Button/Button";
 import { ItemContext } from "@/context/ItemContext";
+import { debugLog } from "@/utils/debug";
 
 interface CharacterSheetProps {
   actor: Actor;
@@ -46,7 +47,7 @@ export function CharacterSheet({
     setActiveTab(tab);
     localStorage.setItem("characterSheetActiveTab", tab);
   };
-  console.log("Actor", actor);
+  debugLog("Actor", actor);
   const characteristicNames = ["brawn", "agility", "intellect", "cunning", "willpower", "presence"];
   const system = actor.system || {};
 
@@ -188,6 +189,8 @@ export function CharacterSheet({
                 wounds={system.wounds || { threshold: 0, current: 0 }}
                 strain={system.strain || { threshold: 0, current: 0 }}
                 defense={system.defense || { ranged: 0, melee: 0 }}
+                brawn={system.characteristics?.brawn || 0}
+                willpower={system.characteristics?.willpower || 0}
                 onUpdateField={handleUpdateField}
               />
 

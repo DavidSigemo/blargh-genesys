@@ -39,7 +39,7 @@ export function getCareerApplicationUpdates(
 
       // Give rank 1 in selected skills
       if (selectedSkills.includes(skillName)) {
-        updates[`system.skills.${category}.${skillKey}.rank`] = 1;
+        updates[`system.skills.${category}.${skillKey}.rank`] = skillData.rank + 1;
       }
     });
   });

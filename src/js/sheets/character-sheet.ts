@@ -395,8 +395,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
   }
 
   private async handleApplyArchetype(archetypeItem: Item<Record<string, unknown>>): Promise<void> {
-    console.log("handleApplyArchetype called for:", archetypeItem.name);
-
     const archetypeSystem = archetypeItem.system as Record<string, unknown>;
     const startingSkills = archetypeSystem.startingSkills as Record<string, unknown>;
     const skillsList = (startingSkills?.skills as string[]) || [];
@@ -404,18 +402,8 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
     const ranksEach = (startingSkills?.ranksEach as number) || 1;
     const chooseFromNonCareer = (startingSkills?.chooseFromNonCareerSkills as number) || 0;
 
-    console.log("Archetype config:", {
-      name: archetypeItem.name,
-      skillsList,
-      archetypeSkillOptions,
-      ranksEach,
-      chooseFromNonCareer,
-    });
-
     // Handle archetype with skill options to choose from
     if (archetypeSkillOptions.length > 0) {
-      console.log("Archetype skill options detected - showing skill selection dialog");
-
       const skillOptions = archetypeSkillOptions
         .map((skill) => `<option value="${skill}">${skill}</option>`)
         .join("");
@@ -446,8 +434,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
               const select = form.elements.namedItem("skill");
               const selectedSkill = select instanceof HTMLSelectElement ? select.value : null;
 
-              console.log("Selected skill:", selectedSkill);
-
               if (!selectedSkill || selectedSkill.length === 0) {
                 ui.notifications?.error("Please select a skill.");
                 return false;
@@ -472,28 +458,23 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       }
     } // Special case: Average Human allows selecting skills from all non-career skills
     else if (archetypeItem.name === "Average Human" && chooseFromNonCareer > 0) {
-      console.log("Average Human detected - showing skill selection dialog");
-
       // Collect all non-career skills from the actor
       const actorSystem = this.actor.system as Record<string, unknown>;
       const allSkills: string[] = [];
       const skillsByCategory = (actorSystem.skills as Record<string, Record<string, any>>) || {};
 
-      Object.entries(skillsByCategory).forEach(([category, categorySkills]) => {
-        console.log("Processing skill category:", category);
+      Object.entries(skillsByCategory).forEach(([_category, categorySkills]) => {
         if (typeof categorySkills !== "object" || categorySkills === null) return;
         Object.entries(categorySkills).forEach(([_skillKey, skill]: [string, any]) => {
           if (typeof skill === "object" && skill !== null && !skill.career) {
             const skillName = skill.name as string;
             if (skillName) {
               allSkills.push(skillName);
-              console.log("Added non-career skill:", skillName);
             }
           }
         });
       });
 
-      console.log("Total non-career skills found:", allSkills.length, allSkills);
 
       if (allSkills.length === 0) {
         ui.notifications?.warn("No non-career skills available to select.");
@@ -503,8 +484,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       const skillOptions = allSkills
         .map((skill) => `<option value="${skill}">${skill}</option>`)
         .join("");
-
-      console.log("Opening dialog with", chooseFromNonCareer, "skill slots");
 
       const result = await foundry.applications.api.DialogV2.wait({
         window: { title: "Select Starting Skills" },
@@ -544,7 +523,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
                 })
                 .filter((skill): skill is string => skill !== null && skill.length > 0);
 
-              console.log("Selected skills:", selected);
 
               if (selected.length !== chooseFromNonCareer) {
                 ui.notifications?.error(`Please select ${chooseFromNonCareer} different skills.`);
@@ -565,8 +543,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
         rejectClose: false,
       });
 
-      console.log("Dialog result:", result);
-
       if (Array.isArray(result)) {
         const updates = getArchetypeApplicationUpdates(
           this.actor.system as Record<string, unknown>,
@@ -577,7 +553,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
         ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
       }
     } else if (skillsList.length > 0) {
-      console.log("Applying archetype with predefined skills");
       // For archetypes with predefined skills, apply them
       const updates = getArchetypeApplicationUpdates(
         this.actor.system as Record<string, unknown>,
@@ -586,7 +561,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       await this.actor.update(updates);
       ui.notifications?.info(`Archetype "${archetypeItem.name}" applied successfully!`);
     } else {
-      console.log("Applying archetype without special skill handling");
       // For other archetypes with no special handling, apply directly
       const updates = getArchetypeApplicationUpdates(
         this.actor.system as Record<string, unknown>,
@@ -622,16 +596,13 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
     if (data) {
       try {
         const dragData = JSON.parse(data);
-        console.log("Character Sheet | Drag data:", dragData);
 
         if (dragData.type === "Item" && dragData.uuid) {
           // Try to get the item from the drag data
           const item = (await fromUuid(dragData.uuid)) as Item<Record<string, unknown>> | null;
-          console.log("Character Sheet | Dropped item:", item?.name, "type:", item?.type);
 
           // If it's a career item, handle it ourselves and manually add to actor
           if (item && item.type === "career") {
-            console.log("Character Sheet | Applying career:", item.name);
             await this.handleApplyCareer(item);
             // Manually add the item to the actor
             await this.actor.createEmbeddedDocuments("Item", [item.toObject()]);
@@ -640,7 +611,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
 
           // If it's an archetype item, handle it ourselves and manually add to actor
           if (item && item.type === "archetype") {
-            console.log("Character Sheet | Applying archetype:", item.name);
             await this.handleApplyArchetype(item);
             // Manually add the item to the actor
             await this.actor.createEmbeddedDocuments("Item", [item.toObject()]);

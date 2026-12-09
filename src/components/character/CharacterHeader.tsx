@@ -1,9 +1,10 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import { Actor } from "../../types/actor";
 import { TextInput } from "../../elements/TextInput/TextInput";
 import { Field } from "../../elements/Field/Field";
 import { Button } from "../../elements/Button/Button";
 import styles from "./CharacterHeader.module.css";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ItemContext } from "@/context/ItemContext";
 
 interface CharacterHeaderProps {
@@ -27,6 +28,19 @@ export function CharacterHeader({
   const [draftPlayer, setDraftPlayer] = useState(() => actor.system?.player ?? "");
 
   const { career: careerItem, archetype: archetypeItem } = useContext(ItemContext) || {};
+
+  useEffect(() => {
+    if (archetypeItem && draftArchetype.length === 0) {
+      setDraftArchetype(archetypeItem.name);
+    } else if (!archetypeItem && draftArchetype.length > 0) {
+      setDraftArchetype("");
+    }
+    if (careerItem && draftCareer.length === 0) {
+      setDraftCareer(careerItem.name);
+    } else if (!careerItem && draftCareer.length > 0) {
+      setDraftCareer("");
+    }
+  }, [careerItem, archetypeItem, draftArchetype.length, draftCareer.length]);
 
   return (
     <div className={styles.sheetHeader}>
