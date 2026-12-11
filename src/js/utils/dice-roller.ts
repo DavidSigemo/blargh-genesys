@@ -101,12 +101,13 @@ export class DiceRoller {
   skillName: string;
   baseDice: { ability: number; proficiency: number };
   additionalDice: { boost: number; setback: number; difficulty: number; challenge: number };
+  isCustom: boolean;
 
-  constructor(skillName: string, abilityDice: number, proficiencyDice: number) {
+  constructor(skillName: string, abilityDice?: number, proficiencyDice?: number, isCustom?: boolean) {
     this.skillName = skillName;
     this.baseDice = {
-      ability: abilityDice,
-      proficiency: proficiencyDice,
+      ability: abilityDice || 0,
+      proficiency: proficiencyDice || 0,
     };
     this.additionalDice = {
       boost: 0,
@@ -114,6 +115,7 @@ export class DiceRoller {
       difficulty: 0,
       challenge: 0,
     };
+    this.isCustom = !!isCustom;
   }
 
   rollDice(): DiceRollerResult {

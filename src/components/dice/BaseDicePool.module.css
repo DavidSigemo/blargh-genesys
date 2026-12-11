@@ -1,12 +1,4 @@
 /* Base Dice Pool */
-.baseDice {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  padding: 12px;
-  margin-bottom: 15px;
-}
-
 .diceRow {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -37,14 +29,18 @@
   letter-spacing: 0.5px;
 }
 
-.diceDisplay {
+.diceInputGroup {
   display: flex;
   gap: 4px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  min-height: 25px;
   margin-bottom: 6px;
+  align-items: center;
+}
+
+.diceInput {
+  width: 40px;
+  padding: 0 4px;
+  text-align: center;
+  font-weight: bold;
 }
 
 .dieIcon {
@@ -53,7 +49,11 @@
   font-size: 32px;
   line-height: 1;
   font-weight: bold;
-  text-shadow: -1px -1px 0 var(--dice-outline), 1px -1px 0 var(--dice-outline), -1px 1px 0 var(--dice-outline), 1px 1px 0 var(--dice-outline);
+  text-shadow:
+    -1px -1px 0 var(--dice-outline),
+    1px -1px 0 var(--dice-outline),
+    -1px 1px 0 var(--dice-outline),
+    1px 1px 0 var(--dice-outline);
 }
 
 .dieProficiency {
@@ -62,4 +62,15 @@
 
 .dieAbility {
   color: var(--color-ability);
+}
+
+.diceInfo {
+  font-size: 32px;
+  font-family: "Genesys";
+  text-shadow:
+    -1px -1px 0 var(--dice-outline),
+    1px -1px 0 var(--dice-outline),
+    -1px 1px 0 var(--dice-outline),
+    1px 1px 0 var(--dice-outline);
+  text-align: center;
 }

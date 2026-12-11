@@ -13,10 +13,12 @@ export class DiceRollerDialog extends foundry.applications.api.ApplicationV2 {
 
   diceRoller: DiceRoller;
   private reactRoot: Root | null = null;
+  private isCustom: boolean = false;
 
-  constructor(skillName: string, abilityDice: number, proficiencyDice: number) {
-    super({ window: { title: `Roll ${skillName}` } });
-    this.diceRoller = new DiceRoller(skillName, abilityDice, proficiencyDice);
+  constructor(skillName: string, abilityDice: number, proficiencyDice: number, isCustom?: boolean) {
+    super({ window: { title: isCustom ? `Custom Roll` : `Roll ${skillName}` } });
+    this.diceRoller = new DiceRoller(skillName, abilityDice, proficiencyDice, isCustom);
+    this.isCustom = !!isCustom;
   }
 
   // React renders the content, so there is no HTML to produce.
@@ -35,6 +37,7 @@ export class DiceRollerDialog extends foundry.applications.api.ApplicationV2 {
           skillName: diceRoller.skillName,
           proficiencyDice: diceRoller.baseDice.proficiency,
           abilityDice: diceRoller.baseDice.ability,
+          isCustom: this.isCustom,
           onRoll: this._onRollDice.bind(this),
         })
       );
@@ -47,10 +50,12 @@ export class DiceRollerDialog extends foundry.applications.api.ApplicationV2 {
     super._onClose(options);
   }
 
-  private _onRollDice(payload: { additionalDice: any }): void {
-    const { additionalDice } = payload;
+  private _onRollDice(payload: {  proficiencyDice: number; abilityDice: number; additionalDice: any }): void {
+    const { proficiencyDice, abilityDice, additionalDice } = payload;
 
     // Update additional dice
+    this.diceRoller.baseDice.proficiency = proficiencyDice;
+    this.diceRoller.baseDice.ability = abilityDice;
     this.diceRoller.additionalDice = additionalDice;
 
     // Roll the dice

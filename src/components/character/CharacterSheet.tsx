@@ -16,6 +16,7 @@ import { CharacterExperience } from "./CharacterExperience";
 import { Button } from "../../elements/Button/Button";
 import { ItemContext } from "@/context/ItemContext";
 import { debugLog } from "@/utils/debug";
+import { TopBar } from "./TopBar/TopBar";
 
 interface CharacterSheetProps {
   actor: Actor;
@@ -26,6 +27,7 @@ interface CharacterSheetProps {
   onEditImage?: (fieldPath: string) => Promise<void>;
   onRemoveCareer?: () => void;
   onRemoveArchetype?: () => void;
+  onRollDiceClick: () => void;
 }
 
 export function CharacterSheet({
@@ -37,6 +39,7 @@ export function CharacterSheet({
   onEditImage,
   onRemoveCareer,
   onRemoveArchetype,
+  onRollDiceClick,
 }: CharacterSheetProps) {
   const [activeTab, setActiveTab] = useState<"stats" | "biography" | "talents">(() => {
     const saved = localStorage.getItem("characterSheetActiveTab");
@@ -141,6 +144,8 @@ export function CharacterSheet({
       }}
     >
       <form className={styles["genesysCharacterSheet"]} autoComplete="off">
+        <TopBar onRollDiceClick={onRollDiceClick} />
+
         <CharacterHeader
           actor={actor}
           onUpdateField={handleUpdateField}

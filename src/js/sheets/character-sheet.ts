@@ -31,6 +31,7 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
   };
 
   private reactRoot: Root | null = null;
+  private dialogRoot: Root | null = null;
 
   get title(): string {
     return `${this.actor.name} - Character`;
@@ -62,6 +63,7 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
           onEditImage: this.handleEditImage,
           onRemoveCareer: this.handleRemoveCareer.bind(this),
           onRemoveArchetype: this.handleRemoveArchetype.bind(this),
+          onRollDiceClick: this.handleRollDiceClick.bind(this),
         })
       )
     );
@@ -472,7 +474,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
         });
       });
 
-
       if (allSkills.length === 0) {
         ui.notifications?.warn("No non-career skills available to select.");
         return;
@@ -519,7 +520,6 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
                   return select instanceof HTMLSelectElement ? select.value : null;
                 })
                 .filter((skill): skill is string => skill !== null && skill.length > 0);
-
 
               if (selected.length !== chooseFromNonCareer) {
                 ui.notifications?.error(`Please select ${chooseFromNonCareer} different skills.`);
@@ -584,6 +584,10 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       await this.actor.update(updates);
       ui.notifications?.info("Archetype removed.");
     }
+  }
+
+  private async handleRollDiceClick(): Promise<void> {
+    new DiceRollerDialog("Custom", 0, 0, true).render(true);
   }
 
   protected async _onDrop(event: DragEvent): Promise<boolean> {

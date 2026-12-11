@@ -1,0 +1,8 @@
+.container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rollDiceButton {
+  padding: 0 0.5rem;
+}

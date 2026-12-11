@@ -257,7 +257,7 @@ declare namespace foundry.applications.api {
       position?: Partial<ApplicationV2.Position>;
       classes?: string[];
       /** HTML content shown above the buttons. Wrapped in a form. */
-      content?: string | HTMLElement;
+      content?: string | HTMLElement | JSX.Element;
       /** Block interaction with the rest of the page. */
       modal?: boolean;
       /** Reject instead of resolving null when dismissed. */
