@@ -17,7 +17,6 @@ export function TalentTab({ talents = [], availableXp = 0, onUpdateField }: Tale
 
   const talentsByTier = useMemo(() => groupTalentsByTier(talents), [talents]);
 
-  // Calculate starting index for each tier (for proper updating of talents array)
   const getTalentStartIndex = (tier: number): number => {
     let startIndex = 0;
     for (let t = 1; t < tier; t++) {

@@ -1,0 +1,46 @@
+.illustrationSection > .illustrationContainer {
+  flex-grow: 1;
+}
+
+/* Character Illustration */
+.illustrationContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: var(--bg-secondary);
+  border: 2px dashed var(--border-color-light);
+  border-radius: 5px;
+  min-height: 200px;
+  justify-content: center;
+}
+
+.illustrationImage {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.fileInput {
+  padding: 10px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.fileInput::file-selector-button {
+  padding: 8px 15px;
+  background: var(--border-color-light);
+  border: 1px solid var(--border-color-hover);
+  color: var(--text-primary);
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.fileInput::file-selector-button:hover {
+  background: var(--border-color-hover);
+}

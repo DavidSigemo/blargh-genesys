@@ -1,0 +1,91 @@
+/* Critical Injuries */
+.injuriesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.injuryColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.injuryHeaderRow {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 5px;
+  border-bottom: 2px solid var(--border-color-light);
+}
+
+.headerCell {
+  flex: 1;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.injuryHeader {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-color-light);
+}
+
+.injuryRow {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  align-items: center;
+  padding: 10px;
+  background: var(--bg-secondary);
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+}
+
+.injuryRow .input {
+  flex: 1;
+}
+
+.severityCheckboxes {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .injuriesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .injuryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .severityCheckboxes {
+    flex-direction: row;
+  }
+}
+
+.input,
+.textarea {
+  width: 100%;
+}
