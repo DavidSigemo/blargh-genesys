@@ -7,6 +7,8 @@ import { TextArea } from "../../elements/TextArea/TextArea";
 import { Field } from "../../elements/Field/Field";
 import { Panel } from "../../elements/Panel/Panel";
 import { capitalizeFirst } from "../../utils/stringUtils";
+import { useUserActorPermission } from "@/hooks/useUser";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 const MOTIVATIONS = ["strength", "flaw", "desire", "fear"] as const;
 
@@ -30,8 +32,7 @@ export function BiographyEquipmentTab({
   onUpdateField,
   onEditImage,
 }: BiographyEquipmentTabProps) {
-  // Draft state initialized once from props, then becomes the single source of truth
-  // No external syncing - values can only change via user input in this component
+  const userPermission = useUserActorPermission({actor});
   const [draftValues, setDraftValues] = useState<Record<string, string>>(() => ({}));
 
   const getDraftValue = (key: string, fallback: string = "") => {
@@ -224,6 +225,7 @@ export function BiographyEquipmentTab({
                             : [...severities, severity],
                         });
                       }}
+                      disabled={userPermission < DocumentOwnershipLevelEnum.Owner}
                     />
                   </Fragment>
                 ))}

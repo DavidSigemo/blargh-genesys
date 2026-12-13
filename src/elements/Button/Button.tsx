@@ -1,6 +1,9 @@
-import { ButtonHTMLAttributes } from "react";
+import { ButtonHTMLAttributes, useContext } from "react";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 import classNames from "classnames";
 import styles from "./Button.module.css";
+import { ActorContext } from "@/context/ActorContext";
+import { useUserActorPermission } from "@/hooks/useUser";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -16,6 +19,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   size?: ButtonSize;
   /** Makes the button square, for icon or symbol buttons like `+` and `✕`. */
   square?: boolean;
+  permissionToEdit?: DocumentOwnershipLevelEnum;
 }
 
 /**
@@ -28,8 +32,12 @@ export function Button({
   square = false,
   className,
   children,
+  permissionToEdit,
   ...buttonProps
 }: ButtonProps) {
+  const { actor } = useContext(ActorContext) || {};
+  const userPermission = useUserActorPermission({ actor: actor! });
+
   return (
     <button
       {...buttonProps}
@@ -41,6 +49,7 @@ export function Button({
         { [styles.square]: square },
         className
       )}
+      disabled={userPermission < (permissionToEdit ?? DocumentOwnershipLevelEnum.Owner)}
     >
       {children}
     </button>

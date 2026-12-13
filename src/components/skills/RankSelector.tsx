@@ -1,6 +1,7 @@
 import classNames from "classnames";
 import { calculateSkillRankCostRange } from "../../utils/xpCalculator";
 import styles from "./RankSelector.module.css";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 interface RankSelectorProps {
   rank: number;
@@ -9,6 +10,7 @@ interface RankSelectorProps {
   isCareer: boolean;
   disabledSkillRanks: number;
   onRankToggle: (skillKey: string, boxIndex: number, category: string) => void;
+  userPermission: DocumentOwnershipLevelEnum;
 }
 
 export function RankSelector({
@@ -18,6 +20,7 @@ export function RankSelector({
   isCareer,
   disabledSkillRanks,
   onRankToggle,
+  userPermission,
 }: RankSelectorProps) {
   const getCostTooltip = (boxIndex: number): string => {
     const nextRank = boxIndex + 1;
@@ -26,7 +29,7 @@ export function RankSelector({
   };
 
   const handleOnClick = (boxIndex: number) => {
-    if (boxIndex >= disabledSkillRanks) {
+    if (boxIndex >= disabledSkillRanks && userPermission >= DocumentOwnershipLevelEnum.Owner) {
       onRankToggle(skillKey, boxIndex, category);
     }
   };
@@ -39,7 +42,7 @@ export function RankSelector({
           className={classNames(
             styles.skillRankBox,
             { [styles.marked]: i < rank },
-            { [styles.disabled]: i < disabledSkillRanks }
+            { [styles.disabled]: i < disabledSkillRanks || userPermission < DocumentOwnershipLevelEnum.Owner }
           )}
           onClick={() => handleOnClick(i)}
           title={getCostTooltip(i)}

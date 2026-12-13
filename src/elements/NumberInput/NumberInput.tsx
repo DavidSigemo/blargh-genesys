@@ -1,4 +1,7 @@
-import { InputHTMLAttributes } from "react";
+import { InputHTMLAttributes, useContext } from "react";
+import { ActorContext } from "@/context/ActorContext";
+import { useUserActorPermission } from "@/hooks/useUser";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 import { useDraftValue } from "../../hooks/useDraftValue";
 
 type NativeInputProps = Omit<
@@ -18,6 +21,7 @@ export interface NumberInputProps extends NativeInputProps {
    * something that isn't a number) restores the saved value.
    */
   allowEmpty?: boolean;
+  permissionToEdit?: DocumentOwnershipLevelEnum;
 }
 
 /** Parses field text into a whole number clamped to [min, max]. Null means invalid. */
@@ -51,8 +55,12 @@ export function NumberInput({
   onFocus,
   onBlur,
   onKeyDown,
+  permissionToEdit,
   ...inputProps
 }: NumberInputProps) {
+  const { actor } = useContext(ActorContext) || {};
+  const userPermission = useUserActorPermission({ actor: actor! });
+
   const draft = useDraftValue({
     // == null also covers undefined from untyped actor data
     value: value == null ? "" : String(value),
@@ -85,6 +93,7 @@ export function NumberInput({
         draft.onKeyDown(event);
         onKeyDown?.(event);
       }}
+      disabled={userPermission < (permissionToEdit ?? DocumentOwnershipLevelEnum.Owner)}
     />
   );
 }

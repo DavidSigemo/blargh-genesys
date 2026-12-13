@@ -59,6 +59,25 @@ html {
 }
 
 /* Genesys windows (ApplicationV2) */
+.genesys.actor {
+  min-width: 950px;
+  /* min-height: 700px; */
+
+  &:not(.minimized, .minimizing, .maximizing) {
+    box-shadow: none;
+    /* min-block-size: 700px; */
+    min-inline-size: 950px;
+  }
+}
+
+.genesys.actor,
+.genesys.dice-roller-dialog,
+.genesys.weapon-roller-dialog {
+  &.minimizing {
+    display: none;
+  }
+}
+
 .application.genesys .window-content {
   overflow-y: auto !important;
   background: var(--bg-secondary) !important;
@@ -86,7 +105,14 @@ html {
  */
 :where(.genesys)
   :where(
-    input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]),
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="range"],
+      [type="color"],
+      [type="hidden"]
+    ),
     select,
     textarea
   ) {
@@ -125,22 +151,70 @@ html {
   color: var(--text-primary);
 }
 
-:where(.genesys) :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), select, textarea)::placeholder {
+:where(.genesys)
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="range"],
+      [type="color"],
+      [type="hidden"]
+    ),
+    select,
+    textarea
+  )::placeholder {
   color: var(--text-secondary);
 }
 
-:where(.genesys) :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), select, textarea):hover:not(:disabled, :focus) {
+:where(.genesys)
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="range"],
+      [type="color"],
+      [type="hidden"]
+    ),
+    select,
+    textarea
+  ):hover:not(:disabled, :focus) {
   border-color: var(--field-border-color-hover);
 }
 
-:where(.genesys) :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), select, textarea):focus {
+:where(.genesys)
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="range"],
+      [type="color"],
+      [type="hidden"]
+    ),
+    select,
+    textarea
+  ):focus {
   outline: none;
   box-shadow: none;
   border-color: var(--field-border-color-focus);
   background-color: var(--field-background-focus);
 }
 
-:where(.genesys) :where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), select, textarea):disabled {
+:where(.genesys)
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"],
+      [type="range"],
+      [type="color"],
+      [type="hidden"]
+    ),
+    select,
+    textarea
+  ):disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }

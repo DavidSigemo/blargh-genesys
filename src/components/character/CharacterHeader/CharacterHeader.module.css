@@ -1,4 +1,4 @@
-@import "../shared/shared.module.css";
+@import "/src/components/shared/shared.module.css";
 
 /* Header Section */
 .sheetHeader {

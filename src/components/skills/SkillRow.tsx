@@ -4,9 +4,11 @@ import { CharacteristicSelect } from "./CharacteristicSelect";
 import { SkillData } from "../../types/skills";
 import styles from "./SkillRow.module.css";
 import { useContext, useState, useEffect } from "react";
-import { ItemContext } from "@/context/ItemContext";
+import { ActorContext } from "@/context/ActorContext";
 import { TextInput } from "@/elements/TextInput/TextInput";
 import classNames from "classnames";
+import { useUserActorPermission } from "@/hooks/useUser";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 interface SkillRowProps {
   skill: SkillData;
@@ -55,16 +57,20 @@ export function SkillRow({
   const abilityDice = skill.abilityDice || 0;
 
   const {
+    actor,
     career: career,
     chosenCareerSkills,
     chosenArchetypeSkills,
-  } = useContext(ItemContext) || {};
+  } = useContext(ActorContext) || {};
+    const userPermission = useUserActorPermission({actor: actor!});
+    const userCanEdit = userPermission >= DocumentOwnershipLevelEnum.Owner;
 
   const isCareerSkill = career && career.system.careerSkills.includes(skill.name);
 
   const frozenSkillRanks =
     (chosenCareerSkills || []).filter((skillName) => skillName === skill.name).length +
     (chosenArchetypeSkills?.filter((skillName) => skillName === skill.name).length || 0);
+
 
   return (
     <div className={styles.skillRow}>
@@ -76,8 +82,8 @@ export function SkillRow({
           />
         ) : (
           <span
-            className={styles.skillNameClickable}
-            onClick={() => onOpenRoller(skill, skillKey, category, customCategory)}
+            className={classNames(styles.skillNameClickable, { [styles.disabled]: !userCanEdit })}
+            onClick={() => userCanEdit && onOpenRoller(skill, skillKey, category, customCategory)}
           >
             {skill.name}
           </span>
@@ -105,7 +111,7 @@ export function SkillRow({
               value: e.target.checked,
             })
           }
-          disabled={isCareerSkill}
+          disabled={isCareerSkill || !userCanEdit}
         />
       </div>
       <RankSelector
@@ -115,6 +121,7 @@ export function SkillRow({
         isCareer={skill.career || false}
         onRankToggle={onRankToggle}
         disabledSkillRanks={frozenSkillRanks}
+        userPermission={userPermission}
       />
     </div>
   );

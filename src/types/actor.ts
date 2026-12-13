@@ -61,6 +61,8 @@ export interface Actor<TSystem extends object = SystemData> extends foundry.abst
   type: string;
   img: string | null;
 
+  ownership: Record<string, number>;
+
   // Custom Genesys data
   system: TSystem;
 

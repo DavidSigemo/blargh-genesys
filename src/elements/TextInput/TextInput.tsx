@@ -1,4 +1,7 @@
-import { InputHTMLAttributes, useEffect, useRef } from "react";
+import { ActorContext } from "@/context/ActorContext";
+import { useUserActorPermission } from "@/hooks/useUser";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
+import { InputHTMLAttributes, useContext, useEffect, useRef } from "react";
 
 type NativeInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -16,6 +19,7 @@ export interface TextInputProps extends NativeInputProps {
   normalize?: (value: string) => string | null;
   /** Change this to trigger a save. Useful for manual save buttons in edit mode. */
   commitTrigger?: unknown;
+  permissionToEdit?: DocumentOwnershipLevelEnum;
 }
 
 /**
@@ -50,10 +54,13 @@ export function TextInput({
   commitTrigger,
   onBlur,
   onKeyDown,
+  permissionToEdit,
   ...inputProps
 }: TextInputProps) {
   const prevTriggerRef = useRef(commitTrigger);
-
+  const { actor } = useContext(ActorContext) || {};
+  const userPermission = useUserActorPermission({actor: actor!});
+  
   const handleCommit = (text: string) => {
     const normalized = normalize ? normalize(text) : text;
     if (normalized === null) {
@@ -89,6 +96,7 @@ export function TextInput({
         }
         onKeyDown?.(event);
       }}
+      disabled={userPermission < (permissionToEdit ?? DocumentOwnershipLevelEnum.Owner)}
     />
   );
 }

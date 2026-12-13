@@ -24,14 +24,13 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
 > {
   static DEFAULT_OPTIONS: foundry.applications.api.ApplicationV2.DefaultOptions = {
     classes: ["genesys", "sheet", "actor", "player"],
-    position: { width: 1200, height: 1200 },
+    // position: { width: 1200, height: 1200 },
     window: { resizable: true },
     // React writes changes with actor.update(), so the form never submits.
     form: { submitOnChange: false, closeOnSubmit: false },
   };
 
   private reactRoot: Root | null = null;
-  private dialogRoot: Root | null = null;
 
   get title(): string {
     return `${this.actor.name} - Character`;

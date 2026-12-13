@@ -1,4 +1,7 @@
-import { TextareaHTMLAttributes, useRef, useEffect } from "react";
+import { TextareaHTMLAttributes, useRef, useEffect, useContext } from "react";
+import { ActorContext } from "@/context/ActorContext";
+import { useUserActorPermission } from "@/hooks/useUser";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 type NativeTextAreaProps = Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -14,6 +17,7 @@ export interface TextAreaProps extends NativeTextAreaProps {
   onCommit?: (value: string) => void;
   /** Change this to trigger a save. Useful for manual save buttons. */
   commitTrigger?: unknown;
+  permissionToEdit?: DocumentOwnershipLevelEnum;
 }
 
 /**
@@ -37,8 +41,11 @@ export function TextArea({
   onFocus,
   onBlur,
   onKeyDown,
+  permissionToEdit,
   ...textAreaProps
 }: TextAreaProps) {
+  const { actor } = useContext(ActorContext) || {};
+  const userPermission = useUserActorPermission({ actor: actor! });
   const prevTriggerRef = useRef(commitTrigger);
 
   const handleCommit = (text: string) => {
@@ -71,6 +78,7 @@ export function TextArea({
         }
         onKeyDown?.(event);
       }}
+      disabled={userPermission < (permissionToEdit ?? DocumentOwnershipLevelEnum.Owner)}
     />
   );
 }

@@ -31,6 +31,14 @@
   }
 }
 
+.skillNameClickable {
+  cursor: pointer;
+
+  &.disabled {
+    cursor: not-allowed;
+  }
+}
+
 .skillChar {
   justify-content: center;
   font-size: 11px;

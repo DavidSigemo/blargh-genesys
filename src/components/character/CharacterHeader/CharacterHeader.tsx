@@ -1,11 +1,11 @@
 /* eslint-disable react-hooks/set-state-in-effect */
-import { Actor } from "../../types/actor";
-import { TextInput } from "../../elements/TextInput/TextInput";
-import { Field } from "../../elements/Field/Field";
-import { Button } from "../../elements/Button/Button";
+import { Actor } from "@/types/actor";
+import { TextInput } from "@/elements/TextInput/TextInput";
+import { Field } from "@/elements/Field/Field";
+import { Button } from "@/elements/Button/Button";
 import styles from "./CharacterHeader.module.css";
 import { useContext, useEffect, useState } from "react";
-import { ItemContext } from "@/context/ItemContext";
+import { ActorContext } from "@/context/ActorContext";
 
 interface CharacterHeaderProps {
   actor: Actor;
@@ -27,7 +27,7 @@ export function CharacterHeader({
   const [draftCareer, setDraftCareer] = useState(() => actor.system?.career ?? "");
   const [draftPlayer, setDraftPlayer] = useState(() => actor.system?.player ?? "");
 
-  const { career: careerItem, archetype: archetypeItem } = useContext(ItemContext) || {};
+  const { career: careerItem, archetype: archetypeItem } = useContext(ActorContext) || {};
 
   useEffect(() => {
     if (archetypeItem && draftArchetype.length === 0) {

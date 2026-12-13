@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Talent } from "@/types/talent";
 import { TalentEditDialog } from "./TalentEditDialog";
 import styles from "./TalentTab.module.css";
 import { Button } from "../../elements/Button/Button";
+import { PermissionGate } from "../shared/PermissionGate";
+import { ActorContext } from "@/context/ActorContext";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 interface TalentItemProps {
   talent: Talent;
@@ -11,13 +14,19 @@ interface TalentItemProps {
   onDeleteTalent: () => void;
 }
 
-export function TalentItem({ talent, talentIndex, onUpdateField, onDeleteTalent }: TalentItemProps) {
+export function TalentItem({
+  talent,
+  talentIndex,
+  onUpdateField,
+  onDeleteTalent,
+}: TalentItemProps) {
+  const { actor } = useContext(ActorContext) || {};
   const [showEditDialog, setShowEditDialog] = useState(false);
 
   const handleSaveEdit = (updatedTalent: Talent) => {
     onUpdateField({
       fieldPath: `talents.${talentIndex}`,
-      value: updatedTalent
+      value: updatedTalent,
     });
     setShowEditDialog(false);
   };
@@ -32,33 +41,21 @@ export function TalentItem({ talent, talentIndex, onUpdateField, onDeleteTalent 
     <>
       <div className={styles.talentItem}>
         <div className={styles.talentHeader}>
-          <span className={styles.talentName}>
-            {talent.name}
-          </span>
-          {talent.ranked && (
-            <span className={styles.talentRanked}>
-              Ranked x{talent.ranks}
-            </span>
-          )}
-          {talent.activation && (
-            <span className={styles.talentActivation}>
-              Active
-            </span>
-          )}
+          <span className={styles.talentName}>{talent.name}</span>
+          {talent.ranked && <span className={styles.talentRanked}>Ranked x{talent.ranks}</span>}
+          {talent.activation && <span className={styles.talentActivation}>Active</span>}
           <div className={styles.talentActions}>
-            <Button square size="sm" onClick={() => setShowEditDialog(true)} title="Edit talent">
-              ✎
-            </Button>
-            <Button square size="sm" onClick={handleDelete} title="Delete talent">
-              ✕
-            </Button>
+            <PermissionGate actor={actor!} required={DocumentOwnershipLevelEnum.Owner}>
+              <Button square size="sm" onClick={() => setShowEditDialog(true)} title="Edit talent">
+                ✎
+              </Button>
+              <Button square size="sm" onClick={handleDelete} title="Delete talent">
+                ✕
+              </Button>
+            </PermissionGate>
           </div>
         </div>
-        {talent.rules && (
-          <p className={styles.talentRules}>
-            {talent.rules}
-          </p>
-        )}
+        {talent.rules && <p className={styles.talentRules}>{talent.rules}</p>}
       </div>
 
       {showEditDialog && (

@@ -1,7 +1,11 @@
+import { useContext } from "react";
 import { Talent } from "@/types/talent";
 import { TalentsList } from "./TalentsList";
 import { AddTalentSection } from "./AddTalentSection";
 import styles from "./TalentTab.module.css";
+import { PermissionGate } from "../shared/PermissionGate";
+import { ActorContext } from "@/context/ActorContext";
+import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 interface TalentTierAccordionProps {
   tier: number;
@@ -26,17 +30,13 @@ export function TalentTierAccordion({
   onAddTalent,
   onUpdateField,
   talentStartIndex,
-  availableXp
+  availableXp,
 }: TalentTierAccordionProps) {
+  const { actor } = useContext(ActorContext) || {};
   return (
     <div className={styles.accordionItem}>
-      <div
-        className={styles.accordionHeader}
-        onClick={() => onToggleTier(tier)}
-      >
-        <span className={styles.accordionToggle}>
-          {isExpanded ? "▼" : "▶"}
-        </span>
+      <div className={styles.accordionHeader} onClick={() => onToggleTier(tier)}>
+        <span className={styles.accordionToggle}>{isExpanded ? "▼" : "▶"}</span>
         <span className={styles.accordionTitle}>
           Tier {tier} ({talents.length})
         </span>
@@ -50,12 +50,14 @@ export function TalentTierAccordion({
             onUpdateField={onUpdateField}
             startingIndex={talentStartIndex}
           />
-          <AddTalentSection
-            tier={tier}
-            canPurchase={canPurchase}
-            disabledReason={disabledReason}
-            onAddTalent={() => onAddTalent(tier)}
-          />
+          <PermissionGate actor={actor!} required={DocumentOwnershipLevelEnum.Owner}>
+            <AddTalentSection
+              tier={tier}
+              canPurchase={canPurchase}
+              disabledReason={disabledReason}
+              onAddTalent={() => onAddTalent(tier)}
+            />
+          </PermissionGate>
         </div>
       )}
     </div>
