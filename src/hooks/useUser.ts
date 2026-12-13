@@ -2,7 +2,7 @@ import { Actor } from "./../types/actor";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 export interface useUserPermissionOptions {
-  actor: Actor;
+  actor?: Actor;
 }
 
 const defaultPermission = "default";

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Talent } from "@/types/talent";
 import { calculateTalentCounts, groupTalentsByTier, getDisabledReasonForTier } from "./talentUtils";
-import { TalentTierAccordion } from "./TalentTierAccordion";
+import { TalentTierAccordion } from "./TalentTierAccordion/TalentTierAccordion";
 import styles from "./TalentTab.module.css";
 
 interface TalentTabProps {
@@ -11,19 +11,11 @@ interface TalentTabProps {
 }
 
 export function TalentTab({ talents = [], availableXp = 0, onUpdateField }: TalentTabProps) {
-  const [expandedTiers, setExpandedTiers] = useState<Set<number>>(
-    new Set([1])
-  );
+  const [expandedTiers, setExpandedTiers] = useState<Set<number>>(new Set([1]));
 
-  const counts = useMemo(
-    () => calculateTalentCounts(talents),
-    [talents]
-  );
+  const counts = useMemo(() => calculateTalentCounts(talents), [talents]);
 
-  const talentsByTier = useMemo(
-    () => groupTalentsByTier(talents),
-    [talents]
-  );
+  const talentsByTier = useMemo(() => groupTalentsByTier(talents), [talents]);
 
   // Calculate starting index for each tier (for proper updating of talents array)
   const getTalentStartIndex = (tier: number): number => {
@@ -53,13 +45,13 @@ export function TalentTab({ talents = [], availableXp = 0, onUpdateField }: Tale
         activation: false,
         ranked: false,
         ranks: 0,
-        rules: ""
-      }
+        rules: "",
+      },
     });
   };
 
   return (
-    <div className={styles.talentTab}>
+    <div key="talents-tab" className={styles.talentTab}>
       <div className={styles.talentsAccordion}>
         {[1, 2, 3, 4, 5].map((tier) => {
           const tierTalents = talentsByTier.get(tier) || [];

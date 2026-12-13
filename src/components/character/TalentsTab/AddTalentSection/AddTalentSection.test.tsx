@@ -1,47 +1,44 @@
-import { describe, it, expect, vi } from 'vitest';
-import { AddTalentSection } from './AddTalentSection';
+import { describe, it, expect, vi } from "vitest";
+import { AddTalentSection } from "./AddTalentSection";
 
-describe('AddTalentSection', () => {
+describe("AddTalentSection", () => {
   const mockOnAddTalent = vi.fn();
 
-  it('should render with correct component signature', () => {
-    expect(typeof AddTalentSection).toBe('function');
+  it("should render with correct component signature", () => {
+    expect(typeof AddTalentSection).toBe("function");
   });
 
-  it('should accept all required props', () => {
+  it("should accept all required props", () => {
     const component = AddTalentSection({
       tier: 2,
       canPurchase: true,
       disabledReason: null,
       onAddTalent: mockOnAddTalent,
-      totalTalents: 1
     });
     expect(component).toBeDefined();
   });
 
-  it('should handle enabled state', () => {
+  it("should handle enabled state", () => {
     const component = AddTalentSection({
       tier: 1,
       canPurchase: true,
       disabledReason: null,
       onAddTalent: mockOnAddTalent,
-      totalTalents: 0
     });
     expect(component).toBeDefined();
   });
 
-  it('should handle disabled state', () => {
+  it("should handle disabled state", () => {
     const component = AddTalentSection({
       tier: 1,
       canPurchase: false,
-      disabledReason: 'Not enough XP',
+      disabledReason: "Not enough XP",
       onAddTalent: mockOnAddTalent,
-      totalTalents: 5
     });
     expect(component).toBeDefined();
   });
 
-  it('should handle various XP costs by tier', () => {
+  it("should handle various XP costs by tier", () => {
     const testCases = [
       { tier: 1, xpCost: 5 },
       { tier: 2, xpCost: 10 },
@@ -56,7 +53,6 @@ describe('AddTalentSection', () => {
         canPurchase: true,
         disabledReason: null,
         onAddTalent: mockOnAddTalent,
-        totalTalents: 0
       });
       expect(component).toBeDefined();
     });

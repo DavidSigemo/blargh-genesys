@@ -2,8 +2,8 @@ import { useState, useContext } from "react";
 import { ActorContext } from "@/context/ActorContext";
 import { Experience } from "@/types/experience";
 import styles from "./CharacterExperience.module.css";
-import { Button } from "../../elements/Button/Button";
-import { Panel } from "../../elements/Panel/Panel";
+import { Button } from "@/elements/Button/Button";
+import { Panel } from "@/elements/Panel/Panel";
 import { useUserActorPermission } from "@/hooks/useUser";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 

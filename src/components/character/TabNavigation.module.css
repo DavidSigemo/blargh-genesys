@@ -1,0 +1,39 @@
+/* Tab Navigation */
+.tabNavigation {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+/* Tabs are ghost Buttons; these rules add the tab layout and underline */
+.tabButton {
+  flex: 1;
+  height: auto;
+  padding: 12px 20px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* Includes :hover so the active colors win over the ghost hover state */
+.tabButton.active,
+.tabButton.active:hover {
+  color: var(--color-primary-dark);
+  border-bottom-color: var(--color-primary-dark);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tabNavigation {
+    flex-wrap: wrap;
+  }
+
+  .tabButton {
+    flex: 1;
+    min-width: 150px;
+  }
+}

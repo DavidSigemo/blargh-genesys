@@ -1,8 +1,8 @@
-import { capitalizeFirst } from '../../utils/stringUtils';
-import { calculateCharacteristicCost } from '../../utils/xpCalculator';
+import { capitalizeFirst } from '@/utils/stringUtils';
+import { calculateCharacteristicCost } from '@/utils/xpCalculator';
 import styles from './CharacterCharacteristics.module.css';
-import { Button } from '../../elements/Button/Button';
-import { Panel } from '../../elements/Panel/Panel';
+import { Button } from '@/elements/Button/Button';
+import { Panel } from '@/elements/Panel/Panel';
 
 interface CharacteristicData {
   [key: string]: number;

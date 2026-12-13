@@ -1,9 +1,9 @@
 import { useContext } from "react";
 import { Talent } from "@/types/talent";
-import { TalentsList } from "./TalentsList";
-import { AddTalentSection } from "./AddTalentSection";
-import styles from "./TalentTab.module.css";
-import { PermissionGate } from "../shared/PermissionGate";
+import { TalentsList } from "@/components/character/TalentsTab/TalentsList/TalentsList";
+import { AddTalentSection } from "@/components/character/TalentsTab/AddTalentSection/AddTalentSection";
+import styles from "./TalentTierAccordion.module.css";
+import { PermissionGate } from "@/components/shared/PermissionGate";
 import { ActorContext } from "@/context/ActorContext";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 

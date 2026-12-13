@@ -1,25 +1,17 @@
-import classNames from "classnames";
-import { useEffect, useState } from "react";
-import { TalentTab } from "../talents/TalentTab";
-import { CharacterHeader } from "./CharacterHeader/CharacterHeader";
-import { CharacterStats } from "./CharacterStats";
-import { CharacterCharacteristics } from "./CharacterCharacteristics";
-import { SkillsContainer } from "../skills/SkillsContainer";
-import { BiographyEquipmentTab } from "./BiographyEquipmentTab";
+import { TalentTab } from "./TalentsTab/TalentTab";
+import { useState } from "react";
+import { CharacterHeader } from "./StatsTab/CharacterHeader/CharacterHeader";
+import { BiographyEquipmentTab } from "./BiographyEquipmentTab/BiographyEquipmentTab";
 import { calculateDicePools } from "../../utils/diceCalculator";
 import { useXpCalculation } from "../../hooks/useXpCalculation";
 import { calculateSkillRankCost } from "../../utils/xpCalculator";
 import { Actor } from "../../types/actor";
 import styles from "./CharacterSheet.module.css";
-import { CharacterWeapons } from "./CharacterWeapons/CharacterWeapons";
-import { CharacterExperience } from "./CharacterExperience";
-import { Button } from "../../elements/Button/Button";
 import { ActorContext } from "@/context/ActorContext";
 import { TopBar } from "./TopBar/TopBar";
-import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
-import { PermissionGate } from "../shared/PermissionGate";
-import { useUserActorPermission } from "@/hooks/useUser";
 import { debugLog } from "@/utils/debug";
+import { StatsTab } from "./StatsTab/StatsTab";
+import { TabNavigation } from "./TabNavigation";
 
 interface CharacterSheetProps {
   actor: Actor;
@@ -44,17 +36,8 @@ export function CharacterSheet({
   onRemoveArchetype,
   onRollDiceClick,
 }: CharacterSheetProps) {
-  const [activeTab, setActiveTab] = useState<"stats" | "biography" | "talents">(() => {
-    const saved = localStorage.getItem("characterSheetActiveTab");
-    return (saved as "stats" | "biography" | "talents") || "stats";
-  });
-
-  const handleTabChange = (tab: "stats" | "biography" | "talents") => {
-    setActiveTab(tab);
-    localStorage.setItem("characterSheetActiveTab", tab);
-  };
+  const [currentTab, setCurrentTab] = useState<"stats" | "biography" | "talents">("stats");
   debugLog("Actor", actor);
-  const permission = useUserActorPermission({ actor });
   const characteristicNames = ["brawn", "agility", "intellect", "cunning", "willpower", "presence"];
   const system = actor.system || {};
 
@@ -138,13 +121,6 @@ export function CharacterSheet({
     onRemoveSkill({ fieldPath });
   };
 
-  useEffect(() => {
-    if (actor && permission < DocumentOwnershipLevelEnum.Observer) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setActiveTab("stats");
-    }
-  }, [actor, permission]);
-
   return (
     <ActorContext.Provider
       value={{
@@ -153,12 +129,11 @@ export function CharacterSheet({
         archetype: archetypeItem,
         chosenCareerSkills: actor.system.chosenCareerSkills,
         chosenArchetypeSkills: actor.system.chosenArchetypeSkills,
+        currentTab: "stats",
       }}
     >
-      <form className={styles["genesysCharacterSheet"]} autoComplete="off">
-        <PermissionGate actor={actor} required={DocumentOwnershipLevelEnum.Owner}>
-          <TopBar onRollDiceClick={onRollDiceClick} />
-        </PermissionGate>
+      <form className={styles.genesysCharacterSheet} autoComplete="off">
+        <TopBar onRollDiceClick={onRollDiceClick} />
 
         <CharacterHeader
           actor={actor}
@@ -167,123 +142,36 @@ export function CharacterSheet({
           onRemoveArchetype={onRemoveArchetype}
         />
 
-        <PermissionGate actor={actor} required={DocumentOwnershipLevelEnum.Observer}>
-          <div className={styles["tabNavigation"]}>
-            <Button
-              variant="ghost"
-              size="lg"
-              className={classNames(styles["tabButton"], {
-                [styles["active"]]: activeTab === "stats",
-              })}
-              onClick={() => handleTabChange("stats")}
-              permissionToEdit={DocumentOwnershipLevelEnum.Observer}
-            >
-              Stats & Skills
-            </Button>
-            <Button
-              variant="ghost"
-              size="lg"
-              className={classNames(styles["tabButton"], {
-                [styles["active"]]: activeTab === "biography",
-              })}
-              onClick={() => handleTabChange("biography")}
-              permissionToEdit={DocumentOwnershipLevelEnum.Observer}
-            >
-              Biography & Equipment
-            </Button>
-            <Button
-              variant="ghost"
-              size="lg"
-              className={classNames(styles["tabButton"], {
-                [styles["active"]]: activeTab === "talents",
-              })}
-              onClick={() => handleTabChange("talents")}
-              permissionToEdit={DocumentOwnershipLevelEnum.Observer}
-            >
-              Talents
-            </Button>
-          </div>
-        </PermissionGate>
-        <div className={styles["sheetBody"]}>
-          {activeTab === "stats" && (
-            <div key="stats-tab">
-              <PermissionGate actor={actor} required={DocumentOwnershipLevelEnum.Limited}>
-                <CharacterStats
-                  soakValue={system.soakValue || 0}
-                  wounds={system.wounds || { threshold: 0, current: 0 }}
-                  strain={system.strain || { threshold: 0, current: 0 }}
-                  defense={system.defense || { ranged: 0, melee: 0 }}
-                  brawn={system.characteristics?.brawn || 0}
-                  willpower={system.characteristics?.willpower || 0}
-                  onUpdateField={handleUpdateField}
-                />
-              </PermissionGate>
+        <TabNavigation updateCurrentTab={setCurrentTab} />
 
-              <PermissionGate actor={actor} required={DocumentOwnershipLevelEnum.Observer}>
-                <CharacterCharacteristics
-                  characteristics={system.characteristics || {}}
-                  characteristicNames={characteristicNames}
-                  onUpdateField={handleUpdateField}
-                  availableXp={system.experience?.availableXp || 0}
-                />
-
-                <SkillsContainer
-                  skillsWithDice={skillsWithDice as any}
-                  characteristics={characteristicNames}
-                  onUpdateField={handleUpdateField}
-                  onRankToggle={handleRankToggle}
-                  onOpenRoller={handleOpenRoller}
-                  onAddSkill={handleAddSkill}
-                  onRemoveSkill={handleRemoveSkill}
-                />
-
-                <CharacterWeapons
-                  weapons={system.weapons || []}
-                  combatSkills={allDicePools.combat || {}}
-                  brawn={system.characteristics?.brawn || 0}
-                  onUpdateField={handleUpdateField}
-                  onOpenRoller={handleOpenWeaponRoller}
-                />
-
-                <CharacterExperience
-                  experience={system.experience || { totalXp: 0, availableXp: 0 }}
-                  onAddXp={(amountToAdd) => {
-                    const currentAvailable = system.experience?.availableXp || 0;
-                    const newAvailable = currentAvailable + amountToAdd;
-                    handleUpdateField({
-                      fieldPath: "system.experience.availableXp",
-                      value: newAvailable,
-                    });
-                    const totalXp = system.experience?.totalXp || 0;
-                    if (totalXp < newAvailable) {
-                      handleUpdateField({
-                        fieldPath: "system.experience.totalXp",
-                        value: newAvailable,
-                      });
-                    }
-                  }}
-                />
-              </PermissionGate>
-            </div>
+        <div className={styles.sheetBody}>
+          {currentTab === "stats" && (
+            <StatsTab
+              allDicePools={allDicePools}
+              handleUpdateField={handleUpdateField}
+              handleRankToggle={handleRankToggle}
+              handleOpenRoller={handleOpenRoller}
+              handleOpenWeaponRoller={handleOpenWeaponRoller}
+              handleAddSkill={handleAddSkill}
+              handleRemoveSkill={handleRemoveSkill}
+              skillsWithDice={skillsWithDice}
+              characteristicNames={characteristicNames}
+            />
           )}
 
-          {activeTab === "biography" && (
-            <div key="biography-tab">
-              <BiographyEquipmentTab
-                actor={actor}
-                onUpdateField={handleUpdateField}
-                onEditImage={onEditImage}
-              />
-            </div>
+          {currentTab === "biography" && (
+            <BiographyEquipmentTab
+              actor={actor}
+              onUpdateField={handleUpdateField}
+              onEditImage={onEditImage}
+            />
           )}
-          {activeTab === "talents" && (
-            <div key="talents-tab">
-              <TalentTab
-                talents={system.talents || []}
-                availableXp={system.experience?.availableXp || 0}
-                onUpdateField={handleUpdateField}
-              />
-            </div>
+          {currentTab === "talents" && (
+            <TalentTab
+              talents={system.talents || []}
+              availableXp={system.experience?.availableXp || 0}
+              onUpdateField={handleUpdateField}
+            />
           )}
         </div>
       </form>

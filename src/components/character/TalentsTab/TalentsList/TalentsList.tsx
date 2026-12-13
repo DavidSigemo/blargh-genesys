@@ -1,7 +1,7 @@
 import { Talent } from "@/types/talent";
 import { calculateTalentCost } from "@/utils/xpCalculator";
-import { TalentItem } from "./TalentItem";
-import styles from "./TalentTab.module.css";
+import { TalentItem } from "@/components/character/TalentsTab/TalentItem/TalentItem";
+import styles from "./TalentsList.module.css";
 
 interface TalentsListProps {
   talents: Talent[];

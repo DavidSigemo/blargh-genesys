@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Talent } from "@/types/talent";
-import styles from "./TalentTab.module.css";
-import { Button } from "../../elements/Button/Button";
-import { Field } from "../../elements/Field/Field";
+import styles from "./TalentEditDialog.module.css";
+import { Button } from "@/elements/Button/Button";
+import { Field } from "@/elements/Field/Field";
 
 interface TalentEditDialogProps {
   talent: Talent;
@@ -43,20 +43,6 @@ export function TalentEditDialog({ talent, onSave, onCancel }: TalentEditDialogP
               className={styles.formInput}
               placeholder="Talent name"
             />
-          </Field>
-
-          <Field label="Tier" hint="Tier cannot be changed after creation">
-            <select
-              id="talent-tier"
-              value={formData.tier}
-              onChange={e => handleInputChange("tier", parseInt(e.target.value))}
-              className={styles.formInput}
-              disabled
-            >
-              {[1, 2, 3, 4, 5].map(tier => (
-                <option key={tier} value={tier}>Tier {tier}</option>
-              ))}
-            </select>
           </Field>
 
           <Field label="Ranked" hint="If checked, this talent can be purchased multiple times" inline>

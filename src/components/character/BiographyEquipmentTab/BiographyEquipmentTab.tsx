@@ -1,12 +1,12 @@
 import { Fragment, useState } from "react";
-import { Actor } from "../../types/actor";
+import { Actor } from "../../../types/actor";
 import styles from "./BiographyEquipmentTab.module.css";
-import { Button } from "../../elements/Button/Button";
-import { TextInput } from "../../elements/TextInput/TextInput";
-import { TextArea } from "../../elements/TextArea/TextArea";
-import { Field } from "../../elements/Field/Field";
-import { Panel } from "../../elements/Panel/Panel";
-import { capitalizeFirst } from "../../utils/stringUtils";
+import { Button } from "../../../elements/Button/Button";
+import { TextInput } from "../../../elements/TextInput/TextInput";
+import { TextArea } from "../../../elements/TextArea/TextArea";
+import { Field } from "../../../elements/Field/Field";
+import { Panel } from "../../../elements/Panel/Panel";
+import { capitalizeFirst } from "../../../utils/stringUtils";
 import { useUserActorPermission } from "@/hooks/useUser";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
@@ -27,6 +27,7 @@ interface BiographyEquipmentTabProps {
   onEditImage?: (fieldPath: string) => Promise<void>;
 }
 
+// TODO: Split this component into smaller subcomponents
 export function BiographyEquipmentTab({
   actor,
   onUpdateField,
@@ -74,7 +75,7 @@ export function BiographyEquipmentTab({
   };
 
   return (
-    <div className={styles["biographyContainer"]}>
+    <div key="biography-tab" className={styles["biographyContainer"]}>
       <Panel title="Motivations" bodyClassName={styles["motivationsGrid"]}>
         {MOTIVATIONS.map((motivation) => {
           const label = capitalizeFirst(motivation);

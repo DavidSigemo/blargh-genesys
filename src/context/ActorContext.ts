@@ -9,6 +9,7 @@ interface ActorContextType {
   archetype?: Archetype;
   chosenCareerSkills?: string[];
   chosenArchetypeSkills?: string[];
+  currentTab: "stats" | "biography" | "talents";
 }
 
-export const ActorContext = createContext<ActorContextType | null>(null);
+export const ActorContext = createContext<ActorContextType>({} as ActorContextType);

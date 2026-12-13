@@ -1,0 +1,14 @@
+.addTalentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.disabledReason {
+  color: var(--color-warning-text);
+  font-size: 0.875rem;
+  margin: 0;
+  padding: 0.5rem;
+  background: var(--color-warning-background);
+  border-radius: 0.25rem;
+}

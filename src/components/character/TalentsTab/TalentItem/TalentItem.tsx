@@ -1,9 +1,9 @@
 import { useContext, useState } from "react";
 import { Talent } from "@/types/talent";
-import { TalentEditDialog } from "./TalentEditDialog";
-import styles from "./TalentTab.module.css";
-import { Button } from "../../elements/Button/Button";
-import { PermissionGate } from "../shared/PermissionGate";
+import { TalentEditDialog } from "../TalentEditDialog/TalentEditDialog";
+import styles from "./TalentItem.module.css";
+import { Button } from "@/elements/Button/Button";
+import { PermissionGate } from "@/components/shared/PermissionGate";
 import { ActorContext } from "@/context/ActorContext";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 

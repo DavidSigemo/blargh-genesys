@@ -1,6 +1,6 @@
-import { NumberInput } from '../../elements/NumberInput/NumberInput';
-import { Field } from '../../elements/Field/Field';
-import { Panel } from '../../elements/Panel/Panel';
+import { NumberInput } from '@/elements/NumberInput/NumberInput';
+import { Field } from '@/elements/Field/Field';
+import { Panel } from '@/elements/Panel/Panel';
 import styles from './CharacterStats.module.css';
 
 interface CharacterStatsProps {
