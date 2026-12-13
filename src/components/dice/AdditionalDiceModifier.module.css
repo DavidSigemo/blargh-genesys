@@ -42,7 +42,8 @@
 .diceInfo {
   font-size: 32px;
   font-family: "Genesys";
-  text-shadow: -1px -1px 0 var(--dice-outline), 1px -1px 0 var(--dice-outline), -1px 1px 0 var(--dice-outline), 1px 1px 0 var(--dice-outline);
+  -webkit-text-stroke: 3px var(--dice-outline);
+  paint-order: stroke fill;
 }
 
 .boost {

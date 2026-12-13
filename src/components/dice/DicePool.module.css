@@ -20,16 +20,14 @@
 
 .proficiencyDie {
   color: var(--color-proficiency);
-  text-shadow:
-    0 0 3px rgba(254, 232, 0, 0.6),
-    0 0 6px rgba(0, 0, 0, 0.5);
+  -webkit-text-stroke: 2px var(--dice-outline);
+  paint-order: stroke fill;
 }
 
 .abilityDie {
   color: var(--color-ability);
-  text-shadow:
-    0 0 3px rgba(65, 173, 72, 0.6),
-    0 0 6px rgba(0, 0, 0, 0.5);
+  -webkit-text-stroke: 2px var(--dice-outline);
+  paint-order: stroke fill;
 }
 
 /* Responsive Design */

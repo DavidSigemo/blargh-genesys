@@ -60,13 +60,11 @@ html {
 
 /* Genesys windows (ApplicationV2) */
 .genesys.actor {
-  min-width: 950px;
-  /* min-height: 700px; */
+  min-width: 1000px;
 
   &:not(.minimized, .minimizing, .maximizing) {
     box-shadow: none;
-    /* min-block-size: 700px; */
-    min-inline-size: 950px;
+    min-inline-size: 1000px;
   }
 }
 

@@ -9704,14 +9704,14 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}) : window.classNames = r;
 	})();
 })))(), 1), ue = {
-	diceRow: "_diceRow_12dw5_3",
-	diceGroup: "_diceGroup_12dw5_25",
-	diceInputGroup: "_diceInputGroup_12dw5_63",
-	diceInput: "_diceInput_12dw5_63",
-	dieIcon: "_dieIcon_12dw5_91",
-	dieProficiency: "_dieProficiency_12dw5_117",
-	dieAbility: "_dieAbility_12dw5_125",
-	diceInfo: "_diceInfo_12dw5_133"
+	diceRow: "_diceRow_14522_3",
+	diceGroup: "_diceGroup_14522_25",
+	diceInputGroup: "_diceInputGroup_14522_63",
+	diceInput: "_diceInput_14522_63",
+	dieIcon: "_dieIcon_14522_91",
+	dieProficiency: "_dieProficiency_14522_111",
+	dieAbility: "_dieAbility_14522_119",
+	diceInfo: "_diceInfo_14522_127"
 }, E = /* @__PURE__ */ function(e) {
 	return e[e.Inherit = -1] = "Inherit", e[e.None = 0] = "None", e[e.Limited = 1] = "Limited", e[e.Observer = 2] = "Observer", e[e.Owner = 3] = "Owner", e;
 }({}), de = {
@@ -9835,15 +9835,15 @@ function ge({ proficiencyDice: e, abilityDice: t, isCustomRoll: n, onIncrementPr
 	})] });
 }
 var _e = {
-	additionalDice: "_additionalDice_e5rvy_2",
-	diceModifier: "_diceModifier_e5rvy_9",
-	diceInputGroup: "_diceInputGroup_e5rvy_28",
-	diceInput: "_diceInput_e5rvy_28",
-	diceInfo: "_diceInfo_e5rvy_42",
-	boost: "_boost_e5rvy_48",
-	setback: "_setback_e5rvy_51",
-	difficulty: "_difficulty_e5rvy_54",
-	challenge: "_challenge_e5rvy_57"
+	additionalDice: "_additionalDice_vpqir_2",
+	diceModifier: "_diceModifier_vpqir_9",
+	diceInputGroup: "_diceInputGroup_vpqir_28",
+	diceInput: "_diceInput_vpqir_28",
+	diceInfo: "_diceInfo_vpqir_42",
+	boost: "_boost_vpqir_49",
+	setback: "_setback_vpqir_52",
+	difficulty: "_difficulty_vpqir_55",
+	challenge: "_challenge_vpqir_58"
 };
 // src/components/dice/AdditionalDiceModifier.tsx
 function ve({ label: e, diceType: t, value: n, displayValue: r, onIncrement: i, onDecrement: a }) {
@@ -11247,10 +11247,10 @@ function tt({ isCustomKnowledge: e = !1 }) {
 	});
 }
 var nt = {
-	dicePool: "_dicePool_1hva4_2",
-	die: "_die_1hva4_11",
-	proficiencyDie: "_proficiencyDie_1hva4_21",
-	abilityDie: "_abilityDie_1hva4_28"
+	dicePool: "_dicePool_c4i7h_2",
+	die: "_die_c4i7h_11",
+	proficiencyDie: "_proficiencyDie_c4i7h_21",
+	abilityDie: "_abilityDie_c4i7h_27"
 };
 // src/components/dice/DicePool.tsx
 function rt({ proficiencyDice: e, abilityDice: t }) {
@@ -11268,12 +11268,12 @@ function rt({ proficiencyDice: e, abilityDice: t }) {
 	});
 }
 var it = {
-	skillRank: "_skillRank_y2pxo_1",
-	skillNameInput: "_skillNameInput_y2pxo_13",
-	skillCharacteristicSelect: "_skillCharacteristicSelect_y2pxo_23",
-	skillRankBox: "_skillRankBox_y2pxo_35",
-	marked: "_marked_y2pxo_67",
-	disabled: "_disabled_y2pxo_95"
+	skillRank: "_skillRank_7qirc_1",
+	skillNameInput: "_skillNameInput_7qirc_13",
+	skillCharacteristicSelect: "_skillCharacteristicSelect_7qirc_23",
+	skillRankBox: "_skillRankBox_7qirc_35",
+	marked: "_marked_7qirc_69",
+	disabled: "_disabled_7qirc_97"
 };
 // src/components/skills/RankSelector.tsx
 function at({ rank: e, skillKey: t, category: n, isCareer: r, disabledSkillRanks: i, onRankToggle: a, userPermission: o }) {
