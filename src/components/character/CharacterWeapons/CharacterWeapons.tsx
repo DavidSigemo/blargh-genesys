@@ -1,14 +1,13 @@
 import styles from "./CharacterWeapons.module.css";
-import type { Weapon } from "../../types/weapon";
+import { Weapon } from "@/types/weapon";
 import { Fragment } from "react/jsx-runtime";
 import { SkillWithDice } from "@/utils/diceCalculator";
 import { getSkillName } from "@/js/data/skills";
-import type { Talent } from "../../types/talent";
-import { Button } from "../../elements/Button/Button";
-import { TextInput } from "../../elements/TextInput/TextInput";
-import { NumberInput } from "../../elements/NumberInput/NumberInput";
-import { Select } from "../../elements/Select/Select";
-import { Panel } from "../../elements/Panel/Panel";
+import { Button } from "@/elements/Button/Button";
+import { TextInput } from "@/elements/TextInput/TextInput";
+import { NumberInput } from "@/elements/NumberInput/NumberInput";
+import { Select } from "@/elements/Select/Select";
+import { Panel } from "@/elements/Panel/Panel";
 import { useState } from "react";
 
 /**
@@ -97,20 +96,16 @@ export function CharacterWeapons({
             name="addWeapon"
             title="Add weapon"
             onClick={() => {
-              // return onUpdateField({
-              //   fieldPath: `weapons.${weapons.length}`,
-              //   value: { name: "", skill: "", damage: "", crit: "", range: "", special: "" },
-              // });
               return onUpdateField({
-                fieldPath: `talents.0`,
+                fieldPath: `weapons.${weapons.length}`,
                 value: {
-                  name: "Tier 1 talent asdf",
-                  activation: true,
-                  ranked: false,
-                  ranks: 1,
-                  rules: "asdf",
-                  tier: 1,
-                } as Talent,
+                  name: "Tier 1 weapon asdf",
+                  skill: "",
+                  damage: "",
+                  crit: "",
+                  range: "",
+                  special: "",
+                } as Weapon,
               });
             }}
           >

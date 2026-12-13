@@ -14836,7 +14836,7 @@ var xs = {
 	weaponSkill: "_weaponSkill_mxcui_27",
 	attackButton: "_attackButton_mxcui_31"
 };
-// src/components/character/CharacterWeapons.tsx
+// src/components/character/CharacterWeapons/CharacterWeapons.tsx
 function Cs(e) {
 	let t = e.trim();
 	if (t === "" || t === "+") return "0";
@@ -14887,14 +14887,14 @@ function Ts({ weapons: e, combatSkills: t, brawn: n, onUpdateField: r, onOpenRol
 			name: "addWeapon",
 			title: "Add weapon",
 			onClick: () => r({
-				fieldPath: "talents.0",
+				fieldPath: `weapons.${e.length}`,
 				value: {
-					name: "Tier 1 talent asdf",
-					activation: !0,
-					ranked: !1,
-					ranks: 1,
-					rules: "asdf",
-					tier: 1
+					name: "Tier 1 weapon asdf",
+					skill: "",
+					damage: "",
+					crit: "",
+					range: "",
+					special: ""
 				}
 			}),
 			children: "+"

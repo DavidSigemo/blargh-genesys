@@ -11,7 +11,7 @@ import { useXpCalculation } from "../../hooks/useXpCalculation";
 import { calculateSkillRankCost } from "../../utils/xpCalculator";
 import { Actor } from "../../types/actor";
 import styles from "./CharacterSheet.module.css";
-import { CharacterWeapons } from "./CharacterWeapons";
+import { CharacterWeapons } from "./CharacterWeapons/CharacterWeapons";
 import { CharacterExperience } from "./CharacterExperience";
 import { Button } from "../../elements/Button/Button";
 import { ActorContext } from "@/context/ActorContext";
