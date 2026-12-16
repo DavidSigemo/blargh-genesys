@@ -12,6 +12,8 @@ function renderStats() {
       strain={{ threshold: 10, current: 1 }}
       defense={{ ranged: 1, melee: 0 }}
       onUpdateField={onUpdateField}
+      brawn={3}
+      willpower={4}
     />
   );
   return { onUpdateField };
@@ -31,7 +33,7 @@ describe("CharacterStats", () => {
   it("shows every stat value", () => {
     renderStats();
     const values = screen.getAllByRole<HTMLInputElement>("spinbutton").map((input) => input.value);
-    expect(values).toEqual(["3", "12", "2", "10", "1", "1", "0"]);
+    expect(values).toEqual(["3", "15", "2", "14", "1", "1", "0"]);
   });
 
   it.each([

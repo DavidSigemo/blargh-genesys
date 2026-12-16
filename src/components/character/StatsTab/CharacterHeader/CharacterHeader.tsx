@@ -20,27 +20,26 @@ export function CharacterHeader({
   onRemoveCareer,
   onRemoveArchetype,
 }: CharacterHeaderProps) {
-  // Draft state initialized once from props, then becomes the single source of truth
-  // No external syncing - values can only change via user input in this component
-  const [draftName, setDraftName] = useState(() => actor.name);
-  const [draftArchetype, setDraftArchetype] = useState(() => actor.system?.species ?? "");
-  const [draftCareer, setDraftCareer] = useState(() => actor.system?.career ?? "");
-  const [draftPlayer, setDraftPlayer] = useState(() => actor.system?.player ?? "");
+const { career: careerItem, archetype: archetypeItem } = useContext(ActorContext) || {};
 
-  const { career: careerItem, archetype: archetypeItem } = useContext(ActorContext) || {};
+const savedName = actor.name;
+const savedArchetype = actor.system?.species ?? "";
+const savedCareer = actor.system?.career ?? "";
+const savedPlayer = actor.system?.player ?? "";
 
-  useEffect(() => {
-    if (archetypeItem && draftArchetype.length === 0) {
-      setDraftArchetype(archetypeItem.name);
-    } else if (!archetypeItem && draftArchetype.length > 0) {
-      setDraftArchetype("");
-    }
-    if (careerItem && draftCareer.length === 0) {
-      setDraftCareer(careerItem.name);
-    } else if (!careerItem && draftCareer.length > 0) {
-      setDraftCareer("");
-    }
-  }, [careerItem, archetypeItem, draftArchetype.length, draftCareer.length]);
+const [draftName, setDraftName] = useState(savedName);
+const [draftArchetype, setDraftArchetype] = useState(savedArchetype);
+const [draftCareer, setDraftCareer] = useState(savedCareer);
+const [draftPlayer, setDraftPlayer] = useState(savedPlayer);
+
+useEffect(() => setDraftName(savedName), [savedName]);
+useEffect(() => setDraftArchetype(savedArchetype), [savedArchetype]);
+useEffect(() => setDraftCareer(savedCareer), [savedCareer]);
+useEffect(() => setDraftPlayer(savedPlayer), [savedPlayer]);
+
+// An item, when present, takes precedence over the typed value
+const archetypeValue = archetypeItem?.name ?? draftArchetype;
+const careerValue = careerItem?.name ?? draftCareer;
 
   return (
     <div className={styles.sheetHeader}>
@@ -54,16 +53,12 @@ export function CharacterHeader({
           />
         </Field>
 
-        <Field label="Archetype" className={styles.headerField}>
-          <div className={styles.fieldWithAction}>
-            <TextInput
-              id="archetype"
-              value={draftArchetype}
-              onChange={setDraftArchetype}
-              onCommit={(value) => onUpdateField({ fieldPath: "system.species", value })}
-              disabled={!!archetypeItem}
-            />
-            {archetypeItem && onRemoveArchetype && (
+        <Field
+          name="archetype"
+          label="Archetype"
+          className={styles.headerField}
+          action={
+            archetypeItem && onRemoveArchetype ? (
               <Button
                 variant="secondary"
                 size="sm"
@@ -73,20 +68,23 @@ export function CharacterHeader({
               >
                 ✕
               </Button>
-            )}
-          </div>
+            ) : null
+          }
+        >
+          <TextInput
+            id="archetype"
+            value={archetypeValue}
+            onChange={setDraftArchetype}
+            onCommit={(value) => onUpdateField({ fieldPath: "system.species", value })}
+            disabled={!!archetypeItem}
+          />
         </Field>
 
-        <Field label="Career" className={styles.headerField}>
-          <div className={styles.fieldWithAction}>
-            <TextInput
-              id="career"
-              value={draftCareer}
-              onChange={setDraftCareer}
-              onCommit={(value) => onUpdateField({ fieldPath: "system.career", value })}
-              disabled={!!careerItem}
-            />
-            {careerItem && onRemoveCareer && (
+        <Field
+          label="Career"
+          className={styles.headerField}
+          action={
+            careerItem && onRemoveCareer ? (
               <Button
                 variant="secondary"
                 size="sm"
@@ -96,8 +94,16 @@ export function CharacterHeader({
               >
                 ✕
               </Button>
-            )}
-          </div>
+            ) : null
+          }
+        >
+          <TextInput
+            id="career"
+            value={careerValue}
+            onChange={setDraftCareer}
+            onCommit={(value) => onUpdateField({ fieldPath: "system.career", value })}
+            disabled={!!careerItem}
+          />
         </Field>
 
         <Field label="Player" className={styles.headerField}>

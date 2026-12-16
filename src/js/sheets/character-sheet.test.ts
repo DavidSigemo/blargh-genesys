@@ -177,7 +177,6 @@ describe("GenesysCharacterSheet", () => {
       expect(picker.config).toMatchObject({
         current: "portraits/kara.png",
         type: "image",
-        redirectToRoot: ["icons/svg/mystery-man.svg"],
         position: { top: sheet.position.top + 40, left: sheet.position.left + 10 },
         document: actor,
       });

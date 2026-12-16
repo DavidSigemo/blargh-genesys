@@ -1,97 +1,89 @@
-import { describe, it, expect, vi } from 'vitest';
-import { TalentTierAccordion } from './TalentTierAccordion';
-import { Talent } from '@/types/talent';
+import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { ComponentProps } from "react";
+import { TalentTierAccordion } from "./TalentTierAccordion";
+import type { Talent } from "@/types/talent";
+import { ActorContext } from "@/context/ActorContext";
 
-describe('TalentTierAccordion', () => {
-  const mockTalents: Talent[] = [
-    {
-      name: 'Test Talent',
-      tier: 1,
-      ranked: false,
-      ranks: 0,
-      activation: false,
-      rules: 'Test rules'
-    }
-  ];
+vi.mock("@/hooks/useUserActorPermission", () => ({
+  // adjust path
+  useUserActorPermission: () => 3, // Owner
+}));
 
-  const mockOnToggleTier = vi.fn();
-  const mockOnAddTalent = vi.fn();
+const mockTalents: Talent[] = [
+  {
+    name: "Test Talent",
+    tier: 1,
+    ranked: false,
+    ranks: 0,
+    activation: false,
+    rules: "Test rules",
+  },
+];
 
-  it('should render with correct component signature', () => {
-    expect(typeof TalentTierAccordion).toBe('function');
+function renderAccordion(
+  props: Partial<ComponentProps<typeof TalentTierAccordion>> = {},
+  actor = { name: "Kara", system: {} }
+) {
+  const allProps = {
+    tier: 1,
+    talents: mockTalents,
+    isExpanded: false,
+    canPurchase: true,
+    disabledReason: null,
+    onToggleTier: vi.fn(),
+    onAddTalent: vi.fn(),
+    onUpdateField: vi.fn(),
+    talentStartIndex: 0,
+    availableXp: 100,
+    ...props,
+  };
+
+  render(
+    <ActorContext.Provider value={{ actor } as any}>
+      <TalentTierAccordion {...allProps} />
+    </ActorContext.Provider>
+  );
+
+  return allProps;
+}
+
+describe("TalentTierAccordion", () => {
+  // Only needed if Vitest `globals` is off; harmless otherwise
+  beforeEach(() => {
+    vi.stubGlobal("game", { user: { _id: "user1", isGM: true } });
   });
 
-  it('should accept all required props', () => {
-    const component = TalentTierAccordion({
-      tier: 1,
-      talents: mockTalents,
-      isExpanded: false,
-      canPurchase: true,
-      disabledReason: null,
-      onToggleTier: mockOnToggleTier,
-      onAddTalent: mockOnAddTalent,
-      totalTalents: 1
-    });
-    expect(component).toBeDefined();
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
   });
 
-  it('should handle expanded state', () => {
-    const component = TalentTierAccordion({
-      tier: 1,
-      talents: mockTalents,
-      isExpanded: true,
-      canPurchase: true,
-      disabledReason: null,
-      onToggleTier: mockOnToggleTier,
-      onAddTalent: mockOnAddTalent,
-      totalTalents: 1
-    });
-    expect(component).toBeDefined();
+  it("shows the tier and talent count", () => {
+    renderAccordion();
+    expect(screen.getByText("Tier 1 (1)")).toBeDefined();
   });
 
-  it('should handle collapsed state', () => {
-    const component = TalentTierAccordion({
-      tier: 1,
-      talents: mockTalents,
-      isExpanded: false,
-      canPurchase: true,
-      disabledReason: null,
-      onToggleTier: mockOnToggleTier,
-      onAddTalent: mockOnAddTalent,
-      totalTalents: 1
-    });
-    expect(component).toBeDefined();
+  it("toggles the tier when the header is clicked", async () => {
+    const { onToggleTier } = renderAccordion({ tier: 2 });
+    await userEvent.click(screen.getByText("Tier 2 (1)"));
+    expect(onToggleTier).toHaveBeenCalledWith(2);
   });
 
-  it('should handle various tier levels', () => {
-    const testCases = [1, 2, 3, 4, 5];
-
-    testCases.forEach((tier) => {
-      const component = TalentTierAccordion({
-        tier,
-        talents: mockTalents,
-        isExpanded: true,
-        canPurchase: true,
-        disabledReason: null,
-        onToggleTier: mockOnToggleTier,
-        onAddTalent: mockOnAddTalent,
-        totalTalents: 1
-      });
-      expect(component).toBeDefined();
-    });
+  it.each([1, 2, 3, 4, 5])("renders tier %i expanded", (tier) => {
+    renderAccordion({ tier, isExpanded: true });
+    expect(screen.getByText(`Tier ${tier} (1)`)).toBeDefined();
+    expect(screen.getByText("▼")).toBeDefined();
   });
 
-  it('should handle disabled state', () => {
-    const component = TalentTierAccordion({
+  it("shows why a talent can't be purchased", () => {
+    renderAccordion({
       tier: 3,
-      talents: mockTalents,
-      isExpanded: false,
+      isExpanded: true,
       canPurchase: false,
-      disabledReason: 'Requires prerequisites',
-      onToggleTier: mockOnToggleTier,
-      onAddTalent: mockOnAddTalent,
-      totalTalents: 2
+      disabledReason: "Requires prerequisites",
     });
-    expect(component).toBeDefined();
+    expect(screen.getByText("Requires prerequisites")).toBeDefined();
   });
 });

@@ -72,7 +72,7 @@ export interface Actor<TSystem extends object = SystemData> extends foundry.abst
   documentName: string;
 
   // Collections
-  items: EmbeddedCollection<Career | Archetype>;
+  items?: EmbeddedCollection<Career | Archetype>;
 
   // Custom methods
   createEmbeddedDocuments(

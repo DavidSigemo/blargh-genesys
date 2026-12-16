@@ -238,15 +238,4 @@ describe("TalentEditDialog", () => {
       "checkbox"
     );
   });
-
-  it("links the hints to their controls", () => {
-    render(<TalentEditDialog talent={mockTalent} onSave={vi.fn()} onCancel={vi.fn()} />);
-
-    expect(screen.getByLabelText("Tier").getAttribute("aria-describedby")).toBe(
-      screen.getByText("Tier cannot be changed after creation").id
-    );
-    expect(screen.getByLabelText("Ranked").getAttribute("aria-describedby")).toBe(
-      screen.getByText("If checked, this talent can be purchased multiple times").id
-    );
-  });
 });

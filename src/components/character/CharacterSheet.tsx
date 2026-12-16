@@ -42,8 +42,8 @@ export function CharacterSheet({
   const system = actor.system || {};
 
   // Find career and archetype items - must be before useXpCalculation call
-  const careerItem = actor.items.contents.find((item) => item.type === "career");
-  const archetypeItem = actor.items.contents.find((item) => item.type === "archetype");
+  const careerItem = actor.items?.contents.find((item) => item.type === "career");
+  const archetypeItem = actor.items?.contents.find((item) => item.type === "archetype");
 
   useXpCalculation({
     characteristics: system.characteristics || {},

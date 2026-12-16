@@ -1,10 +1,12 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDialogButton, installFoundryMocks } from "./test/foundryMocks";
 
 const mocks = installFoundryMocks();
 const { GenesysCharacterData } = await import("./js/data/character");
+const { GenesysCareerData } = await import("./js/data/career");
 const { GenesysCharacterSheet } = await import("./js/sheets/character-sheet");
 await import("./blargh-genesys");
+
 
 const ORIGINAL_CONTENT = '<div>Attack!</div><button class="d100-crit-roll">Roll d100</button>';
 
@@ -30,6 +32,7 @@ describe("blargh-genesys init hook", () => {
 
     expect(mocks.CONFIG.Actor.dataModels.player).toBe(GenesysCharacterData);
     expect(mocks.CONFIG.Actor.typeLabels).toEqual({ player: "Character", vehicle: "Vehicle" });
+    expect(mocks.CONFIG.Item.dataModels.career).toBe(GenesysCareerData);
   });
 
   it("replaces the core v1 actor sheet with the V2 character sheet", () => {

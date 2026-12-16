@@ -1,6 +1,6 @@
-import { cloneElement, ReactElement, ReactNode, useId } from "react";
-import classNames from "classnames";
-import styles from "./Field.module.css";
+import { cloneElement, useId, type ReactElement, type ReactNode } from "react";
+import classNames from "classnames"; // keep your existing import
+import styles from "./Field.module.css"; // keep your existing path
 
 interface ControlProps {
   id?: string;
@@ -8,10 +8,13 @@ interface ControlProps {
 }
 
 export interface FieldProps {
+  name?: string;
   /** The label text. Clicking it focuses the control. */
   label: ReactNode;
   /** Exactly one control: an element input, or a native input, select, or textarea. */
   children: ReactElement<ControlProps>;
+  /** Rendered beside the control, e.g. a remove button. Pass null when temporarily empty. */
+  action?: ReactNode;
   /** Help text shown under the control and read out by screen readers. */
   hint?: ReactNode;
   /** Puts the control before the label on one line, for checkboxes. */
@@ -20,12 +23,7 @@ export interface FieldProps {
   className?: string;
 }
 
-/**
- * A label linked to its control. The control gets a generated id unless it
- * already has one, so the label always focuses it and screen readers announce
- * it. A hint, if given, is linked with aria-describedby.
- */
-export function Field({ label, children, hint, inline = false, className }: FieldProps) {
+export function Field({ label, children, action, hint, inline = false, className }: FieldProps) {
   const generatedId = useId();
   const controlId = children.props.id ?? generatedId;
   const hintId = hint ? `${controlId}-hint` : undefined;
@@ -33,6 +31,17 @@ export function Field({ label, children, hint, inline = false, className }: Fiel
     [children.props["aria-describedby"], hintId].filter(Boolean).join(" ") || undefined;
 
   const control = cloneElement(children, { id: controlId, "aria-describedby": describedBy });
+
+  const controlRow =
+    action !== undefined ? (
+      <div className={styles.fieldWithAction}>
+        {control}
+        {action}
+      </div>
+    ) : (
+      control
+    );
+
   const labelElement = (
     <label htmlFor={controlId} className={styles.label}>
       {label}
@@ -43,13 +52,13 @@ export function Field({ label, children, hint, inline = false, className }: Fiel
     <div className={classNames(styles.field, { [styles.inline]: inline }, className)}>
       {inline ? (
         <>
-          {control}
+          {controlRow}
           {labelElement}
         </>
       ) : (
         <>
           {labelElement}
-          {control}
+          {controlRow}
         </>
       )}
       {hint && (

@@ -22,30 +22,6 @@ export interface TextInputProps extends NativeInputProps {
   permissionToEdit?: DocumentOwnershipLevelEnum;
 }
 
-/**
- * A pure, controlled text input. Parent manages all state.
- *
- * ```tsx
- * const [draft, setDraft] = useState("initial");
- * <TextInput
- *   value={draft}
- *   onChange={setDraft}
- *   onCommit={handleSave}
- * />
- * ```
- *
- * With manual save trigger:
- * ```tsx
- * const [trigger, setTrigger] = useState(0);
- * <TextInput
- *   value={draft}
- *   onChange={setDraft}
- *   onCommit={handleSave}
- *   commitTrigger={trigger}
- * />
- * <Button onClick={() => setTrigger(prev => prev + 1)}>Save</Button>
- * ```
- */
 export function TextInput({
   value,
   onChange,
@@ -59,12 +35,15 @@ export function TextInput({
 }: TextInputProps) {
   const prevTriggerRef = useRef(commitTrigger);
   const { actor } = useContext(ActorContext) || {};
-  const userPermission = useUserActorPermission({actor: actor!});
-  
+  const userPermission = useUserActorPermission({ actor: actor! });
+
   const handleCommit = (text: string) => {
     const normalized = normalize ? normalize(text) : text;
     if (normalized === null) {
       return;
+    }
+    if (normalized !== text) {
+      onChange(normalized);
     }
     onCommit?.(normalized);
   };
@@ -96,7 +75,10 @@ export function TextInput({
         }
         onKeyDown?.(event);
       }}
-      disabled={userPermission < (permissionToEdit ?? DocumentOwnershipLevelEnum.Owner)}
+      disabled={
+        inputProps.disabled ||
+        userPermission < (permissionToEdit ?? DocumentOwnershipLevelEnum.Owner)
+      }
     />
   );
 }

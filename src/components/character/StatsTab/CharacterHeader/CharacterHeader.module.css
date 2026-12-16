@@ -18,12 +18,6 @@
   text-align: center;
 }
 
-.fieldWithAction {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
 /* Responsive Design */
 @media (max-width: 768px) {
   .headerRow {

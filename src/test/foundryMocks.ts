@@ -82,6 +82,12 @@ export class FakeActorSheetV2 extends FakeDocumentSheetV2 {
   }
 }
 
+export class FakeItemSheetV2 extends FakeDocumentSheetV2 {
+  get item(): unknown {
+    return this.document;
+  }
+}
+
 /** Records every FilePicker the code under test opens. */
 export class FakeFilePicker {
   static instances: FakeFilePicker[] = [];
@@ -161,10 +167,19 @@ export function installFoundryMocks() {
     registerSheet: vi.fn(),
     unregisterSheet: vi.fn(),
     chatCreate: vi.fn(async (_data: any) => undefined),
-    getSpeaker: vi.fn((_options: any) => ({ scene: null, actor: null, token: null, alias: "Gamemaster" })),
+    getSpeaker: vi.fn((_options: any) => ({
+      scene: null,
+      actor: null,
+      token: null,
+      alias: "Gamemaster",
+    })),
     game: { user: { character: null as unknown } },
-    CONFIG: { Actor: { dataModels: {} as Record<string, unknown>, typeLabels: {} } },
+    CONFIG: {
+      Actor: { dataModels: {} as Record<string, unknown>, typeLabels: {} },
+      Item: { dataModels: {} as Record<string, unknown>, typeLabels: {} },
+    },
     V1ActorSheet: class V1ActorSheet {},
+    V1ItemSheet: class V1ItemSheet {},
   };
 
   vi.stubGlobal("Hooks", {
@@ -198,13 +213,14 @@ export function installFoundryMocks() {
         DocumentSheetV2: FakeDocumentSheetV2,
         DialogV2: { wait: mocks.dialogWait, confirm: mocks.dialogConfirm },
       },
-      sheets: { ActorSheetV2: FakeActorSheetV2 },
+      sheets: { ActorSheetV2: FakeActorSheetV2, ItemSheetV2: FakeItemSheetV2 },
       apps: { FilePicker: FakeFilePicker },
     },
-    appv1: { sheets: { ActorSheet: mocks.V1ActorSheet } },
+    appv1: { sheets: { ActorSheet: mocks.V1ActorSheet, ItemSheet: mocks.V1ItemSheet } },
     documents: {
       collections: {
         Actors: { registerSheet: mocks.registerSheet, unregisterSheet: mocks.unregisterSheet },
+        Items: { registerSheet: mocks.registerSheet, unregisterSheet: mocks.unregisterSheet },
       },
     },
   });

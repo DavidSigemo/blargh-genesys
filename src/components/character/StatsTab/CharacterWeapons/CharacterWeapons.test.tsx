@@ -2,8 +2,8 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CharacterWeapons, sanitizeDamage } from "./CharacterWeapons";
-import { Weapon } from "../../types/weapon";
-import { SkillWithDice } from "../../utils/diceCalculator";
+import { Weapon } from "@/types/weapon";
+import { SkillWithDice } from "@/utils/diceCalculator";
 
 const SWORD: Weapon = { name: "Sword", skill: "melee", damage: "+2", crit: "3", range: "Engaged", special: "Defensive 1" };
 

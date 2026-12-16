@@ -10417,27 +10417,31 @@ var Ae = {
 	dialogActions: "_dialogActions_12mid_95",
 	dialogButton: "_dialogButton_12mid_111"
 }, je = {
-	field: "_field_18ehf_8",
-	label: "_label_18ehf_15",
-	hint: "_hint_18ehf_28",
-	inline: "_inline_18ehf_36"
+	field: "_field_hovf8_8",
+	label: "_label_hovf8_15",
+	hint: "_hint_hovf8_28",
+	inline: "_inline_hovf8_36",
+	fieldWithAction: "_fieldWithAction_hovf8_56"
 };
 // src/elements/Field/Field.tsx
-function Me({ label: e, children: t, hint: n, inline: r = !1, className: i }) {
-	let a = (0, C.useId)(), o = t.props.id ?? a, s = n ? `${o}-hint` : void 0, c = [t.props["aria-describedby"], s].filter(Boolean).join(" ") || void 0, l = (0, C.cloneElement)(t, {
-		id: o,
-		"aria-describedby": c
-	}), u = /* @__PURE__ */ (0, D.jsx)("label", {
-		htmlFor: o,
+function Me({ label: e, children: t, action: n, hint: r, inline: i = !1, className: a }) {
+	let o = (0, C.useId)(), s = t.props.id ?? o, c = r ? `${s}-hint` : void 0, l = [t.props["aria-describedby"], c].filter(Boolean).join(" ") || void 0, u = (0, C.cloneElement)(t, {
+		id: s,
+		"aria-describedby": l
+	}), d = n === void 0 ? u : /* @__PURE__ */ (0, D.jsxs)("div", {
+		className: je.fieldWithAction,
+		children: [u, n]
+	}), f = /* @__PURE__ */ (0, D.jsx)("label", {
+		htmlFor: s,
 		className: je.label,
 		children: e
 	});
 	return /* @__PURE__ */ (0, D.jsxs)("div", {
-		className: (0, T.default)(je.field, { [je.inline]: r }, i),
-		children: [r ? /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [l, u] }) : /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [u, l] }), n && /* @__PURE__ */ (0, D.jsx)("p", {
-			id: s,
+		className: (0, T.default)(je.field, { [je.inline]: i }, a),
+		children: [i ? /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [d, f] }) : /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [f, d] }), r && /* @__PURE__ */ (0, D.jsx)("p", {
+			id: c,
 			className: je.hint,
-			children: n
+			children: r
 		})]
 	});
 }
@@ -10788,26 +10792,20 @@ function Ge({ value: e, onChange: t, onCommit: n, normalize: r, commitTrigger: i
 		onKeyDown: (n) => {
 			n.key === "Enter" ? (n.preventDefault(), f(e)) : n.key === "Escape" && t(""), o?.(n);
 		},
-		disabled: d < (s ?? E.Owner)
+		disabled: c.disabled || d < (s ?? E.Owner)
 	});
 }
 var Ke = {
-	sheetHeader: "_sheetHeader_5phnx_4",
-	headerRow: "_headerRow_5phnx_10",
-	headerField: "_headerField_5phnx_17",
-	fieldWithAction: "_fieldWithAction_5phnx_21"
+	sheetHeader: "_sheetHeader_fezj8_4",
+	headerRow: "_headerRow_fezj8_10",
+	headerField: "_headerField_fezj8_17"
 };
 // src/components/character/StatsTab/CharacterHeader/CharacterHeader.tsx
 function qe({ actor: e, onUpdateField: t, onRemoveCareer: n, onRemoveArchetype: r }) {
-	let [i, a] = (0, C.useState)(() => e.name), [o, s] = (0, C.useState)(() => e.system?.species ?? ""), [c, l] = (0, C.useState)(() => e.system?.career ?? ""), [u, d] = (0, C.useState)(() => e.system?.player ?? ""), { career: f, archetype: p } = (0, C.useContext)(fe) || {};
-	return (0, C.useEffect)(() => {
-		p && o.length === 0 ? s(p.name) : !p && o.length > 0 && s(""), f && c.length === 0 ? l(f.name) : !f && c.length > 0 && l("");
-	}, [
-		f,
-		p,
-		o.length,
-		c.length
-	]), /* @__PURE__ */ (0, D.jsx)("div", {
+	let { career: i, archetype: a } = (0, C.useContext)(fe) || {}, o = e.name, s = e.system?.species ?? "", c = e.system?.career ?? "", l = e.system?.player ?? "", [u, d] = (0, C.useState)(o), [f, p] = (0, C.useState)(s), [m, h] = (0, C.useState)(c), [g, _] = (0, C.useState)(l);
+	(0, C.useEffect)(() => d(o), [o]), (0, C.useEffect)(() => p(s), [s]), (0, C.useEffect)(() => h(c), [c]), (0, C.useEffect)(() => _(l), [l]);
+	let v = a?.name ?? f, y = i?.name ?? m;
+	return /* @__PURE__ */ (0, D.jsx)("div", {
 		className: Ke.sheetHeader,
 		children: /* @__PURE__ */ (0, D.jsxs)("div", {
 			className: Ke.headerRow,
@@ -10817,8 +10815,8 @@ function qe({ actor: e, onUpdateField: t, onRemoveCareer: n, onRemoveArchetype: 
 					className: Ke.headerField,
 					children: /* @__PURE__ */ (0, D.jsx)(Ge, {
 						id: "charName",
-						value: i,
-						onChange: a,
+						value: u,
+						onChange: d,
 						onCommit: (e) => t({
 							fieldPath: "name",
 							value: e
@@ -10826,51 +10824,48 @@ function qe({ actor: e, onUpdateField: t, onRemoveCareer: n, onRemoveArchetype: 
 					})
 				}),
 				/* @__PURE__ */ (0, D.jsx)(Me, {
+					name: "archetype",
 					label: "Archetype",
 					className: Ke.headerField,
-					children: /* @__PURE__ */ (0, D.jsxs)("div", {
-						className: Ke.fieldWithAction,
-						children: [/* @__PURE__ */ (0, D.jsx)(Ge, {
-							id: "archetype",
-							value: o,
-							onChange: s,
-							onCommit: (e) => t({
-								fieldPath: "system.species",
-								value: e
-							}),
-							disabled: !!p
-						}), p && r && /* @__PURE__ */ (0, D.jsx)(O, {
-							variant: "secondary",
-							size: "sm",
-							square: !0,
-							title: "Remove Archetype",
-							onClick: r,
-							children: "✕"
-						})]
+					action: a && r ? /* @__PURE__ */ (0, D.jsx)(O, {
+						variant: "secondary",
+						size: "sm",
+						square: !0,
+						title: "Remove Archetype",
+						onClick: r,
+						children: "✕"
+					}) : null,
+					children: /* @__PURE__ */ (0, D.jsx)(Ge, {
+						id: "archetype",
+						value: v,
+						onChange: p,
+						onCommit: (e) => t({
+							fieldPath: "system.species",
+							value: e
+						}),
+						disabled: !!a
 					})
 				}),
 				/* @__PURE__ */ (0, D.jsx)(Me, {
 					label: "Career",
 					className: Ke.headerField,
-					children: /* @__PURE__ */ (0, D.jsxs)("div", {
-						className: Ke.fieldWithAction,
-						children: [/* @__PURE__ */ (0, D.jsx)(Ge, {
-							id: "career",
-							value: c,
-							onChange: l,
-							onCommit: (e) => t({
-								fieldPath: "system.career",
-								value: e
-							}),
-							disabled: !!f
-						}), f && n && /* @__PURE__ */ (0, D.jsx)(O, {
-							variant: "secondary",
-							size: "sm",
-							square: !0,
-							title: "Remove Career",
-							onClick: n,
-							children: "✕"
-						})]
+					action: i && n ? /* @__PURE__ */ (0, D.jsx)(O, {
+						variant: "secondary",
+						size: "sm",
+						square: !0,
+						title: "Remove Career",
+						onClick: n,
+						children: "✕"
+					}) : null,
+					children: /* @__PURE__ */ (0, D.jsx)(Ge, {
+						id: "career",
+						value: y,
+						onChange: h,
+						onCommit: (e) => t({
+							fieldPath: "system.career",
+							value: e
+						}),
+						disabled: !!i
 					})
 				}),
 				/* @__PURE__ */ (0, D.jsx)(Me, {
@@ -10878,8 +10873,8 @@ function qe({ actor: e, onUpdateField: t, onRemoveCareer: n, onRemoveArchetype: 
 					className: Ke.headerField,
 					children: /* @__PURE__ */ (0, D.jsx)(Ge, {
 						id: "player",
-						value: u,
-						onChange: d,
+						value: g,
+						onChange: _,
 						onCommit: (e) => t({
 							fieldPath: "system.player",
 							value: e
@@ -10891,8 +10886,8 @@ function qe({ actor: e, onUpdateField: t, onRemoveCareer: n, onRemoveArchetype: 
 	});
 }
 var Je = {
-	biographyContainer: "_biographyContainer_w3s7t_5",
-	twoColumnSection: "_twoColumnSection_w3s7t_21"
+	biographyContainer: "_biographyContainer_tj81y_5",
+	twoColumnSection: "_twoColumnSection_tj81y_19"
 }, Ye = {
 	panel: "_panel_1unzc_8",
 	default: "_default_1unzc_17",

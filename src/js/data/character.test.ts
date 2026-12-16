@@ -59,11 +59,11 @@ describe("GenesysCharacterData.defineSchema", () => {
     ]);
   });
 
-  it("starts with 5 available XP and eight empty critical injury slots", () => {
+  it("starts with 0 available XP and eight empty critical injury slots", () => {
     const experience = (schema.experience as Schema).fields;
     const injuries = (schema.biography as Schema).fields.criticalInjuries as ArrayOf;
 
-    expect(experience.availableXp.options).toEqual({ initial: 5, min: 0 });
+    expect(experience.availableXp.options).toEqual({ initial: 0, min: 0 });
     expect(injuries.options.initial).toHaveLength(8);
   });
 });

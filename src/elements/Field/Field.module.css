@@ -52,3 +52,9 @@
 :where(.inline) :where(.hint) {
   grid-column: 2;
 }
+
+.fieldWithAction {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}

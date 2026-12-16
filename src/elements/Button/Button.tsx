@@ -49,7 +49,7 @@ export function Button({
         { [styles.square]: square },
         className
       )}
-      disabled={userPermission < (permissionToEdit ?? DocumentOwnershipLevelEnum.Owner)}
+      disabled={buttonProps.disabled || userPermission < (permissionToEdit ?? DocumentOwnershipLevelEnum.Owner)}
     >
       {children}
     </button>
