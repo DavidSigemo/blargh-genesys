@@ -292,3 +292,18 @@ h3 {
   font-size: 13px;
   font-weight: 700;
 }
+
+
+@keyframes damaged-pulse {
+  from {
+    filter: drop-shadow(0 0 0.25rem crimson);
+  }
+  to {
+    filter: drop-shadow(0 0 0.75rem crimson);
+  }
+}
+
+.damaged {
+  filter: drop-shadow(0 0 0.75rem crimson); /* fallback / static state */
+  animation: damaged-pulse 1s ease-in-out infinite alternate;
+}

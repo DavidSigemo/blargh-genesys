@@ -13,7 +13,8 @@ export interface GeneralInfoProps {
 }
 
 export const GeneralInfo = ({ actor, onUpdateField }: GeneralInfoProps) => {
-  const { handling, maxSpeed } = actor.system.general || {};
+  const { handling, maxSpeed } = actor.system.general;
+  const { navigation } = actor.system.components;
 
   const handleIncrease = (field: keyof VehicleGeneral) => {
     const currentValue = actor.system.general?.[field] ?? 0;
@@ -36,10 +37,19 @@ export const GeneralInfo = ({ actor, onUpdateField }: GeneralInfoProps) => {
     if (currentValue <= minValue) return false;
     return true;
   };
+
+  const handlingDisplayValue = navigation ? handling - 3 : handling;
+  const handlingDie = " j ".repeat(Math.abs(handlingDisplayValue)) ?? " ";
+
   return (
     <Panel title="General" bodyClassName={styles.row}>
       <div className={styles.fieldColumn}>
-        <Field label="Handling" name="handling" hint="Enter the vehicle's handling">
+        <Field
+          label="Handling"
+          name="handling"
+          hint="Enter the vehicle's handling"
+          className={classNames({ [styles.damaged]: navigation })}
+        >
           <div className={styles.numberContainer}>
             <Button
               square
@@ -49,12 +59,13 @@ export const GeneralInfo = ({ actor, onUpdateField }: GeneralInfoProps) => {
               ▼
             </Button>
             <NumberInput
-              value={handling}
+              value={handlingDisplayValue}
               onCommit={(value) => onUpdateField({ fieldPath: "system.general.handling", value })}
               placeholder="Enter handling"
               permissionToEdit={DocumentOwnershipLevelEnum.Owner}
               min={-4}
               max={4}
+              readOnly={navigation}
             />
             <Button
               square
@@ -67,11 +78,11 @@ export const GeneralInfo = ({ actor, onUpdateField }: GeneralInfoProps) => {
         </Field>
         <p
           className={classNames(styles.diceDisplay, {
-            [styles.boost]: actor.system.general?.handling && actor.system.general?.handling > 0,
-            [styles.setback]: actor.system.general?.handling && actor.system.general?.handling < 0,
+            [styles.boost]: handlingDisplayValue > 0,
+            [styles.setback]: handlingDisplayValue < 0,
           })}
         >
-          {" j ".repeat(Math.abs(actor.system.general?.handling ?? 0))}
+          {handlingDie}
         </p>
       </div>
 

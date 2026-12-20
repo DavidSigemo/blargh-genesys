@@ -62,7 +62,7 @@ export class GenesysVehicleSheet extends foundry.applications.sheets.ActorSheetV
     const { fieldPath, value } = payload;
 
     const updateData: Record<string, unknown> = {};
-    if (fieldPath.includes("weapons")) {
+    if (fieldPath.startsWith("system.offense.weapons")) {
       if (fieldPath === "system.offense.weapons") {
         // Direct array replacement (e.g., removing a weapon)
         updateData["system.offense.weapons"] = value;

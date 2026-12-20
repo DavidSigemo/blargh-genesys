@@ -44,6 +44,16 @@ export class GenesysVehicleData extends foundry.abstract.TypeDataModel {
           }
         ),
       }),
+      
+      // Components
+      components: new fields.SchemaField({
+        brakes: new fields.BooleanField({ initial: false }),
+        defenses: new fields.BooleanField({ initial: false }),
+        hull: new fields.BooleanField({ initial: false }),
+        navigation: new fields.BooleanField({ initial: false }),
+        propulsion: new fields.BooleanField({ initial: false }),
+        weapons: new fields.BooleanField({ initial: false }),
+      }),
     };
   }
 }

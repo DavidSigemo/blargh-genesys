@@ -50,29 +50,38 @@ export interface PlayerSystemData extends Record<string, unknown> {
 }
 
 export interface VehicleGeneral {
-  handling?: number;
-  maxSpeed?: number;
-  silhouette?: number;
+  handling: number;
+  maxSpeed: number;
+  silhouette: number;
 }
 
 export interface VehicleDefense {
-  defense?: number;
-  armor?: number;
-  hullTraumaThreshold?: number;
-  systemStrainThreshold?: number;
+  defense: number;
+  armor: number;
+  hullTraumaThreshold: number;
+  systemStrainThreshold: number;
 }
 
 export interface VehicleWeapon {
-  name?: string;
-  damage?: string;
-  crit?: string;
-  range?: string;
-  fireArc?: string;
-  special?: string;
+  name: string;
+  damage: string;
+  crit: string;
+  range: string;
+  fireArc: string;
+  special: string;
 }
 
 export interface VehicleOffense {
   weapons: Array<VehicleWeapon>;
+}
+
+export interface VehicleComponents {
+  brakes: boolean;
+  defenses: boolean;
+  hull: boolean;
+  navigation: boolean;
+  propulsion: boolean;
+  weapons: boolean;
 }
 
 export interface VehicleSystemData extends Record<string, unknown> {
@@ -81,6 +90,7 @@ export interface VehicleSystemData extends Record<string, unknown> {
   general: VehicleGeneral;
   defense: VehicleDefense;
   offense: VehicleOffense;
+  components: VehicleComponents;
 }
 
 /**

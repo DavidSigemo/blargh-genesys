@@ -1,4 +1,5 @@
 import { Panel } from "@/elements/Panel/Panel";
+import classNames from "classnames";
 import { NumberInput } from "@/elements/NumberInput/NumberInput";
 import { Button } from "@/elements/Button/Button";
 import styles from "./WeaponInfo.module.css";
@@ -18,11 +19,13 @@ export interface WeaponInfoProps {
 
 export const WeaponInfo = ({ actor, onUpdateField }: WeaponInfoProps) => {
   const { weapons } = actor.system.offense || { weapons: [] };
+  const { weapons: weaponsComponent } = actor.system.components;
   const weaponCount = weapons?.length || 0;
 
   return (
     <Panel
       title="Weapons"
+      className={classNames({ [styles.damaged]: weaponsComponent })}
       bodyClassName={styles.weaponList}
       actions={
         <>

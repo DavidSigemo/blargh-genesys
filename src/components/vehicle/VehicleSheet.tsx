@@ -1,4 +1,5 @@
 import { Field } from "@/elements/Field/Field";
+import classNames from "classnames";
 import { Actor, VehicleSystemData } from "../../types/actor";
 import styles from "./VehicleSheet.module.css";
 import { TextInput } from "@/elements/TextInput/TextInput";
@@ -9,6 +10,7 @@ import { DefenseInfo } from "./Defense/DefenseInfo";
 import { WeaponInfo } from "./WeaponInfo/WeaponInfo";
 import { Illustration } from "../Illustration/Illustration";
 import { TextArea } from "@/elements/TextArea/TextArea";
+import { Components } from "./Components/Components";
 
 export interface VehicleSheetProps {
   actor: Actor<VehicleSystemData>;
@@ -17,8 +19,10 @@ export interface VehicleSheetProps {
 }
 
 export const VehicleSheet = ({ actor, onUpdateField, onEditImage }: VehicleSheetProps) => {
+  const components = actor.system.components;
+  const isDamaged = Object.values(components).every((value) => value);
   return (
-    <div className={styles.genesysVehicleSheet}>
+    <div className={classNames(styles.genesysVehicleSheet, { [styles.damaged]: isDamaged })}>
       <div className={styles.twoColumnSection}>
         <Panel title="About" className={styles.aboutPanel} bodyClassName={styles.aboutPanelBody}>
           <Field label="Name" name="name" hint="Enter the vehicle's name">
@@ -54,10 +58,15 @@ export const VehicleSheet = ({ actor, onUpdateField, onEditImage }: VehicleSheet
       </div>
 
       <GeneralInfo actor={actor} onUpdateField={onUpdateField} />
-
       <DefenseInfo actor={actor} onUpdateField={onUpdateField} />
-
       <WeaponInfo actor={actor} onUpdateField={onUpdateField} />
+
+      <Components
+        components={actor.system.components}
+        onChange={(field, value) =>
+          onUpdateField({ fieldPath: `system.components.${field}`, value })
+        }
+      />
     </div>
   );
 };

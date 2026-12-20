@@ -14,7 +14,7 @@ export interface DefenseInfoProps {
 
 export const DefenseInfo = ({ actor, onUpdateField }: DefenseInfoProps) => {
   const { defense, armor, hullTraumaThreshold, systemStrainThreshold } = actor.system.defense || {};
-
+  const { defenses: defenseComponent, hull: hullComponent } = actor.system.components;
   const handleIncrease = (field: keyof VehicleDefense) => {
     const currentValue = actor.system.defense?.[field] ?? 0;
     onUpdateField({ fieldPath: `system.defense.${field}`, value: currentValue + 1 });
@@ -37,10 +37,18 @@ export const DefenseInfo = ({ actor, onUpdateField }: DefenseInfoProps) => {
     return true;
   };
 
+  const defenseDisplayValue = defenseComponent ? 0 : defense;
+  const armorDisplayValue = hullComponent ? 0 : armor;
+
   return (
     <Panel title="Defense" bodyClassName={styles.row}>
       <div className={styles.fieldColumn}>
-        <Field label="Defense" name="defense" hint="Enter the vehicle's defense">
+        <Field
+          label="Defense"
+          name="defense"
+          hint="Enter the vehicle's defense"
+          className={classNames({ [styles.damaged]: defenseComponent })}
+        >
           <div className={styles.numberContainer}>
             <Button
               square
@@ -50,7 +58,7 @@ export const DefenseInfo = ({ actor, onUpdateField }: DefenseInfoProps) => {
               ▼
             </Button>
             <NumberInput
-              value={defense}
+              value={defenseDisplayValue}
               onCommit={(value) => onUpdateField({ fieldPath: "system.defense.defense", value })}
               placeholder="Enter defense"
               permissionToEdit={DocumentOwnershipLevelEnum.Owner}
@@ -68,15 +76,20 @@ export const DefenseInfo = ({ actor, onUpdateField }: DefenseInfoProps) => {
         </Field>
         <p
           className={classNames(styles.diceDisplay, {
-            [styles.setback]: defense && defense > 0,
+            [styles.setback]: defenseDisplayValue > 0,
           })}
         >
-          {" j ".repeat(Math.abs(defense ?? 0))}
+          {" j ".repeat(Math.abs(defenseDisplayValue ?? 0))}
         </p>
       </div>
 
       <div className={classNames(styles.fieldColumn)}>
-        <Field label="Armor" name="armor" hint="Enter the vehicle's armor">
+        <Field
+          label="Armor"
+          name="armor"
+          hint="Enter the vehicle's armor"
+          className={classNames({ [styles.damaged]: hullComponent })}
+        >
           <div className={styles.numberContainer}>
             <Button
               square
@@ -86,7 +99,7 @@ export const DefenseInfo = ({ actor, onUpdateField }: DefenseInfoProps) => {
               ▼
             </Button>
             <NumberInput
-              value={armor}
+              value={armorDisplayValue}
               onCommit={(value) => onUpdateField({ fieldPath: "system.defense.armor", value })}
               placeholder="Enter armor"
               permissionToEdit={DocumentOwnershipLevelEnum.Owner}

@@ -468,7 +468,15 @@ var v = class extends foundry.abstract.TypeDataModel {
 				range: "",
 				fireArc: "",
 				special: ""
-			}] }) })
+			}] }) }),
+			components: new e.SchemaField({
+				brakes: new e.BooleanField({ initial: !1 }),
+				defenses: new e.BooleanField({ initial: !1 }),
+				hull: new e.BooleanField({ initial: !1 }),
+				navigation: new e.BooleanField({ initial: !1 }),
+				propulsion: new e.BooleanField({ initial: !1 }),
+				weapons: new e.BooleanField({ initial: !1 })
+			})
 		};
 	}
 }, b = class extends foundry.abstract.TypeDataModel {
@@ -4420,16 +4428,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 	function Sc(e, t, n, r, i, a, o) {
 		return e = e.stateNode, typeof e.shouldComponentUpdate == "function" ? e.shouldComponentUpdate(r, a, o) : t.prototype && t.prototype.isPureReactComponent ? !Gr(n, r) || !Gr(i, a) : !0;
 	}
-	function U(e, t, n, r) {
+	function Cc(e, t, n, r) {
 		e = t.state, typeof t.componentWillReceiveProps == "function" && t.componentWillReceiveProps(n, r), typeof t.UNSAFE_componentWillReceiveProps == "function" && t.UNSAFE_componentWillReceiveProps(n, r), t.state !== e && xc.enqueueReplaceState(t, t.state, null);
 	}
-	function Cc(e, t) {
+	function wc(e, t) {
 		var n = t;
 		if ("ref" in t) for (var r in n = {}, t) r !== "ref" && (n[r] = t[r]);
 		if (e = e.defaultProps) for (var i in n === t && (n = S({}, n)), e) n[i] === void 0 && (n[i] = e[i]);
 		return n;
 	}
-	function wc(e) {
+	function U(e) {
 		Ci(e);
 	}
 	function Tc(e) {
@@ -4663,16 +4671,16 @@ var v = class extends foundry.abstract.TypeDataModel {
 			typeof o == "object" && o && (a = Da(o)), a = new n(r, a), t.memoizedState = a.state !== null && a.state !== void 0 ? a.state : null, a.updater = xc, t.stateNode = a, a._reactInternals = t, a = t.stateNode, a.props = r, a.state = t.memoizedState, a.refs = {}, _o(t), o = n.contextType, a.context = typeof o == "object" && o ? Da(o) : Ni, a.state = t.memoizedState, o = n.getDerivedStateFromProps, typeof o == "function" && (bc(t, n, o, r), a.state = t.memoizedState), typeof n.getDerivedStateFromProps == "function" || typeof a.getSnapshotBeforeUpdate == "function" || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (o = a.state, typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount(), o !== a.state && xc.enqueueReplaceState(a, a.state, null), To(t, r, a, i), wo(), a.state = t.memoizedState), typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !0;
 		} else if (e === null) {
 			a = t.stateNode;
-			var s = t.memoizedProps, c = Cc(n, s);
+			var s = t.memoizedProps, c = wc(n, s);
 			a.props = c;
 			var l = a.context, u = n.contextType;
 			o = Ni, typeof u == "object" && u && (o = Da(u));
 			var d = n.getDerivedStateFromProps;
-			u = typeof d == "function" || typeof a.getSnapshotBeforeUpdate == "function", s = t.pendingProps !== s, u || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (s || l !== o) && U(t, a, r, o), go = !1;
+			u = typeof d == "function" || typeof a.getSnapshotBeforeUpdate == "function", s = t.pendingProps !== s, u || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (s || l !== o) && Cc(t, a, r, o), go = !1;
 			var f = t.memoizedState;
 			a.state = f, To(t, r, a, i), wo(), l = t.memoizedState, s || f !== l || go ? (typeof d == "function" && (bc(t, n, d, r), l = t.memoizedState), (c = go || Sc(t, n, c, r, f, l, o)) ? (u || typeof a.UNSAFE_componentWillMount != "function" && typeof a.componentWillMount != "function" || (typeof a.componentWillMount == "function" && a.componentWillMount(), typeof a.UNSAFE_componentWillMount == "function" && a.UNSAFE_componentWillMount()), typeof a.componentDidMount == "function" && (t.flags |= 4194308)) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), t.memoizedProps = r, t.memoizedState = l), a.props = r, a.state = l, a.context = o, r = c) : (typeof a.componentDidMount == "function" && (t.flags |= 4194308), r = !1);
 		} else {
-			a = t.stateNode, vo(e, t), o = t.memoizedProps, u = Cc(n, o), a.props = u, d = t.pendingProps, f = a.context, l = n.contextType, c = Ni, typeof l == "object" && l && (c = Da(l)), s = n.getDerivedStateFromProps, (l = typeof s == "function" || typeof a.getSnapshotBeforeUpdate == "function") || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (o !== d || f !== c) && U(t, a, r, c), go = !1, f = t.memoizedState, a.state = f, To(t, r, a, i), wo();
+			a = t.stateNode, vo(e, t), o = t.memoizedProps, u = wc(n, o), a.props = u, d = t.pendingProps, f = a.context, l = n.contextType, c = Ni, typeof l == "object" && l && (c = Da(l)), s = n.getDerivedStateFromProps, (l = typeof s == "function" || typeof a.getSnapshotBeforeUpdate == "function") || typeof a.UNSAFE_componentWillReceiveProps != "function" && typeof a.componentWillReceiveProps != "function" || (o !== d || f !== c) && Cc(t, a, r, c), go = !1, f = t.memoizedState, a.state = f, To(t, r, a, i), wo();
 			var p = t.memoizedState;
 			o !== d || f !== p || go || e !== null && e.dependencies !== null && Ta(e.dependencies) ? (typeof s == "function" && (bc(t, n, s, r), p = t.memoizedState), (u = go || Sc(t, n, u, r, f, p, c) || e !== null && e.dependencies !== null && Ta(e.dependencies)) ? (l || typeof a.UNSAFE_componentWillUpdate != "function" && typeof a.componentWillUpdate != "function" || (typeof a.componentWillUpdate == "function" && a.componentWillUpdate(r, p, c), typeof a.UNSAFE_componentWillUpdate == "function" && a.UNSAFE_componentWillUpdate(r, p, c)), typeof a.componentDidUpdate == "function" && (t.flags |= 4), typeof a.getSnapshotBeforeUpdate == "function" && (t.flags |= 1024)) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), t.memoizedProps = r, t.memoizedState = p), a.props = r, a.state = p, a.context = c, r = u) : (typeof a.componentDidUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 4), typeof a.getSnapshotBeforeUpdate != "function" || o === e.memoizedProps && f === e.memoizedState || (t.flags |= 1024), r = !1);
 		}
@@ -4915,7 +4923,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 			case 16:
 				e: {
 					var r = t.pendingProps;
-					if (e = ro(t.elementType), t.type = e, typeof e == "function") Ii(e) ? (r = Cc(e, r), t.tag = 1, t = Jc(null, t, e, r, n)) : (t.tag = 0, t = Kc(null, t, e, r, n));
+					if (e = ro(t.elementType), t.type = e, typeof e == "function") Ii(e) ? (r = wc(e, r), t.tag = 1, t = Jc(null, t, e, r, n)) : (t.tag = 0, t = Kc(null, t, e, r, n));
 					else {
 						if (e != null) {
 							var a = e.$$typeof;
@@ -4937,7 +4945,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 				}
 				return t;
 			case 0: return Kc(e, t, t.type, t.pendingProps, n);
-			case 1: return r = t.type, a = Cc(r, t.pendingProps), Jc(e, t, r, a, n);
+			case 1: return r = t.type, a = wc(r, t.pendingProps), Jc(e, t, r, a, n);
 			case 3:
 				e: {
 					if (je(t, t.stateNode.containerInfo), e === null) throw Error(i(387));
@@ -5338,7 +5346,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 		}
 	}
 	function Tl(e, t, n) {
-		n.props = Cc(e.type, e.memoizedProps), n.state = e.memoizedState;
+		n.props = wc(e.type, e.memoizedProps), n.state = e.memoizedState;
 		try {
 			n.componentWillUnmount();
 		} catch (n) {
@@ -5685,7 +5693,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						n = void 0, a = r.memoizedProps, r = r.memoizedState;
 						var o = t.stateNode;
 						try {
-							var s = Cc(t.type, a);
+							var s = wc(t.type, a);
 							n = o.getSnapshotBeforeUpdate(s, r), o.__reactInternalSnapshotBeforeUpdate = n;
 						} catch (e) {
 							Z(t, t.return, e);
@@ -5739,7 +5747,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 						Z(n, n.return, e);
 					}
 					else {
-						var i = Cc(n.type, t.memoizedProps);
+						var i = wc(n.type, t.memoizedProps);
 						t = t.memoizedState;
 						try {
 							e.componentDidUpdate(i, t, e.__reactInternalSnapshotBeforeUpdate);
@@ -9521,7 +9529,7 @@ var v = class extends foundry.abstract.TypeDataModel {
 	}
 	e.createRoot = function(e, t) {
 		if (!a(e)) throw Error(i(299));
-		var n = !1, r = "", o = wc, s = Tc, c = Ec;
+		var n = !1, r = "", o = U, s = Tc, c = Ec;
 		return t != null && (!0 === t.unstable_strictMode && (n = !0), t.identifierPrefix !== void 0 && (r = t.identifierPrefix), t.onUncaughtError !== void 0 && (o = t.onUncaughtError), t.onCaughtError !== void 0 && (s = t.onCaughtError), t.onRecoverableError !== void 0 && (c = t.onRecoverableError)), t = uh(e, 1, !1, null, null, n, r, null, o, s, c, Wh), e[kt] = t.current, Gf(e), new Gh(t);
 	};
 })), oe = /* @__PURE__ */ o(((e, t) => {
@@ -16068,33 +16076,73 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 		this.reactRoot?.unmount(), this.reactRoot = null, super._onClose(e);
 	}
 }, mc = {
-	genesysVehicleSheet: "_genesysVehicleSheet_xjnmp_5",
-	twoColumnSection: "_twoColumnSection_xjnmp_25",
-	aboutPanel: "_aboutPanel_xjnmp_45",
-	aboutPanelBody: "_aboutPanelBody_xjnmp_51",
-	descriptionSection: "_descriptionSection_xjnmp_65",
-	descriptionInput: "_descriptionInput_xjnmp_73"
+	"genesys-character-sheet": "_genesys-character-sheet_10ha8_80",
+	"sheet-body": "_sheet-body_10ha8_80",
+	"header-row": "_header-row_10ha8_80",
+	"stats-row": "_stats-row_10ha8_80",
+	"characteristics-grid": "_characteristics-grid_10ha8_80",
+	"skill-table": "_skill-table_10ha8_80",
+	"skill-row": "_skill-row_10ha8_80",
+	"skill-rank-box": "_skill-rank-box_10ha8_80",
+	die: "_die_10ha8_80",
+	genesys: "_genesys_10ha8_7",
+	actor: "_actor_10ha8_80",
+	minimized: "_minimized_10ha8_80",
+	minimizing: "_minimizing_10ha8_80",
+	maximizing: "_maximizing_10ha8_80",
+	"dice-roller-dialog": "_dice-roller-dialog_10ha8_80",
+	"weapon-roller-dialog": "_weapon-roller-dialog_10ha8_80",
+	application: "_application_10ha8_80",
+	"window-content": "_window-content_10ha8_80",
+	damaged: "_damaged_10ha8_80",
+	"damaged-pulse": "_damaged-pulse_10ha8_80",
+	genesysVehicleSheet: "_genesysVehicleSheet_10ha8_7",
+	twoColumnSection: "_twoColumnSection_10ha8_27",
+	aboutPanel: "_aboutPanel_10ha8_47",
+	aboutPanelBody: "_aboutPanelBody_10ha8_53",
+	descriptionSection: "_descriptionSection_10ha8_67",
+	descriptionInput: "_descriptionInput_10ha8_75"
 }, hc = {
-	row: "_row_1aiot_1",
-	fieldColumn: "_fieldColumn_1aiot_15",
-	numberContainer: "_numberContainer_1aiot_37",
-	diceDisplay: "_diceDisplay_1aiot_49",
-	boost: "_boost_1aiot_65",
-	setback: "_setback_1aiot_71"
+	"genesys-character-sheet": "_genesys-character-sheet_l9kj6_84",
+	"sheet-body": "_sheet-body_l9kj6_84",
+	"header-row": "_header-row_l9kj6_84",
+	"stats-row": "_stats-row_l9kj6_84",
+	"characteristics-grid": "_characteristics-grid_l9kj6_84",
+	"skill-table": "_skill-table_l9kj6_84",
+	"skill-row": "_skill-row_l9kj6_84",
+	"skill-rank-box": "_skill-rank-box_l9kj6_84",
+	die: "_die_l9kj6_84",
+	genesys: "_genesys_l9kj6_84",
+	actor: "_actor_l9kj6_84",
+	minimized: "_minimized_l9kj6_84",
+	minimizing: "_minimizing_l9kj6_84",
+	maximizing: "_maximizing_l9kj6_84",
+	"dice-roller-dialog": "_dice-roller-dialog_l9kj6_84",
+	"weapon-roller-dialog": "_weapon-roller-dialog_l9kj6_84",
+	application: "_application_l9kj6_84",
+	"window-content": "_window-content_l9kj6_84",
+	damaged: "_damaged_l9kj6_84",
+	"damaged-pulse": "_damaged-pulse_l9kj6_84",
+	row: "_row_l9kj6_5",
+	fieldColumn: "_fieldColumn_l9kj6_19",
+	numberContainer: "_numberContainer_l9kj6_41",
+	diceDisplay: "_diceDisplay_l9kj6_53",
+	boost: "_boost_l9kj6_71",
+	setback: "_setback_l9kj6_77"
 }, gc = ({ actor: e, onUpdateField: t }) => {
-	let { handling: n, maxSpeed: r } = e.system.general || {}, i = (n) => {
+	let { handling: n, maxSpeed: r } = e.system.general, { navigation: i } = e.system.components, a = (n) => {
 		let r = e.system.general?.[n] ?? 0;
 		t({
 			fieldPath: `system.general.${n}`,
 			value: r + 1
 		});
-	}, a = (n) => {
+	}, o = (n) => {
 		let r = e.system.general?.[n] || 0;
 		t({
 			fieldPath: `system.general.${n}`,
 			value: r - 1
 		});
-	}, o = (t, n) => !((e.system.general?.[t] || 0) >= n), s = (t, n) => !((e.system.general?.[t] || 0) <= n);
+	}, s = (t, n) => !((e.system.general?.[t] || 0) >= n), c = (t, n) => !((e.system.general?.[t] || 0) <= n), l = i ? n - 3 : n, u = " j ".repeat(Math.abs(l)) ?? " ";
 	return /* @__PURE__ */ (0, D.jsxs)(Xe, {
 		title: "General",
 		bodyClassName: hc.row,
@@ -16105,17 +16153,18 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 					label: "Handling",
 					name: "handling",
 					hint: "Enter the vehicle's handling",
+					className: (0, T.default)({ [hc.damaged]: i }),
 					children: /* @__PURE__ */ (0, D.jsxs)("div", {
 						className: hc.numberContainer,
 						children: [
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => a("handling"),
-								disabled: !s("handling", -4),
+								onClick: () => o("handling"),
+								disabled: !c("handling", -4),
 								children: "▼"
 							}),
 							/* @__PURE__ */ (0, D.jsx)(Es, {
-								value: n,
+								value: l,
 								onCommit: (e) => t({
 									fieldPath: "system.general.handling",
 									value: e
@@ -16123,22 +16172,23 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 								placeholder: "Enter handling",
 								permissionToEdit: E.Owner,
 								min: -4,
-								max: 4
+								max: 4,
+								readOnly: i
 							}),
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => i("handling"),
-								disabled: !o("handling", 4),
+								onClick: () => a("handling"),
+								disabled: !s("handling", 4),
 								children: "▲"
 							})
 						]
 					})
 				}), /* @__PURE__ */ (0, D.jsx)("p", {
 					className: (0, T.default)(hc.diceDisplay, {
-						[hc.boost]: e.system.general?.handling && e.system.general?.handling > 0,
-						[hc.setback]: e.system.general?.handling && e.system.general?.handling < 0
+						[hc.boost]: l > 0,
+						[hc.setback]: l < 0
 					}),
-					children: " j ".repeat(Math.abs(e.system.general?.handling ?? 0))
+					children: u
 				})]
 			}),
 			/* @__PURE__ */ (0, D.jsx)("div", {
@@ -16155,8 +16205,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 						children: [
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => a("maxSpeed"),
-								disabled: !s("maxSpeed", 0),
+								onClick: () => o("maxSpeed"),
+								disabled: !c("maxSpeed", 0),
 								children: "▼"
 							}),
 							/* @__PURE__ */ (0, D.jsx)(Es, {
@@ -16171,8 +16221,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 							}),
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => i("maxSpeed"),
-								disabled: !o("maxSpeed", 999),
+								onClick: () => a("maxSpeed"),
+								disabled: !s("maxSpeed", 999),
 								children: "▲"
 							})
 						]
@@ -16193,8 +16243,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 						children: [
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => a("silhouette"),
-								disabled: !s("silhouette", 0),
+								onClick: () => o("silhouette"),
+								disabled: !c("silhouette", 0),
 								children: "▼"
 							}),
 							/* @__PURE__ */ (0, D.jsx)(Es, {
@@ -16209,8 +16259,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 							}),
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => i("silhouette"),
-								disabled: !o("silhouette", 999),
+								onClick: () => a("silhouette"),
+								disabled: !s("silhouette", 999),
 								children: "▲"
 							})
 						]
@@ -16220,25 +16270,45 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 		]
 	});
 }, _c = {
-	row: "_row_z91gq_1",
-	fieldColumn: "_fieldColumn_z91gq_15",
-	numberContainer: "_numberContainer_z91gq_37",
-	diceDisplay: "_diceDisplay_z91gq_49",
-	setback: "_setback_z91gq_65"
+	"genesys-character-sheet": "_genesys-character-sheet_12tvx_78",
+	"sheet-body": "_sheet-body_12tvx_78",
+	"header-row": "_header-row_12tvx_78",
+	"stats-row": "_stats-row_12tvx_78",
+	"characteristics-grid": "_characteristics-grid_12tvx_78",
+	"skill-table": "_skill-table_12tvx_78",
+	"skill-row": "_skill-row_12tvx_78",
+	"skill-rank-box": "_skill-rank-box_12tvx_78",
+	die: "_die_12tvx_78",
+	genesys: "_genesys_12tvx_78",
+	actor: "_actor_12tvx_78",
+	minimized: "_minimized_12tvx_78",
+	minimizing: "_minimizing_12tvx_78",
+	maximizing: "_maximizing_12tvx_78",
+	"dice-roller-dialog": "_dice-roller-dialog_12tvx_78",
+	"weapon-roller-dialog": "_weapon-roller-dialog_12tvx_78",
+	application: "_application_12tvx_78",
+	"window-content": "_window-content_12tvx_78",
+	damaged: "_damaged_12tvx_78",
+	"damaged-pulse": "_damaged-pulse_12tvx_78",
+	row: "_row_12tvx_5",
+	fieldColumn: "_fieldColumn_12tvx_19",
+	numberContainer: "_numberContainer_12tvx_41",
+	diceDisplay: "_diceDisplay_12tvx_53",
+	setback: "_setback_12tvx_71"
 }, vc = ({ actor: e, onUpdateField: t }) => {
-	let { defense: n, armor: r, hullTraumaThreshold: i, systemStrainThreshold: a } = e.system.defense || {}, o = (n) => {
+	let { defense: n, armor: r, hullTraumaThreshold: i, systemStrainThreshold: a } = e.system.defense || {}, { defenses: o, hull: s } = e.system.components, c = (n) => {
 		let r = e.system.defense?.[n] ?? 0;
 		t({
 			fieldPath: `system.defense.${n}`,
 			value: r + 1
 		});
-	}, s = (n) => {
+	}, l = (n) => {
 		let r = e.system.defense?.[n] || 0;
 		t({
 			fieldPath: `system.defense.${n}`,
 			value: r - 1
 		});
-	}, c = (t, n) => !((e.system.defense?.[t] || 0) >= n), l = (t, n) => !((e.system.defense?.[t] || 0) <= n);
+	}, u = (t, n) => !((e.system.defense?.[t] || 0) >= n), d = (t, n) => !((e.system.defense?.[t] || 0) <= n), f = o ? 0 : n, p = s ? 0 : r;
 	return /* @__PURE__ */ (0, D.jsxs)(Xe, {
 		title: "Defense",
 		bodyClassName: _c.row,
@@ -16249,17 +16319,18 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 					label: "Defense",
 					name: "defense",
 					hint: "Enter the vehicle's defense",
+					className: (0, T.default)({ [_c.damaged]: o }),
 					children: /* @__PURE__ */ (0, D.jsxs)("div", {
 						className: _c.numberContainer,
 						children: [
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => s("defense"),
-								disabled: !l("defense", 0),
+								onClick: () => l("defense"),
+								disabled: !d("defense", 0),
 								children: "▼"
 							}),
 							/* @__PURE__ */ (0, D.jsx)(Es, {
-								value: n,
+								value: f,
 								onCommit: (e) => t({
 									fieldPath: "system.defense.defense",
 									value: e
@@ -16271,15 +16342,15 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 							}),
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => o("defense"),
-								disabled: !c("defense", 999),
+								onClick: () => c("defense"),
+								disabled: !u("defense", 999),
 								children: "▲"
 							})
 						]
 					})
 				}), /* @__PURE__ */ (0, D.jsx)("p", {
-					className: (0, T.default)(_c.diceDisplay, { [_c.setback]: n && n > 0 }),
-					children: " j ".repeat(Math.abs(n ?? 0))
+					className: (0, T.default)(_c.diceDisplay, { [_c.setback]: f > 0 }),
+					children: " j ".repeat(Math.abs(f ?? 0))
 				})]
 			}),
 			/* @__PURE__ */ (0, D.jsx)("div", {
@@ -16288,17 +16359,18 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 					label: "Armor",
 					name: "armor",
 					hint: "Enter the vehicle's armor",
+					className: (0, T.default)({ [_c.damaged]: s }),
 					children: /* @__PURE__ */ (0, D.jsxs)("div", {
 						className: _c.numberContainer,
 						children: [
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => s("armor"),
-								disabled: !l("armor", 0),
+								onClick: () => l("armor"),
+								disabled: !d("armor", 0),
 								children: "▼"
 							}),
 							/* @__PURE__ */ (0, D.jsx)(Es, {
-								value: r,
+								value: p,
 								onCommit: (e) => t({
 									fieldPath: "system.defense.armor",
 									value: e
@@ -16309,8 +16381,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 							}),
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => o("armor"),
-								disabled: !c("armor", 999),
+								onClick: () => c("armor"),
+								disabled: !u("armor", 999),
 								children: "▲"
 							})
 						]
@@ -16328,8 +16400,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 						children: [
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => s("hullTraumaThreshold"),
-								disabled: !l("hullTraumaThreshold", 0),
+								onClick: () => l("hullTraumaThreshold"),
+								disabled: !d("hullTraumaThreshold", 0),
 								children: "▼"
 							}),
 							/* @__PURE__ */ (0, D.jsx)(Es, {
@@ -16344,8 +16416,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 							}),
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => o("hullTraumaThreshold"),
-								disabled: !c("hullTraumaThreshold", 999),
+								onClick: () => c("hullTraumaThreshold"),
+								disabled: !u("hullTraumaThreshold", 999),
 								children: "▲"
 							})
 						]
@@ -16363,8 +16435,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 						children: [
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => s("systemStrainThreshold"),
-								disabled: !l("systemStrainThreshold", 0),
+								onClick: () => l("systemStrainThreshold"),
+								disabled: !d("systemStrainThreshold", 0),
 								children: "▼"
 							}),
 							/* @__PURE__ */ (0, D.jsx)(Es, {
@@ -16379,8 +16451,8 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 							}),
 							/* @__PURE__ */ (0, D.jsx)(O, {
 								square: !0,
-								onClick: () => o("systemStrainThreshold"),
-								disabled: !c("systemStrainThreshold", 999),
+								onClick: () => c("systemStrainThreshold"),
+								disabled: !u("systemStrainThreshold", 999),
 								children: "▲"
 							})
 						]
@@ -16390,15 +16462,36 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 		]
 	});
 }, yc = {
-	weaponList: "_weaponList_1jry4_1",
-	weaponListHeader: "_weaponListHeader_1jry4_13",
-	weaponField: "_weaponField_1jry4_23",
-	weaponSkill: "_weaponSkill_1jry4_43",
-	attackButton: "_attackButton_1jry4_51"
+	"genesys-character-sheet": "_genesys-character-sheet_qpnfy_60",
+	"sheet-body": "_sheet-body_qpnfy_60",
+	"header-row": "_header-row_qpnfy_60",
+	"stats-row": "_stats-row_qpnfy_60",
+	"characteristics-grid": "_characteristics-grid_qpnfy_60",
+	"skill-table": "_skill-table_qpnfy_60",
+	"skill-row": "_skill-row_qpnfy_60",
+	"skill-rank-box": "_skill-rank-box_qpnfy_60",
+	die: "_die_qpnfy_60",
+	genesys: "_genesys_qpnfy_60",
+	actor: "_actor_qpnfy_60",
+	minimized: "_minimized_qpnfy_60",
+	minimizing: "_minimizing_qpnfy_60",
+	maximizing: "_maximizing_qpnfy_60",
+	"dice-roller-dialog": "_dice-roller-dialog_qpnfy_60",
+	"weapon-roller-dialog": "_weapon-roller-dialog_qpnfy_60",
+	application: "_application_qpnfy_60",
+	"window-content": "_window-content_qpnfy_60",
+	damaged: "_damaged_qpnfy_60",
+	"damaged-pulse": "_damaged-pulse_qpnfy_60",
+	weaponList: "_weaponList_qpnfy_5",
+	weaponListHeader: "_weaponListHeader_qpnfy_17",
+	weaponField: "_weaponField_qpnfy_27",
+	weaponSkill: "_weaponSkill_qpnfy_47",
+	attackButton: "_attackButton_qpnfy_55"
 }, bc = ({ actor: e, onUpdateField: t }) => {
-	let { weapons: n } = e.system.offense || { weapons: [] }, r = n?.length || 0;
+	let { weapons: n } = e.system.offense || { weapons: [] }, { weapons: r } = e.system.components, i = n?.length || 0;
 	return /* @__PURE__ */ (0, D.jsxs)(Xe, {
 		title: "Weapons",
+		className: (0, T.default)({ [yc.damaged]: r }),
 		bodyClassName: yc.weaponList,
 		actions: /* @__PURE__ */ (0, D.jsxs)(D.Fragment, { children: [/* @__PURE__ */ (0, D.jsx)(O, {
 			square: !0,
@@ -16406,9 +16499,9 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 			name: "addWeapon",
 			title: "Add weapon",
 			onClick: () => t({
-				fieldPath: `system.offense.weapons.${r}`,
+				fieldPath: `system.offense.weapons.${i}`,
 				value: {
-					name: `Weapon ${r + 1}`,
+					name: `Weapon ${i + 1}`,
 					damage: "",
 					crit: "",
 					range: "",
@@ -16426,7 +16519,7 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 				fieldPath: "system.offense.weapons",
 				value: n?.slice(0, -1)
 			}),
-			disabled: r === 0,
+			disabled: i === 0,
 			children: "-"
 		})] }),
 		children: [
@@ -16549,72 +16642,161 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 			] }, n))
 		]
 	});
-}, xc = ({ actor: e, onUpdateField: t, onEditImage: n }) => /* @__PURE__ */ (0, D.jsxs)("div", {
-	className: mc.genesysVehicleSheet,
-	children: [
-		/* @__PURE__ */ (0, D.jsxs)("div", {
-			className: mc.twoColumnSection,
-			children: [/* @__PURE__ */ (0, D.jsxs)(Xe, {
-				title: "About",
-				className: mc.aboutPanel,
-				bodyClassName: mc.aboutPanelBody,
-				children: [/* @__PURE__ */ (0, D.jsx)(M, {
-					label: "Name",
-					name: "name",
-					hint: "Enter the vehicle's name",
-					children: /* @__PURE__ */ (0, D.jsx)(Ge, {
-						value: e.name,
-						onChange: (e) => t({
-							fieldPath: "name",
-							value: e
-						}),
-						onCommit: (e) => t({
-							fieldPath: "name",
-							value: e
-						}),
-						placeholder: "Enter vehicle name",
-						permissionToEdit: E.Owner
+}, xc = {
+	componentsPanel: "_componentsPanel_15d3q_1",
+	componentGroup: "_componentGroup_15d3q_15",
+	field: "_field_15d3q_27"
+}, Sc = ({ components: e, onChange: t }) => {
+	let { brakes: n, defenses: r, hull: i, navigation: a, propulsion: o, weapons: s } = e;
+	return /* @__PURE__ */ (0, D.jsxs)(Xe, {
+		title: "Damaged Components",
+		bodyClassName: xc.componentsPanel,
+		children: [/* @__PURE__ */ (0, D.jsxs)("div", {
+			className: xc.componentGroup,
+			children: [
+				/* @__PURE__ */ (0, D.jsx)(M, {
+					label: "Brakes",
+					className: xc.field,
+					children: /* @__PURE__ */ (0, D.jsx)("input", {
+						type: "checkbox",
+						checked: n,
+						readOnly: !t,
+						onChange: (e) => t?.("brakes", e.target.checked)
 					})
-				}), /* @__PURE__ */ (0, D.jsx)(M, {
-					label: "Description",
-					name: "system.description",
-					hint: "Enter the vehicle's description",
-					className: mc.descriptionSection,
-					children: /* @__PURE__ */ (0, D.jsx)(Ze, {
-						value: e.system.description || "",
-						onChange: (e) => t({
-							fieldPath: "system.description",
-							value: e
-						}),
-						onCommit: (e) => t({
-							fieldPath: "system.description",
-							value: e
-						}),
-						placeholder: "Enter vehicle description",
-						permissionToEdit: E.Owner,
-						className: mc.descriptionInput
+				}),
+				/* @__PURE__ */ (0, D.jsx)(M, {
+					label: "Defenses",
+					className: xc.field,
+					children: /* @__PURE__ */ (0, D.jsx)("input", {
+						type: "checkbox",
+						checked: r,
+						readOnly: !t,
+						onChange: (e) => t?.("defenses", e.target.checked)
 					})
+				}),
+				/* @__PURE__ */ (0, D.jsx)(M, {
+					label: "Hull",
+					className: xc.field,
+					children: /* @__PURE__ */ (0, D.jsx)("input", {
+						type: "checkbox",
+						checked: i,
+						readOnly: !t,
+						onChange: (e) => t?.("hull", e.target.checked)
+					})
+				})
+			]
+		}), /* @__PURE__ */ (0, D.jsxs)("div", {
+			className: xc.componentGroup,
+			children: [
+				/* @__PURE__ */ (0, D.jsx)(M, {
+					label: "Navigation",
+					className: xc.field,
+					children: /* @__PURE__ */ (0, D.jsx)("input", {
+						type: "checkbox",
+						checked: a,
+						readOnly: !t,
+						onChange: (e) => t?.("navigation", e.target.checked)
+					})
+				}),
+				/* @__PURE__ */ (0, D.jsx)(M, {
+					label: "Propulsion",
+					className: xc.field,
+					children: /* @__PURE__ */ (0, D.jsx)("input", {
+						type: "checkbox",
+						checked: o,
+						readOnly: !t,
+						onChange: (e) => t?.("propulsion", e.target.checked)
+					})
+				}),
+				/* @__PURE__ */ (0, D.jsx)(M, {
+					label: "Weapons",
+					className: xc.field,
+					children: /* @__PURE__ */ (0, D.jsx)("input", {
+						type: "checkbox",
+						checked: s,
+						readOnly: !t,
+						onChange: (e) => t?.("weapons", e.target.checked)
+					})
+				})
+			]
+		})]
+	});
+}, Cc = ({ actor: e, onUpdateField: t, onEditImage: n }) => {
+	let r = e.system.components, i = Object.values(r).every((e) => e);
+	return /* @__PURE__ */ (0, D.jsxs)("div", {
+		className: (0, T.default)(mc.genesysVehicleSheet, { [mc.damaged]: i }),
+		children: [
+			/* @__PURE__ */ (0, D.jsxs)("div", {
+				className: mc.twoColumnSection,
+				children: [/* @__PURE__ */ (0, D.jsxs)(Xe, {
+					title: "About",
+					className: mc.aboutPanel,
+					bodyClassName: mc.aboutPanelBody,
+					children: [/* @__PURE__ */ (0, D.jsx)(M, {
+						label: "Name",
+						name: "name",
+						hint: "Enter the vehicle's name",
+						children: /* @__PURE__ */ (0, D.jsx)(Ge, {
+							value: e.name,
+							onChange: (e) => t({
+								fieldPath: "name",
+								value: e
+							}),
+							onCommit: (e) => t({
+								fieldPath: "name",
+								value: e
+							}),
+							placeholder: "Enter vehicle name",
+							permissionToEdit: E.Owner
+						})
+					}), /* @__PURE__ */ (0, D.jsx)(M, {
+						label: "Description",
+						name: "system.description",
+						hint: "Enter the vehicle's description",
+						className: mc.descriptionSection,
+						children: /* @__PURE__ */ (0, D.jsx)(Ze, {
+							value: e.system.description || "",
+							onChange: (e) => t({
+								fieldPath: "system.description",
+								value: e
+							}),
+							onCommit: (e) => t({
+								fieldPath: "system.description",
+								value: e
+							}),
+							placeholder: "Enter vehicle description",
+							permissionToEdit: E.Owner,
+							className: mc.descriptionInput
+						})
+					})]
+				}), /* @__PURE__ */ (0, D.jsx)(at, {
+					fieldPath: "img",
+					illustration: e.img || "icons/svg/mystery-man.svg",
+					onEditImage: n
 				})]
-			}), /* @__PURE__ */ (0, D.jsx)(at, {
-				fieldPath: "img",
-				illustration: e.img || "icons/svg/mystery-man.svg",
-				onEditImage: n
-			})]
-		}),
-		/* @__PURE__ */ (0, D.jsx)(gc, {
-			actor: e,
-			onUpdateField: t
-		}),
-		/* @__PURE__ */ (0, D.jsx)(vc, {
-			actor: e,
-			onUpdateField: t
-		}),
-		/* @__PURE__ */ (0, D.jsx)(bc, {
-			actor: e,
-			onUpdateField: t
-		})
-	]
-}), Sc = class extends foundry.applications.sheets.ActorSheetV2 {
+			}),
+			/* @__PURE__ */ (0, D.jsx)(gc, {
+				actor: e,
+				onUpdateField: t
+			}),
+			/* @__PURE__ */ (0, D.jsx)(vc, {
+				actor: e,
+				onUpdateField: t
+			}),
+			/* @__PURE__ */ (0, D.jsx)(bc, {
+				actor: e,
+				onUpdateField: t
+			}),
+			/* @__PURE__ */ (0, D.jsx)(Sc, {
+				components: e.system.components,
+				onChange: (e, n) => t({
+					fieldPath: `system.components.${e}`,
+					value: n
+				})
+			})
+		]
+	});
+}, wc = class extends foundry.applications.sheets.ActorSheetV2 {
 	static DEFAULT_OPTIONS = {
 		classes: [
 			"genesys",
@@ -16640,7 +16822,7 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 			let e = document.createElement("div");
 			e.className = "genesys-vehicle-sheet", t.replaceChildren(e), this.reactRoot = (0, w.createRoot)(e);
 		}
-		this.reactRoot.render(C.createElement(rc, null, C.createElement(xc, {
+		this.reactRoot.render(C.createElement(rc, null, C.createElement(Cc, {
 			actor: this.actor,
 			onUpdateField: this.handleUpdateField.bind(this),
 			onEditImage: this.handleEditImage
@@ -16651,7 +16833,7 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 	}
 	handleUpdateField(e) {
 		let { fieldPath: t, value: n } = e, r = {};
-		if (t.includes("weapons")) {
+		if (t.startsWith("system.offense.weapons")) {
 			if (t === "system.offense.weapons") r["system.offense.weapons"] = n;
 			else {
 				let e = t.split("."), i = parseInt(e[3], 10);
@@ -16863,7 +17045,7 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 		description: "Complete, obliterated death"
 	}
 ];
-function Cc(e) {
+function Tc(e) {
 	let t = {
 		Easy: 1,
 		Average: 2,
@@ -16874,7 +17056,7 @@ function Cc(e) {
 	for (let e = 0; e < t; e++) n += "<span style=\"font-family: Genesys; font-size: 16px; color: #522381; margin-right: 2px;\">k</span>";
 	return n;
 }
-function wc(e) {
+function Ec(e) {
 	return e <= 5 ? U[0] : e <= 10 ? U[1] : e <= 15 ? U[2] : e <= 20 ? U[3] : e <= 25 ? U[4] : e <= 30 ? U[5] : e <= 35 ? U[6] : e <= 40 ? U[7] : e <= 45 ? U[8] : e <= 50 ? U[9] : e <= 55 ? U[10] : e <= 60 ? U[11] : e <= 65 ? U[12] : e <= 70 ? U[13] : e <= 75 ? U[14] : e <= 80 ? U[15] : e <= 85 ? U[16] : e <= 90 ? U[17] : e <= 95 ? U[18] : e <= 100 ? U[19] : e <= 105 ? U[20] : e <= 110 ? U[21] : e <= 115 ? U[22] : e <= 120 ? U[23] : e <= 125 ? U[24] : e <= 130 ? U[25] : e <= 140 ? U[26] : e <= 150 ? U[27] : U[28];
 }
 console.log("Genesys | Loading system"), Hooks.once("init", () => {
@@ -16890,7 +17072,7 @@ console.log("Genesys | Loading system"), Hooks.once("init", () => {
 	e.unregisterSheet("core", foundry.appv1.sheets.ActorSheet), e.registerSheet("blargh-genesys", cc, {
 		types: ["player"],
 		makeDefault: !0
-	}), e.registerSheet("blargh-genesys", Sc, {
+	}), e.registerSheet("blargh-genesys", wc, {
 		types: ["vehicle"],
 		makeDefault: !0
 	});
@@ -16903,7 +17085,7 @@ console.log("Genesys | Loading system"), Hooks.once("init", () => {
 		makeDefault: !0
 	});
 });
-var Tc = [
+var Dc = [
 	0,
 	10,
 	20,
@@ -16916,8 +17098,8 @@ var Tc = [
 	90,
 	100
 ];
-async function Ec() {
-	let e = Tc.map((e) => `<option value="${e}"${e === 0 ? " selected" : ""}>${e}</option>`).join(""), t = await foundry.applications.api.DialogV2.wait({
+async function Oc() {
+	let e = Dc.map((e) => `<option value="${e}"${e === 0 ? " selected" : ""}>${e}</option>`).join(""), t = await foundry.applications.api.DialogV2.wait({
 		window: { title: "Critical Injury Roll" },
 		content: `
       <div style="padding: 12px;">
@@ -16947,15 +17129,15 @@ async function Ec() {
 	});
 	return typeof t == "number" ? t : null;
 }
-function Dc(e, t) {
-	let n = e + t, r = wc(n);
+function kc(e, t) {
+	let n = e + t, r = Ec(n);
 	return `<div style="padding: 8px; background: #3a3a3a; border-radius: 3px; border: 1px solid #505050; margin-top: 8px;">
     <div style="font-size: 14px; margin-bottom: 8px;">
       <strong style="color: #d4af37;">d100 Roll:</strong> ${e}${t > 0 ? ` + ${t} (prior injuries) = <strong style="color: #d4af37;">${n}</strong>` : ""}
     </div>
     <div style="border-top: 1px solid #505050; padding-top: 8px;">
       <div style="font-size: 13px; margin-bottom: 4px;">
-        <strong style="color: #d4af37;">${r.range}</strong> — <strong>${r.severity}</strong> ${Cc(r.severity)}
+        <strong style="color: #d4af37;">${r.range}</strong> — <strong>${r.severity}</strong> ${Tc(r.severity)}
       </div>
       <div style="font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 4px;">
         ${r.name}
@@ -16969,9 +17151,9 @@ function Dc(e, t) {
 Hooks.on("renderChatMessageHTML", (e, t) => {
 	t.querySelectorAll(".d100-crit-roll").forEach((t) => {
 		t.addEventListener("click", async () => {
-			let n = await Ec();
+			let n = await Oc();
 			if (n === null) return;
-			let r = Dc(Math.floor(Math.random() * 100) + 1, n);
+			let r = kc(Math.floor(Math.random() * 100) + 1, n);
 			e.update({ content: e.content + r }), t.remove();
 		});
 	});

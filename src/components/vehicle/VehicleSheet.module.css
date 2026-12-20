@@ -1,4 +1,5 @@
 @import "../shared/shared.module.css";
+@import "../../styles/global.css";
 
 .genesysVehicleSheet {
   display: flex;
