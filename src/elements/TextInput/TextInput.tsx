@@ -1,4 +1,4 @@
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { useUserActorPermission } from "@/hooks/useUser";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 import { InputHTMLAttributes, useContext, useEffect, useRef } from "react";
@@ -34,7 +34,7 @@ export function TextInput({
   ...inputProps
 }: TextInputProps) {
   const prevTriggerRef = useRef(commitTrigger);
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const userPermission = useUserActorPermission({ actor: actor! });
 
   const handleCommit = (text: string) => {

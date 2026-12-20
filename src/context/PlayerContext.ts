@@ -1,10 +1,10 @@
 import { Archetype } from "@/types/archetype";
 import { Career } from "@/types/career";
-import { Actor } from "@/types/actor";
+import { Actor, PlayerSystemData } from "@/types/actor";
 import { createContext } from "react";
 
-interface ActorContextType {
-  actor: Actor;
+interface PlayerContextType {
+  actor: Actor<PlayerSystemData>;
   career?: Career;
   archetype?: Archetype;
   chosenCareerSkills?: string[];
@@ -12,4 +12,4 @@ interface ActorContextType {
   currentTab: "stats" | "biography" | "talents";
 }
 
-export const ActorContext = createContext<ActorContextType>({} as ActorContextType);
+export const PlayerContext = createContext<PlayerContextType>({} as PlayerContextType);

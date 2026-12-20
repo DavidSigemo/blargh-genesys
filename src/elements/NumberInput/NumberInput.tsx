@@ -1,5 +1,5 @@
 import { InputHTMLAttributes, useContext } from "react";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { useUserActorPermission } from "@/hooks/useUser";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 import { useDraftValue } from "../../hooks/useDraftValue";
@@ -11,7 +11,7 @@ type NativeInputProps = Omit<
 
 export interface NumberInputProps extends NativeInputProps {
   /** The saved value. Null shows an empty field. */
-  value: number | null;
+  value: number | null | undefined;
   /** Saves the new number when editing finishes (blur or Enter), only if it changed. */
   onCommit: (value: number | null) => void;
   min?: number;
@@ -58,7 +58,7 @@ export function NumberInput({
   permissionToEdit,
   ...inputProps
 }: NumberInputProps) {
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const userPermission = useUserActorPermission({ actor: actor! });
 
   const draft = useDraftValue({

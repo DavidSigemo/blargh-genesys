@@ -2,7 +2,7 @@ import { act } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { FakeActor, FakeFilePicker, installFoundryMocks } from "../../test/foundryMocks";
 import { calculateCharacteristicCost } from "../../utils/xpCalculator";
-import type { SystemData } from "../../types/actor";
+import type { Actor, PlayerSystemData } from "../../types/actor";
 
 type SheetProps = {
   actor: { name: string };
@@ -58,7 +58,7 @@ function createSheet(system: Record<string, unknown> = {}) {
     biography: { illustration: "portraits/kara.png" },
     ...system,
   });
-  const sheet = new GenesysCharacterSheet({ document: actor as unknown as Actor<SystemData> });
+  const sheet = new GenesysCharacterSheet({ document: actor as unknown as Actor<PlayerSystemData> });
   return { actor, sheet };
 }
 

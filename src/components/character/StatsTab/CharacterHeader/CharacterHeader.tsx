@@ -1,14 +1,14 @@
 /* eslint-disable react-hooks/set-state-in-effect */
-import { Actor } from "@/types/actor";
+import { Actor, PlayerSystemData } from "@/types/actor";
 import { TextInput } from "@/elements/TextInput/TextInput";
 import { Field } from "@/elements/Field/Field";
 import { Button } from "@/elements/Button/Button";
 import styles from "./CharacterHeader.module.css";
 import { useContext, useEffect, useState } from "react";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 
 interface CharacterHeaderProps {
-  actor: Actor;
+  actor: Actor<PlayerSystemData>;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
   onRemoveCareer?: () => void;
   onRemoveArchetype?: () => void;
@@ -20,7 +20,7 @@ export function CharacterHeader({
   onRemoveCareer,
   onRemoveArchetype,
 }: CharacterHeaderProps) {
-const { career: careerItem, archetype: archetypeItem } = useContext(ActorContext) || {};
+const { career: careerItem, archetype: archetypeItem } = useContext(PlayerContext) || {};
 
 const savedName = actor.name;
 const savedArchetype = actor.system?.species ?? "";

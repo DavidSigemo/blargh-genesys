@@ -1,16 +1,18 @@
 import { Panel } from "@/elements/Panel/Panel";
 import { Button } from "@/elements/Button/Button";
-import styles from "./CharacterIllustration.module.css";
+import styles from "./Illustration.module.css";
 
-export interface CharacterIllustrationProps {
+export interface IllustrationProps {
+  fieldPath: string;
   illustration?: string;
   onEditImage?: (fieldPath: string) => Promise<void>;
 }
 
-export const CharacterIllustration = ({
+export const Illustration = ({
+  fieldPath,
   illustration,
   onEditImage,
-}: CharacterIllustrationProps) => {
+}: IllustrationProps) => {
   return (
     <Panel
       title="Character Illustration"
@@ -20,7 +22,7 @@ export const CharacterIllustration = ({
       {illustration && (
         <img src={illustration} alt="Character" className={styles.illustrationImage} />
       )}
-      <Button onClick={() => onEditImage?.("system.biography.illustration")}>Browse Image</Button>
+      <Button onClick={() => onEditImage?.(fieldPath)}>Browse Image</Button>
     </Panel>
   );
 };

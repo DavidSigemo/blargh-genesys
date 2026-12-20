@@ -1,0 +1,39 @@
+@import "../shared/shared.module.css";
+
+.genesysVehicleSheet {
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 15px;
+  background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary));
+  color: var(--text-primary);
+  gap: 1rem;
+}
+
+.twoColumnSection {
+  display: flex;
+  gap: 1rem;
+
+  & > section {
+    flex-grow: 1;
+    flex-basis: 0;
+  }
+}
+
+.aboutPanel {
+  height: stretch;
+}
+.aboutPanelBody {
+  height: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.descriptionSection {
+  flex: 1;
+}
+
+.descriptionInput {
+  flex: 1 1 0%;
+}

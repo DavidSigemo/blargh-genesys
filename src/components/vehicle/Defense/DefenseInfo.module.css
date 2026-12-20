@@ -1,0 +1,36 @@
+.row {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 10px;
+  justify-content: space-evenly;
+}
+
+.fieldColumn {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 0 10px;
+
+  input {
+    text-align: center;
+  }
+}
+
+.numberContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.diceDisplay {
+  margin-top: 5px;
+  font-size: 2em;
+  text-align: center;
+  font-family: "Genesys";
+  -webkit-text-stroke: 3px var(--dice-outline);
+  paint-order: stroke fill;
+
+  &.setback {
+    color: var(--color-setback);
+  }
+}

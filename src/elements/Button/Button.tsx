@@ -2,7 +2,7 @@ import { ButtonHTMLAttributes, useContext } from "react";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 import classNames from "classnames";
 import styles from "./Button.module.css";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { useUserActorPermission } from "@/hooks/useUser";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
@@ -35,7 +35,7 @@ export function Button({
   permissionToEdit,
   ...buttonProps
 }: ButtonProps) {
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const userPermission = useUserActorPermission({ actor: actor! });
 
   return (

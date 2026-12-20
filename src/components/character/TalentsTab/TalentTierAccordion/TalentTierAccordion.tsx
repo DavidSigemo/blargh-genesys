@@ -4,7 +4,7 @@ import { TalentsList } from "@/components/character/TalentsTab/TalentsList/Talen
 import { AddTalentSection } from "@/components/character/TalentsTab/AddTalentSection/AddTalentSection";
 import styles from "./TalentTierAccordion.module.css";
 import { PermissionGate } from "@/components/shared/PermissionGate";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 interface TalentTierAccordionProps {
@@ -32,7 +32,7 @@ export function TalentTierAccordion({
   talentStartIndex,
   availableXp,
 }: TalentTierAccordionProps) {
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   return (
     <div className={styles.accordionItem}>
       <div className={styles.accordionHeader} onClick={() => onToggleTier(tier)}>

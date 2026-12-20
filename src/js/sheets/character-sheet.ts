@@ -10,7 +10,7 @@ import {
   getArchetypeApplicationUpdates,
   getArchetypeRemovalUpdates,
 } from "../../utils/archetypeUtils";
-import { Actor, SystemData } from "../../types/actor";
+import { Actor, PlayerSystemData } from "../../types/actor";
 import { Career } from "@/types/career";
 import { Archetype } from "@/types/archetype";
 
@@ -20,7 +20,7 @@ import { Archetype } from "@/types/archetype";
  * updates) passes fresh props to the same React root.
  */
 export class GenesysCharacterSheet extends foundry.applications.sheets.ActorSheetV2<
-  Actor<SystemData>
+  Actor<PlayerSystemData>
 > {
   static DEFAULT_OPTIONS: foundry.applications.api.ApplicationV2.DefaultOptions = {
     classes: ["genesys", "sheet", "actor", "player"],
@@ -382,7 +382,7 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       content: `<p>Are you sure you want to remove your ${careerName}?</p>`,
     });
 
-    const careerItem = this.actor.items.find((item) => item.type === "career") as
+    const careerItem = this.actor.items?.find((item) => item.type === "career") as
       Career | undefined;
     if (confirmed) {
       const updates = getCareerRemovalUpdates(this.actor.system, careerItem);
@@ -574,7 +574,7 @@ export class GenesysCharacterSheet extends foundry.applications.sheets.ActorShee
       content: `<p>Are you sure you want to remove your ${archetypeName}?</p>`,
     });
 
-    const archetypeItem = this.actor.items.find((item) => item.type === "archetype") as
+    const archetypeItem = this.actor.items?.find((item) => item.type === "archetype") as
       Archetype | undefined;
 
     if (confirmed) {

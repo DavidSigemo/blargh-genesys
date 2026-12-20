@@ -1,5 +1,5 @@
 import { useState, useContext } from "react";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { Experience } from "@/types/experience";
 import styles from "./CharacterExperience.module.css";
 import { Button } from "@/elements/Button/Button";
@@ -13,7 +13,7 @@ interface CharacterExperienceProps {
 }
 
 export function CharacterExperience({ experience, onAddXp }: CharacterExperienceProps) {
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const userPermission = useUserActorPermission({ actor: actor! });
   const [xpToAdd, setXpToAdd] = useState("");
   const spentXp = experience.totalXp - experience.availableXp;

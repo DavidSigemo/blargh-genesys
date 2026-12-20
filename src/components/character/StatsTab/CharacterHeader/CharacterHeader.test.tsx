@@ -2,10 +2,10 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CharacterHeader } from "./CharacterHeader";
-import { Actor, SystemData } from "@/types/actor";
+import { Actor, PlayerSystemData } from "@/types/actor";
 
-const SYSTEM: SystemData = { species: "Human", career: "Soldier", player: "David" };
-const actor: Actor = {
+const SYSTEM: PlayerSystemData = { species: "Human", career: "Soldier", player: "David" };
+const actor: Actor<PlayerSystemData> = {
   name: "Kara",
   system: SYSTEM,
   id: "",
@@ -34,12 +34,12 @@ const actor: Actor = {
   update: function (
     _data?: Record<string, unknown>,
     _operation?: foundry.abstract.DatabaseOperationOptions
-  ): Promise<Actor<SystemData> | undefined> {
+  ): Promise<Actor<PlayerSystemData> | undefined> {
     throw new Error("Function not implemented.");
   },
   delete: function (
     _operation?: foundry.abstract.DatabaseOperationOptions
-  ): Promise<Actor<SystemData> | undefined> {
+  ): Promise<Actor<PlayerSystemData> | undefined> {
     throw new Error("Function not implemented.");
   },
   parent: null,
@@ -68,12 +68,12 @@ describe("CharacterHeader", () => {
   });
 
   it("shows empty fields for missing system values", () => {
-    const actorWithoutCareer: Actor = {
+    const actorWithoutCareer: Actor<PlayerSystemData> = {
       ...actor, system: { ...actor.system, career: "" },
-      update: function (_data?: Record<string, unknown>, _operation?: foundry.abstract.DatabaseOperationOptions): Promise<Actor<SystemData> | undefined> {
+      update: function (_data?: Record<string, unknown>, _operation?: foundry.abstract.DatabaseOperationOptions): Promise<Actor<PlayerSystemData> | undefined> {
         throw new Error("Function not implemented.");
       },
-      delete: function (_operation?: foundry.abstract.DatabaseOperationOptions): Promise<Actor<SystemData> | undefined> {
+      delete: function (_operation?: foundry.abstract.DatabaseOperationOptions): Promise<Actor<PlayerSystemData> | undefined> {
         throw new Error("Function not implemented.");
       },
       toObject: function (_source?: boolean): Record<string, unknown> {

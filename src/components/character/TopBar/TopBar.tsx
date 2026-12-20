@@ -5,14 +5,14 @@ import { faDice } from "@fortawesome/free-solid-svg-icons";
 import { PermissionGate } from "@/components/shared/PermissionGate";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 import { useContext } from "react";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 
 interface TopBarProps {
   onRollDiceClick: () => void;
 }
 
 export const TopBar = ({ onRollDiceClick }: TopBarProps) => {
-  const { actor } = useContext(ActorContext);
+  const { actor } = useContext(PlayerContext);
 
   return (
     <PermissionGate actor={actor} required={DocumentOwnershipLevelEnum.Owner}>

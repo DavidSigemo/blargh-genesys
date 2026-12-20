@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
 import { TalentTierAccordion } from "./TalentTierAccordion";
 import type { Talent } from "@/types/talent";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 
 vi.mock("@/hooks/useUserActorPermission", () => ({
   // adjust path
@@ -41,9 +41,9 @@ function renderAccordion(
   };
 
   render(
-    <ActorContext.Provider value={{ actor } as any}>
+    <PlayerContext.Provider value={{ actor } as any}>
       <TalentTierAccordion {...allProps} />
-    </ActorContext.Provider>
+    </PlayerContext.Provider>
   );
 
   return allProps;

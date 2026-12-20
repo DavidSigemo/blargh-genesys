@@ -23,7 +23,7 @@ export function sanitizeDamage(value: string): string {
 }
 
 /** Crit is stored as text, with "" meaning not set. */
-function parseCrit(crit: string): number | null {
+export function parseCrit(crit: string): number | null {
   const parsed = parseInt(crit, 10);
   return Number.isNaN(parsed) ? null : parsed;
 }
@@ -99,7 +99,7 @@ export function CharacterWeapons({
               return onUpdateField({
                 fieldPath: `weapons.${weapons.length}`,
                 value: {
-                  name: "Tier 1 weapon asdf",
+                  name: `Weapon ${weapons.length + 1}`,
                   skill: "",
                   damage: "",
                   crit: "",

@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { Actor } from "../../../types/actor";
+import { Actor, PlayerSystemData } from "../../../types/actor";
 import styles from "./BiographyEquipmentTab.module.css";
 import { useUserActorPermission } from "@/hooks/useUser";
 import { Motivations } from "./Motivations/Motivations";
-import { CharacterIllustration } from "./CharacterIllustration/CharacterIllustration";
+import { Illustration } from "../../Illustration/Illustration";
 import { CharacterDescription } from "./CharacterDescription/CharacterDescription";
 import { Abilities } from "./Abilities/Abilities";
 import { EquipmentLog } from "./EquipmentLog/EquipmentLog";
 import { CriticalInjuries } from "./CriticalInjuries/CriticalInjuries";
 
 interface BiographyEquipmentTabProps {
-  actor: Actor;
+  actor: Actor<PlayerSystemData>;
   onUpdateField: (payload: { fieldPath: string; value: any }) => void;
   onEditImage?: (fieldPath: string) => Promise<void>;
 }
@@ -69,7 +69,7 @@ export function BiographyEquipmentTab({
       />
 
       <div className={styles.twoColumnSection}>
-        <CharacterIllustration illustration={biography.illustration} onEditImage={onEditImage} />
+        <Illustration fieldPath="system.biography.illustration" illustration={biography.illustration} onEditImage={onEditImage} />
 
         <CharacterDescription
           description={biography.description}

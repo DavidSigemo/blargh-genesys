@@ -1,5 +1,5 @@
 import { Career } from "@/types/career";
-import { SystemData } from "@/types/actor";
+import { PlayerSystemData } from "@/types/actor";
 
 /**
  * Applies a career to an actor by:
@@ -54,7 +54,7 @@ export function getCareerApplicationUpdates(
  * Removes a career from an actor
  */
 export function getCareerRemovalUpdates(
-  actorSystem: SystemData,
+  actorSystem: PlayerSystemData,
   careerItem: Career | undefined
 ): Record<string, unknown> {
   const updates: Record<string, unknown> = {

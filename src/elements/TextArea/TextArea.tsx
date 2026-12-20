@@ -1,5 +1,5 @@
 import { TextareaHTMLAttributes, useRef, useEffect, useContext } from "react";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { useUserActorPermission } from "@/hooks/useUser";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
@@ -44,7 +44,7 @@ export function TextArea({
   permissionToEdit,
   ...textAreaProps
 }: TextAreaProps) {
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const userPermission = useUserActorPermission({ actor: actor! });
   const prevTriggerRef = useRef(commitTrigger);
 

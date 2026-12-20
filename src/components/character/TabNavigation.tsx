@@ -4,7 +4,7 @@ import classNames from "classnames";
 import styles from "./TabNavigation.module.css";
 import { Button } from "@/elements/Button/Button";
 import { useContext, useEffect, useState } from "react";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { useUserActorPermission } from "@/hooks/useUser";
 
 export interface TabNavigationProps {
@@ -23,7 +23,7 @@ export function TabNavigation({ updateCurrentTab }: TabNavigationProps) {
     updateCurrentTab(tab);
   };
 
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const permission = useUserActorPermission({ actor });
 
   useEffect(() => {

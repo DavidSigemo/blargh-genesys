@@ -2,7 +2,7 @@ import { PermissionGate } from "@/components/shared/PermissionGate";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 import { useContext } from "react";
 import { CharacterStats } from "./CharacterStats/CharacterStats";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { CharacterCharacteristics } from "./CharacterCharacteristics/CharacterCharacteristics";
 import { SkillsContainer } from "@/components/skills/SkillsContainer";
 import { CharacterWeapons } from "./CharacterWeapons/CharacterWeapons";
@@ -36,7 +36,7 @@ export function StatsTab({
   characteristicNames,
   allDicePools,
 }: StatsTabProps) {
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const system = actor?.system || {};
 
   if (!actor || !system) return null;

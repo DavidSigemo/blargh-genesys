@@ -5,16 +5,16 @@ import { BiographyEquipmentTab } from "./BiographyEquipmentTab/BiographyEquipmen
 import { calculateDicePools } from "../../utils/diceCalculator";
 import { useXpCalculation } from "../../hooks/useXpCalculation";
 import { calculateSkillRankCost } from "../../utils/xpCalculator";
-import { Actor } from "../../types/actor";
+import { Actor, PlayerSystemData } from "../../types/actor";
 import styles from "./CharacterSheet.module.css";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { TopBar } from "./TopBar/TopBar";
 import { debugLog } from "@/utils/debug";
 import { StatsTab } from "./StatsTab/StatsTab";
 import { TabNavigation } from "./TabNavigation";
 
 interface CharacterSheetProps {
-  actor: Actor;
+  actor: Actor<PlayerSystemData>;
   onUpdateField: (payload: { fieldPath: string; value: any; isRankToggle?: boolean }) => void;
   onOpenRoller: (skillData: any) => void;
   onAddSkill: (payload: { category: string; skillKey: string; skillData: any }) => void;
@@ -122,7 +122,7 @@ export function CharacterSheet({
   };
 
   return (
-    <ActorContext.Provider
+    <PlayerContext.Provider
       value={{
         actor,
         career: careerItem,
@@ -175,6 +175,6 @@ export function CharacterSheet({
           )}
         </div>
       </form>
-    </ActorContext.Provider>
+    </PlayerContext.Provider>
   );
 }

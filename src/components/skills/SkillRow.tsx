@@ -4,7 +4,7 @@ import { CharacteristicSelect } from "./CharacteristicSelect";
 import { SkillData } from "../../types/skills";
 import styles from "./SkillRow.module.css";
 import { useContext, useState, useEffect } from "react";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { TextInput } from "@/elements/TextInput/TextInput";
 import classNames from "classnames";
 import { useUserActorPermission } from "@/hooks/useUser";
@@ -61,7 +61,7 @@ export function SkillRow({
     career: career,
     chosenCareerSkills,
     chosenArchetypeSkills,
-  } = useContext(ActorContext) || {};
+  } = useContext(PlayerContext) || {};
     const userPermission = useUserActorPermission({actor: actor!});
     const userCanEdit = userPermission >= DocumentOwnershipLevelEnum.Owner;
 

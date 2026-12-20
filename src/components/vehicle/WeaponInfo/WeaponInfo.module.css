@@ -1,0 +1,28 @@
+.weaponList {
+  display: grid;
+  grid-template-columns: 3fr 2fr 1fr 1fr 1fr 4fr;
+  gap: 8px;
+}
+
+.weaponListHeader {
+  border-bottom: none;
+  margin: 0;
+}
+
+.weaponField {
+  display: flex;
+  align-items: center;
+
+  input,
+  select {
+    width: 100%;
+  }
+}
+
+.weaponSkill {
+  width: 100%;
+}
+
+.attackButton {
+  width: 100%;
+}

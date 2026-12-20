@@ -1,5 +1,5 @@
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { useUserActorPermission } from "@/hooks/useUser";
 import { SelectHTMLAttributes, useContext } from "react";
 
@@ -27,7 +27,7 @@ export interface SelectProps extends NativeSelectProps {
  * change, so there's nothing to batch). Styled by the global form field styles.
  */
 export function Select({ value, onCommit, options, permissionToEdit, ...selectProps }: SelectProps) {
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const userPermission = useUserActorPermission({ actor: actor! });
   return (
     <select

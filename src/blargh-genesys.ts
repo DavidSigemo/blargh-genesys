@@ -1,10 +1,12 @@
 import { GenesysCharacterData } from "./js/data/character";
+import { GenesysVehicleData } from "./js/data/vehicle";
 import { GenesysCareerData } from "./js/data/career";
 import { GenesysArchetypeData } from "./js/data/archetype";
 import { GenesysCharacterSheet } from "./js/sheets/character-sheet";
 import { GenesysCareerSheet } from "./js/sheets/career-sheet";
 import { GenesysArchetypeSheet } from "./js/sheets/archetype-sheet";
 import "./styles/index.css";
+import { GenesysVehicleSheet } from "./js/sheets/vehicle-sheet";
 
 const CRITICAL_INJURIES = [
   { range: "01–05", severity: "Easy", name: "Minor Nick", description: "The target suffers 1 strain." },
@@ -93,6 +95,7 @@ Hooks.once("init", () => {
 
   // Register data models
   CONFIG.Actor.dataModels.player = GenesysCharacterData;
+  CONFIG.Actor.dataModels.vehicle = GenesysVehicleData;
 
   CONFIG.Actor.typeLabels = {
     player: "Character",
@@ -113,6 +116,12 @@ Hooks.once("init", () => {
   Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
   Actors.registerSheet("blargh-genesys", GenesysCharacterSheet, {
     types: ["player"],
+    makeDefault: true,
+  });
+
+  // Register vehicle sheet
+  Actors.registerSheet("blargh-genesys", GenesysVehicleSheet, {
+    types: ["vehicle"],
     makeDefault: true,
   });
 

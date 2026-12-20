@@ -4,7 +4,7 @@ import { Talent } from "./talent";
 import { Career } from "./career";
 import { Archetype } from "./archetype";
 
-export interface SystemData extends Record<string, unknown> {
+export interface PlayerSystemData extends Record<string, unknown> {
   species?: string;
   career?: string;
   player?: string;
@@ -49,11 +49,46 @@ export interface SystemData extends Record<string, unknown> {
   talents?: Array<Talent>;
 }
 
+export interface VehicleGeneral {
+  handling?: number;
+  maxSpeed?: number;
+  silhouette?: number;
+}
+
+export interface VehicleDefense {
+  defense?: number;
+  armor?: number;
+  hullTraumaThreshold?: number;
+  systemStrainThreshold?: number;
+}
+
+export interface VehicleWeapon {
+  name?: string;
+  damage?: string;
+  crit?: string;
+  range?: string;
+  fireArc?: string;
+  special?: string;
+}
+
+export interface VehicleOffense {
+  weapons: Array<VehicleWeapon>;
+}
+
+export interface VehicleSystemData extends Record<string, unknown> {
+  description: string;
+
+  general: VehicleGeneral;
+  defense: VehicleDefense;
+  offense: VehicleOffense;
+}
+
 /**
  * Complete Actor document type with all Foundry properties and Genesys custom data.
  * This is the single source of truth for actor types.
  */
-export interface Actor<TSystem extends object = SystemData> extends foundry.abstract.Document {
+export interface Actor<TSystem extends object = PlayerSystemData | VehicleSystemData>
+  extends foundry.abstract.Document {
   // Foundry core properties
   id: string;
   _id: string;

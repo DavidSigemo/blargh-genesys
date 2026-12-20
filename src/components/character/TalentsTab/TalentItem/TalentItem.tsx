@@ -4,7 +4,7 @@ import { TalentEditDialog } from "../TalentEditDialog/TalentEditDialog";
 import styles from "./TalentItem.module.css";
 import { Button } from "@/elements/Button/Button";
 import { PermissionGate } from "@/components/shared/PermissionGate";
-import { ActorContext } from "@/context/ActorContext";
+import { PlayerContext } from "@/context/PlayerContext";
 import { DocumentOwnershipLevelEnum } from "@/types/documentOwnershipLevel";
 
 interface TalentItemProps {
@@ -20,7 +20,7 @@ export function TalentItem({
   onUpdateField,
   onDeleteTalent,
 }: TalentItemProps) {
-  const { actor } = useContext(ActorContext) || {};
+  const { actor } = useContext(PlayerContext) || {};
   const [showEditDialog, setShowEditDialog] = useState(false);
 
   const handleSaveEdit = (updatedTalent: Talent) => {

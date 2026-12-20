@@ -1,4 +1,4 @@
-import { SystemData } from "@/types/actor";
+import { PlayerSystemData } from "@/types/actor";
 import { Archetype } from "@/types/archetype";
 
 /**
@@ -93,7 +93,7 @@ export function getArchetypeApplicationUpdates(
  * Removes an archetype from an actor
  */
 export function getArchetypeRemovalUpdates(
-  actorSystem: SystemData,
+  actorSystem: PlayerSystemData,
   archetypeItem?: Archetype
 ): Record<string, unknown> {
   const startingXp = archetypeItem?.system.startingExperience;
