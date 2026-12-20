@@ -16103,32 +16103,33 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 	descriptionSection: "_descriptionSection_10ha8_67",
 	descriptionInput: "_descriptionInput_10ha8_75"
 }, hc = {
-	"genesys-character-sheet": "_genesys-character-sheet_l9kj6_84",
-	"sheet-body": "_sheet-body_l9kj6_84",
-	"header-row": "_header-row_l9kj6_84",
-	"stats-row": "_stats-row_l9kj6_84",
-	"characteristics-grid": "_characteristics-grid_l9kj6_84",
-	"skill-table": "_skill-table_l9kj6_84",
-	"skill-row": "_skill-row_l9kj6_84",
-	"skill-rank-box": "_skill-rank-box_l9kj6_84",
-	die: "_die_l9kj6_84",
-	genesys: "_genesys_l9kj6_84",
-	actor: "_actor_l9kj6_84",
-	minimized: "_minimized_l9kj6_84",
-	minimizing: "_minimizing_l9kj6_84",
-	maximizing: "_maximizing_l9kj6_84",
-	"dice-roller-dialog": "_dice-roller-dialog_l9kj6_84",
-	"weapon-roller-dialog": "_weapon-roller-dialog_l9kj6_84",
-	application: "_application_l9kj6_84",
-	"window-content": "_window-content_l9kj6_84",
-	damaged: "_damaged_l9kj6_84",
-	"damaged-pulse": "_damaged-pulse_l9kj6_84",
-	row: "_row_l9kj6_5",
-	fieldColumn: "_fieldColumn_l9kj6_19",
-	numberContainer: "_numberContainer_l9kj6_41",
-	diceDisplay: "_diceDisplay_l9kj6_53",
-	boost: "_boost_l9kj6_71",
-	setback: "_setback_l9kj6_77"
+	"genesys-character-sheet": "_genesys-character-sheet_a323t_102",
+	"sheet-body": "_sheet-body_a323t_102",
+	"header-row": "_header-row_a323t_102",
+	"stats-row": "_stats-row_a323t_102",
+	"characteristics-grid": "_characteristics-grid_a323t_102",
+	"skill-table": "_skill-table_a323t_102",
+	"skill-row": "_skill-row_a323t_102",
+	"skill-rank-box": "_skill-rank-box_a323t_102",
+	die: "_die_a323t_102",
+	genesys: "_genesys_a323t_102",
+	actor: "_actor_a323t_102",
+	minimized: "_minimized_a323t_102",
+	minimizing: "_minimizing_a323t_102",
+	maximizing: "_maximizing_a323t_102",
+	"dice-roller-dialog": "_dice-roller-dialog_a323t_102",
+	"weapon-roller-dialog": "_weapon-roller-dialog_a323t_102",
+	application: "_application_a323t_102",
+	"window-content": "_window-content_a323t_102",
+	damaged: "_damaged_a323t_102",
+	"damaged-pulse": "_damaged-pulse_a323t_102",
+	row: "_row_a323t_5",
+	fieldColumn: "_fieldColumn_a323t_19",
+	numberContainer: "_numberContainer_a323t_41",
+	diceContainer: "_diceContainer_a323t_53",
+	diceDisplay: "_diceDisplay_a323t_71",
+	boost: "_boost_a323t_89",
+	setback: "_setback_a323t_95"
 }, gc = ({ actor: e, onUpdateField: t }) => {
 	let { handling: n, maxSpeed: r } = e.system.general, { navigation: i } = e.system.components, a = (n) => {
 		let r = e.system.general?.[n] ?? 0;
@@ -16142,7 +16143,7 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 			fieldPath: `system.general.${n}`,
 			value: r - 1
 		});
-	}, s = (t, n) => !((e.system.general?.[t] || 0) >= n), c = (t, n) => !((e.system.general?.[t] || 0) <= n), l = i ? n - 3 : n, u = " j ".repeat(Math.abs(l)) ?? " ";
+	}, s = (t, n) => !((e.system.general?.[t] || 0) >= n), c = (t, n) => !((e.system.general?.[t] || 0) <= n), l = i ? n - 3 : n, u = " j ".repeat(Math.abs(l));
 	return /* @__PURE__ */ (0, D.jsxs)(Xe, {
 		title: "General",
 		bodyClassName: hc.row,
@@ -16183,12 +16184,15 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 							})
 						]
 					})
-				}), /* @__PURE__ */ (0, D.jsx)("p", {
-					className: (0, T.default)(hc.diceDisplay, {
-						[hc.boost]: l > 0,
-						[hc.setback]: l < 0
-					}),
-					children: u
+				}), u.length > 0 && /* @__PURE__ */ (0, D.jsxs)("p", {
+					className: hc.diceContainer,
+					children: [/* @__PURE__ */ (0, D.jsx)("span", {
+						className: (0, T.default)(hc.diceDisplay, {
+							[hc.boost]: l > 0,
+							[hc.setback]: l < 0
+						}),
+						children: u
+					}), "Add to piloting checks"]
 				})]
 			}),
 			/* @__PURE__ */ (0, D.jsx)("div", {
@@ -16270,31 +16274,32 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 		]
 	});
 }, _c = {
-	"genesys-character-sheet": "_genesys-character-sheet_12tvx_78",
-	"sheet-body": "_sheet-body_12tvx_78",
-	"header-row": "_header-row_12tvx_78",
-	"stats-row": "_stats-row_12tvx_78",
-	"characteristics-grid": "_characteristics-grid_12tvx_78",
-	"skill-table": "_skill-table_12tvx_78",
-	"skill-row": "_skill-row_12tvx_78",
-	"skill-rank-box": "_skill-rank-box_12tvx_78",
-	die: "_die_12tvx_78",
-	genesys: "_genesys_12tvx_78",
-	actor: "_actor_12tvx_78",
-	minimized: "_minimized_12tvx_78",
-	minimizing: "_minimizing_12tvx_78",
-	maximizing: "_maximizing_12tvx_78",
-	"dice-roller-dialog": "_dice-roller-dialog_12tvx_78",
-	"weapon-roller-dialog": "_weapon-roller-dialog_12tvx_78",
-	application: "_application_12tvx_78",
-	"window-content": "_window-content_12tvx_78",
-	damaged: "_damaged_12tvx_78",
-	"damaged-pulse": "_damaged-pulse_12tvx_78",
-	row: "_row_12tvx_5",
-	fieldColumn: "_fieldColumn_12tvx_19",
-	numberContainer: "_numberContainer_12tvx_41",
-	diceDisplay: "_diceDisplay_12tvx_53",
-	setback: "_setback_12tvx_71"
+	"genesys-character-sheet": "_genesys-character-sheet_avwbt_96",
+	"sheet-body": "_sheet-body_avwbt_96",
+	"header-row": "_header-row_avwbt_96",
+	"stats-row": "_stats-row_avwbt_96",
+	"characteristics-grid": "_characteristics-grid_avwbt_96",
+	"skill-table": "_skill-table_avwbt_96",
+	"skill-row": "_skill-row_avwbt_96",
+	"skill-rank-box": "_skill-rank-box_avwbt_96",
+	die: "_die_avwbt_96",
+	genesys: "_genesys_avwbt_96",
+	actor: "_actor_avwbt_96",
+	minimized: "_minimized_avwbt_96",
+	minimizing: "_minimizing_avwbt_96",
+	maximizing: "_maximizing_avwbt_96",
+	"dice-roller-dialog": "_dice-roller-dialog_avwbt_96",
+	"weapon-roller-dialog": "_weapon-roller-dialog_avwbt_96",
+	application: "_application_avwbt_96",
+	"window-content": "_window-content_avwbt_96",
+	damaged: "_damaged_avwbt_96",
+	"damaged-pulse": "_damaged-pulse_avwbt_96",
+	row: "_row_avwbt_5",
+	fieldColumn: "_fieldColumn_avwbt_19",
+	numberContainer: "_numberContainer_avwbt_41",
+	diceContainer: "_diceContainer_avwbt_53",
+	diceDisplay: "_diceDisplay_avwbt_71",
+	setback: "_setback_avwbt_89"
 }, vc = ({ actor: e, onUpdateField: t }) => {
 	let { defense: n, armor: r, hullTraumaThreshold: i, systemStrainThreshold: a } = e.system.defense || {}, { defenses: o, hull: s } = e.system.components, c = (n) => {
 		let r = e.system.defense?.[n] ?? 0;
@@ -16308,7 +16313,7 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 			fieldPath: `system.defense.${n}`,
 			value: r - 1
 		});
-	}, u = (t, n) => !((e.system.defense?.[t] || 0) >= n), d = (t, n) => !((e.system.defense?.[t] || 0) <= n), f = o ? 0 : n, p = s ? 0 : r;
+	}, u = (t, n) => !((e.system.defense?.[t] || 0) >= n), d = (t, n) => !((e.system.defense?.[t] || 0) <= n), f = o ? 0 : n, p = " j ".repeat(Math.abs(f ?? 0)), m = s ? 0 : r;
 	return /* @__PURE__ */ (0, D.jsxs)(Xe, {
 		title: "Defense",
 		bodyClassName: _c.row,
@@ -16348,9 +16353,12 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 							})
 						]
 					})
-				}), /* @__PURE__ */ (0, D.jsx)("p", {
-					className: (0, T.default)(_c.diceDisplay, { [_c.setback]: f > 0 }),
-					children: " j ".repeat(Math.abs(f ?? 0))
+				}), p.length > 0 && /* @__PURE__ */ (0, D.jsxs)("p", {
+					className: _c.diceContainer,
+					children: [/* @__PURE__ */ (0, D.jsx)("span", {
+						className: (0, T.default)(_c.diceDisplay, { [_c.setback]: f > 0 }),
+						children: p
+					}), "Opponent adds to attacks against this vehicle"]
 				})]
 			}),
 			/* @__PURE__ */ (0, D.jsx)("div", {
@@ -16370,7 +16378,7 @@ var pc = class extends foundry.applications.sheets.ItemSheetV2 {
 								children: "▼"
 							}),
 							/* @__PURE__ */ (0, D.jsx)(Es, {
-								value: p,
+								value: m,
 								onCommit: (e) => t({
 									fieldPath: "system.defense.armor",
 									value: e

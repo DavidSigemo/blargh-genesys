@@ -38,6 +38,7 @@ export const DefenseInfo = ({ actor, onUpdateField }: DefenseInfoProps) => {
   };
 
   const defenseDisplayValue = defenseComponent ? 0 : defense;
+  const defenseDie = " j ".repeat(Math.abs(defenseDisplayValue ?? 0));
   const armorDisplayValue = hullComponent ? 0 : armor;
 
   return (
@@ -74,13 +75,18 @@ export const DefenseInfo = ({ actor, onUpdateField }: DefenseInfoProps) => {
             </Button>
           </div>
         </Field>
-        <p
-          className={classNames(styles.diceDisplay, {
-            [styles.setback]: defenseDisplayValue > 0,
-          })}
-        >
-          {" j ".repeat(Math.abs(defenseDisplayValue ?? 0))}
-        </p>
+        {defenseDie.length > 0 && (
+          <p className={styles.diceContainer}>
+            <span
+              className={classNames(styles.diceDisplay, {
+                [styles.setback]: defenseDisplayValue > 0,
+              })}
+            >
+              {defenseDie}
+            </span>
+            Opponent adds to attacks against this vehicle
+          </p>
+        )}
       </div>
 
       <div className={classNames(styles.fieldColumn)}>

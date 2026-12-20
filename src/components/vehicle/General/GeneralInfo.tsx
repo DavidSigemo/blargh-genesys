@@ -39,7 +39,7 @@ export const GeneralInfo = ({ actor, onUpdateField }: GeneralInfoProps) => {
   };
 
   const handlingDisplayValue = navigation ? handling - 3 : handling;
-  const handlingDie = " j ".repeat(Math.abs(handlingDisplayValue)) ?? " ";
+  const handlingDie = " j ".repeat(Math.abs(handlingDisplayValue));
 
   return (
     <Panel title="General" bodyClassName={styles.row}>
@@ -76,14 +76,19 @@ export const GeneralInfo = ({ actor, onUpdateField }: GeneralInfoProps) => {
             </Button>
           </div>
         </Field>
-        <p
-          className={classNames(styles.diceDisplay, {
-            [styles.boost]: handlingDisplayValue > 0,
-            [styles.setback]: handlingDisplayValue < 0,
-          })}
-        >
-          {handlingDie}
-        </p>
+        {handlingDie.length > 0 && (
+          <p className={styles.diceContainer}>
+            <span
+              className={classNames(styles.diceDisplay, {
+                [styles.boost]: handlingDisplayValue > 0,
+                [styles.setback]: handlingDisplayValue < 0,
+              })}
+            >
+              {handlingDie}
+            </span>
+            Add to piloting checks
+          </p>
+        )}
       </div>
 
       <div
