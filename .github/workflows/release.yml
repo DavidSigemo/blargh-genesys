@@ -56,6 +56,7 @@ jobs:
       run: |
         mv dist/blargh-genesys.js blargh-genesys.js
         mv dist/blargh-genesys.css blargh-genesys.css
+        mv dist/fonts fonts
 
 
     # Run some tests to make sure our `system.json` is correct
