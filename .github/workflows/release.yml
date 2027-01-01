@@ -94,7 +94,7 @@ jobs:
       id: archive
       run: |
         # Create the list of files and directories to include in the release zip
-        INCLUDES="system.json blargh-genesys.js blargh-genesys.css packs lang"
+        INCLUDES="system.json blargh-genesys.js blargh-genesys.css packs lang fonts"
         echo "result=$INCLUDES" >> $GITHUB_OUTPUT
 
 
