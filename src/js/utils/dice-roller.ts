@@ -98,12 +98,12 @@ export interface DiceRollerResult {
 }
 
 export class DiceRoller {
-  skillName: string;
+  skillName?: string;
   baseDice: { ability: number; proficiency: number };
   additionalDice: { boost: number; setback: number; difficulty: number; challenge: number };
   isCustom: boolean;
 
-  constructor(skillName: string, abilityDice?: number, proficiencyDice?: number, isCustom?: boolean) {
+  constructor(skillName?: string, abilityDice?: number, proficiencyDice?: number, isCustom?: boolean) {
     this.skillName = skillName;
     this.baseDice = {
       ability: abilityDice || 0,

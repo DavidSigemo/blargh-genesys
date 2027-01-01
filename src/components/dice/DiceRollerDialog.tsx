@@ -5,7 +5,7 @@ import styles from "./DiceRollerDialog.module.css";
 import { Button } from "../../elements/Button/Button";
 
 interface DiceRollerDialogProps {
-  skillName: string;
+  skillName?: string;
   proficiencyDice?: number;
   abilityDice?: number;
   isCustom?: boolean;
@@ -79,10 +79,10 @@ export function DiceRollerDialog({
   }, [additionalDice.difficulty]);
 
   return (
-    <div className={styles["diceRollerDialog"]}>
+    <div className={styles.diceRollerDialog}>
       <h2>{skillName}</h2>
 
-      <div className={styles["diceConfiguration"]}>
+      <div className={styles.diceConfiguration}>
         <BaseDicePool
           proficiencyDice={proficiencyDiceState}
           abilityDice={abilityDiceState}
@@ -93,9 +93,9 @@ export function DiceRollerDialog({
           onDecrementAbility={decrementAbility}
         />
 
-        <div className={styles["additionalDice"]}>
+        <div className={styles.additionalDice}>
           <h3>Additional Dice</h3>
-          <div className={styles["diceRow"]}>
+          <div className={styles.diceRow}>
             <AdditionalDiceModifier
               label="Boost Dice"
               diceType="boost"
@@ -114,7 +114,7 @@ export function DiceRollerDialog({
             />
           </div>
 
-          <div className={styles["diceRow"]}>
+          <div className={styles.diceRow}>
             <AdditionalDiceModifier
               label="Difficulty Dice"
               diceType="difficulty"
@@ -135,7 +135,7 @@ export function DiceRollerDialog({
         </div>
       </div>
 
-      <div className={styles["diceActions"]}>
+      <div className={styles.diceActions}>
         <Button variant="primary" size="lg" onClick={handleRollDice}>
           Roll Dice
         </Button>

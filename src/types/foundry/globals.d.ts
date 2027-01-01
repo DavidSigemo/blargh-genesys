@@ -91,6 +91,11 @@ declare class ChatMessage {
 interface Game {
   /** The current user. Null until the game is ready. */
   user: User | null;
+  system: {
+    api: {
+      DiceRoller: typeof DiceRoller;
+    };
+  };
 }
 
 declare const game: Game;

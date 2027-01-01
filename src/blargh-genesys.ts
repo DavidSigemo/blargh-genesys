@@ -7,6 +7,7 @@ import { GenesysCareerSheet } from "./js/sheets/career-sheet";
 import { GenesysArchetypeSheet } from "./js/sheets/archetype-sheet";
 import "./styles/index.css";
 import { GenesysVehicleSheet } from "./js/sheets/vehicle-sheet";
+import { genesysAPI } from "./js/dialogs/dice-roller";
 
 const CRITICAL_INJURIES = [
   { range: "01–05", severity: "Easy", name: "Minor Nick", description: "The target suffers 1 strain." },
@@ -136,6 +137,10 @@ Hooks.once("init", () => {
   Items.registerSheet("blargh-genesys", GenesysArchetypeSheet, {
     types: ["archetype"],
     makeDefault: true,
+  });
+
+  Object.assign(game.system, {
+    api: genesysAPI,
   });
 });
 
