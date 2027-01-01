@@ -5,6 +5,7 @@ const mocks = installFoundryMocks();
 const { GenesysCharacterData } = await import("./js/data/character");
 const { GenesysCareerData } = await import("./js/data/career");
 const { GenesysCharacterSheet } = await import("./js/sheets/character-sheet");
+const { genesysAPI } = await import("./js/dialogs/dice-roller");
 await import("./blargh-genesys");
 
 
@@ -27,6 +28,15 @@ async function clickCritButton(html: HTMLElement) {
 }
 
 describe("blargh-genesys init hook", () => {
+  it("registers the system API without replacing system metadata", () => {
+    const system = mocks.game.system;
+
+    mocks.hooks.once.get("init")!();
+
+    expect(mocks.game.system).toBe(system);
+    expect(system).toMatchObject({ id: "blargh-genesys", api: genesysAPI });
+  });
+
   it("registers the character data model and type labels", () => {
     mocks.hooks.once.get("init")!();
 

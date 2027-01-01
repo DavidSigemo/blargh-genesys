@@ -173,7 +173,7 @@ export function installFoundryMocks() {
       token: null,
       alias: "Gamemaster",
     })),
-    game: { user: { character: null as unknown } },
+    game: { user: { character: null as unknown }, system: { id: "blargh-genesys" } },
     CONFIG: {
       Actor: { dataModels: {} as Record<string, unknown>, typeLabels: {} },
       Item: { dataModels: {} as Record<string, unknown>, typeLabels: {} },
